@@ -64,9 +64,9 @@ Measured by [firstload.mjs](../scripts/firstload.mjs) with an empty cache, from 
 | --- | --- | --- |
 | Conditions | 390 by 844, 1.6 Mbit/s, 150 ms delay, processor slowed down four times | 1440 by 900, 10 Mbit/s, 40 ms delay |
 | Transferred before the race can start | 317 kB | 317 kB |
-| First text on the screen, median of 5 | 1.09 s | 0.28 s |
-| Useful, median of 5 | 2.57 s | 0.62 s |
-| Useful, all of them | 2.56 to 2.59 s | 0.62 to 0.63 s |
+| First text on the screen, median of 5 | 1.01 s | 0.28 s |
+| Useful, median of 5 | 2.47 s | 0.64 s |
+| Useful, all of them | 2.46 to 2.48 s | 0.62 to 0.64 s |
 
 The 317 kB are programs 195 kB, fonts 76 kB, the page 33 kB, styles 11 kB and the recording of the race 3 kB.
 

@@ -1,32 +1,32 @@
      0.0 ms  spectator  A spectator starts watching
      0.0 ms  buyers     Mara asks for C-07
-     2.4 ms  database   C-07 is held for Mara
-    47.7 ms  spectator  The spectator sees that the seat is held
-    47.7 ms  spectator  The spectator's connection is cut after change 1
-    47.7 ms  buyers     Mara pays
-    49.6 ms  database   Mara's payment is saved as a job for a worker
-    55.4 ms  worker     A worker takes Mara's payment, to ask for approval [process 55672]
-    56.9 ms  provider   The payment service declines Mara's payment
-    59.2 ms  database   Mara's payment was declined, the seat is free again
-    64.9 ms  buyers     Jonah asks for C-07
-    67.5 ms  database   C-07 is held for Jonah
-    69.2 ms  buyers     Jonah pays
-    70.9 ms  database   Jonah's payment is saved as a job for a worker
-   169.1 ms  worker     A worker takes Jonah's payment, to ask for approval [process 55672]
-   173.7 ms  provider   The payment service approves Jonah's payment  auth_uj39ah7rsa9g6f6g
-   184.1 ms  database   Order, receipt and sold seat are saved together for Jonah  ord_fhdyvqmh4qvrcf5y
-   194.0 ms  worker     A worker takes Jonah's payment, to collect the money [process 55672]
-   201.1 ms  provider   The payment service collects the money from Jonah  eff_gg7ybp2rmzjacgcz
-   217.8 ms  database   Booking notes that the money is there
-   228.9 ms  spectator  The spectator is back and asks for everything after change 1
-   230.2 ms  spectator  5 missed changes arrive. The spectator sees the sold seat
+     2.1 ms  database   C-07 is held for Mara
+    37.3 ms  spectator  The spectator sees that the seat is held
+    37.4 ms  spectator  The spectator's connection is cut after change 1
+    37.4 ms  buyers     Mara pays
+    39.2 ms  database   Mara's payment is saved as a job for a worker
+    62.5 ms  worker     A worker takes Mara's payment, to ask for approval [process 59380]
+    63.9 ms  provider   The payment service declines Mara's payment
+    66.4 ms  database   Mara's payment was declined, the seat is free again
+    77.7 ms  buyers     Jonah asks for C-07
+    80.0 ms  database   C-07 is held for Jonah
+    81.9 ms  buyers     Jonah pays
+    83.6 ms  database   Jonah's payment is saved as a job for a worker
+   172.2 ms  worker     A worker takes Jonah's payment, to ask for approval [process 59380]
+   173.9 ms  provider   The payment service approves Jonah's payment  auth_fjddrb299uztwjzj
+   176.5 ms  database   Order, receipt and sold seat are saved together for Jonah  ord_k2vspztysmhga4wf
+   180.2 ms  worker     A worker takes Jonah's payment, to collect the money [process 59380]
+   181.9 ms  provider   The payment service collects the money from Jonah  eff_i852y9z8rharph7y
+   184.3 ms  database   Booking notes that the money is there
+   215.1 ms  spectator  The spectator is back and asks for everything after change 1
+   216.5 ms  spectator  5 missed changes arrive. The spectator sees the sold seat
 
 kept    The spectator really missed something: 5 changes while nobody was connected
 kept    The sale does not wait for spectators: Jonah bought the seat in the meantime
 kept    Every missed change arrives once: 5 of 5 arrived, 0 twice
-kept    The spectator ends with the right picture: both have fingerprint 91b73c65261c
-kept    One order for C-07: 1 order ord_fhdyvqmh4qvrcf5y
-kept    The money is collected once: 1 collection eff_gg7ybp2rmzjacgcz
+kept    The spectator ends with the right picture: both have fingerprint 4df2ffc305b0
+kept    One order for C-07: 1 order ord_k2vspztysmhga4wf
+kept    The money is collected once: 1 collection eff_i852y9z8rharph7y
 
 Checked separately: ONE_WINNER
   ok    Every buyer is accounted for: 2 planned, 2 settled

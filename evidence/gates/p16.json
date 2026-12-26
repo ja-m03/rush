@@ -2,9 +2,13 @@
   "gate": "P16 measured, and one thing improved",
   "source": "measured",
   "verdict": "passed",
-  "startedAt": "2026-12-26T07:00:57.503Z",
-  "elapsedMs": 164103,
-  "revision": "worktree-134a95d02983",
+  "startedAt": "2026-12-26T08:46:01.928Z",
+  "elapsedMs": 184653,
+  "revision": "worktree-4c5fbba4f0fd",
+  "commit": {
+    "id": "112f565009186bc4996096fb0de601cbefe3a627",
+    "changed": true
+  },
   "machine": {
     "os": "win32 10.0.26100",
     "cpu": "AMD Ryzen 7 3700X 8-Core Processor",
@@ -16,7 +20,7 @@
     {
       "label": "the tools are here, and both versions build",
       "ok": true,
-      "ms": 1138,
+      "ms": 8394,
       "detail": {
         "k6": "v2.4.0 (commit/dd9395906d, go1.26.11, windows/amd64)",
         "difference": "only Join differs"
@@ -25,7 +29,7 @@
     {
       "label": "nothing heavy, unknown or elsewhere starts",
       "ok": true,
-      "ms": 655,
+      "ms": 532,
       "detail": {
         "heavy": "release uses the whole computer for minutes (10,000 buyers once). Ask for it with --heavy or CONFIRM_HEAVY=1",
         "unknown": "name one of: smoke, endpoints, ladder, compare, release",
@@ -44,15 +48,15 @@
     {
       "label": "smoke: every endpoint within its limits, and nothing dropped",
       "ok": true,
-      "ms": 45084,
+      "ms": 44265,
       "detail": {
         "look": {
-          "sent": 601,
+          "sent": 600,
           "dropped": 0,
           "answers": {
-            "ok": 601
+            "ok": 600
           },
-          "p95Ms": 1.15
+          "p95Ms": 1.01
         },
         "ask": {
           "sent": 301,
@@ -60,13 +64,13 @@
           "answers": {
             "ok": 301
           },
-          "p95Ms": 1.44
+          "p95Ms": 1.31
         },
         "join": {
-          "sent": 301,
+          "sent": 300,
           "dropped": 0,
           "answers": {
-            "ok": 301
+            "ok": 300
           },
           "p95Ms": 2.42
         },
@@ -76,7 +80,7 @@
           "answers": {
             "ok": 302
           },
-          "p95Ms": 4.48
+          "p95Ms": 11.8
         },
         "rivals": {
           "sent": 151,
@@ -85,18 +89,18 @@
             "ok": 1,
             "SEAT_UNAVAILABLE": 150
           },
-          "p95Ms": 4.73
+          "p95Ms": 4.14
         }
       }
     },
     {
       "label": "a generator that cannot keep up, and a limit that is not met, are both said",
       "ok": true,
-      "ms": 25562,
+      "ms": 26813,
       "detail": {
         "planned": 6000,
-        "sent": 1487,
-        "notSent": 4514,
+        "sent": 1689,
+        "notSent": 4311,
         "k6": "exit 99",
         "failedLimits": [
           "dropped_iterations{scenario:at_3000}: count==0",
@@ -107,7 +111,7 @@
     {
       "label": "the report refuses what was invented or changed, and names a wrong prediction",
       "ok": true,
-      "ms": 387,
+      "ms": 282,
       "detail": {
         "invented": "20261226T012840-endpoint-join-before says it is invented, and only measured runs belong here",
         "edited": "20261226T012840-endpoint-join-before/k6-summary.json is not what was measured",
@@ -118,7 +122,7 @@
     {
       "label": "the published runs are complete, took turns, and are what the page says",
       "ok": true,
-      "ms": 376,
+      "ms": 363,
       "detail": {
         "runs": 45,
         "turns": [
@@ -145,31 +149,30 @@
     {
       "label": "10,000 buyers now, every one of them checked",
       "ok": true,
-      "ms": 71325,
+      "ms": 72011,
       "detail": {
         "started": 10000,
         "dropped": 0,
         "outcomes": {
           "booked": 1000,
           "browsed": 800,
-          "declined": 50,
-          "gave_up": 382,
+          "declined": 49,
+          "gave_up": 183,
           "hold_ran_out": 22,
-          "seats_gone": 3248,
-          "sold_out": 4486,
-          "turned_away": 12
+          "seats_gone": 2812,
+          "sold_out": 5134
         },
-        "requests": 82001,
+        "requests": 70394,
         "peakInFlight": 64,
-        "peakActors": 3187,
+        "peakActors": 2884,
         "verdict": "ONE_WINNER",
-        "checkedInMs": 19839
+        "checkedInMs": 20214
       }
     },
     {
       "label": "Go tests on real PostgreSQL with the race detector",
       "ok": true,
-      "ms": 11907,
+      "ms": 19963,
       "detail": {
         "raceDetector": true,
         "tests": {
@@ -190,58 +193,58 @@
             "TestPresetsAreFrozen"
           ]
         },
-        "lines": "400 lines from seed 1798268606855567000, 30 without a fault, lines with each fault: [274 295 215 179 297 177]"
+        "lines": "400 lines from seed 1798274925315117000, 27 without a fault, lines with each fault: [259 278 227 182 288 210]"
       }
     },
     {
       "label": "five sabotaged versions are each caught",
       "ok": true,
-      "ms": 7667,
+      "ms": 12028,
       "detail": [
         {
           "sabotage": "a newcomer is counted as standing in front of themselves",
           "caught": true,
-          "seconds": 5.9,
+          "seconds": 7.2,
           "failed": [
             "TestNewcomerKnowsHowManyAreAhead"
           ],
-          "reason": "{status:201 replayed:false after: body:map[ahead:17 aheadFrom:database enqueuedAt:2026-12-26T07:03:40.179963Z requestId:req_sq7hq8mu84w2i2j2 runId:run_hafw6thwg"
+          "reason": "{status:201 replayed:false after: body:map[ahead:44 aheadFrom:database enqueuedAt:2026-12-26T08:49:02.293794Z requestId:req_6b23veiqrry67t3i runId:run_px8x5ue5u"
         },
         {
           "sabotage": "a newcomer is told how many there are in all, gone or not",
           "caught": true,
-          "seconds": 5.7,
+          "seconds": 7,
           "failed": [
             "TestNewcomerKnowsHowManyAreAhead"
           ],
-          "reason": "{status:201 replayed:false after: body:map[ahead:54 aheadFrom:database enqueuedAt:2026-12-26T07:03:40.312804Z requestId:req_mecv564j2ppa29av runId:run_ixqtic4hp"
+          "reason": "{status:201 replayed:false after: body:map[ahead:47 aheadFrom:database enqueuedAt:2026-12-26T08:49:02.169126Z requestId:req_a8zi68t7fn7nke4v runId:run_vi3gkymcq"
         },
         {
           "sabotage": "the fast check forgets that people leave",
           "caught": true,
-          "seconds": 3,
+          "seconds": 3.9,
           "failed": [
             "TestFastLineCheckEqualsThePlainOne"
           ],
-          "reason": "seed 1798268616686181900, line-2: fast [8 5 2 4 5 1 0 1 1], plain [8 5 2 4 3 1 0 1 1]"
+          "reason": "seed 1798274938094520400, line-6: fast [12 6 2 15 6 4 0 1 3], plain [12 6 2 15 5 4 0 1 3]"
         },
         {
           "sabotage": "the fast check lets a second last too long",
           "caught": true,
-          "seconds": 2.5,
+          "seconds": 3.4,
           "failed": [
             "TestFastLineCheckEqualsThePlainOne"
           ],
-          "reason": "seed 1798268616907248400, line-0: fast [8 7 3 8 3 7 4 2 0], plain [8 7 3 8 3 7 3 2 0]"
+          "reason": "seed 1798274938095056300, line-2: fast [13 9 5 0 6 7 4 3 0], plain [13 9 5 0 6 7 3 3 0]"
         },
         {
           "sabotage": "the fast check lets somebody in before the one who leaves is out",
           "caught": true,
-          "seconds": 2.1,
+          "seconds": 1.8,
           "failed": [
             "TestFastLineCheckEqualsThePlainOne"
           ],
-          "reason": "seed 1798268619399713900, line-16: fast [3 3 1 4 0 1 0 1 2], plain [3 3 1 4 0 0 0 1 2]"
+          "reason": "seed 1798274940538615400, line-6: fast [14 9 4 0 4 4 6 1 0], plain [14 9 4 0 4 3 6 1 0]"
         }
       ]
     }

@@ -83,4 +83,4 @@ node scripts/rush.mjs site --base /rush
 
 This writes the recorded page to `dist/site`, made to live below `/rush`, and checks every file of it. Use the name of your repository for GitHub Pages, or `--base /` for a site of its own. `node dist/serve.mjs --base /rush` shows it on any computer that has Node.
 
-Nothing here publishes by itself. [check.yml](../.github/workflows/check.yml) builds and tests on GitHub and may only read. [publish.yml](../.github/workflows/publish.yml) has to be allowed in the settings and then started by hand. Neither has run on GitHub yet, because this project has no repository there. All of their commands ran on this computer. The reasons are in [decision 19](decisions/0019-packing-the-page.md).
+Nothing here publishes by itself. [check.yml](../.github/workflows/check.yml) builds and tests on GitHub and may only read. [publish.yml](../.github/workflows/publish.yml) has to be allowed in the settings and then started by hand. The first one runs there with every push. The second has never been started. The reasons are in [decision 19](decisions/0019-packing-the-page.md).

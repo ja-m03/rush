@@ -1,22 +1,22 @@
-show: 1500 buyers for 1000 seats, run_jvz5s2xxduni9ruu
-  1500 arrived, planned over 15.0 s, everything had ended after 24.0 s
-     878  booked
-     370  seats gone
+show: 1500 buyers for 1000 seats, run_xcb82cmjudtevjga
+  1500 arrived, planned over 15.0 s, everything had ended after 22.8 s
+     882  booked
+     365  seats gone
       90  browsed
-      63  gave up
-      41  turned away
-      30  declined
+      65  gave up
+      39  turned away
+      31  declined
       28  hold ran out
-  20990 requests, at most 45 open at once, 0 sent again, 45 replies lost on purpose
+  20481 requests, at most 16 open at once, 0 sent again, 51 replies lost on purpose
 
 Checked separately: ONE_WINNER
-  ok     Nobody jumped the line: tickets: 1369, called: 1306, numbers out of order: 0, called before somebody in front: 0, times over the limit of shoppers: 0, or of calls per second: 0, seats claimed without a valid turn: 0, counts that differ from the tickets: 0
+  ok     Nobody jumped the line: tickets: 1371, called: 1307, numbers out of order: 0, called before somebody in front: 0, times over the limit of shoppers: 0, or of calls per second: 0, seats claimed without a valid turn: 0, counts that differ from the tickets: 0
   ok     Every buyer is accounted for: 1500 planned, 1500 finished, 0 interrupted, 0 never started, 0 dropped by the generator, 0 failed, totals add up
   ok     What each buyer saw is what was stored: buyers compared: 1500, contradictions: 0, same input file: true
   ok     Nothing is left open: waiting: 0, shopping: 0, seats held: 0, payments under way: 0, jobs open: 0
   ok     State matches history: seats: 1000, disagreements with the event history: 0
   ok     Replies match the ledger: successful replies without a matching change: 0, orders, receipts and sold seats that do not match: 0
   ok     Every decision fits the clock: reservations ended on the wrong side of their deadline: 0, refusals that were not true when decided: 0
-  ok     Every payment is accounted for: requests at the provider: 1808, approved: 878, declined: 30, captured: 878, voided: 0
-  ok     Every payment attempt is on record: attempts: 1808, of those repeats: 22, jobs with a gap in the log: 0, answers stored by a worker that no longer had the job: 0
-  ok     One owner per seat: orders: 878, holds granted: 995, seats: 1000, buyers with two at once: 0, reservations not on their seat: 0, sold twice: 0
+  ok     Every payment is accounted for: requests at the provider: 1817, approved: 882, declined: 31, captured: 882, voided: 0
+  ok     Every payment attempt is on record: attempts: 1817, of those repeats: 22, jobs with a gap in the log: 0, answers stored by a worker that no longer had the job: 0
+  ok     One owner per seat: orders: 882, holds granted: 997, seats: 1000, buyers with two at once: 0, reservations not on their seat: 0, sold twice: 0

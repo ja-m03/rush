@@ -4,8 +4,8 @@
  "name": "a key used for another seat",
  "command": "rush scenario F05",
  "source": "measured",
- "revision": "worktree-134a95d02983",
- "startedAt": "2026-12-26T06:54:04.431Z",
+ "revision": "worktree-4c5fbba4f0fd",
+ "startedAt": "2026-12-26T08:41:56.004Z",
  "trigger": "A used key is sent with another seat",
  "passCondition": "Refused, the first hold unchanged, no hold on the second seat",
  "cleanup": "every test has databases of its own, dropped when the test cluster stops",
@@ -15,12 +15,12 @@
   {
    "name": "TestF05KeyReuseWithAnotherSeatIsRefused",
    "result": "PASS",
-   "seconds": 0.38
+   "seconds": 0.31
   }
  ],
  "runs": [
   {
-   "runId": "run_rmuiciq9zi6c9626",
+   "runId": "run_ifgnzza4v4ea2v9w",
    "verdict": "INCOMPLETE",
    "notHolding": [
     "I8, Every buyer is accounted for: 2 planned, 1 settled"
@@ -41,17 +41,17 @@
      "version": 1,
      "kind": "seat.held",
      "buyer": "buyer-a",
-     "hold": "hold_tmh22uyhcncufanh",
-     "at": "2026-12-26T01:54:36.249677-05:00"
+     "hold": "hold_wd83eyc48fk33u3g",
+     "at": "2026-12-26T03:42:13.279356-05:00"
     }
    ],
    "total": 1
   },
   "check": {
    "schema": 1,
-   "runId": "run_rmuiciq9zi6c9626",
+   "runId": "run_ifgnzza4v4ea2v9w",
    "verdict": "INCOMPLETE",
-   "verifiedAt": "2026-12-26T06:54:36.3684677Z",
+   "verifiedAt": "2026-12-26T08:42:13.3991879Z",
    "invariants": [
     {
      "id": "I1",
@@ -165,7 +165,7 @@
        "id": "SEATS",
        "label": "The view is what was booked",
        "ok": true,
-       "detail": "booked a4fcc4026747, view a4fcc4026747, rebuilt from the log a4fcc4026747"
+       "detail": "booked 634bb05dff9a, view 634bb05dff9a, rebuilt from the log 634bb05dff9a"
       },
       {
        "id": "COUNTS",
@@ -177,7 +177,7 @@
        "id": "REPLAY",
        "label": "Played from the beginning it ends at the booked seats",
        "ok": true,
-       "detail": "1 changes, booked a4fcc4026747, replayed a4fcc4026747"
+       "detail": "1 changes, booked 634bb05dff9a, replayed 634bb05dff9a"
       },
       {
        "id": "SEEKS",
@@ -204,7 +204,7 @@
    ],
    "unresolved": [],
    "conflictingRefs": [],
-   "seatsDigest": "a4fcc40267478977edb706fb5a176ca9357e1b7556d97fa9f77a545792d400f2",
+   "seatsDigest": "634bb05dff9aebd3e57f3fded0b001dff9860c78eb8ebd214020a265a04fca5b",
    "holds": 1,
    "orders": 0,
    "payments": {
@@ -230,13 +230,13 @@
      "seat": "C-07",
      "status": 201,
      "code": null,
-     "at": "2026-12-26T01:54:36.249677-05:00",
+     "at": "2026-12-26T03:42:13.279356-05:00",
      "repeated": 1
     }
    ],
    "total": 1
   },
-  "runId": "run_rmuiciq9zi6c9626",
+  "runId": "run_ifgnzza4v4ea2v9w",
   "schema": 1,
   "source": "measured",
   "test": "TestF05KeyReuseWithAnotherSeatIsRefused"

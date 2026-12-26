@@ -1,21 +1,21 @@
      0.0 ms  buyers     Mara asks for C-07
-     1.7 ms  database   C-07 is held for Mara
-     5.1 ms  buyers     Mara pays
-     6.0 ms  database   Mara's payment is saved as a job for a worker
-    16.8 ms  buyers     Mara's connection drops before the answer arrives
-    18.3 ms  api        Mara asks again with the same key and gets the stored answer  chk_fu8xqnqg34hjdv9z
-    21.6 ms  api        Jonah asks for the seat and is told that it is taken
-    83.8 ms  worker     A worker takes Mara's payment, to ask for approval [process 55672]
-    85.4 ms  provider   The payment service approves Mara's payment  auth_29tgepad57n35tv2
-    89.5 ms  database   Order, receipt and sold seat are saved together for Mara  ord_qcmkwdbdiy8sarci
-   101.0 ms  worker     A worker takes Mara's payment, to collect the money [process 55672]
-   102.8 ms  provider   The payment service collects the money from Mara  eff_qe2j9qvyp33cgc7w
-   105.6 ms  database   Booking notes that the money is there
+     1.5 ms  database   C-07 is held for Mara
+     4.8 ms  buyers     Mara pays
+     5.9 ms  database   Mara's payment is saved as a job for a worker
+    16.6 ms  buyers     Mara's connection drops before the answer arrives
+    17.9 ms  api        Mara asks again with the same key and gets the stored answer  chk_95szs996tniqeqc2
+    20.7 ms  api        Jonah asks for the seat and is told that it is taken
+    96.3 ms  worker     A worker takes Mara's payment, to ask for approval [process 59380]
+    97.9 ms  provider   The payment service approves Mara's payment  auth_frspd22pw4ujv543
+   100.4 ms  database   Order, receipt and sold seat are saved together for Mara  ord_qew3pm4x4tx34nx7
+   104.1 ms  worker     A worker takes Mara's payment, to collect the money [process 59380]
+   105.8 ms  provider   The payment service collects the money from Mara  eff_n6wysm4rraxedycx
+   108.0 ms  database   Booking notes that the money is there
 
 kept    The first answer was really lost: 1 request without an answer, stored all the same
 kept    The second try finds the first one: 1 checkout, the answer was a repeat
-kept    One order for C-07: 1 order ord_qcmkwdbdiy8sarci
-kept    The money is collected once: 1 collection eff_qe2j9qvyp33cgc7w
+kept    One order for C-07: 1 order ord_qew3pm4x4tx34nx7
+kept    The money is collected once: 1 collection eff_n6wysm4rraxedycx
 
 Checked separately: ONE_WINNER
   ok    Every buyer is accounted for: 2 planned, 2 settled

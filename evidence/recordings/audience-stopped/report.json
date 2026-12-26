@@ -1,16 +1,16 @@
 {
   "schema": 1,
-  "runId": "run_agziyymfzn4rju4y",
+  "runId": "run_quchujqgepahiuu5",
   "strategy": "protected",
   "stage": "receipt",
   "source": "measured",
   "verdict": "INCOMPLETE",
   "method": "SQL over the booking tables in one read-only snapshot, compared with the payment provider's own database",
-  "verifiedAt": "2026-12-26T06:18:08.9401476Z",
+  "verifiedAt": "2026-12-26T08:10:25.281096Z",
   "distinctRefs": 42,
-  "holds": 54,
+  "holds": 52,
   "payments": {
-    "requests": 88,
+    "requests": 86,
     "authorizations": 42,
     "captures": 42,
     "voids": 0,
@@ -23,13 +23,13 @@
       "id": "LINE",
       "label": "Nobody jumped the line",
       "ok": true,
-      "detail": "tickets: 91, called: 77, numbers out of order: 0, called before somebody in front: 0, times over the limit of shoppers: 0, or of calls per second: 0, seats claimed without a valid turn: 0, counts that differ from the tickets: 0"
+      "detail": "tickets: 93, called: 73, numbers out of order: 0, called before somebody in front: 0, times over the limit of shoppers: 0, or of calls per second: 0, seats claimed without a valid turn: 0, counts that differ from the tickets: 0"
     },
     {
       "id": "I8",
       "label": "Every buyer is accounted for",
       "ok": false,
-      "detail": "200 planned, 53 finished, 76 interrupted, 71 never started, 0 dropped by the generator, 0 failed, totals add up"
+      "detail": "200 planned, 55 finished, 74 interrupted, 71 never started, 0 dropped by the generator, 0 failed, totals add up"
     },
     {
       "id": "CLIENTS",
@@ -65,19 +65,19 @@
       "id": "I4",
       "label": "Every payment is accounted for",
       "ok": true,
-      "detail": "requests at the provider: 88, approved: 42, declined: 2, captured: 42, voided: 0"
+      "detail": "requests at the provider: 86, approved: 42, declined: 2, captured: 42, voided: 0"
     },
     {
       "id": "I6",
       "label": "Every payment attempt is on record",
       "ok": true,
-      "detail": "attempts: 88, of those repeats: 2, jobs with a gap in the log: 0, answers stored by a worker that no longer had the job: 0"
+      "detail": "attempts: 86, of those repeats: 0, jobs with a gap in the log: 0, answers stored by a worker that no longer had the job: 0"
     },
     {
       "id": "I2",
       "label": "One owner per seat",
       "ok": true,
-      "detail": "orders: 42, holds granted: 54, seats: 80, buyers with two at once: 0, reservations not on their seat: 0, sold twice: 0"
+      "detail": "orders: 42, holds granted: 52, seats: 80, buyers with two at once: 0, reservations not on their seat: 0, sold twice: 0"
     }
   ],
   "expected": "INCOMPLETE"

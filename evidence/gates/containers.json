@@ -2,9 +2,13 @@
   "gate": "RUSH in containers",
   "source": "measured",
   "verdict": "passed",
-  "startedAt": "2026-12-26T07:07:34.209Z",
-  "elapsedMs": 187686,
-  "revision": "worktree-134a95d02983",
+  "startedAt": "2026-12-26T08:53:02.921Z",
+  "elapsedMs": 182831,
+  "revision": "worktree-4c5fbba4f0fd",
+  "commit": {
+    "id": "112f565009186bc4996096fb0de601cbefe3a627",
+    "changed": true
+  },
   "machine": {
     "os": "win32 10.0.26100",
     "cpu": "AMD Ryzen 7 3700X 8-Core Processor",
@@ -18,9 +22,9 @@
     {
       "label": "build the image and start everything on empty storage",
       "ok": true,
-      "ms": 43015,
+      "ms": 41678,
       "detail": {
-        "revision": "worktree-134a95d02983",
+        "revision": "worktree-4c5fbba4f0fd",
         "running": [
           "api",
           "grafana",
@@ -35,7 +39,7 @@
     {
       "label": "only three ports are published, all on this computer, and the fault controls are not among them",
       "ok": true,
-      "ms": 201,
+      "ms": 209,
       "detail": [
         "api",
         "grafana",
@@ -45,7 +49,7 @@
     {
       "label": "five faults from the page, and the sixth says why it cannot run here",
       "ok": true,
-      "ms": 6807,
+      "ms": 7139,
       "detail": {
         "rivals": "ONE_WINNER",
         "double-click": "ONE_WINNER",
@@ -60,22 +64,22 @@
     {
       "label": "a crowd of 200, checked from outside and from inside the image",
       "ok": true,
-      "ms": 8930,
+      "ms": 9225,
       "detail": {
-        "run": "run_w5pghhf9wbm37j8s",
+        "run": "run_gqd8fngwezsy6qc5",
         "verdict": "ONE_WINNER",
-        "orders": 77
+        "orders": 74
       }
     },
     {
       "label": "the worker's container is killed in the middle of a crowd, and the next one finishes what it had begun",
       "ok": true,
-      "ms": 9508,
+      "ms": 9393,
       "detail": {
-        "run": "run_3hpthsv59zw69648",
+        "run": "run_x73zjhjizqn6vcmh",
         "verdict": "ONE_WINNER",
-        "orders": 76,
-        "kills": 1,
+        "orders": 73,
+        "kills": 4,
         "exitCode": 137,
         "begunByTheKilledWorker": [
           {
@@ -90,12 +94,12 @@
     {
       "label": "the API restarts, and whoever shares its network comes back with it",
       "ok": true,
-      "ms": 3813
+      "ms": 3747
     },
     {
       "label": "PostgreSQL restarts: the service says so, recovers by itself, and the order is still there",
       "ok": true,
-      "ms": 2454,
+      "ms": 2388,
       "detail": {
         "liveWithoutDatabase": 200
       }
@@ -103,16 +107,16 @@
     {
       "label": "everything is removed except the storage, started again, and the order is still there",
       "ok": true,
-      "ms": 11850,
+      "ms": 11484,
       "detail": {
-        "order": "ord_kbs5iqzh48pry4ad",
+        "order": "ord_284vgpmdiu83kgpv",
         "report": "ONE_WINNER"
       }
     },
     {
       "label": "the real Prometheus reads three programs, and every panel of the real Grafana answers",
       "ok": true,
-      "ms": 16269,
+      "ms": 16707,
       "detail": {
         "targets": [
           "api",
@@ -133,19 +137,19 @@
     {
       "label": "both are killed in the middle of a crowd, and it sells on",
       "ok": true,
-      "ms": 8352,
+      "ms": 8619,
       "detail": {
-        "run": "run_as322apb22ix2ppg",
+        "run": "run_jnd8xbewa9g86qra",
         "verdict": "ONE_WINNER",
-        "orders": 77
+        "orders": 75
       }
     },
     {
       "label": "browser: the page out of the container, live",
       "ok": true,
-      "ms": 75897,
+      "ms": 71349,
       "detail": [
-        "8 passed (1.3m)"
+        "8 passed (1.2m)"
       ]
     }
   ]

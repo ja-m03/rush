@@ -2,9 +2,13 @@
   "gate": "P05 synthetic payment provider",
   "source": "measured",
   "verdict": "passed",
-  "startedAt": "2026-12-26T06:05:14.909Z",
-  "elapsedMs": 31337,
-  "revision": "worktree-134a95d02983",
+  "startedAt": "2026-12-26T07:57:17.796Z",
+  "elapsedMs": 35855,
+  "revision": "worktree-4c5fbba4f0fd",
+  "commit": {
+    "id": "112f565009186bc4996096fb0de601cbefe3a627",
+    "changed": true
+  },
   "machine": {
     "os": "win32 10.0.26100",
     "cpu": "AMD Ryzen 7 3700X 8-Core Processor",
@@ -16,7 +20,7 @@
     {
       "label": "build, and create an empty disposable stack",
       "ok": true,
-      "ms": 6900,
+      "ms": 7696,
       "detail": [
         "0001_runs.sql",
         "0002_claims.sql",
@@ -39,7 +43,7 @@
     {
       "label": "each operation sent 20 times at once",
       "ok": true,
-      "ms": 442,
+      "ms": 605,
       "detail": [
         "authorize-kept: approved",
         "authorize-given: approved",
@@ -61,25 +65,25 @@
     {
       "label": "a request that timed out unprocessed is unknown, and its retry works",
       "ok": true,
-      "ms": 1030,
+      "ms": 1038,
       "detail": "no reply, lookup says not recorded, retry approved"
     },
     {
       "label": "kill the provider with 64 requests always open, then crash PostgreSQL",
       "ok": true,
-      "ms": 406,
+      "ms": 478,
       "detail": {
-        "killedProcess": 58968,
-        "answered": 105,
-        "noReply": 58,
-        "ofThoseStored": 39,
+        "killedProcess": 28704,
+        "answered": 103,
+        "noReply": 60,
+        "ofThoseStored": 41,
         "ofThoseNotStored": 19
       }
     },
     {
       "label": "after the restart, no earlier answer changed",
       "ok": true,
-      "ms": 3537,
+      "ms": 3997,
       "detail": {
         "repeatedOperations": 9,
         "copiesEach": 20,
@@ -89,7 +93,7 @@
     {
       "label": "one effect per operation, counted by the read-only role",
       "ok": true,
-      "ms": 632,
+      "ms": 755,
       "detail": {
         "attempts": 867,
         "operations": 409,
@@ -104,7 +108,7 @@
     {
       "label": "Go tests on real PostgreSQL with the race detector",
       "ok": true,
-      "ms": 10692,
+      "ms": 10301,
       "detail": {
         "raceDetector": true,
         "tests": [
@@ -120,8 +124,8 @@
           "TestUnclearAnswersAreUnknownNotDeclined"
         ],
         "notes": [
-          "16 copies of one operation waiting in the database at once, one authorization",
           "12 authorizations, each ended once: map[captured:7 voided:5]",
+          "16 copies of one operation waiting in the database at once, one authorization",
           "320 attempts at 8 operations left 2 authorizations and 2 settlements"
         ]
       }
@@ -129,7 +133,7 @@
     {
       "label": "six sabotaged versions are each caught",
       "ok": true,
-      "ms": 6669,
+      "ms": 7461,
       "detail": [
         {
           "sabotage": "copies of an operation do not take turns",
@@ -138,16 +142,16 @@
           "failed": [
             "TestDuplicatesShareOneEffect"
           ],
-          "reason": "authorize-kept: answers differ: {RunID:run_a22jyyh5rcbvwqcj OperationKey:authorize-kept Kind:authorize Status:unknown Reason:status 500 PaymentID: Authorization"
+          "reason": "authorize-kept: answers differ: {RunID:run_qk9iv4vwha2ripmg OperationKey:authorize-kept Kind:authorize Status:unknown Reason:status 500 PaymentID: Authorization"
         },
         {
           "sabotage": "captures and voids do not take turns",
           "caught": true,
-          "seconds": 3.2,
+          "seconds": 3.1,
           "failed": [
             "TestCaptureAndVoidExcludeEachOther"
           ],
-          "reason": "round 1: {RunID:run_wktxziap2eiyaamm OperationKey:ending-1-2 Kind:capture Status:unknown Reason:status 500 PaymentID: AuthorizationID: EffectID: AmountMinor:0 C"
+          "reason": "round 1: {RunID:run_i4y7r8y8aj7ckc9g OperationKey:ending-1-0 Kind:capture Status:unknown Reason:status 500 PaymentID: AuthorizationID: EffectID: AmountMinor:0 C"
         },
         {
           "sabotage": "a changed request may reuse a key",
@@ -175,20 +179,20 @@
         {
           "sabotage": "a pending answer gives itself away",
           "caught": true,
-          "seconds": 2.3,
+          "seconds": 2.2,
           "failed": [
             "TestLateAnswerGoesFromPendingToFinalOnce"
           ],
-          "reason": "{RunID:run_da5bxgf4i86vmp7i OperationKey:authorize-1 Kind:authorize Status:approved Reason: PaymentID:hold-slow AuthorizationID:auth_vwyc8c7wrck8qner EffectID: "
+          "reason": "{RunID:run_bvd6zsc9wtt59pzb OperationKey:authorize-1 Kind:authorize Status:approved Reason: PaymentID:hold-slow AuthorizationID:auth_tvwu5s8hivvy5nkx EffectID: "
         },
         {
           "sabotage": "a lost reply loses the effect too",
           "caught": true,
-          "seconds": 2.2,
+          "seconds": 2,
           "failed": [
             "TestLostReplyIsResolvedByLookup"
           ],
-          "reason": "authorize-1: lookup says {RunID:run_y7bctd5zcgb9rw7r OperationKey:authorize-1 Kind:authorize Status:not_recorded Reason: PaymentID: AuthorizationID: EffectID: A"
+          "reason": "authorize-1: lookup says {RunID:run_45yh4g9m6xnzus4r OperationKey:authorize-1 Kind:authorize Status:not_recorded Reason: PaymentID: AuthorizationID: EffectID: A"
         }
       ]
     }

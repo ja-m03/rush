@@ -1,6 +1,6 @@
 # Release candidate 1
 
-**Not published.** It is a folder on the computer where it was made. Putting it anywhere else is the owner's decision.
+**Not public.** It is a folder on the computer where it was made. The source is also in a private repository on GitHub, at the owner's request. Showing it to everybody is the owner's decision.
 
 | | |
 | --- | --- |
@@ -22,8 +22,8 @@ Each line is checked by [gate P19](../evidence/gates/p19.json) or by the gate it
 - [x] A clean copy of the candidate works by its README alone, with the toolchain already fetched
 - [ ] The owner has read it, tried the demonstration aloud, and answered question 11 of the [study sheet](STUDY.md)
 - [ ] Somebody else has followed the README on another computer
-- [ ] The checks have run on GitHub
-- [ ] The owner has decided whether, where and under which name to publish. Then: a repository, `check.yml` green, `RUSH_PUBLISH` set to `yes`, and `publish.yml` started by hand ([decision 19](decisions/0019-packing-the-page.md))
+- [x] The checks have run on [GitHub](https://github.com/ja-m03/rush/actions/workflows/check.yml), on computers that had never seen the project
+- [ ] The owner has decided whether, where and under which name to publish. Then: the repository made public, `RUSH_PUBLISH` set to `yes`, and `publish.yml` started by hand ([decision 19](decisions/0019-packing-the-page.md))
 
 ## What is verified, failed, untested and optional
 
@@ -36,7 +36,7 @@ Each line is checked by [gate P19](../evidence/gates/p19.json) or by the gate it
 
 No check of correctness fails.
 
-**Untested:** a real phone, a real screen reader, a real Safari, another computer, macOS, Linux apart from the Go code without a database, the workflows on GitHub, more than 10,000 buyers, the loss of a disk. The full list is in [LIMITS.md](LIMITS.md).
+**Untested:** a real phone, a real screen reader, a real Safari, macOS, the services with a database on Linux outside containers, publishing, more than 10,000 buyers, the loss of a disk. The full list is in [LIMITS.md](LIMITS.md).
 
 **Optional.** Nothing below is needed for a sale: Redis, Prometheus and Grafana, Docker, k6. None of the three larger extensions from the plan (seats side by side, a finder of counterexamples, a study of fairness) was started. A small part of the second exists: the model makes a failing sequence as short as possible.
 
@@ -51,9 +51,9 @@ By the list of the project's plan. The author of the code gave these points, so 
 | Product clarity | 13 of 15 | First action visible at every size, the same story by keyboard ([review](DESIGN_REVIEW.md)) | No real phone, nobody else has tried it |
 | Measurement | 14 of 15 | Frozen input, nothing dropped, three runs each, raw files, one change with a prediction ([BENCHMARKS.md](BENCHMARKS.md)) | The generator shares the computer with what it measures |
 | Replay | 10 of 10 | The same ending wherever one jumps to, recorded and live are labeled, works without any service ([P13](../evidence/gates/p13.json)) | |
-| Maintainability | 8 of 10 | A clean copy works by its README ([P18](../evidence/gates/p18.json)), limits and commands are written down | The workflows have never run on GitHub |
+| Maintainability | 9 of 10 | A clean copy works by its README ([P18](../evidence/gates/p18.json)), the checks run on GitHub, limits and commands are written down | Nobody else has worked on it |
 | Communication | 7 of 10 | Demonstration, diagram, incident report | What the owner contributed can only be said by the owner |
 
-Together 92 of 100. A sum hides more than it shows: one seat sold twice in the protected version would make it worthless.
+Together 93 of 100. A sum hides more than it shows: one seat sold twice in the protected version would make it worthless.
 
 None of the reasons to reject a release applies: no invented result, no protected seat sold twice, no hidden loss of traffic, no open payment shown as clean, no fault control reachable from outside, nothing private, a first action that works, and no recording that calls itself live.

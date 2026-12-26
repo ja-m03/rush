@@ -2,9 +2,13 @@
   "gate": "P03 first vertical slice",
   "source": "measured",
   "verdict": "passed",
-  "startedAt": "2026-12-26T05:59:12.779Z",
-  "elapsedMs": 189130,
-  "revision": "worktree-134a95d02983",
+  "startedAt": "2026-12-26T07:50:48.282Z",
+  "elapsedMs": 179832,
+  "revision": "worktree-4c5fbba4f0fd",
+  "commit": {
+    "id": "112f565009186bc4996096fb0de601cbefe3a627",
+    "changed": true
+  },
   "machine": {
     "os": "win32 10.0.26100",
     "cpu": "AMD Ryzen 7 3700X 8-Core Processor",
@@ -16,19 +20,19 @@
     {
       "label": "build the page and the programs",
       "ok": true,
-      "ms": 8730,
-      "detail": "worktree-134a95d02983"
+      "ms": 3600,
+      "detail": "worktree-4c5fbba4f0fd"
     },
     {
       "label": "fast checks: Go vet and unit tests, reducer, schema and venue tests",
       "ok": true,
-      "ms": 7664,
+      "ms": 7383,
       "detail": "298 passed | 1 skipped (299)"
     },
     {
       "label": "start the live stack",
       "ok": true,
-      "ms": 547,
+      "ms": 537,
       "detail": {
         "redis": "already running",
         "provider": "ready",
@@ -40,13 +44,13 @@
     {
       "label": "recordings shown on the page came from the current Go source",
       "ok": true,
-      "ms": 465,
-      "detail": "worktree-134a95d02983"
+      "ms": 694,
+      "detail": "worktree-4c5fbba4f0fd"
     },
     {
       "label": "browser: live page against the database, then the replay with the service stopped",
       "ok": true,
-      "ms": 171347,
+      "ms": 167143,
       "detail": [
         "21 passed (2.3m)",
         "10 passed (29.0s)"
@@ -55,9 +59,9 @@
     {
       "label": "the last live run still verifies from a separate process",
       "ok": true,
-      "ms": 375,
+      "ms": 474,
       "detail": {
-        "run": "run_sf3h6xq82gpeup8h",
+        "run": "run_tnsgd2834v6t6jq3",
         "verdict": "ONE_WINNER"
       }
     }

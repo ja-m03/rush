@@ -1,20 +1,20 @@
      0.0 ms  buyers     Mara asks for C-07
      1.2 ms  database   C-07 is held for Mara
-    11.9 ms  buyers     Mara presses Pay 8 times
-    34.0 ms  database   Mara's payment is saved as a job for a worker
-    50.8 ms  api        8 answers name the same checkout  chk_imtfv78ndpui7ya9
-    53.2 ms  api        Jonah asks for the seat and is told that it is taken
-   117.1 ms  worker     A worker takes Mara's payment, to ask for approval [process 55672]
-   120.9 ms  provider   The payment service approves Mara's payment  auth_q66cs25cxqiiajt8
-   124.9 ms  database   Order, receipt and sold seat are saved together for Mara  ord_btxd3ie3yqxa4wx8
-   128.5 ms  worker     A worker takes Mara's payment, to collect the money [process 55672]
-   131.0 ms  provider   The payment service collects the money from Mara  eff_2vkdejsx8gwtcrs5
-   133.6 ms  database   Booking notes that the money is there
+    11.0 ms  buyers     Mara presses Pay 8 times
+    32.4 ms  database   Mara's payment is saved as a job for a worker
+    47.4 ms  api        8 answers name the same checkout  chk_gipbnt3ddxu7eu42
+    49.9 ms  api        Jonah asks for the seat and is told that it is taken
+    67.5 ms  worker     A worker takes Mara's payment, to ask for approval [process 59380]
+    68.9 ms  provider   The payment service approves Mara's payment  auth_usrwz32f6i2kn7x5
+    71.2 ms  database   Order, receipt and sold seat are saved together for Mara  ord_ap6ztxd465t4cimz
+    74.3 ms  worker     A worker takes Mara's payment, to collect the money [process 59380]
+   108.4 ms  provider   The payment service collects the money from Mara  eff_zid5ncw462b86ar2
+   114.7 ms  database   Booking notes that the money is there
 
 kept    The clicks really overlapped: 8 of 8 were on their way before the first answer
 kept    Every click gets the same answer: 8 answers, 1 checkout, 7 of them repeated
-kept    One order for C-07: 1 order ord_btxd3ie3yqxa4wx8
-kept    The money is collected once: 1 collection eff_2vkdejsx8gwtcrs5
+kept    One order for C-07: 1 order ord_ap6ztxd465t4cimz
+kept    The money is collected once: 1 collection eff_zid5ncw462b86ar2
 
 Checked separately: ONE_WINNER
   ok    Every buyer is accounted for: 2 planned, 2 settled

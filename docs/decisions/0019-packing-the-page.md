@@ -19,6 +19,6 @@
 
 **Cost.** The database job fetches about 500 MB when its cache is empty. Private repositories pay for minutes beyond a free allowance, and Windows counts double there. Heavy measurements are not part of any workflow, and none starts by the clock.
 
-**Not verified.** The workflows have never run on GitHub: there is no repository yet. All of their commands ran here, on Windows. The Linux job in particular is untried.
+**Tried on GitHub** on 26 December 2026. The Linux job passed at once. The one with the database failed twice, and what it found is in the [journal](../ENGINEERING_JOURNAL.md#a-slower-computer). Publishing has never been tried.
 
 **Reconsider when** the page needs a second address or grows beyond a few megabytes.
