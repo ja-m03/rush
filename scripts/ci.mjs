@@ -1,7 +1,7 @@
 // What the workflow on GitHub runs, and what anybody can run here. The same
 // commands, so a green check there means the same as one on this computer.
 import { join } from "node:path";
-import { closeSync, existsSync, fsync, openSync, readFileSync, statSync, unlinkSync, writeSync } from "node:fs";
+import { closeSync, existsSync, fsync, mkdirSync, openSync, readFileSync, statSync, unlinkSync, writeSync } from "node:fs";
 import { Instance } from "./instance.mjs";
 import { integration, whatFailed } from "./integration.mjs";
 import { bin, build, expect, goEnv, goExe, root, run } from "./lib.mjs";
@@ -20,6 +20,7 @@ const must = (rules) => { expect(rules.every((r) => r.ok), `\n${tell(rules)}`); 
  *  itself found slow, so that nobody has to guess afterwards. */
 function watchForStalls(seconds = 1) {
   const log = join(Instance.test().logs, "postgres.log"), from = existsSync(log) ? statSync(log).size : 0;
+  mkdirSync(join(root, ".data"), { recursive: true });
   const file = join(root, ".data", "stall.tmp"), fd = openSync(file, "w"), page = Buffer.alloc(8192), long = [];
   const worst = { disk: 0, timer: 0 }, note = (what, ms) => {
     worst[what] = Math.max(worst[what], Math.round(ms));
