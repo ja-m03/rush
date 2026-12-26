@@ -4,8 +4,8 @@
  "name": "the provider stays down",
  "command": "rush scenario F24",
  "source": "measured",
- "revision": "worktree-134a95d02983",
- "startedAt": "2026-12-26T06:54:04.431Z",
+ "revision": "worktree-4c5fbba4f0fd",
+ "startedAt": "2026-12-26T08:41:56.004Z",
  "trigger": "Every try to collect the money fails",
  "passCondition": "The payment is named as unresolved, the check fails, and one reconciliation closes it",
  "cleanup": "every test has databases of its own, dropped when the test cluster stops; a disposable stack with its own ports and storage, deleted at the end",
@@ -15,18 +15,18 @@
   {
    "name": "TestF24OutageLeavesAnUnresolvedCaptureUntilReconciled",
    "result": "PASS",
-   "seconds": 7.26
+   "seconds": 5.05
   }
  ],
  "processes": {
   "ok": true,
   "how": "outage",
   "runs": [
-   "run_uuiacywidyriq67q"
+   "run_4dpeu2bgt93dy9sk"
   ],
   "completeCheck": [
    {
-    "run": "run_uuiacywidyriq67q",
+    "run": "run_4dpeu2bgt93dy9sk",
     "verdict": "ONE_WINNER"
    }
   ],
@@ -36,82 +36,82 @@
     "text": "Mara holds the seat"
    },
    {
-    "atMs": 20,
+    "atMs": 4,
     "text": "Mara checks out, and the payment becomes a stored job"
    },
    {
-    "atMs": 67,
+    "atMs": 50,
     "text": "Worker takes the job: ask for approval",
-    "operation": "chk_bwibjr6fyvrfk6wp:authorize",
+    "operation": "chk_wrn9efe8dp8vgity:authorize",
     "attempt": 1,
-    "worker": "wrk_czf8qyq2hngrymx7",
-    "pid": 55708
+    "worker": "wrk_q3buy9yd53wwiqnt",
+    "pid": 34996
+   },
+   {
+    "atMs": 53,
+    "text": "The payment service approves",
+    "operation": "chk_wrn9efe8dp8vgity:authorize",
+    "ref": "auth_j8wkdp2w3mgjz5pi"
+   },
+   {
+    "atMs": 59,
+    "text": "Order, receipt and sold seat are saved (Mara)",
+    "ref": "ord_sbpj9hdvqjgdh9g6"
+   },
+   {
+    "atMs": 69,
+    "text": "Worker takes the job: collect the money",
+    "operation": "chk_wrn9efe8dp8vgity:capture",
+    "attempt": 1,
+    "worker": "wrk_q3buy9yd53wwiqnt",
+    "pid": 34996
    },
    {
     "atMs": 71,
-    "text": "The payment service approves",
-    "operation": "chk_bwibjr6fyvrfk6wp:authorize",
-    "ref": "auth_p677svcbxbgej9ja"
-   },
-   {
-    "atMs": 80,
-    "text": "Order, receipt and sold seat are saved (Mara)",
-    "ref": "ord_h7hxskwydc85x3s9"
-   },
-   {
-    "atMs": 96,
-    "text": "Worker takes the job: collect the money",
-    "operation": "chk_bwibjr6fyvrfk6wp:capture",
-    "attempt": 1,
-    "worker": "wrk_czf8qyq2hngrymx7",
-    "pid": 55708
-   },
-   {
-    "atMs": 98,
     "text": "The payment service answers with an error, try 1 of 12",
-    "operation": "chk_bwibjr6fyvrfk6wp:capture",
+    "operation": "chk_wrn9efe8dp8vgity:capture",
     "mark": "error_returned"
    },
    {
-    "atMs": 2722,
+    "atMs": 2751,
     "text": "The payment service answers with an error, try 12 of 12",
-    "operation": "chk_bwibjr6fyvrfk6wp:capture",
+    "operation": "chk_wrn9efe8dp8vgity:capture",
     "mark": "error_returned"
    },
    {
-    "atMs": 2722,
+    "atMs": 2751,
     "text": "The tries are used up. The payment is shown as unresolved and the check fails",
     "mark": "refused"
    },
    {
-    "atMs": 2992,
+    "atMs": 2997,
     "text": "Somebody asks for a new round with the same payment key",
     "mark": "start"
    },
    {
-    "atMs": 3232,
+    "atMs": 3157,
     "text": "Worker takes the job: collect the money",
-    "operation": "chk_bwibjr6fyvrfk6wp:capture",
+    "operation": "chk_wrn9efe8dp8vgity:capture",
     "attempt": 13,
-    "worker": "wrk_czf8qyq2hngrymx7",
-    "pid": 55708
+    "worker": "wrk_q3buy9yd53wwiqnt",
+    "pid": 34996
    },
    {
-    "atMs": 3235,
+    "atMs": 3160,
     "text": "The payment service collects the money",
-    "operation": "chk_bwibjr6fyvrfk6wp:capture",
-    "ref": "eff_ap8ivu49zitpr5fg"
+    "operation": "chk_wrn9efe8dp8vgity:capture",
+    "ref": "eff_zzwfssnk7bfgwhcv"
    },
    {
-    "atMs": 3242,
+    "atMs": 3163,
     "text": "Booking notes the result from the reply",
-    "operation": "chk_bwibjr6fyvrfk6wp:capture"
+    "operation": "chk_wrn9efe8dp8vgity:capture"
    }
   ]
  },
  "runs": [
   {
-   "runId": "run_5maau9cmd4px6rgw",
+   "runId": "run_v8nqz2r6g8zvvynq",
    "verdict": "ONE_WINNER",
    "notHolding": [],
    "unresolved": [],
@@ -130,8 +130,8 @@
      "version": 1,
      "kind": "seat.held",
      "buyer": "buyer-a",
-     "hold": "hold_u4mre4uv5g4g2n3z",
-     "at": "2026-12-26T01:54:29.579513-05:00"
+     "hold": "hold_zxeuiw4dyqn4nb2c",
+     "at": "2026-12-26T03:42:12.775607-05:00"
     },
     {
      "n": 2,
@@ -139,8 +139,8 @@
      "version": 2,
      "kind": "checkout.started",
      "buyer": "buyer-a",
-     "hold": "hold_u4mre4uv5g4g2n3z",
-     "at": "2026-12-26T01:54:29.695304-05:00"
+     "hold": "hold_zxeuiw4dyqn4nb2c",
+     "at": "2026-12-26T03:42:12.809389-05:00"
     },
     {
      "n": 3,
@@ -148,17 +148,17 @@
      "version": 3,
      "kind": "seat.confirmed",
      "buyer": "buyer-a",
-     "hold": "hold_u4mre4uv5g4g2n3z",
-     "at": "2026-12-26T01:54:30.074374-05:00"
+     "hold": "hold_zxeuiw4dyqn4nb2c",
+     "at": "2026-12-26T03:42:12.918007-05:00"
     }
    ],
    "total": 3
   },
   "check": {
    "schema": 1,
-   "runId": "run_5maau9cmd4px6rgw",
+   "runId": "run_v8nqz2r6g8zvvynq",
    "verdict": "ONE_WINNER",
-   "verifiedAt": "2026-12-26T06:54:32.0702024Z",
+   "verifiedAt": "2026-12-26T08:42:14.7515183Z",
    "invariants": [
     {
      "id": "I1",
@@ -272,7 +272,7 @@
        "id": "SEATS",
        "label": "The view is what was booked",
        "ok": true,
-       "detail": "booked d2cd4239c129, view d2cd4239c129, rebuilt from the log d2cd4239c129"
+       "detail": "booked 57e052734e63, view 57e052734e63, rebuilt from the log 57e052734e63"
       },
       {
        "id": "COUNTS",
@@ -284,7 +284,7 @@
        "id": "REPLAY",
        "label": "Played from the beginning it ends at the booked seats",
        "ok": true,
-       "detail": "3 changes, booked d2cd4239c129, replayed d2cd4239c129"
+       "detail": "3 changes, booked 57e052734e63, replayed 57e052734e63"
       },
       {
        "id": "SEEKS",
@@ -311,7 +311,7 @@
    ],
    "unresolved": [],
    "conflictingRefs": [],
-   "seatsDigest": "d2cd4239c12903ed8e208ef7e0e9382494b7a6289f226f8df8c849bf0d221a36",
+   "seatsDigest": "57e052734e6322f07e3202bd1c769b588d1cbe9e67473197f371a793590a85cd",
    "holds": 1,
    "orders": 1,
    "payments": {
@@ -327,25 +327,25 @@
    "first": [
     {
      "n": 1,
-     "operation": "chk_az493k5vj5z9gyj7:authorize",
+     "operation": "chk_hkhf7923ie3xm7gb:authorize",
      "state": "DONE",
      "attempts": 1,
      "status": "approved",
      "source": "reply",
      "effect": "order_confirmed",
-     "id": "auth_2qdrryerergybru6",
-     "at": "2026-12-26T01:54:30.074374-05:00"
+     "id": "auth_yt9hdmw8wh6be3ri",
+     "at": "2026-12-26T03:42:12.918007-05:00"
     },
     {
      "n": 2,
-     "operation": "chk_az493k5vj5z9gyj7:capture",
+     "operation": "chk_hkhf7923ie3xm7gb:capture",
      "state": "DONE",
      "attempts": 13,
      "status": "captured",
      "source": "reply",
      "effect": "settled",
-     "id": "eff_4u7nqcxzdy4iekvy",
-     "at": "2026-12-26T01:54:31.509317-05:00"
+     "id": "eff_xvbazm5cj9qhbwgm",
+     "at": "2026-12-26T03:42:14.480611-05:00"
     }
    ],
    "total": 2
@@ -360,7 +360,7 @@
      "seat": "C-07",
      "status": 201,
      "code": null,
-     "at": "2026-12-26T01:54:29.579513-05:00",
+     "at": "2026-12-26T03:42:12.775607-05:00",
      "repeated": 0
     },
     {
@@ -371,7 +371,7 @@
      "seat": "C-07",
      "status": 202,
      "code": null,
-     "at": "2026-12-26T01:54:29.695304-05:00",
+     "at": "2026-12-26T03:42:12.809389-05:00",
      "repeated": 0
     },
     {
@@ -382,13 +382,13 @@
      "seat": "C-07",
      "status": 409,
      "code": "SEAT_UNAVAILABLE",
-     "at": "2026-12-26T01:54:29.760002-05:00",
+     "at": "2026-12-26T03:42:12.824889-05:00",
      "repeated": 0
     }
    ],
    "total": 3
   },
-  "runId": "run_5maau9cmd4px6rgw",
+  "runId": "run_v8nqz2r6g8zvvynq",
   "schema": 1,
   "source": "measured",
   "test": "TestF24OutageLeavesAnUnresolvedCaptureUntilReconciled"

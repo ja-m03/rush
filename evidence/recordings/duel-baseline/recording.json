@@ -4,11 +4,11 @@
   "name": "duel-baseline",
   "scene": "duel",
   "source": "measured",
-  "runId": "run_jifc46qxj7v7dcyi",
+  "runId": "run_casw9va36bsqp4d8",
   "event": "Night Service · Brooklyn",
   "venue": "Pier 09",
-  "revision": "worktree-134a95d02983",
-  "recordedAt": "2026-12-26T05:55:30.081066Z",
+  "revision": "worktree-4c5fbba4f0fd",
+  "recordedAt": "2026-12-26T07:47:54.4927034Z",
   "manifest": {
     "id": "duel",
     "sha256": "a08dd8e028297810cc21b28bd9bebf7a67959b0a0567cb6ef15eb954eff61e02",
@@ -16,27 +16,27 @@
   },
   "expected": "OVERSOLD",
   "verdict": "OVERSOLD",
-  "verifiedAt": "2026-12-26T05:55:30.1886346Z",
+  "verifiedAt": "2026-12-26T07:47:54.7032095Z",
   "files": [
     {
       "path": "explanation.txt",
-      "bytes": 633,
-      "sha256": "734db410bcccdd481db0983720962ff271fd998086f973a6cf1902a5c762113d"
+      "bytes": 632,
+      "sha256": "545e1ba25cc81c145c67a9231ab0d919a4df9cf0fe591df1d84a72698fd1a91d"
     },
     {
       "path": "receipts.json",
       "bytes": 515,
-      "sha256": "c320f7dd0f8a178d381e5a2a93fdf093450a0d90c8dd33cb01684a294220d77e"
+      "sha256": "63701745a3b0dd53d41402c64891dd5684e4b53164acbab7923a220c1bf8ac57"
     },
     {
       "path": "report.json",
       "bytes": 1960,
-      "sha256": "4eb7b221ce51b7cd357f69d2486c4f1d3a95247253d5db7fa8d3fd2f070e9f05"
+      "sha256": "6361e462938909fa29ac7313f0031f266f8ea8940a473f484811052abc275457"
     },
     {
       "path": "trace.json",
-      "bytes": 3671,
-      "sha256": "18119760d333e677eb4cff6ae9077c07c8e0d1bbbcd6ecb58e632f837e868e60"
+      "bytes": 3677,
+      "sha256": "d1f5ec1158e07bdd009f3b3ef3f9cc9fca2e49ea7c964b01a7f7ca819b9b5520"
     }
   ]
 }

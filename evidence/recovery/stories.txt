@@ -8,56 +8,56 @@ Real crash. The operating system ended the process without warning.
 
       0 ms  Mara holds the seat
       6 ms  Mara checks out, and the payment becomes a stored job
-   1092 ms  Worker takes the job: ask for approval, attempt 1 [process 55176]
-   1096 ms  The payment service approves  auth_2kfbbncg52cv64xc
-   1104 ms  Order, receipt and sold seat are saved (Mara)  ord_9tnv2w7vmdm8zgbc
-   1123 ms  Worker takes the job: collect the money, attempt 1 [process 55176]
-   1126 ms  The payment service collects the money  eff_n63rn743amkt3dt3
-   1246 ms  The worker is killed, after the payment service has acted, before booking knows [process 55176]
-   1524 ms  A new worker starts [process 30920]
-   4174 ms  Worker takes the job: collect the money, attempt 2 [process 30920]
-   4193 ms  Booking notes the result after looking the payment up
+   1106 ms  Worker takes the job: ask for approval, attempt 1 [process 53856]
+   1110 ms  The payment service approves  auth_cz5q2a7gzkhyzgip
+   1118 ms  Order, receipt and sold seat are saved (Mara)  ord_5ybkbi2y7xseynrz
+   1138 ms  Worker takes the job: collect the money, attempt 1 [process 53856]
+   1142 ms  The payment service collects the money  eff_j42rhgeak2j3b2dg
+   1272 ms  The worker is killed, after the payment service has acted, before booking knows [process 53856]
+   1559 ms  A new worker starts [process 38180]
+   4139 ms  Worker takes the job: collect the money, attempt 2 [process 38180]
+   4149 ms  Booking notes the result after looking the payment up
 
 The next worker asked the payment service what had happened instead of paying again. Same payment, same order, done 2.9 s after the crash.
-Order ord_9tnv2w7vmdm8zgbc. Stored rows compared before and after: 12. Separate check: ONE_WINNER.
+Order ord_5ybkbi2y7xseynrz. Stored rows compared before and after: 12. Separate check: ONE_WINNER.
 
 F12. The worker dies before it asks for the money
 The worker has just picked up Mara's payment when it is killed. Nobody has contacted the payment service.
 Real crash. The operating system ended the process without warning.
 
       0 ms  Mara holds the seat
-     25 ms  Mara checks out, and the payment becomes a stored job
-   1135 ms  Worker takes the job: ask for approval, attempt 1 [process 59108]
-   1293 ms  The worker is killed, before it asks the payment service [process 59108]
-   1627 ms  A new worker starts [process 49752]
-   4171 ms  Worker takes the job: ask for approval, attempt 2 [process 49752]
-   4177 ms  The payment service approves  auth_bftpa7imxbixsd4v
-   4194 ms  Order, receipt and sold seat are saved (Mara)  ord_2s27rgmn5ujiqbqz
-   4214 ms  Worker takes the job: collect the money, attempt 1 [process 49752]
-   4217 ms  The payment service collects the money  eff_3e5cgiqmirh5fscd
-   4219 ms  Booking notes the result from the reply
+     28 ms  Mara checks out, and the payment becomes a stored job
+   1263 ms  Worker takes the job: ask for approval, attempt 1 [process 51520]
+   1488 ms  The worker is killed, before it asks the payment service [process 51520]
+   1740 ms  A new worker starts [process 27440]
+   4288 ms  Worker takes the job: ask for approval, attempt 2 [process 27440]
+   4293 ms  The payment service approves  auth_xxkdstujgrsda7w3
+   4321 ms  Order, receipt and sold seat are saved (Mara)  ord_vws68rr79fjgs7qi
+   4347 ms  Worker takes the job: collect the money, attempt 1 [process 27440]
+   4351 ms  The payment service collects the money  eff_2cf4jvtqenu2h673
+   4354 ms  Booking notes the result from the reply
 
 The job was only lent to the dead worker. When that ran out, a new worker took it and Mara had her order 2.9 s after the crash.
-Order ord_2s27rgmn5ujiqbqz. Stored rows compared before and after: 3. Separate check: ONE_WINNER.
+Order ord_vws68rr79fjgs7qi. Stored rows compared before and after: 3. Separate check: ONE_WINNER.
 
 Half-written. The worker dies while saving the sale
 Order, receipt and seat are written but not yet saved when the worker is killed.
 Real crash. The operating system ended the process without warning.
 
       0 ms  Mara holds the seat
-      6 ms  Mara checks out, and the payment becomes a stored job
-   1085 ms  Worker takes the job: ask for approval, attempt 1 [process 37332]
-   1089 ms  The payment service approves  auth_wyutqw3xh34jedkt
-   1271 ms  The worker is killed, with everything written but not saved [process 37332]
-   1505 ms  A new worker starts [process 53956]
-   4153 ms  Worker takes the job: ask for approval, attempt 2 [process 53956]
-   4161 ms  Order, receipt and sold seat are saved (Mara)  ord_94ipsigwnj9b4zys
-   4173 ms  Worker takes the job: collect the money, attempt 1 [process 53956]
-   4175 ms  The payment service collects the money  eff_gz2ytzes7an86yh6
-   4226 ms  Booking notes the result from the reply
+      5 ms  Mara checks out, and the payment becomes a stored job
+   1095 ms  Worker takes the job: ask for approval, attempt 1 [process 26664]
+   1099 ms  The payment service approves  auth_ab4pwyggq6kqcw4i
+   1376 ms  The worker is killed, with everything written but not saved [process 26664]
+   1856 ms  A new worker starts [process 15584]
+   4114 ms  Worker takes the job: ask for approval, attempt 2 [process 15584]
+   4125 ms  Order, receipt and sold seat are saved (Mara)  ord_8kekdaxzyzzeqtsg
+   4139 ms  Worker takes the job: collect the money, attempt 1 [process 15584]
+   4141 ms  The payment service collects the money  eff_r8stq2m5pghf834u
+   4144 ms  Booking notes the result from the reply
 
 The database threw the half-written sale away. The next worker wrote it again, once and complete.
-Order ord_94ipsigwnj9b4zys. Stored rows compared before and after: 5. Separate check: ONE_WINNER.
+Order ord_8kekdaxzyzzeqtsg. Stored rows compared before and after: 5. Separate check: ONE_WINNER.
 
 F14. The booking service crashes after the sale
 Mara has her order. Then the booking service is killed and its database is stopped without a clean shutdown.
@@ -65,20 +65,20 @@ Real crash. The operating system ended the process without warning.
 
       0 ms  Mara holds the seat
       4 ms  Mara checks out, and the payment becomes a stored job
-     62 ms  Worker takes the job: ask for approval, attempt 1 [process 41148]
-     65 ms  The payment service approves  auth_fvdtyr2f8qt4ztrh
-     71 ms  Order, receipt and sold seat are saved (Mara)  ord_kh6eij7tdrbbxzvv
-     82 ms  Worker takes the job: collect the money, attempt 1 [process 41148]
-     84 ms  The payment service collects the money  eff_gpd4a2px683jeqei
-     86 ms  Booking notes the result from the reply
-   1079 ms  The booking service is killed [process 63580]
-   1254 ms  Its database is stopped without a clean shutdown
-   3420 ms  The database is back and has repaired itself from its log
-   3525 ms  A new booking service starts [process 26252]
-   3719 ms  Mara asks for her order and gets the same one  ord_kh6eij7tdrbbxzvv
+     66 ms  Worker takes the job: ask for approval, attempt 1 [process 58004]
+     69 ms  The payment service approves  auth_e699bq3mjmjit7cc
+     76 ms  Order, receipt and sold seat are saved (Mara)  ord_f5vrpjhaiyxg5rdd
+     87 ms  Worker takes the job: collect the money, attempt 1 [process 58004]
+     89 ms  The payment service collects the money  eff_qcsexk2qzvzqwg95
+     91 ms  Booking notes the result from the reply
+   1125 ms  The booking service is killed [process 56804]
+   1310 ms  Its database is stopped without a clean shutdown
+   3595 ms  The database is back and has repaired itself from its log
+   3689 ms  A new booking service starts [process 57360]
+   3893 ms  Mara asks for her order and gets the same one  ord_f5vrpjhaiyxg5rdd
 
 After the restart every row in 15 tables was the same. Mara asked for her order and got the same one.
-Order ord_kh6eij7tdrbbxzvv. Stored rows compared before and after: 13. Separate check: ONE_WINNER.
+Order ord_f5vrpjhaiyxg5rdd. Stored rows compared before and after: 13. Separate check: ONE_WINNER.
 
 F23. An old worker wakes up too late
 A worker freezes with the answer in its hands. Another worker finishes the job. Then the first one wakes up.
@@ -86,19 +86,19 @@ Process held still on purpose, then released. Nothing crashed.
 
       0 ms  Mara holds the seat
       4 ms  Mara checks out, and the payment becomes a stored job
-     74 ms  Worker takes the job: ask for approval, attempt 1 [process 26992]
-     77 ms  The payment service approves  auth_iw9nv7seak2yiqvq
-    195 ms  The first worker freezes with the answer in its hands [process 26992]
-   3100 ms  Worker takes the job: ask for approval, attempt 2 [process 16460]
-   3108 ms  Order, receipt and sold seat are saved (Mara)  ord_mbgsigr8w8iv5w3y
-   3121 ms  Worker takes the job: collect the money, attempt 1 [process 16460]
-   3124 ms  The payment service collects the money  eff_yntrtrn8fzquziyw
+     69 ms  Worker takes the job: ask for approval, attempt 1 [process 26184]
+     72 ms  The payment service approves  auth_expp67e7rijytkc7
+    195 ms  The first worker freezes with the answer in its hands [process 26184]
+   3100 ms  Worker takes the job: ask for approval, attempt 2 [process 49572]
+   3108 ms  Order, receipt and sold seat are saved (Mara)  ord_imxet276nq3wjph7
+   3121 ms  Worker takes the job: collect the money, attempt 1 [process 49572]
+   3123 ms  The payment service collects the money  eff_v5psks2qf4dtncsr
    3126 ms  Booking notes the result from the reply
-   3240 ms  The first worker wakes up and reports its answer [process 26992]
-   3248 ms  Its answer is ignored, because the job has a new owner [process 26992]
+   3229 ms  The first worker wakes up and reports its answer [process 26184]
+   3231 ms  Its answer is ignored, because the job has a new owner [process 26184]
 
 The database saw that the job had a new owner and ignored the old answer. Nothing changed.
-Order ord_mbgsigr8w8iv5w3y. Stored rows compared before and after: 14. Separate check: ONE_WINNER.
+Order ord_imxet276nq3wjph7. Stored rows compared before and after: 14. Separate check: ONE_WINNER.
 
 F24. The payment service keeps failing
 Mara's payment is approved, but collecting the money fails 12 times in a row.
@@ -106,20 +106,20 @@ Error returned on purpose. No process stopped.
 
       0 ms  Mara holds the seat
       4 ms  Mara checks out, and the payment becomes a stored job
-     57 ms  Worker takes the job: ask for approval, attempt 1 [process 28644]
-     60 ms  The payment service approves  auth_3gepuvdpyw4jdmvm
-     66 ms  Order, receipt and sold seat are saved (Mara)  ord_gi33k72uzcxsebnn
-     79 ms  Worker takes the job: collect the money, attempt 1 [process 28644]
-     81 ms  The payment service answers with an error, try 1 of 12
-   2555 ms  The payment service answers with an error, try 12 of 12
-   2556 ms  The tries are used up. The payment is shown as unresolved and the check fails
-   2791 ms  Somebody asks for a new round with the same payment key
-   2861 ms  Worker takes the job: collect the money, attempt 13 [process 28644]
-   2863 ms  The payment service collects the money  eff_6qj3rmhwc39gfb6a
-   2865 ms  Booking notes the result from the reply
+     51 ms  Worker takes the job: ask for approval, attempt 1 [process 22760]
+     55 ms  The payment service approves  auth_a7dnqbesvv7qyq6i
+     61 ms  Order, receipt and sold seat are saved (Mara)  ord_v3wxbm8u6kgmiudb
+     74 ms  Worker takes the job: collect the money, attempt 1 [process 22760]
+     76 ms  The payment service answers with an error, try 1 of 12
+   2972 ms  The payment service answers with an error, try 12 of 12
+   2973 ms  The tries are used up. The payment is shown as unresolved and the check fails
+   3226 ms  Somebody asks for a new round with the same payment key
+   3381 ms  Worker takes the job: collect the money, attempt 13 [process 22760]
+   3384 ms  The payment service collects the money  eff_gud6cur2bfr7mx62
+   3386 ms  Booking notes the result from the reply
 
 Mara kept her seat, and the payment was shown as unresolved, not as done. After one manual restart of that payment the money was collected once.
-Order ord_gi33k72uzcxsebnn. Stored rows compared before and after: 33. Separate check: ONE_WINNER.
+Order ord_v3wxbm8u6kgmiudb. Stored rows compared before and after: 33. Separate check: ONE_WINNER.
 
 F06. Mara's connection drops
 Mara pays, and her connection drops before the answer reaches her.
@@ -127,14 +127,14 @@ Connection closed on purpose. No process stopped.
 
       0 ms  Mara holds the seat
       5 ms  Mara checks out, and the payment becomes a stored job
-     26 ms  Mara's connection drops before the answer arrives
-    136 ms  Mara asks again with the same key and gets the same checkout  chk_8mxy2hbyqjw4ezfa
-    198 ms  Worker takes the job: ask for approval, attempt 1 [process 28652]
-    202 ms  The payment service approves  auth_dz392sue2tg6nrae
-    218 ms  Order, receipt and sold seat are saved (Mara)  ord_6vikztj56eynm689
-    232 ms  Worker takes the job: collect the money, attempt 1 [process 28652]
-    234 ms  The payment service collects the money  eff_jqk3ni8h2vy8mqsf
-    237 ms  Booking notes the result from the reply
+     28 ms  Mara's connection drops before the answer arrives
+    129 ms  Mara asks again with the same key and gets the same checkout  chk_2nm7z5sduviddxeb
+    189 ms  Worker takes the job: ask for approval, attempt 1 [process 28696]
+    192 ms  The payment service approves  auth_xicigyst4sjwg7n7
+    209 ms  Order, receipt and sold seat are saved (Mara)  ord_tp3scgz4ti69vyn2
+    222 ms  Worker takes the job: collect the money, attempt 1 [process 28696]
+    224 ms  The payment service collects the money  eff_c6e2n4zjxpd8gk8g
+    229 ms  Booking notes the result from the reply
 
 She asked again with the same key and got the same checkout. She paid once.
-Order ord_6vikztj56eynm689. Stored rows compared before and after: 2. Separate check: ONE_WINNER.
+Order ord_tp3scgz4ti69vyn2. Stored rows compared before and after: 2. Separate check: ONE_WINNER.

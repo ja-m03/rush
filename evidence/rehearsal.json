@@ -2,7 +2,7 @@
   "schema": 1,
   "kind": "rush.rehearsal",
   "source": "measured",
-  "revision": "worktree-134a95d02983",
+  "revision": "worktree-4c5fbba4f0fd",
   "about": "Buttons and the command are real and timed. Words are counted at 150 a minute, and in the five minutes 8 seconds are assumed for changing to each next place. Nobody spoke.",
   "minute": {
     "limitSeconds": 60,
@@ -39,7 +39,7 @@
         "does": "**Run with protection**, then **Skip to outcome**",
         "words": 23,
         "speakingSeconds": 9.2,
-        "doingSeconds": 0.4
+        "doingSeconds": 0.9
       },
       {
         "begins": 24.8,
@@ -55,7 +55,7 @@
         "does": "**Break it**, choose **The payment worker is killed**, press **Run it live**, and when it is back **Skip to outcome**",
         "words": 31,
         "speakingSeconds": 12.4,
-        "doingSeconds": 6.7
+        "doingSeconds": 7.6
       },
       {
         "begins": 42.4,

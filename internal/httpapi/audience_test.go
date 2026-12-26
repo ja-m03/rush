@@ -9,6 +9,7 @@ import (
 	"net/http/httptest"
 	"slices"
 	"strings"
+	"sync"
 	"testing"
 	"time"
 
@@ -33,12 +34,13 @@ func theater(t *testing.T) (stack, *till) {
 		t.Fatal(err)
 	}
 	ctx, stop := context.WithCancel(context.Background())
-	done := make(chan struct{})
-	go func() {
-		defer close(done)
-		s.lines.KeepDispatching(ctx, 20*time.Millisecond, slog.New(slog.DiscardHandler))
-	}()
-	t.Cleanup(func() { stop(); <-done; till.close() })
+	// What the API does beside answering. Without the sweeper a hold that ran
+	// out while nobody asked for the seat would stay, on a slow machine only.
+	silent := slog.New(slog.DiscardHandler)
+	var working sync.WaitGroup
+	working.Go(func() { s.lines.KeepDispatching(ctx, 20*time.Millisecond, silent) })
+	working.Go(func() { s.booking.KeepSweeping(ctx, time.Second, silent) })
+	t.Cleanup(func() { stop(); working.Wait(); till.close() })
 	return s, till
 }
 
@@ -137,11 +139,26 @@ func TestCrowdIsReconciledBuyerByBuyer(t *testing.T) {
 // The kill switch: nobody new starts, requests that are out still get their
 // answer, and the verdict says what is missing.
 func TestStoppedCrowdSaysWhatIsMissing(t *testing.T) {
+	stoppedCrowd(t, load(t, "soak"))
+}
+
+// Somebody who is stopped between a lost reply and asking again holds a seat
+// and does not know it. Nobody can give that seat back, so time has to.
+func TestStoppedCrowdLeavesNoSeatBehind(t *testing.T) {
+	m := load(t, "soak")
+	for i := range m.Buyers {
+		m.Buyers[i].Loses = "hold"
+	}
+	stoppedCrowd(t, m)
+}
+
+func stoppedCrowd(t *testing.T, m manifest.Manifest) {
+	t.Helper()
 	s, till := theater(t)
 	stop := make(chan struct{})
 	time.AfterFunc(900*time.Millisecond, func() { close(stop) })
 	started := time.Now()
-	j := s.crowd(t, till, load(t, "soak"), stop)
+	j := s.crowd(t, till, m, stop)
 	x, y := j.Totals, j.Stopped
 	if y == nil || y.Reason != "stopped" || x.NeverStarted == 0 || x.Interrupted == 0 || x.Outcomes[trace.Failed] != 0 ||
 		x.Planned != x.Started+x.NeverStarted+x.Dropped || x.Started != x.Finished+x.Interrupted {

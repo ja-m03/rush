@@ -4,8 +4,8 @@
  "name": "a spectator stops reading",
  "command": "rush scenario F17",
  "source": "measured",
- "revision": "worktree-134a95d02983",
- "startedAt": "2026-12-26T06:54:04.431Z",
+ "revision": "worktree-4c5fbba4f0fd",
+ "startedAt": "2026-12-26T08:41:56.004Z",
  "trigger": "One spectator reads nothing while the sale goes on",
  "passCondition": "Memory stays bounded, the others and the buyers go on",
  "cleanup": "every test has databases of its own, dropped when the test cluster stops",
@@ -15,19 +15,19 @@
   {
    "name": "TestF17SpectatorWhoStopsReading",
    "result": "PASS",
-   "seconds": 10.54
+   "seconds": 11
   }
  ],
  "runs": [
   {
-   "runId": "run_ytmup7e4qam52b9r",
+   "runId": "run_fks7fqnzivq6ajhp",
    "verdict": "INCOMPLETE",
    "notHolding": [
     "I8, Every buyer is accounted for: 100 planned, 11 settled"
    ],
    "unresolved": [],
-   "requests": 2562,
-   "changes": 2562,
+   "requests": 4802,
+   "changes": 4802,
    "payments": 0
   }
  ],
@@ -37,138 +37,138 @@
    "first": [
     {
      "n": 1,
-     "seat": "C-02",
-     "version": 1,
-     "kind": "seat.held",
-     "buyer": "buyer-002",
-     "hold": "hold_9kd2s8u6mcnkimww",
-     "at": "2026-12-26T01:54:27.856563-05:00"
-    },
-    {
-     "n": 2,
      "seat": "C-10",
      "version": 1,
      "kind": "seat.held",
      "buyer": "buyer-010",
-     "hold": "hold_6exxwa2hufk9prn2",
-     "at": "2026-12-26T01:54:27.982941-05:00"
+     "hold": "hold_vf5pw5hnaj6s53dy",
+     "at": "2026-12-26T03:42:16.122549-05:00"
     },
     {
-     "n": 3,
-     "seat": "C-07",
-     "version": 1,
-     "kind": "seat.held",
-     "buyer": "buyer-007",
-     "hold": "hold_ugep8npe68a9hurb",
-     "at": "2026-12-26T01:54:27.991755-05:00"
-    },
-    {
-     "n": 4,
-     "seat": "C-05",
-     "version": 1,
-     "kind": "seat.held",
-     "buyer": "buyer-005",
-     "hold": "hold_x5vgsmba5qdw4urt",
-     "at": "2026-12-26T01:54:28.000267-05:00"
-    },
-    {
-     "n": 5,
+     "n": 2,
      "seat": "C-01",
      "version": 1,
      "kind": "seat.held",
      "buyer": "buyer-001",
-     "hold": "hold_gt7ysa7haary6ux5",
-     "at": "2026-12-26T01:54:28.001982-05:00"
+     "hold": "hold_j9yqq94q7r7ej9pq",
+     "at": "2026-12-26T03:42:16.189043-05:00"
     },
     {
-     "n": 6,
-     "seat": "C-09",
-     "version": 1,
-     "kind": "seat.held",
-     "buyer": "buyer-009",
-     "hold": "hold_wge5yjrfq5x39wbk",
-     "at": "2026-12-26T01:54:28.005979-05:00"
+     "n": 3,
+     "seat": "C-10",
+     "version": 2,
+     "kind": "hold.cancelled",
+     "buyer": "buyer-010",
+     "hold": "hold_vf5pw5hnaj6s53dy",
+     "at": "2026-12-26T03:42:16.198257-05:00"
     },
     {
-     "n": 7,
+     "n": 4,
      "seat": "C-03",
      "version": 1,
      "kind": "seat.held",
      "buyer": "buyer-003",
-     "hold": "hold_uqxt6488j9w4s4ti",
-     "at": "2026-12-26T01:54:28.00603-05:00"
+     "hold": "hold_ruxh4jgvdfz6xdtr",
+     "at": "2026-12-26T03:42:16.202561-05:00"
     },
     {
-     "n": 8,
-     "seat": "C-08",
+     "n": 5,
+     "seat": "C-07",
      "version": 1,
      "kind": "seat.held",
-     "buyer": "buyer-008",
-     "hold": "hold_sc66xytk2egzwpin",
-     "at": "2026-12-26T01:54:28.009491-05:00"
+     "buyer": "buyer-007",
+     "hold": "hold_n4qgtknrxdgttzjc",
+     "at": "2026-12-26T03:42:16.205916-05:00"
     },
     {
-     "n": 9,
-     "seat": "C-04",
-     "version": 1,
-     "kind": "seat.held",
-     "buyer": "buyer-004",
-     "hold": "hold_jbvi8k9pp8ir8psu",
-     "at": "2026-12-26T01:54:28.013734-05:00"
-    },
-    {
-     "n": 10,
+     "n": 6,
      "seat": "C-06",
      "version": 1,
      "kind": "seat.held",
      "buyer": "buyer-006",
-     "hold": "hold_unrq448xqipjgexn",
-     "at": "2026-12-26T01:54:28.034697-05:00"
+     "hold": "hold_i2mcxkg8peqdxqkx",
+     "at": "2026-12-26T03:42:16.217092-05:00"
     },
     {
-     "n": 11,
-     "seat": "C-10",
-     "version": 2,
-     "kind": "hold.cancelled",
-     "buyer": "buyer-010",
-     "hold": "hold_6exxwa2hufk9prn2",
-     "at": "2026-12-26T01:54:28.057007-05:00"
-    },
-    {
-     "n": 12,
-     "seat": "C-07",
-     "version": 2,
-     "kind": "hold.cancelled",
-     "buyer": "buyer-007",
-     "hold": "hold_ugep8npe68a9hurb",
-     "at": "2026-12-26T01:54:28.057047-05:00"
-    },
-    {
-     "n": 13,
-     "seat": "C-03",
-     "version": 2,
-     "kind": "hold.cancelled",
-     "buyer": "buyer-003",
-     "hold": "hold_uqxt6488j9w4s4ti",
-     "at": "2026-12-26T01:54:28.057104-05:00"
-    },
-    {
-     "n": 14,
+     "n": 7,
      "seat": "C-01",
      "version": 2,
      "kind": "hold.cancelled",
      "buyer": "buyer-001",
-     "hold": "hold_gt7ysa7haary6ux5",
-     "at": "2026-12-26T01:54:28.057179-05:00"
+     "hold": "hold_j9yqq94q7r7ej9pq",
+     "at": "2026-12-26T03:42:16.225022-05:00"
+    },
+    {
+     "n": 8,
+     "seat": "C-07",
+     "version": 2,
+     "kind": "hold.cancelled",
+     "buyer": "buyer-007",
+     "hold": "hold_n4qgtknrxdgttzjc",
+     "at": "2026-12-26T03:42:16.234321-05:00"
+    },
+    {
+     "n": 9,
+     "seat": "C-03",
+     "version": 2,
+     "kind": "hold.cancelled",
+     "buyer": "buyer-003",
+     "hold": "hold_ruxh4jgvdfz6xdtr",
+     "at": "2026-12-26T03:42:16.235771-05:00"
+    },
+    {
+     "n": 10,
+     "seat": "C-06",
+     "version": 2,
+     "kind": "hold.cancelled",
+     "buyer": "buyer-006",
+     "hold": "hold_i2mcxkg8peqdxqkx",
+     "at": "2026-12-26T03:42:16.248034-05:00"
+    },
+    {
+     "n": 11,
+     "seat": "C-09",
+     "version": 1,
+     "kind": "seat.held",
+     "buyer": "buyer-009",
+     "hold": "hold_wtudrd2zfdy784v5",
+     "at": "2026-12-26T03:42:16.248091-05:00"
+    },
+    {
+     "n": 12,
+     "seat": "C-02",
+     "version": 1,
+     "kind": "seat.held",
+     "buyer": "buyer-002",
+     "hold": "hold_kzt6ty99g8jagdcb",
+     "at": "2026-12-26T03:42:16.25632-05:00"
+    },
+    {
+     "n": 13,
+     "seat": "C-04",
+     "version": 1,
+     "kind": "seat.held",
+     "buyer": "buyer-004",
+     "hold": "hold_vu4q98b47ehte7pq",
+     "at": "2026-12-26T03:42:16.264924-05:00"
+    },
+    {
+     "n": 14,
+     "seat": "C-05",
+     "version": 1,
+     "kind": "seat.held",
+     "buyer": "buyer-005",
+     "hold": "hold_bhgy7evvqpss9nig",
+     "at": "2026-12-26T03:42:16.276928-05:00"
     },
     {
      "n": 15,
-     "seat": "C-04",
+     "seat": "C-09",
      "version": 2,
      "kind": "hold.cancelled",
-     "buyer": "buyer-004",
-     "hold": "hold_jbvi8k9pp8ir8psu",
-     "at": "2026-12-26T01:54:28.05725-05:00"
+     "buyer": "buyer-009",
+     "hold": "hold_wtudrd2zfdy784v5",
+     "at": "2026-12-26T03:42:16.313764-05:00"
     },
     {
      "n": 16,
@@ -176,8 +176,8 @@
      "version": 2,
      "kind": "hold.cancelled",
      "buyer": "buyer-002",
-     "hold": "hold_9kd2s8u6mcnkimww",
-     "at": "2026-12-26T01:54:28.05751-05:00"
+     "hold": "hold_kzt6ty99g8jagdcb",
+     "at": "2026-12-26T03:42:16.320542-05:00"
     },
     {
      "n": 17,
@@ -185,161 +185,161 @@
      "version": 2,
      "kind": "hold.cancelled",
      "buyer": "buyer-005",
-     "hold": "hold_x5vgsmba5qdw4urt",
-     "at": "2026-12-26T01:54:28.057793-05:00"
+     "hold": "hold_bhgy7evvqpss9nig",
+     "at": "2026-12-26T03:42:16.329433-05:00"
     },
     {
      "n": 18,
-     "seat": "C-09",
+     "seat": "C-04",
      "version": 2,
      "kind": "hold.cancelled",
-     "buyer": "buyer-009",
-     "hold": "hold_wge5yjrfq5x39wbk",
-     "at": "2026-12-26T01:54:28.058156-05:00"
+     "buyer": "buyer-004",
+     "hold": "hold_vu4q98b47ehte7pq",
+     "at": "2026-12-26T03:42:16.329691-05:00"
     },
     {
      "n": 19,
      "seat": "C-08",
-     "version": 2,
-     "kind": "hold.cancelled",
+     "version": 1,
+     "kind": "seat.held",
      "buyer": "buyer-008",
-     "hold": "hold_sc66xytk2egzwpin",
-     "at": "2026-12-26T01:54:28.061321-05:00"
+     "hold": "hold_xnf726qrh3b8w6jm",
+     "at": "2026-12-26T03:42:16.36568-05:00"
     },
     {
      "n": 20,
-     "seat": "C-06",
+     "seat": "C-08",
      "version": 2,
      "kind": "hold.cancelled",
-     "buyer": "buyer-006",
-     "hold": "hold_unrq448xqipjgexn",
-     "at": "2026-12-26T01:54:28.073827-05:00"
+     "buyer": "buyer-008",
+     "hold": "hold_xnf726qrh3b8w6jm",
+     "at": "2026-12-26T03:42:16.398629-05:00"
     },
     {
      "n": 21,
-     "seat": "C-02",
-     "version": 3,
-     "kind": "seat.held",
-     "buyer": "buyer-002",
-     "hold": "hold_5958zzxmk62rxqwd",
-     "at": "2026-12-26T01:54:28.107127-05:00"
-    },
-    {
-     "n": 22,
      "seat": "C-10",
      "version": 3,
      "kind": "seat.held",
      "buyer": "buyer-010",
-     "hold": "hold_4vk4ivnrffzpdrey",
-     "at": "2026-12-26T01:54:28.107582-05:00"
+     "hold": "hold_b922wq77iqfgvwme",
+     "at": "2026-12-26T03:42:16.45788-05:00"
     },
     {
-     "n": 23,
-     "seat": "C-01",
-     "version": 3,
-     "kind": "seat.held",
-     "buyer": "buyer-001",
-     "hold": "hold_v3miy6brafh45q8e",
-     "at": "2026-12-26T01:54:28.107705-05:00"
-    },
-    {
-     "n": 24,
-     "seat": "C-06",
-     "version": 3,
-     "kind": "seat.held",
-     "buyer": "buyer-006",
-     "hold": "hold_7cegud9tzqvqeev2",
-     "at": "2026-12-26T01:54:28.107749-05:00"
-    },
-    {
-     "n": 25,
+     "n": 22,
      "seat": "C-08",
      "version": 3,
      "kind": "seat.held",
      "buyer": "buyer-008",
-     "hold": "hold_n5upw49w8rrm3hu8",
-     "at": "2026-12-26T01:54:28.108076-05:00"
+     "hold": "hold_474h8tdh4ig24kw3",
+     "at": "2026-12-26T03:42:16.457943-05:00"
     },
     {
-     "n": 26,
-     "seat": "C-04",
-     "version": 3,
-     "kind": "seat.held",
-     "buyer": "buyer-004",
-     "hold": "hold_jmgcac6ggbimukm9",
-     "at": "2026-12-26T01:54:28.108129-05:00"
-    },
-    {
-     "n": 27,
-     "seat": "C-07",
-     "version": 3,
-     "kind": "seat.held",
-     "buyer": "buyer-007",
-     "hold": "hold_xd4cadmv8kayrp2r",
-     "at": "2026-12-26T01:54:28.108336-05:00"
-    },
-    {
-     "n": 28,
+     "n": 23,
      "seat": "C-03",
      "version": 3,
      "kind": "seat.held",
      "buyer": "buyer-003",
-     "hold": "hold_s8xad3pu5jiawmyx",
-     "at": "2026-12-26T01:54:28.108416-05:00"
+     "hold": "hold_zassfwybivmk3vgh",
+     "at": "2026-12-26T03:42:16.458317-05:00"
     },
     {
-     "n": 29,
+     "n": 24,
+     "seat": "C-04",
+     "version": 3,
+     "kind": "seat.held",
+     "buyer": "buyer-004",
+     "hold": "hold_icz8r4wnv2wujmw5",
+     "at": "2026-12-26T03:42:16.458403-05:00"
+    },
+    {
+     "n": 25,
      "seat": "C-09",
      "version": 3,
      "kind": "seat.held",
      "buyer": "buyer-009",
-     "hold": "hold_genrwnb3fjawbdrn",
-     "at": "2026-12-26T01:54:28.110778-05:00"
+     "hold": "hold_jmydh4z6nxrfk5w6",
+     "at": "2026-12-26T03:42:16.460331-05:00"
     },
     {
-     "n": 30,
+     "n": 26,
      "seat": "C-05",
      "version": 3,
      "kind": "seat.held",
      "buyer": "buyer-005",
-     "hold": "hold_8yrzmg5vg7kivyaz",
-     "at": "2026-12-26T01:54:28.119708-05:00"
+     "hold": "hold_v7vnkfzhrnwz5hmi",
+     "at": "2026-12-26T03:42:16.46069-05:00"
+    },
+    {
+     "n": 27,
+     "seat": "C-01",
+     "version": 3,
+     "kind": "seat.held",
+     "buyer": "buyer-001",
+     "hold": "hold_ucufivxqygyipn9z",
+     "at": "2026-12-26T03:42:16.46117-05:00"
+    },
+    {
+     "n": 28,
+     "seat": "C-06",
+     "version": 3,
+     "kind": "seat.held",
+     "buyer": "buyer-006",
+     "hold": "hold_ebpbrsk6t2zshxz3",
+     "at": "2026-12-26T03:42:16.461296-05:00"
+    },
+    {
+     "n": 29,
+     "seat": "C-02",
+     "version": 3,
+     "kind": "seat.held",
+     "buyer": "buyer-002",
+     "hold": "hold_ebagj5et2q22spik",
+     "at": "2026-12-26T03:42:16.461747-05:00"
+    },
+    {
+     "n": 30,
+     "seat": "C-10",
+     "version": 4,
+     "kind": "hold.cancelled",
+     "buyer": "buyer-010",
+     "hold": "hold_b922wq77iqfgvwme",
+     "at": "2026-12-26T03:42:16.465804-05:00"
     },
     {
      "n": 31,
+     "seat": "C-07",
+     "version": 3,
+     "kind": "seat.held",
+     "buyer": "buyer-007",
+     "hold": "hold_tuxg425sbwftvyks",
+     "at": "2026-12-26T03:42:16.531966-05:00"
+    },
+    {
+     "n": 32,
      "seat": "C-06",
      "version": 4,
      "kind": "hold.cancelled",
      "buyer": "buyer-006",
-     "hold": "hold_7cegud9tzqvqeev2",
-     "at": "2026-12-26T01:54:28.124136-05:00"
-    },
-    {
-     "n": 32,
-     "seat": "C-08",
-     "version": 4,
-     "kind": "hold.cancelled",
-     "buyer": "buyer-008",
-     "hold": "hold_n5upw49w8rrm3hu8",
-     "at": "2026-12-26T01:54:28.124178-05:00"
+     "hold": "hold_ebpbrsk6t2zshxz3",
+     "at": "2026-12-26T03:42:16.536553-05:00"
     },
     {
      "n": 33,
-     "seat": "C-07",
-     "version": 4,
-     "kind": "hold.cancelled",
-     "buyer": "buyer-007",
-     "hold": "hold_xd4cadmv8kayrp2r",
-     "at": "2026-12-26T01:54:28.124262-05:00"
-    },
-    {
-     "n": 34,
      "seat": "C-01",
      "version": 4,
      "kind": "hold.cancelled",
      "buyer": "buyer-001",
-     "hold": "hold_v3miy6brafh45q8e",
-     "at": "2026-12-26T01:54:28.124322-05:00"
+     "hold": "hold_ucufivxqygyipn9z",
+     "at": "2026-12-26T03:42:16.536937-05:00"
+    },
+    {
+     "n": 34,
+     "seat": "C-08",
+     "version": 4,
+     "kind": "hold.cancelled",
+     "buyer": "buyer-008",
+     "hold": "hold_474h8tdh4ig24kw3",
+     "at": "2026-12-26T03:42:16.538203-05:00"
     },
     {
      "n": 35,
@@ -347,17 +347,17 @@
      "version": 4,
      "kind": "hold.cancelled",
      "buyer": "buyer-003",
-     "hold": "hold_s8xad3pu5jiawmyx",
-     "at": "2026-12-26T01:54:28.124511-05:00"
+     "hold": "hold_zassfwybivmk3vgh",
+     "at": "2026-12-26T03:42:16.538636-05:00"
     },
     {
      "n": 36,
-     "seat": "C-02",
+     "seat": "C-09",
      "version": 4,
      "kind": "hold.cancelled",
-     "buyer": "buyer-002",
-     "hold": "hold_5958zzxmk62rxqwd",
-     "at": "2026-12-26T01:54:28.124862-05:00"
+     "buyer": "buyer-009",
+     "hold": "hold_jmydh4z6nxrfk5w6",
+     "at": "2026-12-26T03:42:16.540539-05:00"
     },
     {
      "n": 37,
@@ -365,17 +365,17 @@
      "version": 4,
      "kind": "hold.cancelled",
      "buyer": "buyer-004",
-     "hold": "hold_jmgcac6ggbimukm9",
-     "at": "2026-12-26T01:54:28.124865-05:00"
+     "hold": "hold_icz8r4wnv2wujmw5",
+     "at": "2026-12-26T03:42:16.540692-05:00"
     },
     {
      "n": 38,
-     "seat": "C-09",
+     "seat": "C-07",
      "version": 4,
      "kind": "hold.cancelled",
-     "buyer": "buyer-009",
-     "hold": "hold_genrwnb3fjawbdrn",
-     "at": "2026-12-26T01:54:28.128119-05:00"
+     "buyer": "buyer-007",
+     "hold": "hold_tuxg425sbwftvyks",
+     "at": "2026-12-26T03:42:16.541612-05:00"
     },
     {
      "n": 39,
@@ -383,26 +383,26 @@
      "version": 4,
      "kind": "hold.cancelled",
      "buyer": "buyer-005",
-     "hold": "hold_8yrzmg5vg7kivyaz",
-     "at": "2026-12-26T01:54:28.128754-05:00"
+     "hold": "hold_v7vnkfzhrnwz5hmi",
+     "at": "2026-12-26T03:42:16.541715-05:00"
     },
     {
      "n": 40,
-     "seat": "C-10",
+     "seat": "C-02",
      "version": 4,
      "kind": "hold.cancelled",
-     "buyer": "buyer-010",
-     "hold": "hold_4vk4ivnrffzpdrey",
-     "at": "2026-12-26T01:54:28.129474-05:00"
+     "buyer": "buyer-002",
+     "hold": "hold_ebagj5et2q22spik",
+     "at": "2026-12-26T03:42:16.541745-05:00"
     }
    ],
-   "total": 2562
+   "total": 4802
   },
   "check": {
    "schema": 1,
-   "runId": "run_ytmup7e4qam52b9r",
+   "runId": "run_fks7fqnzivq6ajhp",
    "verdict": "INCOMPLETE",
-   "verifiedAt": "2026-12-26T06:54:33.9961404Z",
+   "verifiedAt": "2026-12-26T08:42:22.3421948Z",
    "invariants": [
     {
      "id": "I1",
@@ -419,7 +419,7 @@
        "id": "STEPS",
        "label": "After every single change the seats add up",
        "ok": true,
-       "detail": "2562 changes replayed, 40 seats after each"
+       "detail": "4802 changes replayed, 40 seats after each"
       }
      ]
     },
@@ -432,7 +432,7 @@
        "id": "I2",
        "label": "One owner per seat",
        "ok": true,
-       "detail": "orders: 0, holds granted: 1281, seats: 40, buyers with two at once: 0, reservations not on their seat: 0, sold twice: 0"
+       "detail": "orders: 0, holds granted: 2401, seats: 40, buyers with two at once: 0, reservations not on their seat: 0, sold twice: 0"
       }
      ]
     },
@@ -498,7 +498,7 @@
        "id": "DENSE",
        "label": "The log has no gaps",
        "ok": true,
-       "detail": "2562 entries, numbered 1 to 2562, the view stands at 2562"
+       "detail": "4802 entries, numbered 1 to 4802, the view stands at 4802"
       },
       {
        "id": "ONCE",
@@ -516,19 +516,19 @@
        "id": "SEATS",
        "label": "The view is what was booked",
        "ok": true,
-       "detail": "booked 04034604ce1d, view 04034604ce1d, rebuilt from the log 04034604ce1d"
+       "detail": "booked 0af43149a00c, view 0af43149a00c, rebuilt from the log 0af43149a00c"
       },
       {
        "id": "COUNTS",
        "label": "Nothing was counted twice",
        "ok": true,
-       "detail": "held, paying, sold and claims: kept along the way 0 0 0 1281, counted now 0 0 0 1281"
+       "detail": "held, paying, sold and claims: kept along the way 0 0 0 2401, counted now 0 0 0 2401"
       },
       {
        "id": "REPLAY",
        "label": "Played from the beginning it ends at the booked seats",
        "ok": true,
-       "detail": "2562 changes, booked 04034604ce1d, replayed 04034604ce1d"
+       "detail": "4802 changes, booked 0af43149a00c, replayed 0af43149a00c"
       },
       {
        "id": "SEEKS",
@@ -555,8 +555,8 @@
    ],
    "unresolved": [],
    "conflictingRefs": [],
-   "seatsDigest": "04034604ce1d7ce08479517bb6bb4d5f2c95999582d3a3d6ac977699bd67ad40",
-   "holds": 1281,
+   "seatsDigest": "0af43149a00cdb5dd3c98b0bac28be06a4a2677184eacc8def104c5f3d9e67b9",
+   "holds": 2401,
    "orders": 0,
    "payments": {
     "requests": 0,
@@ -575,448 +575,448 @@
    "first": [
     {
      "n": 1,
-     "buyer": "buyer-002",
+     "buyer": "buyer-010",
      "operation": "hold",
-     "key": "take-1798268067826448100",
-     "seat": "C-02",
+     "key": "take-1798274536096446100",
+     "seat": "C-10",
      "status": 201,
      "code": null,
-     "at": "2026-12-26T01:54:27.856563-05:00",
+     "at": "2026-12-26T03:42:16.122549-05:00",
      "repeated": 0
     },
     {
      "n": 2,
-     "buyer": "buyer-010",
+     "buyer": "buyer-001",
      "operation": "hold",
-     "key": "take-1798268067826448100",
-     "seat": "C-10",
+     "key": "take-1798274536096446100",
+     "seat": "C-01",
      "status": 201,
      "code": null,
-     "at": "2026-12-26T01:54:27.982941-05:00",
+     "at": "2026-12-26T03:42:16.189043-05:00",
      "repeated": 0
     },
     {
      "n": 3,
-     "buyer": "buyer-007",
-     "operation": "hold",
-     "key": "take-1798268067827603200",
-     "seat": "C-07",
-     "status": 201,
+     "buyer": "buyer-010",
+     "operation": "cancel",
+     "key": "take-1798274536096446100",
+     "seat": "C-10",
+     "status": 200,
      "code": null,
-     "at": "2026-12-26T01:54:27.991755-05:00",
+     "at": "2026-12-26T03:42:16.198257-05:00",
      "repeated": 0
     },
     {
      "n": 4,
-     "buyer": "buyer-005",
+     "buyer": "buyer-003",
      "operation": "hold",
-     "key": "take-1798268067826448100",
-     "seat": "C-05",
+     "key": "take-1798274536096991400",
+     "seat": "C-03",
      "status": 201,
      "code": null,
-     "at": "2026-12-26T01:54:28.000267-05:00",
+     "at": "2026-12-26T03:42:16.202561-05:00",
      "repeated": 0
     },
     {
      "n": 5,
-     "buyer": "buyer-001",
+     "buyer": "buyer-007",
      "operation": "hold",
-     "key": "take-1798268067826448100",
-     "seat": "C-01",
+     "key": "take-1798274536096991400",
+     "seat": "C-07",
      "status": 201,
      "code": null,
-     "at": "2026-12-26T01:54:28.001982-05:00",
+     "at": "2026-12-26T03:42:16.205916-05:00",
      "repeated": 0
     },
     {
      "n": 6,
-     "buyer": "buyer-009",
+     "buyer": "buyer-006",
      "operation": "hold",
-     "key": "take-1798268067827603200",
-     "seat": "C-09",
+     "key": "take-1798274536096991400",
+     "seat": "C-06",
      "status": 201,
      "code": null,
-     "at": "2026-12-26T01:54:28.005979-05:00",
+     "at": "2026-12-26T03:42:16.217092-05:00",
      "repeated": 0
     },
     {
      "n": 7,
-     "buyer": "buyer-003",
-     "operation": "hold",
-     "key": "take-1798268067826955000",
-     "seat": "C-03",
-     "status": 201,
+     "buyer": "buyer-001",
+     "operation": "cancel",
+     "key": "take-1798274536096446100",
+     "seat": "C-01",
+     "status": 200,
      "code": null,
-     "at": "2026-12-26T01:54:28.00603-05:00",
+     "at": "2026-12-26T03:42:16.225022-05:00",
      "repeated": 0
     },
     {
      "n": 8,
-     "buyer": "buyer-008",
-     "operation": "hold",
-     "key": "take-1798268067827603200",
-     "seat": "C-08",
-     "status": 201,
+     "buyer": "buyer-007",
+     "operation": "cancel",
+     "key": "take-1798274536096991400",
+     "seat": "C-07",
+     "status": 200,
      "code": null,
-     "at": "2026-12-26T01:54:28.009491-05:00",
+     "at": "2026-12-26T03:42:16.234321-05:00",
      "repeated": 0
     },
     {
      "n": 9,
-     "buyer": "buyer-004",
-     "operation": "hold",
-     "key": "take-1798268067827603200",
-     "seat": "C-04",
-     "status": 201,
+     "buyer": "buyer-003",
+     "operation": "cancel",
+     "key": "take-1798274536096991400",
+     "seat": "C-03",
+     "status": 200,
      "code": null,
-     "at": "2026-12-26T01:54:28.013734-05:00",
+     "at": "2026-12-26T03:42:16.235771-05:00",
      "repeated": 0
     },
     {
      "n": 10,
      "buyer": "buyer-006",
-     "operation": "hold",
-     "key": "take-1798268067826955000",
+     "operation": "cancel",
+     "key": "take-1798274536096991400",
      "seat": "C-06",
-     "status": 201,
+     "status": 200,
      "code": null,
-     "at": "2026-12-26T01:54:28.034697-05:00",
+     "at": "2026-12-26T03:42:16.248034-05:00",
      "repeated": 0
     },
     {
      "n": 11,
-     "buyer": "buyer-010",
-     "operation": "cancel",
-     "key": "take-1798268067826448100",
-     "seat": "C-10",
-     "status": 200,
+     "buyer": "buyer-009",
+     "operation": "hold",
+     "key": "take-1798274536097667200",
+     "seat": "C-09",
+     "status": 201,
      "code": null,
-     "at": "2026-12-26T01:54:28.057007-05:00",
+     "at": "2026-12-26T03:42:16.248091-05:00",
      "repeated": 0
     },
     {
      "n": 12,
-     "buyer": "buyer-007",
-     "operation": "cancel",
-     "key": "take-1798268067827603200",
-     "seat": "C-07",
-     "status": 200,
+     "buyer": "buyer-002",
+     "operation": "hold",
+     "key": "take-1798274536097667200",
+     "seat": "C-02",
+     "status": 201,
      "code": null,
-     "at": "2026-12-26T01:54:28.057047-05:00",
+     "at": "2026-12-26T03:42:16.25632-05:00",
      "repeated": 0
     },
     {
      "n": 13,
-     "buyer": "buyer-003",
-     "operation": "cancel",
-     "key": "take-1798268067826955000",
-     "seat": "C-03",
-     "status": 200,
+     "buyer": "buyer-004",
+     "operation": "hold",
+     "key": "take-1798274536097667200",
+     "seat": "C-04",
+     "status": 201,
      "code": null,
-     "at": "2026-12-26T01:54:28.057104-05:00",
+     "at": "2026-12-26T03:42:16.264924-05:00",
      "repeated": 0
     },
     {
      "n": 14,
-     "buyer": "buyer-001",
-     "operation": "cancel",
-     "key": "take-1798268067826448100",
-     "seat": "C-01",
-     "status": 200,
+     "buyer": "buyer-005",
+     "operation": "hold",
+     "key": "take-1798274536096991400",
+     "seat": "C-05",
+     "status": 201,
      "code": null,
-     "at": "2026-12-26T01:54:28.057179-05:00",
+     "at": "2026-12-26T03:42:16.276928-05:00",
      "repeated": 0
     },
     {
      "n": 15,
-     "buyer": "buyer-004",
+     "buyer": "buyer-009",
      "operation": "cancel",
-     "key": "take-1798268067827603200",
-     "seat": "C-04",
+     "key": "take-1798274536097667200",
+     "seat": "C-09",
      "status": 200,
      "code": null,
-     "at": "2026-12-26T01:54:28.05725-05:00",
+     "at": "2026-12-26T03:42:16.313764-05:00",
      "repeated": 0
     },
     {
      "n": 16,
      "buyer": "buyer-002",
      "operation": "cancel",
-     "key": "take-1798268067826448100",
+     "key": "take-1798274536097667200",
      "seat": "C-02",
      "status": 200,
      "code": null,
-     "at": "2026-12-26T01:54:28.05751-05:00",
+     "at": "2026-12-26T03:42:16.320542-05:00",
      "repeated": 0
     },
     {
      "n": 17,
      "buyer": "buyer-005",
      "operation": "cancel",
-     "key": "take-1798268067826448100",
+     "key": "take-1798274536096991400",
      "seat": "C-05",
      "status": 200,
      "code": null,
-     "at": "2026-12-26T01:54:28.057793-05:00",
+     "at": "2026-12-26T03:42:16.329433-05:00",
      "repeated": 0
     },
     {
      "n": 18,
-     "buyer": "buyer-009",
+     "buyer": "buyer-004",
      "operation": "cancel",
-     "key": "take-1798268067827603200",
-     "seat": "C-09",
+     "key": "take-1798274536097667200",
+     "seat": "C-04",
      "status": 200,
      "code": null,
-     "at": "2026-12-26T01:54:28.058156-05:00",
+     "at": "2026-12-26T03:42:16.329691-05:00",
      "repeated": 0
     },
     {
      "n": 19,
      "buyer": "buyer-008",
-     "operation": "cancel",
-     "key": "take-1798268067827603200",
+     "operation": "hold",
+     "key": "take-1798274536096991400",
      "seat": "C-08",
-     "status": 200,
+     "status": 201,
      "code": null,
-     "at": "2026-12-26T01:54:28.061321-05:00",
+     "at": "2026-12-26T03:42:16.36568-05:00",
      "repeated": 0
     },
     {
      "n": 20,
-     "buyer": "buyer-006",
+     "buyer": "buyer-008",
      "operation": "cancel",
-     "key": "take-1798268067826955000",
-     "seat": "C-06",
+     "key": "take-1798274536096991400",
+     "seat": "C-08",
      "status": 200,
      "code": null,
-     "at": "2026-12-26T01:54:28.073827-05:00",
+     "at": "2026-12-26T03:42:16.398629-05:00",
      "repeated": 0
     },
     {
      "n": 21,
-     "buyer": "buyer-002",
+     "buyer": "buyer-010",
      "operation": "hold",
-     "key": "take-1798268068100107500",
-     "seat": "C-02",
+     "key": "take-1798274536427194200",
+     "seat": "C-10",
      "status": 201,
      "code": null,
-     "at": "2026-12-26T01:54:28.107127-05:00",
+     "at": "2026-12-26T03:42:16.45788-05:00",
      "repeated": 0
     },
     {
      "n": 22,
-     "buyer": "buyer-010",
+     "buyer": "buyer-008",
      "operation": "hold",
-     "key": "take-1798268068100107500",
-     "seat": "C-10",
+     "key": "take-1798274536427194200",
+     "seat": "C-08",
      "status": 201,
      "code": null,
-     "at": "2026-12-26T01:54:28.107582-05:00",
+     "at": "2026-12-26T03:42:16.457943-05:00",
      "repeated": 0
     },
     {
      "n": 23,
-     "buyer": "buyer-001",
+     "buyer": "buyer-003",
      "operation": "hold",
-     "key": "take-1798268068100107500",
-     "seat": "C-01",
+     "key": "take-1798274536427194200",
+     "seat": "C-03",
      "status": 201,
      "code": null,
-     "at": "2026-12-26T01:54:28.107705-05:00",
+     "at": "2026-12-26T03:42:16.458317-05:00",
      "repeated": 0
     },
     {
      "n": 24,
-     "buyer": "buyer-006",
+     "buyer": "buyer-004",
      "operation": "hold",
-     "key": "take-1798268068100107500",
-     "seat": "C-06",
+     "key": "take-1798274536427194200",
+     "seat": "C-04",
      "status": 201,
      "code": null,
-     "at": "2026-12-26T01:54:28.107749-05:00",
+     "at": "2026-12-26T03:42:16.458403-05:00",
      "repeated": 0
     },
     {
      "n": 25,
-     "buyer": "buyer-008",
+     "buyer": "buyer-009",
      "operation": "hold",
-     "key": "take-1798268068100107500",
-     "seat": "C-08",
+     "key": "take-1798274536427713000",
+     "seat": "C-09",
      "status": 201,
      "code": null,
-     "at": "2026-12-26T01:54:28.108076-05:00",
+     "at": "2026-12-26T03:42:16.460331-05:00",
      "repeated": 0
     },
     {
      "n": 26,
-     "buyer": "buyer-004",
+     "buyer": "buyer-005",
      "operation": "hold",
-     "key": "take-1798268068101136400",
-     "seat": "C-04",
+     "key": "take-1798274536427194200",
+     "seat": "C-05",
      "status": 201,
      "code": null,
-     "at": "2026-12-26T01:54:28.108129-05:00",
+     "at": "2026-12-26T03:42:16.46069-05:00",
      "repeated": 0
     },
     {
      "n": 27,
-     "buyer": "buyer-007",
+     "buyer": "buyer-001",
      "operation": "hold",
-     "key": "take-1798268068100107500",
-     "seat": "C-07",
+     "key": "take-1798274536427194200",
+     "seat": "C-01",
      "status": 201,
      "code": null,
-     "at": "2026-12-26T01:54:28.108336-05:00",
+     "at": "2026-12-26T03:42:16.46117-05:00",
      "repeated": 0
     },
     {
      "n": 28,
-     "buyer": "buyer-003",
+     "buyer": "buyer-006",
      "operation": "hold",
-     "key": "take-1798268068100107500",
-     "seat": "C-03",
+     "key": "take-1798274536427194200",
+     "seat": "C-06",
      "status": 201,
      "code": null,
-     "at": "2026-12-26T01:54:28.108416-05:00",
+     "at": "2026-12-26T03:42:16.461296-05:00",
      "repeated": 0
     },
     {
      "n": 29,
-     "buyer": "buyer-009",
+     "buyer": "buyer-002",
      "operation": "hold",
-     "key": "take-1798268068100107500",
-     "seat": "C-09",
+     "key": "take-1798274536427194200",
+     "seat": "C-02",
      "status": 201,
      "code": null,
-     "at": "2026-12-26T01:54:28.110778-05:00",
+     "at": "2026-12-26T03:42:16.461747-05:00",
      "repeated": 0
     },
     {
      "n": 30,
-     "buyer": "buyer-005",
-     "operation": "hold",
-     "key": "take-1798268068100107500",
-     "seat": "C-05",
-     "status": 201,
+     "buyer": "buyer-010",
+     "operation": "cancel",
+     "key": "take-1798274536427194200",
+     "seat": "C-10",
+     "status": 200,
      "code": null,
-     "at": "2026-12-26T01:54:28.119708-05:00",
+     "at": "2026-12-26T03:42:16.465804-05:00",
      "repeated": 0
     },
     {
      "n": 31,
-     "buyer": "buyer-006",
-     "operation": "cancel",
-     "key": "take-1798268068100107500",
-     "seat": "C-06",
-     "status": 200,
+     "buyer": "buyer-007",
+     "operation": "hold",
+     "key": "take-1798274536427194200",
+     "seat": "C-07",
+     "status": 201,
      "code": null,
-     "at": "2026-12-26T01:54:28.124136-05:00",
+     "at": "2026-12-26T03:42:16.531966-05:00",
      "repeated": 0
     },
     {
      "n": 32,
-     "buyer": "buyer-008",
+     "buyer": "buyer-006",
      "operation": "cancel",
-     "key": "take-1798268068100107500",
-     "seat": "C-08",
+     "key": "take-1798274536427194200",
+     "seat": "C-06",
      "status": 200,
      "code": null,
-     "at": "2026-12-26T01:54:28.124178-05:00",
+     "at": "2026-12-26T03:42:16.536553-05:00",
      "repeated": 0
     },
     {
      "n": 33,
-     "buyer": "buyer-007",
+     "buyer": "buyer-001",
      "operation": "cancel",
-     "key": "take-1798268068100107500",
-     "seat": "C-07",
+     "key": "take-1798274536427194200",
+     "seat": "C-01",
      "status": 200,
      "code": null,
-     "at": "2026-12-26T01:54:28.124262-05:00",
+     "at": "2026-12-26T03:42:16.536937-05:00",
      "repeated": 0
     },
     {
      "n": 34,
-     "buyer": "buyer-001",
+     "buyer": "buyer-008",
      "operation": "cancel",
-     "key": "take-1798268068100107500",
-     "seat": "C-01",
+     "key": "take-1798274536427194200",
+     "seat": "C-08",
      "status": 200,
      "code": null,
-     "at": "2026-12-26T01:54:28.124322-05:00",
+     "at": "2026-12-26T03:42:16.538203-05:00",
      "repeated": 0
     },
     {
      "n": 35,
      "buyer": "buyer-003",
      "operation": "cancel",
-     "key": "take-1798268068100107500",
+     "key": "take-1798274536427194200",
      "seat": "C-03",
      "status": 200,
      "code": null,
-     "at": "2026-12-26T01:54:28.124511-05:00",
+     "at": "2026-12-26T03:42:16.538636-05:00",
      "repeated": 0
     },
     {
      "n": 36,
-     "buyer": "buyer-002",
+     "buyer": "buyer-009",
      "operation": "cancel",
-     "key": "take-1798268068100107500",
-     "seat": "C-02",
+     "key": "take-1798274536427713000",
+     "seat": "C-09",
      "status": 200,
      "code": null,
-     "at": "2026-12-26T01:54:28.124862-05:00",
+     "at": "2026-12-26T03:42:16.540539-05:00",
      "repeated": 0
     },
     {
      "n": 37,
      "buyer": "buyer-004",
      "operation": "cancel",
-     "key": "take-1798268068101136400",
+     "key": "take-1798274536427194200",
      "seat": "C-04",
      "status": 200,
      "code": null,
-     "at": "2026-12-26T01:54:28.124865-05:00",
+     "at": "2026-12-26T03:42:16.540692-05:00",
      "repeated": 0
     },
     {
      "n": 38,
-     "buyer": "buyer-009",
+     "buyer": "buyer-007",
      "operation": "cancel",
-     "key": "take-1798268068100107500",
-     "seat": "C-09",
+     "key": "take-1798274536427194200",
+     "seat": "C-07",
      "status": 200,
      "code": null,
-     "at": "2026-12-26T01:54:28.128119-05:00",
+     "at": "2026-12-26T03:42:16.541612-05:00",
      "repeated": 0
     },
     {
      "n": 39,
      "buyer": "buyer-005",
      "operation": "cancel",
-     "key": "take-1798268068100107500",
+     "key": "take-1798274536427194200",
      "seat": "C-05",
      "status": 200,
      "code": null,
-     "at": "2026-12-26T01:54:28.128754-05:00",
+     "at": "2026-12-26T03:42:16.541715-05:00",
      "repeated": 0
     },
     {
      "n": 40,
-     "buyer": "buyer-010",
+     "buyer": "buyer-002",
      "operation": "cancel",
-     "key": "take-1798268068100107500",
-     "seat": "C-10",
+     "key": "take-1798274536427194200",
+     "seat": "C-02",
      "status": 200,
      "code": null,
-     "at": "2026-12-26T01:54:28.129474-05:00",
+     "at": "2026-12-26T03:42:16.541745-05:00",
      "repeated": 0
     }
    ],
-   "total": 2562
+   "total": 4802
   },
-  "runId": "run_ytmup7e4qam52b9r",
+  "runId": "run_fks7fqnzivq6ajhp",
   "schema": 1,
   "source": "measured",
   "test": "TestF17SpectatorWhoStopsReading"

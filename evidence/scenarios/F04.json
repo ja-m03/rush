@@ -4,8 +4,8 @@
  "name": "the same claim twenty times",
  "command": "rush scenario F04",
  "source": "measured",
- "revision": "worktree-134a95d02983",
- "startedAt": "2026-12-26T06:54:04.431Z",
+ "revision": "worktree-4c5fbba4f0fd",
+ "startedAt": "2026-12-26T08:41:56.004Z",
  "trigger": "20 copies of one claim at once",
  "passCondition": "One reservation, one change of the seat, one answer for all",
  "cleanup": "every test has databases of its own, dropped when the test cluster stops",
@@ -15,12 +15,12 @@
   {
    "name": "TestF04IdenticalCommandsShareOneAnswer",
    "result": "PASS",
-   "seconds": 0.59
+   "seconds": 0.98
   }
  ],
  "runs": [
   {
-   "runId": "run_i5xh6jpu6yhniuwm",
+   "runId": "run_wz4zrefxuv63grz4",
    "verdict": "INCOMPLETE",
    "notHolding": [
     "I8, Every buyer is accounted for: 2 planned, 1 settled"
@@ -41,17 +41,17 @@
      "version": 1,
      "kind": "seat.held",
      "buyer": "buyer-a",
-     "hold": "hold_hf6atx7tm32ewe8q",
-     "at": "2026-12-26T01:54:35.988629-05:00"
+     "hold": "hold_h3f3x5mryuurkjae",
+     "at": "2026-12-26T03:42:17.82191-05:00"
     }
    ],
    "total": 1
   },
   "check": {
    "schema": 1,
-   "runId": "run_i5xh6jpu6yhniuwm",
+   "runId": "run_wz4zrefxuv63grz4",
    "verdict": "INCOMPLETE",
-   "verifiedAt": "2026-12-26T06:54:36.3414405Z",
+   "verifiedAt": "2026-12-26T08:42:18.3473761Z",
    "invariants": [
     {
      "id": "I1",
@@ -165,7 +165,7 @@
        "id": "SEATS",
        "label": "The view is what was booked",
        "ok": true,
-       "detail": "booked e8df84299451, view e8df84299451, rebuilt from the log e8df84299451"
+       "detail": "booked e395ec6f940a, view e395ec6f940a, rebuilt from the log e395ec6f940a"
       },
       {
        "id": "COUNTS",
@@ -177,7 +177,7 @@
        "id": "REPLAY",
        "label": "Played from the beginning it ends at the booked seats",
        "ok": true,
-       "detail": "1 changes, booked e8df84299451, replayed e8df84299451"
+       "detail": "1 changes, booked e395ec6f940a, replayed e395ec6f940a"
       },
       {
        "id": "SEEKS",
@@ -204,7 +204,7 @@
    ],
    "unresolved": [],
    "conflictingRefs": [],
-   "seatsDigest": "e8df84299451e4bc4aaadfe47ff4df675800f66963c1fccabe50d5c7ef8a93e5",
+   "seatsDigest": "e395ec6f940ae78670468e671b7f226b772b8791dbe065b143d7b965ebb8acdd",
    "holds": 1,
    "orders": 0,
    "payments": {
@@ -230,13 +230,13 @@
      "seat": "C-07",
      "status": 201,
      "code": null,
-     "at": "2026-12-26T01:54:35.988629-05:00",
+     "at": "2026-12-26T03:42:17.82191-05:00",
      "repeated": 19
     }
    ],
    "total": 1
   },
-  "runId": "run_i5xh6jpu6yhniuwm",
+  "runId": "run_wz4zrefxuv63grz4",
   "schema": 1,
   "source": "measured",
   "test": "TestF04IdenticalCommandsShareOneAnswer"

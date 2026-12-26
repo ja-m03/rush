@@ -14,12 +14,12 @@ Written for somebody who wants to know where the claims end.
 - One Windows 11 computer with eight cores. Load, services and database share it, over loopback. On another one the numbers will differ, and [BENCHMARKS.md](BENCHMARKS.md) says why.
 - 10,000 scheduled buyers is the most that was tried. That is not 10,000 people at once: about 3,000 were under way together, with at most 64 requests.
 - How late spectators see a change was measured with the clocks of one computer. Somebody far away sees it later.
-- Docker ran here only. The Go code was also built, inspected and unit-tested in a Linux container, without a database. Everything else on Linux is untried, and macOS completely.
+- Docker ran here only. GitHub runs the database tests and a small sale on another Windows computer, and on Linux the Go unit tests, the build and the finished page. The services with a database are untried on Linux outside containers, and everything on macOS.
 
 ## Not tried at all
 
 - **A real phone, a real screen reader, a real Safari.** Sizes, keyboard, names and contrast were checked by programs in Chromium, Firefox and WebKit. That is not the same as somebody using it.
-- **The checks on GitHub.** Their commands ran here. The workflows have never been started there.
+- **Publishing.** The workflow for it is written and has never been started.
 - **Another person following the instructions.** They were followed word for word in a clean copy, by a program.
 
 ## Known and accepted

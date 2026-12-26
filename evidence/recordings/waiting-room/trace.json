@@ -2,11 +2,11 @@
  "schema": 1,
  "kind": "rush.waiting-room",
  "source": "measured",
- "runId": "run_275y9x43u2ce4n48",
+ "runId": "run_sa7sfpjd6eaxme3v",
  "event": "Night Service · Brooklyn",
  "venue": "Pier 09",
- "recordedAt": "2026-12-26T06:13:32.907589Z",
- "revision": "worktree-134a95d02983",
+ "recordedAt": "2026-12-26T08:06:27.562686Z",
+ "revision": "worktree-4c5fbba4f0fd",
  "manifest": {
   "id": "waiting-room",
   "sha256": "2ef7ed45130fc7ce998c1606905cc1951c3c48dc277573ed1199856de5d8403a",
@@ -97,148 +97,148 @@
    "buyerId": "buyer-01",
    "state": "SERVED",
    "joinedUs": 0,
-   "calledUs": 13460,
-   "closedUs": 762868
+   "calledUs": 50946,
+   "closedUs": 750640
   },
   {
    "ticket": 2,
    "buyerId": "buyer-02",
    "state": "LAPSED",
-   "joinedUs": 55233,
-   "calledUs": 63465,
-   "closedUs": 1613039
+   "joinedUs": 63054,
+   "calledUs": 101201,
+   "closedUs": 1649825
   },
   {
    "ticket": 3,
    "buyerId": "buyer-03",
    "state": "SERVED",
-   "joinedUs": 114136,
-   "calledUs": 163038,
-   "closedUs": 913170
+   "joinedUs": 113884,
+   "calledUs": 150430,
+   "closedUs": 850213
   },
   {
    "ticket": 4,
    "buyerId": "buyer-04",
    "state": "LEFT",
-   "joinedUs": 174176,
-   "calledUs": 763570,
-   "closedUs": 877771
+   "joinedUs": 173799,
+   "calledUs": 751220,
+   "closedUs": 877957
   },
   {
    "ticket": 5,
    "buyerId": "buyer-05",
    "state": "SERVED",
-   "joinedUs": 234360,
-   "calledUs": 913631,
-   "closedUs": 1563432
+   "joinedUs": 233749,
+   "calledUs": 850689,
+   "closedUs": 1599971
   },
   {
    "ticket": 6,
    "buyerId": "buyer-06",
    "state": "SERVED",
-   "joinedUs": 294359,
-   "calledUs": 1062882,
-   "closedUs": 1812550
+   "joinedUs": 295677,
+   "calledUs": 1100318,
+   "closedUs": 1850352
   },
   {
    "ticket": 7,
    "buyerId": "buyer-07",
    "state": "SERVED",
-   "joinedUs": 355042,
-   "calledUs": 1563916,
-   "closedUs": 2313288
+   "joinedUs": 353956,
+   "calledUs": 1600442,
+   "closedUs": 2300949
   },
   {
    "ticket": 8,
    "buyerId": "buyer-08",
    "state": "SOLD_OUT",
-   "joinedUs": 413864,
-   "calledUs": 1613515,
-   "closedUs": 2313318
+   "joinedUs": 414647,
+   "calledUs": 1650274,
+   "closedUs": 2300984
   },
   {
    "ticket": 9,
    "buyerId": "buyer-09",
    "state": "SOLD_OUT",
-   "joinedUs": 474041,
-   "calledUs": 1813105,
-   "closedUs": 2313344
+   "joinedUs": 474150,
+   "calledUs": 1850801,
+   "closedUs": 2301010
   },
   {
    "ticket": 10,
    "buyerId": "buyer-10",
    "state": "SOLD_OUT",
-   "joinedUs": 1535410,
-   "closedUs": 2313197
+   "joinedUs": 1535067,
+   "closedUs": 2300846
   },
   {
    "ticket": 11,
    "buyerId": "buyer-11",
    "state": "SOLD_OUT",
-   "joinedUs": 1595483,
-   "closedUs": 2313305
+   "joinedUs": 1595986,
+   "closedUs": 2300934
   },
   {
    "ticket": 12,
    "buyerId": "buyer-12",
    "state": "SOLD_OUT",
-   "joinedUs": 1655963,
-   "closedUs": 2313332
+   "joinedUs": 1655510,
+   "closedUs": 2300998
   }
  ],
  "sales": [
   {
-   "orderId": "ord_6neci7dz2ywxzkx9",
+   "orderId": "ord_tmz9qkjniuzky93u",
    "buyerId": "buyer-01",
    "seatId": "C-05",
-   "atUs": 714181
+   "atUs": 735879
   },
   {
-   "orderId": "ord_sygzqq9bnmkgcyzu",
+   "orderId": "ord_jjhj3sqzs8ytw7ud",
    "buyerId": "buyer-03",
    "seatId": "C-06",
-   "atUs": 878346
+   "atUs": 797761
   },
   {
-   "orderId": "ord_r22gmy7d9z8j3xge",
+   "orderId": "ord_3ekrry8q2fm3w3ya",
    "buyerId": "buyer-05",
    "seatId": "C-07",
-   "atUs": 1541045
+   "atUs": 1560243
   },
   {
-   "orderId": "ord_f9h3v8k493ayf4kt",
+   "orderId": "ord_jcv8q7dtjcpr6wn4",
    "buyerId": "buyer-06",
    "seatId": "C-08",
-   "atUs": 1807876
+   "atUs": 1827425
   },
   {
-   "orderId": "ord_gpjrxuimfangphjt",
+   "orderId": "ord_f3fp6qetsfr7wk9y",
    "buyerId": "buyer-07",
    "seatId": "C-09",
-   "atUs": 2258861
+   "atUs": 2278697
   }
  ],
  "moments": [
   {
-   "atUs": 239524,
+   "atUs": 239527,
    "kind": "jump.refused",
    "buyerId": "buyer-05"
   },
   {
-   "atUs": 533762,
+   "atUs": 533460,
    "kind": "line.full",
    "buyerId": "buyer-10"
   },
   {
-   "atUs": 593856,
+   "atUs": 594273,
    "kind": "line.full",
    "buyerId": "buyer-11"
   },
   {
-   "atUs": 654220,
+   "atUs": 653814,
    "kind": "line.full",
    "buyerId": "buyer-12"
   }
  ],
- "endUs": 2313344
+ "endUs": 2301010
 }

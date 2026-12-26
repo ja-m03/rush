@@ -4,8 +4,8 @@
  "name": "a lost reply",
  "command": "rush scenario F06",
  "source": "measured",
- "revision": "worktree-134a95d02983",
- "startedAt": "2026-12-26T06:54:04.431Z",
+ "revision": "worktree-4c5fbba4f0fd",
+ "startedAt": "2026-12-26T08:41:56.004Z",
  "trigger": "The connection is cut after checkout was saved, then the buyer tries again",
  "passCondition": "The same checkout, one order, one capture",
  "cleanup": "every test has databases of its own, dropped when the test cluster stops",
@@ -15,12 +15,12 @@
   {
    "name": "TestF06LostReplyLeadsToTheSameOrder",
    "result": "PASS",
-   "seconds": 0.96
+   "seconds": 1.12
   }
  ],
  "runs": [
   {
-   "runId": "run_837dccr26xrv4zvv",
+   "runId": "run_23tep2y99s3cawgm",
    "verdict": "ONE_WINNER",
    "notHolding": [],
    "unresolved": [],
@@ -39,8 +39,8 @@
      "version": 1,
      "kind": "seat.held",
      "buyer": "buyer-a",
-     "hold": "hold_r8j2iuer8vsbqjdv",
-     "at": "2026-12-26T01:54:35.014556-05:00"
+     "hold": "hold_ec4eya7v5exickrr",
+     "at": "2026-12-26T03:42:23.044965-05:00"
     },
     {
      "n": 2,
@@ -48,8 +48,8 @@
      "version": 2,
      "kind": "checkout.started",
      "buyer": "buyer-a",
-     "hold": "hold_r8j2iuer8vsbqjdv",
-     "at": "2026-12-26T01:54:35.085896-05:00"
+     "hold": "hold_ec4eya7v5exickrr",
+     "at": "2026-12-26T03:42:23.115563-05:00"
     },
     {
      "n": 3,
@@ -57,17 +57,17 @@
      "version": 3,
      "kind": "seat.confirmed",
      "buyer": "buyer-a",
-     "hold": "hold_r8j2iuer8vsbqjdv",
-     "at": "2026-12-26T01:54:35.192178-05:00"
+     "hold": "hold_ec4eya7v5exickrr",
+     "at": "2026-12-26T03:42:23.160475-05:00"
     }
    ],
    "total": 3
   },
   "check": {
    "schema": 1,
-   "runId": "run_837dccr26xrv4zvv",
+   "runId": "run_23tep2y99s3cawgm",
    "verdict": "ONE_WINNER",
-   "verifiedAt": "2026-12-26T06:54:35.7484496Z",
+   "verifiedAt": "2026-12-26T08:42:23.9743548Z",
    "invariants": [
     {
      "id": "I1",
@@ -181,7 +181,7 @@
        "id": "SEATS",
        "label": "The view is what was booked",
        "ok": true,
-       "detail": "booked b4c8721dd3c9, view b4c8721dd3c9, rebuilt from the log b4c8721dd3c9"
+       "detail": "booked 2f4dfe34d36b, view 2f4dfe34d36b, rebuilt from the log 2f4dfe34d36b"
       },
       {
        "id": "COUNTS",
@@ -193,7 +193,7 @@
        "id": "REPLAY",
        "label": "Played from the beginning it ends at the booked seats",
        "ok": true,
-       "detail": "3 changes, booked b4c8721dd3c9, replayed b4c8721dd3c9"
+       "detail": "3 changes, booked 2f4dfe34d36b, replayed 2f4dfe34d36b"
       },
       {
        "id": "SEEKS",
@@ -220,7 +220,7 @@
    ],
    "unresolved": [],
    "conflictingRefs": [],
-   "seatsDigest": "b4c8721dd3c9fab3057934110766f4d69fe70015805f118fd1d0b866ff2789c5",
+   "seatsDigest": "2f4dfe34d36b1abf89034d9ecad7db3a667c55d81e6e2f1e475880205444dc26",
    "holds": 1,
    "orders": 1,
    "payments": {
@@ -236,25 +236,25 @@
    "first": [
     {
      "n": 1,
-     "operation": "chk_63tpivz3umijprw7:authorize",
+     "operation": "chk_7fewcu7tkiquvbyg:authorize",
      "state": "DONE",
      "attempts": 1,
      "status": "approved",
      "source": "reply",
      "effect": "order_confirmed",
-     "id": "auth_z8zmmrpss569vppb",
-     "at": "2026-12-26T01:54:35.192178-05:00"
+     "id": "auth_4wdei9i3a3wvqg53",
+     "at": "2026-12-26T03:42:23.160475-05:00"
     },
     {
      "n": 2,
-     "operation": "chk_63tpivz3umijprw7:capture",
+     "operation": "chk_7fewcu7tkiquvbyg:capture",
      "state": "DONE",
      "attempts": 1,
      "status": "captured",
      "source": "reply",
      "effect": "settled",
-     "id": "eff_vtf3cn8j63zau5w4",
-     "at": "2026-12-26T01:54:35.232209-05:00"
+     "id": "eff_wa5ee8hfdctppd5i",
+     "at": "2026-12-26T03:42:23.179059-05:00"
     }
    ],
    "total": 2
@@ -269,7 +269,7 @@
      "seat": "C-07",
      "status": 201,
      "code": null,
-     "at": "2026-12-26T01:54:35.014556-05:00",
+     "at": "2026-12-26T03:42:23.044965-05:00",
      "repeated": 0
     },
     {
@@ -280,7 +280,7 @@
      "seat": "C-07",
      "status": 202,
      "code": null,
-     "at": "2026-12-26T01:54:35.085896-05:00",
+     "at": "2026-12-26T03:42:23.115563-05:00",
      "repeated": 21
     },
     {
@@ -291,13 +291,13 @@
      "seat": "C-07",
      "status": 409,
      "code": "SEAT_UNAVAILABLE",
-     "at": "2026-12-26T01:54:35.396059-05:00",
+     "at": "2026-12-26T03:42:23.397659-05:00",
      "repeated": 0
     }
    ],
    "total": 3
   },
-  "runId": "run_837dccr26xrv4zvv",
+  "runId": "run_23tep2y99s3cawgm",
   "schema": 1,
   "source": "measured",
   "test": "TestF06LostReplyLeadsToTheSameOrder"

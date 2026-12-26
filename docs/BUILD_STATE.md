@@ -2,7 +2,7 @@
 
 Updated 26 December 2026. **P00 to P19 verified.** All phases of the plan are done. Nothing is public.
 
-Source: `worktree-134a95d02983`, a digest of the Go sources, migrations and contracts. All gates and all recordings except the unprotected counts name it. Everything up to here is one commit, because the folder became a git repository only at the end. The history of the work is in the [journal](ENGINEERING_JOURNAL.md) and not in made-up commits.
+Source: `worktree-4c5fbba4f0fd`, a digest of the Go sources, migrations and contracts. All gates and all recordings except the unprotected counts name it. Everything up to here is one commit, because the folder became a git repository only at the end. The history of the work is in the [journal](ENGINEERING_JOURNAL.md) and not in made-up commits.
 
 Environment: Windows 11 (10.0.26100), Ryzen 7 3700X, 32 GB, Node 22.14, Go 1.27.5, PostgreSQL 18.1, Redis 8.12.2, GCC 16.2, Next 16.5.3, Playwright 1.64 with its Chromium, Firefox and WebKit.
 
@@ -10,27 +10,27 @@ Environment: Windows 11 (10.0.26100), Ryzen 7 3700X, 32 GB, Node 22.14, Go 1.27.
 
 | Phase | State | Check | Last result |
 | --- | --- | --- | --- |
-| P00 | verified | `rush smoke` | passed, 19 s, [p00.json](../evidence/gates/p00.json) |
-| P01 | verified | `rush gate p01` | passed, 2 s, [p01.json](../evidence/gates/p01.json) |
-| P02 | verified | `rush gate p02` | passed, 221 s, [p02.json](../evidence/gates/p02.json) |
-| P03 | verified | `rush gate p03` | passed, 189 s, [p03.json](../evidence/gates/p03.json) |
-| P04 | verified | `rush gate p04` | passed, 173 s, [p04.json](../evidence/gates/p04.json) |
-| P05 | verified | `rush gate p05` | passed, 31 s, [p05.json](../evidence/gates/p05.json) |
-| P06 | verified | `rush gate p06` | passed, 177 s, [p06.json](../evidence/gates/p06.json) |
-| P07 | verified | `rush gate p07` | passed, 257 s, [p07.json](../evidence/gates/p07.json) |
-| P08 | verified | `rush gate p08` | passed, 276 s, [p08.json](../evidence/gates/p08.json) |
-| P09 | verified | `rush gate p09` | passed, 355 s, [p09.json](../evidence/gates/p09.json) |
-| P10 | verified | `rush gate p10` | passed, 346 s, [p10.json](../evidence/gates/p10.json) |
-| P11 | verified | `rush gate p11` | passed, 374 s, [p11.json](../evidence/gates/p11.json) |
-| P12 | verified | `rush gate p12` | passed, 285 s, [p12.json](../evidence/gates/p12.json) |
-| P13 | verified | `rush gate p13` | passed, 334 s, [p13.json](../evidence/gates/p13.json) |
-| P14 | verified | `rush gate p14` | passed, 397 s, [p14.json](../evidence/gates/p14.json) |
-| P15 | verified | `rush gate p15` | passed, 377 s, [p15.json](../evidence/gates/p15.json) |
-| P16 | verified | `rush gate p16` | passed, 164 s, [p16.json](../evidence/gates/p16.json) |
-| P17 | verified | `rush gate p17` | passed, 232 s, [p17.json](../evidence/gates/p17.json) |
-| P18 | verified | `rush gate p18` | passed, 311 s, [p18.json](../evidence/gates/p18.json) |
-| Containers | verified | `rush gate containers` | passed, 188 s, [containers.json](../evidence/gates/containers.json) |
-| P19 | verified | `rush gate p19` | passed, 146 s, [p19.json](../evidence/gates/p19.json) |
+| P00 | verified | `rush smoke` | passed, 11 s, [p00.json](../evidence/gates/p00.json) |
+| P01 | verified | `rush gate p01` | passed, 6 s, [p01.json](../evidence/gates/p01.json) |
+| P02 | verified | `rush gate p02` | passed, 172 s, [p02.json](../evidence/gates/p02.json) |
+| P03 | verified | `rush gate p03` | passed, 180 s, [p03.json](../evidence/gates/p03.json) |
+| P04 | verified | `rush gate p04` | passed, 209 s, [p04.json](../evidence/gates/p04.json) |
+| P05 | verified | `rush gate p05` | passed, 36 s, [p05.json](../evidence/gates/p05.json) |
+| P06 | verified | `rush gate p06` | passed, 216 s, [p06.json](../evidence/gates/p06.json) |
+| P07 | verified | `rush gate p07` | passed, 268 s, [p07.json](../evidence/gates/p07.json) |
+| P08 | verified | `rush gate p08` | passed, 241 s, [p08.json](../evidence/gates/p08.json) |
+| P09 | verified | `rush gate p09` | passed, 315 s, [p09.json](../evidence/gates/p09.json) |
+| P10 | verified | `rush gate p10` | passed, 324 s, [p10.json](../evidence/gates/p10.json) |
+| P11 | verified | `rush gate p11` | passed, 357 s, [p11.json](../evidence/gates/p11.json) |
+| P12 | verified | `rush gate p12` | passed, 236 s, [p12.json](../evidence/gates/p12.json) |
+| P13 | verified | `rush gate p13` | passed, 274 s, [p13.json](../evidence/gates/p13.json) |
+| P14 | verified | `rush gate p14` | passed, 322 s, [p14.json](../evidence/gates/p14.json) |
+| P15 | verified | `rush gate p15` | passed, 301 s, [p15.json](../evidence/gates/p15.json) |
+| P16 | verified | `rush gate p16` | passed, 185 s, [p16.json](../evidence/gates/p16.json) |
+| P17 | verified | `rush gate p17` | passed, 236 s, [p17.json](../evidence/gates/p17.json) |
+| P18 | verified | `rush gate p18` | passed, 281 s, [p18.json](../evidence/gates/p18.json) |
+| Containers | verified | `rush gate containers` | passed, 183 s, [containers.json](../evidence/gates/containers.json) |
+| P19 | verified | `rush gate p19` | passed, 130 s, [p19.json](../evidence/gates/p19.json) |
 
 `rush` means `node scripts/rush.mjs`. After changing Go code, run p01 to p17 in order, then `rush gate containers`, then p18 and p19, which want all the others to have passed for the same source. All of that takes about 80 minutes, and the development stack must be stopped for some of it, native and Docker. The order matters for p03: it refuses recordings made by older source. A change to the Go sources also makes the recordings of p08, p09, p11 and p12 old, and p13 refuses those.
 
@@ -131,7 +131,8 @@ What a change has to respect:
 - `rowWaitUs` runs from asking for the seat row to holding it, including one or two round trips. It is not pure lock time.
 - Times in the protected run include polling: the worker looks every 100 ms. Do not compare them with the unprotected run.
 - Layout and keyboard were checked in Chromium, Firefox and WebKit. Everything else in the browser ran in Chromium only.
-- The workflows have never run on GitHub. Their commands ran on Windows here. The job for Linux is untried, except for the Go part, which ran in a Linux container.
+- [check.yml](../.github/workflows/check.yml) runs on GitHub since 26 December 2026, in a private repository: Go, page, evidence and the finished site on Linux, all database tests and a small sale on Windows. `publish.yml` has never been started. A gate itself never runs there, only `rush ci`.
+- GitHub's computers are slower. The tests of one package take four minutes there and less than two here. A test must not depend on being quick.
 - Links to other websites in the documents are not looked up by the guard.
 
 ## Decisions that differ from the brief

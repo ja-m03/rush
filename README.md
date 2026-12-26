@@ -6,6 +6,8 @@ Two buyers try to book the same seat. Watch the race, interrupt a checkout, and 
 
 Go · PostgreSQL · TypeScript · Next.js · Playwright · Docker · Prometheus and Grafana
 
+[![The checks on GitHub](https://github.com/ja-m03/rush/actions/workflows/check.yml/badge.svg)](https://github.com/ja-m03/rush/actions/workflows/check.yml)
+
 **One result, with its limits.** On 25 December 2026, 10,000 simulated buyers went after 1,000 seats within 30 seconds, all on one Windows computer. Every seat was sold once. A separate program compared the story of each buyer with the database and found no difference ([run](evidence/benchmarks/runs/20261226T020803-crowd-release-after)). The buyers are programs and the payments are synthetic.
 
 ## Run it
@@ -44,10 +46,10 @@ The first version checks the seat, then writes. Mara and Jonah are both sent off
 
 | Time | What happened |
 | --- | --- |
-| 1.3 ms | Both ask for C-07. Both are told that it is free |
-| 1.4 ms | Both write their order. Neither looks again |
-| 3.2 ms | Mara is told: confirmed |
-| 3.8 ms | Jonah is told: confirmed |
+| 5.9 ms | Both ask for C-07. Both are told that it is free |
+| 6.0 ms | Both write their order. Neither looks again |
+| 21.2 ms | Jonah is told: confirmed |
+| 21.9 ms | Mara is told: confirmed |
 | afterwards | The table has one row for the seat, with one owner. 1 of 1 seats occupied |
 
 The second write replaced the first owner, so the table shows one sale. Only the receipts show two. That is why RUSH counts orders and payments, not seats, and why the program that does so shares no code with the booking. The whole story, and one about a mistake nobody had planned, is in the [incident report](docs/INCIDENT.md).
@@ -114,7 +116,7 @@ The [code tour](docs/CODE_TOUR.md) walks through all of it in order. The reasons
 
 ## What it does not show
 
-One computer, one database, synthetic payments, no real customers. If PostgreSQL's only disk is lost, the sales are lost with it. Nobody has tried the page on a real phone, with a real screen reader or in a real Safari. The checks on GitHub have never run there. The full list is in [docs/LIMITS.md](docs/LIMITS.md).
+One computer, one database, synthetic payments, no real customers. If PostgreSQL's only disk is lost, the sales are lost with it. Nobody has tried the page on a real phone, with a real screen reader or in a real Safari. The full list is in [docs/LIMITS.md](docs/LIMITS.md).
 
 ## More commands
 

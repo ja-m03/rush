@@ -4,8 +4,8 @@
  "name": "one buyer, two seats",
  "command": "rush scenario F21",
  "source": "measured",
- "revision": "worktree-134a95d02983",
- "startedAt": "2026-12-26T06:54:04.431Z",
+ "revision": "worktree-4c5fbba4f0fd",
+ "startedAt": "2026-12-26T08:41:56.004Z",
  "trigger": "One buyer claims two seats at once",
  "passCondition": "One claim succeeds at most, and one order follows at most",
  "cleanup": "every test has databases of its own, dropped when the test cluster stops",
@@ -15,17 +15,17 @@
   {
    "name": "TestF21OneBuyerCannotHoldTwoSeats",
    "result": "PASS",
-   "seconds": 3.54
+   "seconds": 4.59
   },
   {
    "name": "TestF21ExpiredHoldFreesItsBuyerForExactlyOneSeat",
    "result": "PASS",
-   "seconds": 2.01
+   "seconds": 1.91
   }
  ],
  "runs": [
   {
-   "runId": "run_2pu6zhny72mbkpc2",
+   "runId": "run_3ugp365xsdhhkwmc",
    "verdict": "ONE_WINNER",
    "notHolding": [],
    "unresolved": [],
@@ -34,7 +34,7 @@
    "payments": 0
   },
   {
-   "runId": "run_77286zuyc8rz4ttn",
+   "runId": "run_588i759hw2crsjk8",
    "verdict": "ONE_WINNER",
    "notHolding": [],
    "unresolved": [],
@@ -43,7 +43,7 @@
    "payments": 0
   },
   {
-   "runId": "run_b9mfw8s2hrk2pugu",
+   "runId": "run_9n5276vmhscize9r",
    "verdict": "ONE_WINNER",
    "notHolding": [],
    "unresolved": [],
@@ -52,7 +52,7 @@
    "payments": 0
   },
   {
-   "runId": "run_efyen9ij3u6f7gd9",
+   "runId": "run_b72rscrw5mnktmy9",
    "verdict": "ONE_WINNER",
    "notHolding": [],
    "unresolved": [],
@@ -61,7 +61,7 @@
    "payments": 0
   },
   {
-   "runId": "run_hs6qu5qq76ahvy3r",
+   "runId": "run_bjtk2cbebyerjp2b",
    "verdict": "ONE_WINNER",
    "notHolding": [],
    "unresolved": [],
@@ -70,7 +70,7 @@
    "payments": 0
   },
   {
-   "runId": "run_nki8vsk973yj4cfb",
+   "runId": "run_bm567f7f79eqbuv4",
    "verdict": "ONE_WINNER",
    "notHolding": [],
    "unresolved": [],
@@ -79,7 +79,7 @@
    "payments": 0
   },
   {
-   "runId": "run_qmaairk7vm2nvhw9",
+   "runId": "run_c9sexyy72faixx4x",
    "verdict": "ONE_WINNER",
    "notHolding": [],
    "unresolved": [],
@@ -88,7 +88,7 @@
    "payments": 0
   },
   {
-   "runId": "run_qv3dxeb3k8nyvkb4",
+   "runId": "run_garbxb7rs7xdpqcd",
    "verdict": "ONE_WINNER",
    "notHolding": [],
    "unresolved": [],
@@ -97,7 +97,7 @@
    "payments": 0
   },
   {
-   "runId": "run_swxp3fgrj5m6gj3r",
+   "runId": "run_kwhkepfh3tmq2a8z",
    "verdict": "INCOMPLETE",
    "notHolding": [
     "I8, Every buyer is accounted for: 2 planned, 1 settled"
@@ -108,7 +108,7 @@
    "payments": 0
   },
   {
-   "runId": "run_vj3uwedn3at2kkwp",
+   "runId": "run_tmchc3hy7b4jxk8x",
    "verdict": "ONE_WINNER",
    "notHolding": [],
    "unresolved": [],
@@ -117,7 +117,7 @@
    "payments": 0
   },
   {
-   "runId": "run_w62a2srqrjxmczxj",
+   "runId": "run_z74nfgkwnzitphtr",
    "verdict": "ONE_WINNER",
    "notHolding": [],
    "unresolved": [],
@@ -136,8 +136,8 @@
      "version": 1,
      "kind": "seat.held",
      "buyer": "buyer-a",
-     "hold": "hold_sqteb4d2dc5c3z85",
-     "at": "2026-12-26T01:54:35.698178-05:00"
+     "hold": "hold_rxnajpu3utvtjtt6",
+     "at": "2026-12-26T03:42:15.905929-05:00"
     },
     {
      "n": 2,
@@ -145,17 +145,17 @@
      "version": 1,
      "kind": "seat.held",
      "buyer": "buyer-b",
-     "hold": "hold_dhfdekdc7inpy9nd",
-     "at": "2026-12-26T01:54:35.705706-05:00"
+     "hold": "hold_nrrurn66tp882eh9",
+     "at": "2026-12-26T03:42:15.916031-05:00"
     }
    ],
    "total": 2
   },
   "check": {
    "schema": 1,
-   "runId": "run_2pu6zhny72mbkpc2",
+   "runId": "run_3ugp365xsdhhkwmc",
    "verdict": "ONE_WINNER",
-   "verifiedAt": "2026-12-26T06:54:37.4347332Z",
+   "verifiedAt": "2026-12-26T08:42:17.1566628Z",
    "invariants": [
     {
      "id": "I1",
@@ -269,7 +269,7 @@
        "id": "SEATS",
        "label": "The view is what was booked",
        "ok": true,
-       "detail": "booked 8453c6e7cc50, view 8453c6e7cc50, rebuilt from the log 8453c6e7cc50"
+       "detail": "booked 9428094bc5cd, view 9428094bc5cd, rebuilt from the log 9428094bc5cd"
       },
       {
        "id": "COUNTS",
@@ -281,7 +281,7 @@
        "id": "REPLAY",
        "label": "Played from the beginning it ends at the booked seats",
        "ok": true,
-       "detail": "2 changes, booked 8453c6e7cc50, replayed 8453c6e7cc50"
+       "detail": "2 changes, booked 9428094bc5cd, replayed 9428094bc5cd"
       },
       {
        "id": "SEEKS",
@@ -308,7 +308,7 @@
    ],
    "unresolved": [],
    "conflictingRefs": [],
-   "seatsDigest": "8453c6e7cc500628ba3adf96beec8d22b41986a1bd4c18a0570bc44dedd5000b",
+   "seatsDigest": "9428094bc5cd8eb08cb7753dc60b3f8f65a472954b2dd53e6faf0d55891a0ec7",
    "holds": 2,
    "orders": 0,
    "payments": {
@@ -334,7 +334,7 @@
      "seat": "C-07",
      "status": 201,
      "code": null,
-     "at": "2026-12-26T01:54:35.698178-05:00",
+     "at": "2026-12-26T03:42:15.905929-05:00",
      "repeated": 0
     },
     {
@@ -345,7 +345,7 @@
      "seat": "C-08",
      "status": 409,
      "code": "BUYER_HAS_ACTIVE_HOLD",
-     "at": "2026-12-26T01:54:35.701843-05:00",
+     "at": "2026-12-26T03:42:15.911865-05:00",
      "repeated": 0
     },
     {
@@ -356,13 +356,13 @@
      "seat": "C-08",
      "status": 201,
      "code": null,
-     "at": "2026-12-26T01:54:35.705706-05:00",
+     "at": "2026-12-26T03:42:15.916031-05:00",
      "repeated": 0
     }
    ],
    "total": 3
   },
-  "runId": "run_2pu6zhny72mbkpc2",
+  "runId": "run_3ugp365xsdhhkwmc",
   "schema": 1,
   "source": "measured",
   "test": "TestF21OneBuyerCannotHoldTwoSeats"

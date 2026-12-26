@@ -4,8 +4,8 @@
  "name": "a full line",
  "command": "rush scenario F18",
  "source": "measured",
- "revision": "worktree-134a95d02983",
- "startedAt": "2026-12-26T06:54:04.431Z",
+ "revision": "worktree-4c5fbba4f0fd",
+ "startedAt": "2026-12-26T08:41:56.004Z",
  "trigger": "More people than the line has places",
  "passCondition": "The rest is refused clearly, the line stays bounded, the sale goes on",
  "cleanup": "every test has databases of its own, dropped when the test cluster stops",
@@ -15,17 +15,17 @@
   {
    "name": "TestF18FullLineRefusesTheRest",
    "result": "PASS",
-   "seconds": 4.11
+   "seconds": 3.11
   },
   {
    "name": "TestF18StuckLineDoesNotStopTheSale",
    "result": "PASS",
-   "seconds": 4.7
+   "seconds": 3.37
   }
  ],
  "runs": [
   {
-   "runId": "run_tqrc6agzv2dufbiz",
+   "runId": "run_bxjvhs36wpvfi2ke",
    "verdict": "INCOMPLETE",
    "notHolding": [
     "I8, Every buyer is accounted for: 40 planned, 0 settled"
@@ -36,7 +36,7 @@
    "payments": 0
   },
   {
-   "runId": "run_wx2wzhx88pnfgieu",
+   "runId": "run_hchn6c5wn2wvv42p",
    "verdict": "INCOMPLETE",
    "notHolding": [
     "I8, Every buyer is accounted for: 86 planned, 0 settled"
@@ -56,18 +56,18 @@
      "seat": "C-07",
      "version": 1,
      "kind": "seat.held",
-     "buyer": "buyer-0006",
-     "hold": "hold_f4bc4h7wrvvtr5jv",
-     "at": "2026-12-26T01:54:23.815607-05:00"
+     "buyer": "buyer-0040",
+     "hold": "hold_c69xgvuecj7egrn2",
+     "at": "2026-12-26T03:42:12.48566-05:00"
     }
    ],
    "total": 1
   },
   "check": {
    "schema": 1,
-   "runId": "run_tqrc6agzv2dufbiz",
+   "runId": "run_bxjvhs36wpvfi2ke",
    "verdict": "INCOMPLETE",
-   "verifiedAt": "2026-12-26T06:54:24.1604922Z",
+   "verifiedAt": "2026-12-26T08:42:12.8285415Z",
    "invariants": [
     {
      "id": "I1",
@@ -187,7 +187,7 @@
        "id": "SEATS",
        "label": "The view is what was booked",
        "ok": true,
-       "detail": "booked 0c452e306c86, view 0c452e306c86, rebuilt from the log 0c452e306c86"
+       "detail": "booked d46977f14322, view d46977f14322, rebuilt from the log d46977f14322"
       },
       {
        "id": "COUNTS",
@@ -199,7 +199,7 @@
        "id": "REPLAY",
        "label": "Played from the beginning it ends at the booked seats",
        "ok": true,
-       "detail": "1 changes, booked 0c452e306c86, replayed 0c452e306c86"
+       "detail": "1 changes, booked d46977f14322, replayed d46977f14322"
       },
       {
        "id": "SEEKS",
@@ -226,7 +226,7 @@
    ],
    "unresolved": [],
    "conflictingRefs": [],
-   "seatsDigest": "0c452e306c866d01c78be20024829b059cb6910d6798783afe540ded4381860a",
+   "seatsDigest": "d46977f143228c768a55890a67437ed4a47f8acaeabd80dbcebf45fa8b4d0baa",
    "holds": 1,
    "orders": 0,
    "payments": {
@@ -246,19 +246,19 @@
    "first": [
     {
      "n": 1,
-     "buyer": "buyer-0006",
+     "buyer": "buyer-0040",
      "operation": "hold",
      "key": "first-hold",
      "seat": "C-07",
      "status": 201,
      "code": null,
-     "at": "2026-12-26T01:54:23.815607-05:00",
+     "at": "2026-12-26T03:42:12.48566-05:00",
      "repeated": 0
     }
    ],
    "total": 1
   },
-  "runId": "run_tqrc6agzv2dufbiz",
+  "runId": "run_bxjvhs36wpvfi2ke",
   "schema": 1,
   "source": "measured",
   "test": "TestF18FullLineRefusesTheRest"

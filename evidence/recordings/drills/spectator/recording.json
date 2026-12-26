@@ -4,11 +4,11 @@
   "name": "drills/spectator",
   "scene": "drill",
   "source": "measured",
-  "runId": "run_hi5azyhfwkpjbad5",
+  "runId": "run_eu66a3eu5ip5yq24",
   "event": "Night Service · Brooklyn",
   "venue": "Pier 09",
-  "revision": "worktree-134a95d02983",
-  "recordedAt": "2026-12-26T06:36:18.7746266Z",
+  "revision": "worktree-4c5fbba4f0fd",
+  "recordedAt": "2026-12-26T08:27:21.8904749Z",
   "manifest": {
     "id": "payments",
     "sha256": "72543e4815ad85dae2444357f3efb8445f6e9f01e2b5a5df715a38b7eb22617a",
@@ -16,22 +16,22 @@
   },
   "expected": "ONE_WINNER",
   "verdict": "ONE_WINNER",
-  "verifiedAt": "2026-12-26T06:36:19.1315111Z",
+  "verifiedAt": "2026-12-26T08:27:22.2325217Z",
   "files": [
     {
       "path": "explanation.txt",
       "bytes": 2849,
-      "sha256": "fbaef53b2f4564c8df1aedc2a0f2aa23b5c9aef13a4cd2894099b0636ea7ef29"
+      "sha256": "95477467b6458c78d279cf0410e400655a382bf47238bbd02ecbbd1de0c9710d"
     },
     {
       "path": "report.json",
       "bytes": 1980,
-      "sha256": "7e16734dfdeedb10143313cbc4c7567ac83bbf5af4c29381791420748bbd3008"
+      "sha256": "d30d4eaabba17f7967b2aab20e96c152c4e6af88f4c1e7b8d383d5c10f8c46fb"
     },
     {
       "path": "trace.json",
-      "bytes": 11486,
-      "sha256": "c70311d4a49f8fc33a470ddf63708c6b4a1e0698ac1d41f55b6194c5ad913d5d"
+      "bytes": 11482,
+      "sha256": "5e7aaf88a418e79e1d005c42604d05ad9e09c1381f6e8a15875da36805881f37"
     }
   ]
 }

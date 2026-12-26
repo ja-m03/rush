@@ -1,11 +1,11 @@
 What the position cache is worth
 
-Measured by `rush gate p08` at worktree-134a95d02983 on AMD Ryzen 7 3700X 8-Core Processor, 16 logical CPUs, win32 10.0.26100.
+Measured by `rush gate p08` at worktree-4c5fbba4f0fd on AMD Ryzen 7 3700X 8-Core Processor, 16 logical CPUs, win32 10.0.26100.
 GET /v1/runs/{run}/admissions/me for random people in the line, 16 connections, 2 s a round, rounds in the order redis, postgres, postgres, redis.
-Clients, API, PostgreSQL and Redis share one machine. The load generator alone reaches about 7110 requests per second here.
+Clients, API, PostgreSQL and Redis share one machine. The load generator alone reaches about 8426 requests per second here.
 Every request also reads the ticket from PostgreSQL. Only the number of people ahead comes from the cache.
 
  waiting | with Redis                                 | PostgreSQL only
-     100 |    4852 /s  p50   3.13 ms  p95   4.01 ms |    4764 /s  p50   3.22 ms  p95   4.12 ms
-    1000 |    4901 /s  p50   3.20 ms  p95   3.84 ms |    4381 /s  p50   3.56 ms  p95   4.42 ms
-   10000 |    4570 /s  p50   3.39 ms  p95   4.20 ms |    1690 /s  p50   9.51 ms  p95  11.37 ms
+     100 |    4966 /s  p50   3.10 ms  p95   3.86 ms |    4525 /s  p50   3.44 ms  p95   4.29 ms
+    1000 |    5020 /s  p50   3.10 ms  p95   3.74 ms |    4213 /s  p50   3.76 ms  p95   4.39 ms
+   10000 |    4873 /s  p50   3.21 ms  p95   3.83 ms |    1647 /s  p50   9.71 ms  p95  11.78 ms

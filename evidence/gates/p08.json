@@ -2,9 +2,13 @@
   "gate": "P08 a fair waiting room",
   "source": "measured",
   "verdict": "passed",
-  "startedAt": "2026-12-26T06:13:12.446Z",
-  "elapsedMs": 276080,
-  "revision": "worktree-134a95d02983",
+  "startedAt": "2026-12-26T08:06:07.332Z",
+  "elapsedMs": 240920,
+  "revision": "worktree-4c5fbba4f0fd",
+  "commit": {
+    "id": "112f565009186bc4996096fb0de601cbefe3a627",
+    "changed": true
+  },
   "machine": {
     "os": "win32 10.0.26100",
     "cpu": "AMD Ryzen 7 3700X 8-Core Processor",
@@ -16,56 +20,56 @@
     {
       "label": "build, and start two empty stacks, one of them without Redis",
       "ok": true,
-      "ms": 8586
+      "ms": 7981
     },
     {
       "label": "without Redis: ready, and a crowd is served",
       "ok": true,
-      "ms": 2691,
+      "ms": 2756,
       "detail": {
         "readiness": "ready",
         "cache": "not_configured",
-        "run": "run_d3mawrwcxi5r5i9i",
+        "run": "run_ra9wd73uigu9y6x8",
         "verdict": "ONE_WINNER"
       }
     },
     {
       "label": "F18: 3,000 people at a line for 600, and a purchase in the middle of it",
       "ok": true,
-      "ms": 2146,
+      "ms": 2297,
       "detail": {
         "people": 3000,
         "connections": 500,
         "lineLimit": 600,
         "answers": {
           "joined": 619,
-          "INTAKE_BUSY": 1189,
-          "QUEUE_FULL": 1190
+          "INTAKE_BUSY": 618,
+          "QUEUE_FULL": 1761
         },
-        "ms": 980,
-        "requestsPerSecond": 3060,
+        "ms": 1134,
+        "requestsPerSecond": 2643,
         "serverErrors": 0,
         "purchase": {
           "duringTheRush": true,
-          "ms": 127
+          "ms": 223
         },
         "askingWhileItWasBusy": {
-          "requests": 73,
-          "p50Ms": 4.78,
-          "p95Ms": 63.72,
-          "maxMs": 67.44
+          "requests": 38,
+          "p50Ms": 22.66,
+          "p95Ms": 83.43,
+          "maxMs": 103.22
         },
         "sameProcess": true,
         "memoryMiB": {
           "before": 19,
-          "after": 49
+          "after": 51
         }
       }
     },
     {
       "label": "F15: Redis killed, the line goes on, an empty Redis is filled again",
       "ok": true,
-      "ms": 1803,
+      "ms": 1981,
       "detail": {
         "before": {
           "asked": 40,
@@ -85,7 +89,7 @@
           "rebuilds": 1
         },
         "calledWithoutRedis": 76,
-        "redisStartMs": 63,
+        "redisStartMs": 67,
         "usableAfterMs": 73,
         "rebuilt": {
           "asked": 40,
@@ -111,26 +115,26 @@
     {
       "label": "the API and its dispatcher killed while calling people, then started again",
       "ok": true,
-      "ms": 1819,
+      "ms": 1687,
       "detail": {
-        "killedProcess": 19032,
-        "calledBeforeTheKill": 38,
-        "restartMs": 298,
-        "calledAfterwards": 38,
+        "killedProcess": 5780,
+        "calledBeforeTheKill": 32,
+        "restartMs": 203,
+        "calledAfterwards": 43,
         "unchangedRows": {
           "seats": 5,
           "sales": 3,
           "tickets": 622,
-          "grants": 154
+          "grants": 148
         }
       }
     },
     {
       "label": "sold out: everybody still waiting is told, and a separate check agrees",
       "ok": true,
-      "ms": 583,
+      "ms": 652,
       "detail": {
-        "waitingWhenItSoldOut": 430,
+        "waitingWhenItSoldOut": 431,
         "tickets": 622,
         "grants": 194,
         "verdict": "ONE_WINNER",
@@ -140,11 +144,11 @@
     {
       "label": "F19: two crowds with the same names, keys and seats at once",
       "ok": true,
-      "ms": 2801,
+      "ms": 2836,
       "detail": {
         "runs": [
-          "run_kffu4f98hg6h9n8y",
-          "run_ztdt59dcpitd8de9"
+          "run_n47xqein9ve925mt",
+          "run_27ir4uztkzztss6c"
         ],
         "verdicts": [
           "ONE_WINNER",
@@ -157,54 +161,54 @@
     {
       "label": "record the waiting room for the page",
       "ok": true,
-      "ms": 2801,
+      "ms": 2958,
       "detail": {
-        "run": "run_275y9x43u2ce4n48",
+        "run": "run_sa7sfpjd6eaxme3v",
         "line": "tickets: 12, called: 9, numbers out of order: 0, called before somebody in front: 0, times over the limit of shoppers: 0, or of calls per second: 0, seats claimed without a valid turn: 0, counts that differ from the tickets: 0"
       }
     },
     {
       "label": "what the cache is worth: the same questions with Redis and without",
       "ok": true,
-      "ms": 36706,
+      "ms": 36554,
       "detail": [
         {
           "waiting": 100,
           "redis": {
-            "requestsPerSecond": 4851.5,
-            "p50Ms": 3.13,
-            "p95Ms": 4.01
+            "requestsPerSecond": 4965.5,
+            "p50Ms": 3.1,
+            "p95Ms": 3.86
           },
           "postgres": {
-            "requestsPerSecond": 4764,
-            "p50Ms": 3.22,
-            "p95Ms": 4.12
+            "requestsPerSecond": 4525,
+            "p50Ms": 3.44,
+            "p95Ms": 4.29
           }
         },
         {
           "waiting": 1000,
           "redis": {
-            "requestsPerSecond": 4900.5,
-            "p50Ms": 3.2,
-            "p95Ms": 3.84
+            "requestsPerSecond": 5019.5,
+            "p50Ms": 3.1,
+            "p95Ms": 3.74
           },
           "postgres": {
-            "requestsPerSecond": 4381,
-            "p50Ms": 3.56,
-            "p95Ms": 4.42
+            "requestsPerSecond": 4212.5,
+            "p50Ms": 3.76,
+            "p95Ms": 4.39
           }
         },
         {
           "waiting": 10000,
           "redis": {
-            "requestsPerSecond": 4569.5,
-            "p50Ms": 3.39,
-            "p95Ms": 4.2
+            "requestsPerSecond": 4873,
+            "p50Ms": 3.21,
+            "p95Ms": 3.83
           },
           "postgres": {
-            "requestsPerSecond": 1689.5,
-            "p50Ms": 9.51,
-            "p95Ms": 11.37
+            "requestsPerSecond": 1647,
+            "p50Ms": 9.71,
+            "p95Ms": 11.78
           }
         }
       ]
@@ -212,7 +216,7 @@
     {
       "label": "Go tests on real PostgreSQL and Redis with the race detector",
       "ok": true,
-      "ms": 174995,
+      "ms": 121891,
       "detail": {
         "raceDetector": true,
         "tests": {
@@ -263,27 +267,27 @@
       "ok": true,
       "ms": 0,
       "detail": [
-        "12 passed (10.5s)"
+        "12 passed (9.7s)"
       ]
     },
     {
       "label": "thirteen sabotaged versions are each caught",
       "ok": true,
-      "ms": 41119,
+      "ms": 59290,
       "detail": [
         {
           "sabotage": "the newest ticket is called first",
           "caught": true,
-          "seconds": 8.5,
+          "seconds": 11.9,
           "failed": [
             "TestLineIsServedInTicketOrder"
           ],
-          "reason": "LINE: [{ID:LINE Label:Nobody jumped the line OK:false Detail:tickets: 60, called: 60, numbers out of order: 28, called before somebody in front: 53, times over "
+          "reason": "LINE: [{ID:LINE Label:Nobody jumped the line OK:false Detail:tickets: 60, called: 60, numbers out of order: 23, called before somebody in front: 54, times over "
         },
         {
           "sabotage": "a busy person in front is skipped",
           "caught": true,
-          "seconds": 11.9,
+          "seconds": 15.2,
           "failed": [
             "TestDispatcherRestart"
           ],
@@ -292,7 +296,7 @@
         {
           "sabotage": "nobody looks how many were called this second",
           "caught": true,
-          "seconds": 8.5,
+          "seconds": 11.8,
           "failed": [
             "TestAdmissionRateIsBounded"
           ],
@@ -301,7 +305,7 @@
         {
           "sabotage": "a grant never runs out",
           "caught": true,
-          "seconds": 8.6,
+          "seconds": 11.7,
           "failed": [
             "TestGrantEndsOnTimeAndTakesNothingAway"
           ],
@@ -310,43 +314,43 @@
         {
           "sabotage": "the grant is only looked at before the wait for the seat",
           "caught": true,
-          "seconds": 8.6,
+          "seconds": 8.8,
           "failed": [
             "TestGrantEndsOnTimeAndTakesNothingAway"
           ],
-          "reason": "decided after the deadline: {status:500 replayed:false after: body:map[code:INTERNAL message:The outcome is unknown. Retry with the same key. requestId:req_ewr2"
+          "reason": "decided after the deadline: {status:500 replayed:false after: body:map[code:INTERNAL message:The outcome is unknown. Retry with the same key. requestId:req_pcf5"
         },
         {
           "sabotage": "going straight for a seat works",
           "caught": true,
-          "seconds": 7.4,
+          "seconds": 7.6,
           "failed": [
             "TestNobodyClaimsBeforeTheirTurn"
           ],
-          "reason": "still waiting: {status:500 replayed:false after: body:map[code:INTERNAL message:The outcome is unknown. Retry with the same key. requestId:req_x3b7b335svmdchbd "
+          "reason": "still waiting: {status:500 replayed:false after: body:map[code:INTERNAL message:The outcome is unknown. Retry with the same key. requestId:req_vswc87p9tkhbdaaz "
         },
         {
           "sabotage": "asking again gives a second place",
           "caught": true,
-          "seconds": 7.1,
+          "seconds": 7.7,
           "failed": [
             "TestJoiningTwiceKeepsThePlace"
           ],
-          "reason": "{status:500 replayed:false after: body:map[code:INTERNAL message:The outcome is unknown. Retry with the same key. requestId:req_x938wt2q99ur3nvn retryable:true]"
+          "reason": "{status:500 replayed:false after: body:map[code:INTERNAL message:The outcome is unknown. Retry with the same key. requestId:req_xekh2wqpzaygnnyv retryable:true]"
         },
         {
           "sabotage": "a full line is reported as sold out",
           "caught": true,
-          "seconds": 7.7,
+          "seconds": 8.1,
           "failed": [
             "TestF18FullLineRefusesTheRest"
           ],
-          "reason": "answers: map[201:5 409:34 429:1], want 5 in line and 35 refused"
+          "reason": "answers: map[201:5 409:35], want 5 in line and 35 refused"
         },
         {
           "sabotage": "everybody may wait at the door",
           "caught": true,
-          "seconds": 11.1,
+          "seconds": 11.6,
           "failed": [
             "TestF18StuckLineDoesNotStopTheSale"
           ],
@@ -355,7 +359,7 @@
         {
           "sabotage": "joining and buying share all connections",
           "caught": true,
-          "seconds": 16.5,
+          "seconds": 16.6,
           "failed": [
             "TestF18StuckLineDoesNotStopTheSale"
           ],
@@ -364,7 +368,7 @@
         {
           "sabotage": "the copy forgets who has left",
           "caught": true,
-          "seconds": 9.7,
+          "seconds": 9.4,
           "failed": [
             "TestF15PositionsSurviveLosingTheCache"
           ],
@@ -373,7 +377,7 @@
         {
           "sabotage": "all services share one copy",
           "caught": true,
-          "seconds": 9.5,
+          "seconds": 9.4,
           "failed": [
             "TestF15PositionsSurviveLosingTheCache",
             "TestF19CachesOfDifferentInstancesStayApart"
@@ -383,7 +387,7 @@
         {
           "sabotage": "the verifier overlooks somebody who was passed over",
           "caught": true,
-          "seconds": 6.6,
+          "seconds": 6.5,
           "failed": [
             "TestVerifierNoticesDamagedLines"
           ],

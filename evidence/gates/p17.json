@@ -2,9 +2,13 @@
   "gate": "P17 the page reviewed at every size, without a pointer and without pictures",
   "source": "measured",
   "verdict": "passed",
-  "startedAt": "2026-12-26T07:03:41.817Z",
-  "elapsedMs": 232094,
-  "revision": "worktree-134a95d02983",
+  "startedAt": "2026-12-26T08:49:06.875Z",
+  "elapsedMs": 235685,
+  "revision": "worktree-4c5fbba4f0fd",
+  "commit": {
+    "id": "112f565009186bc4996096fb0de601cbefe3a627",
+    "changed": true
+  },
   "machine": {
     "os": "win32 10.0.26100",
     "cpu": "AMD Ryzen 7 3700X 8-Core Processor",
@@ -16,13 +20,13 @@
     {
       "label": "types and unit tests of the page",
       "ok": true,
-      "ms": 5723,
+      "ms": 7433,
       "detail": "Tests 298 passed | 1 skipped (299)"
     },
     {
       "label": "Chromium: nine sizes with a scanner, the tour by keyboard with every picture hidden, focus, dead buttons, little data, high contrast",
       "ok": true,
-      "ms": 94292,
+      "ms": 96289,
       "detail": {
         "result": [
           "15 passed (1.6m)"
@@ -33,11 +37,11 @@
     {
       "label": "Firefox: nine sizes and the keyboard",
       "ok": true,
-      "ms": 21564,
+      "ms": 20983,
       "detail": {
         "result": [
           "3 skipped",
-          "12 passed (20.8s)"
+          "12 passed (20.2s)"
         ],
         "engine": "firefox"
       }
@@ -45,11 +49,11 @@
     {
       "label": "WebKit: nine sizes and the keyboard",
       "ok": true,
-      "ms": 22675,
+      "ms": 21982,
       "detail": {
         "result": [
           "3 skipped",
-          "12 passed (21.8s)"
+          "12 passed (21.2s)"
         ],
         "engine": "webkit"
       }
@@ -57,70 +61,70 @@
     {
       "label": "the first load stays small, on a phone and on a laptop",
       "ok": true,
-      "ms": 21460,
+      "ms": 20985,
       "detail": {
         "phone": {
           "says": "390 by 844, 1.6 Mbit/s, 150 ms delay, processor slowed down four times",
           "runs": 5,
           "paintMs": [
-            1096,
-            1056,
-            1076,
-            1112,
-            1092
+            1024,
+            1012,
+            1004,
+            1032,
+            980
           ],
           "usefulMs": [
-            2574,
-            2588,
-            2557,
-            2577,
-            2556
+            2471,
+            2479,
+            2484,
+            2464,
+            2460
           ],
-          "medianUsefulMs": 2574,
-          "medianPaintMs": 1092,
+          "medianUsefulMs": 2471,
+          "medianPaintMs": 1012,
           "bytes": {
-            "page": 32903,
+            "page": 32907,
             "styles": 10851,
             "fonts": 75788,
-            "programs": 194856,
-            "recording": 3062
+            "programs": 194842,
+            "recording": 3054
           },
-          "total": 317460
+          "total": 317442
         },
         "laptop": {
           "says": "1440 by 900, 10 Mbit/s, 40 ms delay",
           "runs": 5,
           "paintMs": [
-            284,
             280,
-            280,
+            276,
+            276,
             276,
             280
           ],
           "usefulMs": [
-            630,
-            626,
-            621,
-            621,
-            624
+            623,
+            638,
+            638,
+            638,
+            640
           ],
-          "medianUsefulMs": 624,
-          "medianPaintMs": 280,
+          "medianUsefulMs": 638,
+          "medianPaintMs": 276,
           "bytes": {
-            "page": 32903,
-            "styles": 10851,
+            "page": 32907,
             "fonts": 75788,
-            "programs": 194856,
-            "recording": 3062
+            "styles": 10851,
+            "programs": 194842,
+            "recording": 3054
           },
-          "total": 317460
+          "total": 317442
         }
       }
     },
     {
       "label": "the pictures from before and after are there, and the review names them",
       "ok": true,
-      "ms": 11,
+      "ms": 8,
       "detail": [
         "images/review/zoom-before.png, images/review/zoom-after.png, 720 by 450",
         "images/review/short-before.png, images/review/short-after.png, 1280 by 600",
@@ -131,52 +135,52 @@
     {
       "label": "nine pages made worse are each caught",
       "ok": true,
-      "ms": 66367,
+      "ms": 68004,
       "detail": [
         {
           "sabotage": "the focus cannot be seen",
           "caught": true,
-          "seconds": 6.7
+          "seconds": 6.6
         },
         {
           "sabotage": "a bar covers what has the focus",
           "caught": true,
-          "seconds": 6.7
+          "seconds": 6.6
         },
         {
           "sabotage": "the page jumps while it loads",
           "caught": true,
-          "seconds": 2.9
+          "seconds": 2.7
         },
         {
           "sabotage": "buttons too small for a finger",
           "caught": true,
-          "seconds": 4
+          "seconds": 3.8
         },
         {
           "sabotage": "the arrow of a list lies on its words",
           "caught": true,
-          "seconds": 3.9
+          "seconds": 3.8
         },
         {
           "sabotage": "text that is hard to read",
           "caught": true,
-          "seconds": 11.8
+          "seconds": 11.6
         },
         {
           "sabotage": "no way to the sections on a phone",
           "caught": true,
-          "seconds": 42.3
+          "seconds": 42.1
         },
         {
           "sabotage": "a button that does nothing",
           "caught": true,
-          "seconds": 43.4
+          "seconds": 44.4
         },
         {
           "sabotage": "seats that differ by nothing in a high-contrast theme",
           "caught": true,
-          "seconds": 3.7
+          "seconds": 3.5
         }
       ]
     }

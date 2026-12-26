@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "runId": "run_gbc8d9t8tfge8pkd",
+  "runId": "run_iixzyvmwt3jfn5eb",
   "strategy": "protected",
   "stage": "receipt",
   "source": "measured",
   "verdict": "ONE_WINNER",
   "method": "SQL over the booking tables in one read-only snapshot, compared with the payment provider's own database",
-  "verifiedAt": "2026-12-26T06:36:17.6367089Z",
+  "verifiedAt": "2026-12-26T08:27:20.7604816Z",
   "distinctRefs": 1,
   "holds": 1,
   "payments": {

@@ -2,9 +2,13 @@
   "gate": "P10 the event stream",
   "source": "measured",
   "verdict": "passed",
-  "startedAt": "2026-12-26T06:23:50.488Z",
-  "elapsedMs": 346129,
-  "revision": "worktree-134a95d02983",
+  "startedAt": "2026-12-26T08:15:31.577Z",
+  "elapsedMs": 324343,
+  "revision": "worktree-4c5fbba4f0fd",
+  "commit": {
+    "id": "112f565009186bc4996096fb0de601cbefe3a627",
+    "changed": true
+  },
   "machine": {
     "os": "win32 10.0.26100",
     "cpu": "AMD Ryzen 7 3700X 8-Core Processor",
@@ -16,58 +20,58 @@
     {
       "label": "build, and start an empty stack",
       "ok": true,
-      "ms": 7529
+      "ms": 7323
     },
     {
       "label": "102 spectators of one sale: some leave, the projector is killed, all end with the booked seats",
       "ok": true,
-      "ms": 10844,
+      "ms": 10530,
       "detail": {
-        "runId": "run_6f4tpx7b2yg98myz",
-        "events": 263,
-        "digest": "dc9b09ed586f797e47ade0aaf6457a9ad733c6e5e534d48aacc39aa7dbd2488b",
+        "runId": "run_hbp983i4agpmbpup",
+        "events": 257,
+        "digest": "eb9a51ee56f6e7f42022066ad7feabae9a446ae4b2b76ae637f815be598ce1f5",
         "spectators": 102,
         "leaver": {
-          "leftAfter": 31,
-          "missedWhileAway": 106
+          "leftAfter": 30,
+          "missedWhileAway": 110
         },
         "connectionsOfTheNervousOne": 17,
-        "projectorKilledAt": 101,
-        "changesThatWaitedForTheNextOne": 5,
+        "projectorKilledAt": 103,
+        "changesThatWaitedForTheNextOne": 8,
         "bookedReadableMs": {
-          "p50Ms": 19.158,
-          "p95Ms": 84.268,
-          "maxMs": 140.815
+          "p50Ms": 18.198,
+          "p95Ms": 51.668,
+          "maxMs": 103.304
         },
-        "overtaken": 13,
+        "overtaken": 11,
         "lagOfTheFirstSpectator": {
-          "events": 263,
+          "events": 257,
           "decidedToReadableMs": {
-            "p50": 19,
-            "p95": 84
+            "p50": 18,
+            "p95": 51
           },
           "readableToHereMs": {
-            "p50": 14,
-            "p95": 28
+            "p50": 23,
+            "p95": 30
           },
           "decidedToHereMs": {
-            "p50": 33,
-            "p95": 101,
-            "max": 163
+            "p50": 41,
+            "p95": 85,
+            "max": 129
           }
         },
         "service": {
           "watching": 0,
           "limit": 200,
-          "messages": 13024,
+          "messages": 13119,
           "resyncs": {},
           "overflows": 0,
           "brokenOff": 0,
           "sending": {
             "count": 1024,
-            "p50Ms": 12.182,
-            "p95Ms": 12.844,
-            "maxMs": 13.285
+            "p50Ms": 21.133,
+            "p95Ms": 22.164,
+            "maxMs": 22.164
           },
           "waiting": 0,
           "oldestWaitingMs": 0
@@ -77,53 +81,53 @@
     {
       "label": "events that come again change nothing",
       "ok": true,
-      "ms": 218,
+      "ms": 302,
       "detail": {
-        "eventsRepeated": 526,
+        "eventsRepeated": 514,
         "unchanged": {
-          "cursor": "263",
+          "cursor": "257",
           "counts": {
-            "available": 4,
+            "available": 3,
             "held": 0,
             "paying": 0,
-            "sold": 76,
-            "claims": 92
+            "sold": 77,
+            "claims": 89
           },
-          "digest": "dc9b09ed586f797e47ade0aaf6457a9ad733c6e5e534d48aacc39aa7dbd2488b"
+          "digest": "eb9a51ee56f6e7f42022066ad7feabae9a446ae4b2b76ae637f815be598ce1f5"
         }
       }
     },
     {
       "label": "the service stops, and is killed in mid-show: spectators resume",
       "ok": true,
-      "ms": 6495,
+      "ms": 6672,
       "detail": {
         "stopped": 1012,
         "killed": 1006,
-        "resumedAt": 182,
-        "endedAt": 195,
-        "digest": "f74ffcd6c487c492a5a16a09bfdaf1925ba96a5d6081eea3c63aafe8bd248d74"
+        "resumedAt": 188,
+        "endedAt": 200,
+        "digest": "ab554394b5622178ffc8e4094342a94de7b5bfd3c91b1ef0d3b76e46b3dedf87"
       }
     },
     {
       "label": "unit tests of the page's reducer and connection",
       "ok": true,
-      "ms": 1213,
+      "ms": 875,
       "detail": "Tests 42 passed (42)"
     },
     {
       "label": "browser: recorded, then live with a lost message, an old one and a broken line",
       "ok": true,
-      "ms": 110619,
+      "ms": 106511,
       "detail": [
-        "8 passed (19.3s)",
+        "8 passed (15.5s)",
         "8 passed (1.4m)"
       ]
     },
     {
       "label": "Go tests on real PostgreSQL with the race detector",
       "ok": true,
-      "ms": 164903,
+      "ms": 154432,
       "detail": {
         "raceDetector": true,
         "tests": {
@@ -157,12 +161,12 @@
     {
       "label": "twelve sabotaged versions are each caught",
       "ok": true,
-      "ms": 44286,
+      "ms": 37680,
       "detail": [
         {
           "sabotage": "the projector remembers how far it got instead of taking what is there",
           "caught": true,
-          "seconds": 7.8,
+          "seconds": 7.7,
           "failed": [
             "TestF22LowerEventCommitsAfterAHigherOne"
           ],
@@ -171,25 +175,25 @@
         {
           "sabotage": "an event that comes again is shown again",
           "caught": true,
-          "seconds": 8.3,
+          "seconds": 7.3,
           "failed": [
             "TestRepeatedEventsAreCountedOnce"
           ],
-          "reason": "event evt_dx4c3pp5pxra2zqg takes seat C-31 from AVAILABLE to version 1, but it is AVAILABLE at version 4"
+          "reason": "event evt_27eujxkr9hdhba5z takes seat C-01 from AVAILABLE to version 1, but it is AVAILABLE at version 4"
         },
         {
           "sabotage": "a change is shown before the one it follows",
           "caught": true,
-          "seconds": 7.7,
+          "seconds": 6.8,
           "failed": [
             "TestLaterChangeOfASeatWaitsForTheEarlierOne"
           ],
-          "reason": "event evt_hvfw88u339mzdw48 takes seat C-01 from HELD to version 2, but it is AVAILABLE at version 0"
+          "reason": "event evt_232fs9ctbwjtxgwe takes seat C-01 from HELD to version 2, but it is AVAILABLE at version 0"
         },
         {
           "sabotage": "everybody waits for the slowest spectator",
           "caught": true,
-          "seconds": 22,
+          "seconds": 21.6,
           "failed": [
             "TestQueuesAreShortAndLateArrivalsMissNothing"
           ],
@@ -198,7 +202,7 @@
         {
           "sabotage": "a slow spectator's queue has no end",
           "caught": true,
-          "seconds": 20.9,
+          "seconds": 20.4,
           "failed": [
             "TestQueuesAreShortAndLateArrivalsMissNothing"
           ],
@@ -207,7 +211,7 @@
         {
           "sabotage": "what happens while somebody joins is lost",
           "caught": true,
-          "seconds": 21.2,
+          "seconds": 20.5,
           "failed": [
             "TestQueuesAreShortAndLateArrivalsMissNothing"
           ],
@@ -216,16 +220,16 @@
         {
           "sabotage": "any page may listen in",
           "caught": true,
-          "seconds": 6,
+          "seconds": 5.4,
           "failed": [
             "TestStreamRefusals"
           ],
-          "reason": "another page's crowd: 403 "
+          "reason": "another page: 403 "
         },
         {
           "sabotage": "the service leaves without a word",
           "caught": true,
-          "seconds": 4.8,
+          "seconds": 4.3,
           "failed": [
             "TestSpectatorsAreToldWhenTheServiceStops"
           ],
@@ -234,25 +238,25 @@
         {
           "sabotage": "a message on its way is cut off when the service stops",
           "caught": true,
-          "seconds": 5.4,
+          "seconds": 5,
           "failed": [
             "TestStoppingDoesNotCutAMessageShort"
           ],
-          "reason": "/v1/runs/run_aapggvq8b4bg3d4q/stream: failed to get reader: failed to read frame header: EOF"
+          "reason": "/v1/runs/run_n4d46ex6v6nefgr3/stream: failed to get reader: failed to read frame header: EOF"
         },
         {
           "sabotage": "plans made for empty tables are kept for the whole sale",
           "caught": true,
-          "seconds": 9.9,
+          "seconds": 9,
           "failed": [
             "TestLongSaleCostsNoMoreThanAShortOne"
           ],
-          "reason": "showing 100 events of 2740, and sending them once, read 142082"
+          "reason": "showing 100 events of 2740, and sending them once, read 146010"
         },
         {
           "sabotage": "the view locks the seats that buyers need",
           "caught": true,
-          "seconds": 12.5,
+          "seconds": 10.3,
           "failed": [
             "TestStuckProjectorDoesNotHoldUpTheSale"
           ],
@@ -261,7 +265,7 @@
         {
           "sabotage": "the verifier does not look at the seats",
           "caught": true,
-          "seconds": 7.2,
+          "seconds": 5.1,
           "failed": [
             "TestVerifierNoticesDamagedLogs"
           ],

@@ -1,15 +1,15 @@
 F10. A's approval arrives after B's order. It is voided, and B keeps the seat.
-Measured by `rush gate p06` in run run_v26p86kbdbccxuh3, from the stored events and payment answers.
+Measured by `rush gate p06` in run run_5m8hweqrvfptstqu, from the stored events and payment answers.
 One local machine and synthetic payments. The times say nothing about performance.
 
      0 ms  booking    A seat.held, seat version 1
-     4 ms  booking    A checkout.started, seat version 2
-    89 ms  answer     A authorize pending by reply: none
-  1027 ms  booking    A payment.expired, seat version 3
-  1027 ms  booking    B seat.held, seat version 4
-  1033 ms  booking    B checkout.started, seat version 5
-  1061 ms  booking    B seat.confirmed, seat version 6
-  1061 ms  answer     B authorize approved by reply: order confirmed
-  1069 ms  answer     B capture captured by reply: settled
-  1618 ms  answer     A authorize approved by callback: void queued
-  1625 ms  answer     A void voided by reply: settled
+     5 ms  booking    A checkout.started, seat version 2
+    76 ms  answer     A authorize pending by reply: none
+  1024 ms  booking    A payment.expired, seat version 3
+  1024 ms  booking    B seat.held, seat version 4
+  1029 ms  booking    B checkout.started, seat version 5
+  1057 ms  booking    B seat.confirmed, seat version 6
+  1057 ms  answer     B authorize approved by reply: order confirmed
+  1066 ms  answer     B capture captured by reply: settled
+  1603 ms  answer     A authorize approved by callback: void queued
+  1614 ms  answer     A void voided by reply: settled

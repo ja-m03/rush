@@ -322,3 +322,18 @@ Nobody would have lost a seat. The page would have connected again and gone on w
 **A deadline of one second.** The test for a late approval gives the second buyer one second to have a payment approved. While 26 GB of old build files were being deleted beside it, that took longer. The service did what it should: it ended the sale and cancelled the payment. The test had confused "in time" with "on a fast computer". Both tests of this kind now allow three seconds, and the sabotage they exist for is still caught.
 
 **Three requests too many.** Gate P16 asks a generator for more than it can send, and wants every missing request to be mentioned. It found 6,003 of 6,000 and failed, because it allowed a difference of two in either direction. Too few would be a hidden loss, and that limit stays. Too many means that k6 stopped a millisecond late, and there are now ten milliseconds of room for that.
+
+### A slower computer
+
+**Question.** The checks had only ever run on the computer they were written on. Do they pass on GitHub?
+
+**Result.** On Linux, at once: Go, page, evidence, the finished site. On Windows with a database, not until the third try.
+
+1. A package of tests may take three minutes. There it needs four, because two tests fit side by side and not eight. The report also showed only the end of a long output and not the test that had failed. Both are repaired.
+2. With enough time, one test of 217 failed. After a crowd had been stopped, a seat was still held 20 seconds later.
+
+**First explanation, wrong.** Tidying up is slow there, so holds run out before they are given back. Tried with an artificial delay: the test passed. Giving back a hold that has run out clears it as well.
+
+**Second explanation, right.** Some buyers lose the reply to their hold and ask again 150 ms later. If the crowd is stopped in between, a seat is held for somebody who never heard of it. Here such buyers had always been refused the seat, so nothing was left. On the slower computer one of them won it. With every buyer losing that reply, four seats stay behind each time.
+
+**What it means.** The service is right: it looks for such holds every second and frees them. The tests of whole crowds started everything the service does beside answering, except for that. Now they start it too, and `TestStoppedCrowdLeavesNoSeatBehind` makes the case happen each time instead of once in a while.
