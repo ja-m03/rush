@@ -60,6 +60,8 @@ function changed(a, b) {
 /** Pictures with the moment each was taken become one file. The last one stays when it has been shown `plays` times. */
 export function animate(shots, { plays, rest }) {
   const frames = [], pictures = shots.map((s) => decode(s.png)), { colors, index } = palette(pictures);
+  // The first picture is the canvas for all others. If one is cut off, browsers refuse the file or never draw the rest.
+  for (const { width, height } of pictures) if (width !== pictures[0].width || height !== pictures[0].height) throw new Error(`a picture of ${width}x${height} among those of ${pictures[0].width}x${pictures[0].height}`);
   let before;
   for (const [k, s] of shots.entries()) {
     const { rgb, ...now } = pictures[k];
@@ -91,7 +93,7 @@ const films = {
     await until(page.getByRole("heading", { name: "One seat. One order." }), 0);
   } },
   // 1,500 buyers and 1,000 seats, four times as fast as it was.
-  venue: { size: [1200, 1000], address: "?run=audience-show&ms=0", part: ".house", async play(page, until, room) {
+  venue: { size: [1320, 1000], address: "?run=audience-show&ms=0", part: ".house", async play(page, until, room) {
     await room.getByLabel("Playback speed").selectOption({ label: "4 times faster" });
     await room.getByRole("button", { name: "Play the sale" }).click();
     await until(room.getByRole("button", { name: "Play the sale" }), 0);
@@ -106,9 +108,17 @@ export async function film(names = Object.keys(films), { every = 150, dir = join
       const { size: [width, height], address, part, play } = films[name], page = await browser.newPage({ viewport: { width, height } }), shots = [];
       await page.goto(`http://127.0.0.1:${server.address().port}/${address}`);
       const what = part ? page.locator(part).first() : page;
-      if (part) { await what.evaluate((e) => e.scrollIntoView({ block: "center" })); await page.waitForTimeout(1500); }
+      // The page may still move while it loads, so this looks until the part lies still and is all in the window.
+      const visible = (b) => b.y >= 0 && b.y + b.height <= height;
+      if (part) for (let last, tries = 0; ; tries++) {
+        await what.evaluate((e) => e.scrollIntoView({ block: "center" })); await page.waitForTimeout(1000);
+        const box = await what.boundingBox();
+        if (visible(box) && last?.y === box.y && last.height === box.height) break;
+        if (tries > 20) throw new Error(`${name}: the part never came to rest in the window`);
+        last = box;
+      }
       const at0 = part ? await what.boundingBox() : { x: 0, y: 0, width, height }, clip = Object.fromEntries(Object.entries(at0).map(([k, v]) => [k, Math.round(v)]));
-      const shoot = async () => { const at = performance.now(); if (part) clip.y = Math.round((await what.boundingBox()).y); shots.push({ at, png: await page.screenshot({ clip }) }); await page.waitForTimeout(Math.max(0, every - (performance.now() - at))); };
+      const shoot = async () => { const at = performance.now(); if (part) { const box = await what.boundingBox(); if (!visible(box)) throw new Error(`${name}: the part has moved out of the window`); clip.y = Math.round(box.y); } shots.push({ at, png: await page.screenshot({ clip }) }); await page.waitForTimeout(Math.max(0, every - (performance.now() - at))); };
       /** Films until something is there and then a little longer, or only for some time. */
       const until = async (sight, more) => {
         const give = performance.now() + 60_000;

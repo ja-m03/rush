@@ -5,6 +5,7 @@ import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { homedir, hostname, userInfo } from "node:os";
 import { basename, extname, join, posix, relative, sep } from "node:path";
+import { crc32 } from "node:zlib";
 import { exe, bin, revision, root, run } from "./lib.mjs";
 
 const files = (dir) => readdirSync(dir, { recursive: true, withFileTypes: true }).filter((e) => e.isFile()).map((e) => relative(dir, join(e.parentPath, e.name)).split(sep).join("/")).sort();
@@ -121,11 +122,31 @@ export async function releaseCheck(site, { base = "" } = {}) {
   return rules;
 }
 
+/** Why a browser would refuse a PNG, or null. A moving one has to begin with a whole picture, and later parts must lie inside it. */
+export function pictureFault(png) {
+  if (png.toString("latin1", 1, 4) !== "PNG") return "is no PNG";
+  let width, height, first = true, end = false;
+  for (let at = 8; at + 12 <= png.length;) {
+    const n = png.readUInt32BE(at), type = png.toString("latin1", at + 4, at + 8), at0 = at + 8;
+    if (at0 + n + 4 > png.length) return "ends in the middle";
+    if (png.readUInt32BE(at0 + n) !== crc32(png.subarray(at + 4, at0 + n))) return `has a damaged ${type}`;
+    if (type === "IHDR") [width, height] = [png.readUInt32BE(at0), png.readUInt32BE(at0 + 4)];
+    if (type === "IDAT") first = false;
+    if (type === "fcTL") {
+      const [w, h, x, y] = [4, 8, 12, 16].map((o) => png.readUInt32BE(at0 + o));
+      if (first && (w !== width || h !== height || x || y)) return `begins with ${w}x${h} of ${width}x${height}, which browsers refuse`;
+      if (x + w > width || y + h > height) return "has a part beside the picture";
+    }
+    end = type === "IEND"; at = at0 + n + 4;
+  }
+  return end ? null : "ends in the middle";
+}
+
 /** Links in the documents, and what the gates last said. `coming` are reports of gates that are still running or come later. */
 export function documentsCheck(coming) {
   const soon = [coming ?? []].flat();
   const place = (file, name) => { const lines = readFileSync(join(root, file), "utf8").split(/\r?\n/), word = new RegExp(`(?<!\\w)${name.replace(/[$.]/g, "\\$&")}(?!\\w)`); return lines.flatMap((l, i) => (word.test(l) ? [i + 1] : [])); };
-  const docs = ["README.md", "AI_USAGE.md", ...files(join(root, "docs")).filter((f) => f.endsWith(".md")).map((f) => `docs/${f}`)], problems = []; let links = 0;
+  const docs = ["README.md", "AI_USAGE.md", ...files(join(root, "docs")).filter((f) => f.endsWith(".md")).map((f) => `docs/${f}`)], problems = [], seen = new Set(); let links = 0;
   const slug = (h) => h.toLowerCase().replace(/[`*_]|\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/[^\p{L}\p{N} -]/gu, "").trim().replaceAll(" ", "-");
   const private_ = /^(\.data|\.tools|\.env|rush-brief|bin|dist|node_modules)(\/|$)/;
   for (const doc of docs) {
@@ -141,10 +162,11 @@ export function documentsCheck(coming) {
       const [path, anchor] = decodeURIComponent(target).split("#"), file = path ? posix.join(posix.dirname(doc), path) : doc;
       if (private_.test(file)) problems.push(`${doc}: ${target} is not in the repository`);
       else if (!soon.includes(file) && !existsSync(join(root, file))) problems.push(`${doc}: ${target} is missing`);
+      else if (extname(file) === ".png" && !soon.includes(file) && !seen.has(file)) { seen.add(file); const fault = pictureFault(readFileSync(join(root, file))); if (fault) problems.push(`${doc}: ${target} ${fault}`); }
       else if (anchor && !soon.includes(file) && extname(file) === ".md" && ![...readFileSync(join(root, file), "utf8").matchAll(/^#+ (.*)$/gm)].some(([, h]) => slug(h) === anchor)) problems.push(`${doc}: ${target}, no such heading`);
     }
   }
-  return { rule: "every link in the documents leads somewhere", ok: !problems.length, found: `${links} links in ${docs.length} documents`, problems };
+  return { rule: "every link in the documents leads somewhere", ok: !problems.length, found: `${links} links in ${docs.length} documents, ${seen.size} pictures`, problems };
 }
 /** The workflows may read, run what anybody can run here, and use only code at a revision that somebody looked at. */
 export function workflowsCheck(dir = join(root, ".github", "workflows")) {

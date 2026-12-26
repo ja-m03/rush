@@ -353,3 +353,9 @@ Nobody would have lost a seat. The page would have connected again and gone on w
 **What was done.** On GitHub, a test that says it ran out of time has to pass three times on its own, and the check says so in a warning. That is weaker than the gates, where nothing is repeated. A real race that shows only as a timeout, and only once in a while, could get past it there.
 
 **The same mistake here.** While the gates ran for this, P13 failed once: a menu link was 717 pixels off. The first explanation, a section that loads late, was wrong: twenty combinations of late files all ended in the right place. A recording of every frame showed the page gliding for a second and a half, resting 717 pixels off for a fifth of a second and then correcting itself. The test looked after a fixed time and hit that moment. It now waits until the page has arrived and checks that it stays. Without the correction it fails 40 times out of 40, with it it passes 80 out of 80.
+
+### A picture that nobody could see
+
+**What was wrong.** The film of the venue in the README did not load in Chrome. The page grew while it was being filmed, so the file began with 446 rows of a picture that is 560 high, and Chromium refuses that. The link check had only asked whether the file is there.
+
+**What was done.** The film waits until the page lies still and stops when the size changes. The document check now reads every linked PNG and refuses this fault and damaged files. It refused the old film. The new one and the other 35 pictures load in Chromium, Firefox and WebKit.
