@@ -2,7 +2,7 @@
 // commands, so a green check there means the same as one on this computer.
 import { join } from "node:path";
 import { Instance } from "./instance.mjs";
-import { integration } from "./integration.mjs";
+import { integration, whatFailed } from "./integration.mjs";
 import { bin, build, expect, goEnv, goExe, root, run } from "./lib.mjs";
 import { claimsCheck } from "./claims.mjs";
 import { documentsCheck, gatesCheck, tell, workflowsCheck } from "./release.mjs";
@@ -70,7 +70,7 @@ export async function ci(args) {
   for (const n of chosen) { // one after the other: a small computer has to be enough
     const started = performance.now();
     try { console.log(`pass  ${n}  ${JSON.stringify(await parts[n](n === "site" ? { base } : undefined))}`); }
-    catch (error) { ok = false; console.log(`FAIL  ${n}  ${error.message}\n${(error.output ?? "").slice(-6000)}`); }
+    catch (error) { ok = false; console.log(`FAIL  ${n}  ${error.message}\n${whatFailed(error.output ?? "") || (error.output ?? "").slice(-6000)}`); }
     console.log(`      ${((performance.now() - started) / 1000).toFixed(1)} s`);
   }
   return ok;
