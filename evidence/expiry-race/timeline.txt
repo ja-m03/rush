@@ -1,14 +1,14 @@
-Expiry race (F07), measured in run_rh9jygjg7j4w2chq at worktree-4c5fbba4f0fd.
+Expiry race (F07), measured in run_e273i35srm4emzqk at worktree-76658eb15be7.
 Milliseconds from the deadline, by the PostgreSQL clock. The hold lasts 3 seconds.
 
  -3000.000  Mara's request to claim C-07 is decided: 201 
  -3000.000  Seat version 1: seat.held, AVAILABLE to HELD, Mara
- -2934.172  The test locks the seat row from outside
- -2931.741  Jonah asks to claim C-07 and waits for the row
- -2872.278  Mara asks to cancel the hold and waits for the row
+ -2944.495  The test locks the seat row from outside
+ -2942.255  Mara asks to cancel the hold and waits for the row
+ -2874.272  Jonah asks to claim C-07 and waits for the row
      0.000  The deadline passes. Both requests are still waiting
-   128.816  The test lets the row go
-   146.433  Jonah's request to claim C-07 is decided: 201 
-   146.433  Seat version 2: hold.expired, HELD to AVAILABLE, Mara
-   146.433  Seat version 3: seat.held, AVAILABLE to HELD, Jonah
-   213.035  Mara's request to cancel the hold is decided: 410 HOLD_EXPIRED
+   101.335  The test lets the row go
+   115.687  Mara's request to cancel the hold is decided: 410 HOLD_EXPIRED
+   115.687  Seat version 2: hold.expired, HELD to AVAILABLE, Mara
+   159.020  Jonah's request to claim C-07 is decided: 201 
+   159.020  Seat version 3: seat.held, AVAILABLE to HELD, Jonah

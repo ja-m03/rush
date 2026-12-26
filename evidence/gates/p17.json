@@ -2,11 +2,11 @@
   "gate": "P17 the page reviewed at every size, without a pointer and without pictures",
   "source": "measured",
   "verdict": "passed",
-  "startedAt": "2026-12-26T08:49:06.875Z",
-  "elapsedMs": 235685,
-  "revision": "worktree-4c5fbba4f0fd",
+  "startedAt": "2026-12-26T20:34:31.563Z",
+  "elapsedMs": 232934,
+  "revision": "worktree-76658eb15be7",
   "commit": {
-    "id": "112f565009186bc4996096fb0de601cbefe3a627",
+    "id": "ffd163eb197b8f0a9b914db99d9cc3384f5f2178",
     "changed": true
   },
   "machine": {
@@ -20,16 +20,16 @@
     {
       "label": "types and unit tests of the page",
       "ok": true,
-      "ms": 7433,
+      "ms": 5814,
       "detail": "Tests 298 passed | 1 skipped (299)"
     },
     {
       "label": "Chromium: nine sizes with a scanner, the tour by keyboard with every picture hidden, focus, dead buttons, little data, high contrast",
       "ok": true,
-      "ms": 96289,
+      "ms": 92989,
       "detail": {
         "result": [
-          "15 passed (1.6m)"
+          "15 passed (1.5m)"
         ],
         "engine": "chromium"
       }
@@ -37,11 +37,11 @@
     {
       "label": "Firefox: nine sizes and the keyboard",
       "ok": true,
-      "ms": 20983,
+      "ms": 22520,
       "detail": {
         "result": [
           "3 skipped",
-          "12 passed (20.2s)"
+          "12 passed (21.7s)"
         ],
         "engine": "firefox"
       }
@@ -49,11 +49,11 @@
     {
       "label": "WebKit: nine sizes and the keyboard",
       "ok": true,
-      "ms": 21982,
+      "ms": 22646,
       "detail": {
         "result": [
           "3 skipped",
-          "12 passed (21.2s)"
+          "12 passed (21.8s)"
         ],
         "engine": "webkit"
       }
@@ -61,63 +61,63 @@
     {
       "label": "the first load stays small, on a phone and on a laptop",
       "ok": true,
-      "ms": 20985,
+      "ms": 21398,
       "detail": {
         "phone": {
           "says": "390 by 844, 1.6 Mbit/s, 150 ms delay, processor slowed down four times",
           "runs": 5,
           "paintMs": [
-            1024,
-            1012,
-            1004,
-            1032,
-            980
+            1092,
+            1084,
+            1076,
+            1052,
+            1036
           ],
           "usefulMs": [
-            2471,
-            2479,
-            2484,
-            2464,
-            2460
+            2539,
+            2563,
+            2542,
+            2582,
+            2549
           ],
-          "medianUsefulMs": 2471,
-          "medianPaintMs": 1012,
+          "medianUsefulMs": 2549,
+          "medianPaintMs": 1076,
           "bytes": {
             "page": 32907,
             "styles": 10851,
             "fonts": 75788,
-            "programs": 194842,
-            "recording": 3054
+            "programs": 194855,
+            "recording": 3065
           },
-          "total": 317442
+          "total": 317466
         },
         "laptop": {
           "says": "1440 by 900, 10 Mbit/s, 40 ms delay",
           "runs": 5,
           "paintMs": [
+            268,
             280,
-            276,
-            276,
-            276,
-            280
+            280,
+            268,
+            272
           ],
           "usefulMs": [
-            623,
-            638,
-            638,
-            638,
-            640
+            612,
+            626,
+            624,
+            630,
+            628
           ],
-          "medianUsefulMs": 638,
-          "medianPaintMs": 276,
+          "medianUsefulMs": 626,
+          "medianPaintMs": 272,
           "bytes": {
             "page": 32907,
             "fonts": 75788,
             "styles": 10851,
-            "programs": 194842,
-            "recording": 3054
+            "programs": 194855,
+            "recording": 3065
           },
-          "total": 317442
+          "total": 317466
         }
       }
     },
@@ -135,52 +135,52 @@
     {
       "label": "nine pages made worse are each caught",
       "ok": true,
-      "ms": 68004,
+      "ms": 67558,
       "detail": [
         {
           "sabotage": "the focus cannot be seen",
           "caught": true,
-          "seconds": 6.6
+          "seconds": 6.8
         },
         {
           "sabotage": "a bar covers what has the focus",
           "caught": true,
-          "seconds": 6.6
+          "seconds": 6.8
         },
         {
           "sabotage": "the page jumps while it loads",
           "caught": true,
-          "seconds": 2.7
+          "seconds": 3
         },
         {
           "sabotage": "buttons too small for a finger",
           "caught": true,
-          "seconds": 3.8
+          "seconds": 4.1
         },
         {
           "sabotage": "the arrow of a list lies on its words",
           "caught": true,
-          "seconds": 3.8
+          "seconds": 3.9
         },
         {
           "sabotage": "text that is hard to read",
           "caught": true,
-          "seconds": 11.6
+          "seconds": 12
         },
         {
           "sabotage": "no way to the sections on a phone",
           "caught": true,
-          "seconds": 42.1
+          "seconds": 42.2
         },
         {
           "sabotage": "a button that does nothing",
           "caught": true,
-          "seconds": 44.4
+          "seconds": 44.2
         },
         {
           "sabotage": "seats that differ by nothing in a high-contrast theme",
           "caught": true,
-          "seconds": 3.5
+          "seconds": 3.7
         }
       ]
     }

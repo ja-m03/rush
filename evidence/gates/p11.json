@@ -2,11 +2,11 @@
   "gate": "P11 the venue and the seat inspector",
   "source": "measured",
   "verdict": "passed",
-  "startedAt": "2026-12-26T08:21:00.617Z",
-  "elapsedMs": 356523,
-  "revision": "worktree-4c5fbba4f0fd",
+  "startedAt": "2026-12-26T19:53:49.388Z",
+  "elapsedMs": 360243,
+  "revision": "worktree-76658eb15be7",
   "commit": {
-    "id": "112f565009186bc4996096fb0de601cbefe3a627",
+    "id": "23b4a5bed5fc63a3549a51f943065996c9a94fde",
     "changed": true
   },
   "machine": {
@@ -20,26 +20,26 @@
     {
       "label": "build, and start an empty stack",
       "ok": true,
-      "ms": 6707
+      "ms": 6190
     },
     {
       "label": "show: 1,500 buyers for all 1,000 seats, with the evidence of every seat",
       "ok": true,
-      "ms": 28004,
+      "ms": 30501,
       "detail": {
-        "run": "run_xcb82cmjudtevjga",
+        "run": "run_aeu9eeyrq2nhu8r6",
         "stream": {
-          "changes": 2907,
+          "changes": 2937,
           "parts": 6,
           "files": 34,
-          "bytes": 4730073,
-          "digest": "896f14dbcc49a222494259bc64356f68d0a3897a3b3c7bb2a081e5ce5fead5c2",
+          "bytes": 4761815,
+          "digest": "05e396622713bce21643fa4c0ba040201231fc8e2a07e4fe571754b2d05b00fa",
           "seats": {
             "rows": 25,
-            "attempts": 4529,
+            "attempts": 4554,
             "repeated": 51,
-            "receipts": 882,
-            "payments": 1795
+            "receipts": 886,
+            "payments": 1805
           }
         },
         "totals": {
@@ -50,46 +50,46 @@
           "finished": 1500,
           "interrupted": 0,
           "outcomes": {
-            "booked": 882,
+            "booked": 886,
             "browsed": 90,
-            "declined": 31,
-            "gave_up": 65,
-            "hold_ran_out": 28,
-            "seats_gone": 365,
-            "turned_away": 39
+            "declined": 33,
+            "gave_up": 64,
+            "hold_ran_out": 31,
+            "seats_gone": 370,
+            "turned_away": 26
           }
         },
         "traffic": {
-          "requests": 20481,
+          "requests": 20456,
           "retries": 0,
           "lostReplies": 51,
-          "called": 1306,
-          "peakInFlight": 16,
-          "peakActors": 505,
-          "connectionsOpened": 16,
-          "requestsPerSecond": 899.4,
-          "latestStartMs": 2.27
+          "called": 1320,
+          "peakInFlight": 48,
+          "peakActors": 508,
+          "connectionsOpened": 48,
+          "requestsPerSecond": 904.1,
+          "latestStartMs": 3.03
         }
       }
     },
     {
       "label": "unit tests: 1,000 seats in their places, evidence against the stream, wording of the sale",
       "ok": true,
-      "ms": 1952,
+      "ms": 1958,
       "detail": "Tests 31 passed (31)"
     },
     {
       "label": "browser: pointer, keyboard and list, counts against the events, 1440 to 320 pixels",
       "ok": true,
-      "ms": 25629,
+      "ms": 25966,
       "detail": [
-        "12 passed (21.9s)"
+        "12 passed (22.1s)"
       ]
     },
     {
       "label": "browser: the inspector and a page that hardly draws, during a live sale",
       "ok": true,
-      "ms": 78799,
+      "ms": 81315,
       "detail": [
         "8 passed (1.3m)"
       ]
@@ -97,7 +97,7 @@
     {
       "label": "frames while the show is played",
       "ok": true,
-      "ms": 46002,
+      "ms": 45961,
       "detail": {
         "browser": "Chromium 156.0.8078.4, without a screen and drawing on the processor",
         "cases": [
@@ -118,7 +118,7 @@
                 "max": 16.8
               },
               "tasksOver50ms": 0,
-              "seatsSoldMeanwhile": 335
+              "seatsSoldMeanwhile": 333
             },
             "fourTimesFaster": {
               "frames": 240,
@@ -131,7 +131,7 @@
                 "max": 16.8
               },
               "tasksOver50ms": 0,
-              "seatsSoldMeanwhile": 806
+              "seatsSoldMeanwhile": 800
             },
             "zooming": {
               "frames": 150,
@@ -158,12 +158,12 @@
               "droppedPercent": 0,
               "msBetweenFrames": {
                 "p50": 16.7,
-                "p95": 16.8,
+                "p95": 16.7,
                 "p99": 16.8,
                 "max": 16.8
               },
               "tasksOver50ms": 0,
-              "seatsSoldMeanwhile": 335
+              "seatsSoldMeanwhile": 333
             },
             "fourTimesFaster": {
               "frames": 240,
@@ -176,7 +176,7 @@
                 "max": 16.8
               },
               "tasksOver50ms": 0,
-              "seatsSoldMeanwhile": 806
+              "seatsSoldMeanwhile": 800
             },
             "zooming": {
               "frames": 150,
@@ -204,21 +204,21 @@
               "msBetweenFrames": {
                 "p50": 33.3,
                 "p95": 33.4,
-                "p99": 33.4,
+                "p99": 50,
                 "max": 66.7
               },
               "tasksOver50ms": 0,
-              "seatsSoldMeanwhile": 349
+              "seatsSoldMeanwhile": 341
             },
             "fourTimesFaster": {
-              "frames": 127,
-              "dropped": 113,
-              "droppedPercent": 47.1,
+              "frames": 125,
+              "dropped": 116,
+              "droppedPercent": 48.1,
               "msBetweenFrames": {
                 "p50": 33.3,
                 "p95": 49.9,
-                "p99": 50,
-                "max": 50.1
+                "p99": 50.1,
+                "max": 66.7
               },
               "tasksOver50ms": 0,
               "seatsSoldMeanwhile": 824
@@ -230,8 +230,8 @@
               "msBetweenFrames": {
                 "p50": 16.7,
                 "p95": 33.4,
-                "p99": 49.9,
-                "max": 49.9
+                "p99": 33.4,
+                "max": 50
               },
               "tasksOver50ms": 0
             }
@@ -242,7 +242,7 @@
     {
       "label": "Go tests on real PostgreSQL with the race detector",
       "ok": true,
-      "ms": 160243,
+      "ms": 158228,
       "detail": {
         "raceDetector": true,
         "tests": [
@@ -256,43 +256,43 @@
     {
       "label": "four sabotaged versions are each caught",
       "ok": true,
-      "ms": 9045,
+      "ms": 9980,
       "detail": [
         {
           "sabotage": "a repeated request leaves no trace",
           "caught": true,
-          "seconds": 7.3,
+          "seconds": 7.5,
           "failed": [
             "TestSeatHistoryIsTheWholeChain"
           ],
-          "reason": "0 repeated, attempts [{CommandID:cmd_shswke7yt9a6rmcj Operation:hold BuyerID:buyer-a Status:201 Code: HoldID:hold_wts8zq65ueezgiqe SeatVersion:1 ArrivedAt:2026-"
+          "reason": "0 repeated, attempts [{CommandID:cmd_ukgh3bdxim3qut2y Operation:hold BuyerID:buyer-a Status:201 Code: HoldID:hold_ntcqsvqnyd2w6pnq SeatVersion:1 ArrivedAt:2026-"
         },
         {
           "sabotage": "nobody writes down which request it was",
           "caught": true,
-          "seconds": 7.1,
+          "seconds": 7.4,
           "failed": [
             "TestSeatHistoryIsTheWholeChain"
           ],
-          "reason": "nobody knows which request this was: {CommandID:cmd_jwbcvrzu7b6rrmdd Operation:hold BuyerID:buyer-a Status:201 Code: HoldID:hold_8wzazhvqx9mjvqyw SeatVersion:1 "
+          "reason": "nobody knows which request this was: {CommandID:cmd_igkmebckg94f9aa3 Operation:hold BuyerID:buyer-a Status:201 Code: HoldID:hold_zkgg7c69y7aytgbw SeatVersion:1 "
         },
         {
           "sabotage": "evidence has the time zone of whoever asks",
+          "caught": true,
+          "seconds": 7.2,
+          "failed": [
+            "TestSeatHistoryIsTheWholeChain"
+          ],
+          "reason": "times of this computer's zone: {HoldID:hold_bt69exq8ry3k94wk BuyerID:buyer-a State:DECLINED CreatedAt:2026-12-26 14:59:47.549972 -0500 here ExpiresAt:2026-12-26"
+        },
+        {
+          "sabotage": "holds that ended without a sale are left out",
           "caught": true,
           "seconds": 6.9,
           "failed": [
             "TestSeatHistoryIsTheWholeChain"
           ],
-          "reason": "times of this computer's zone: {HoldID:hold_4jkxhawnnjfaen7w BuyerID:buyer-a State:DECLINED CreatedAt:2026-12-26 03:26:55.677097 -0500 here ExpiresAt:2026-12-26"
-        },
-        {
-          "sabotage": "holds that ended without a sale are left out",
-          "caught": true,
-          "seconds": 6.7,
-          "failed": [
-            "TestSeatHistoryIsTheWholeChain"
-          ],
-          "reason": "holds: [{HoldID:hold_3mui4tef6yedzxrz BuyerID:buyer-b State:CONFIRMED CreatedAt:2026-12-26 08:26:55.877143 +0000 UTC ExpiresAt:2026-12-26 08:28:55.877143 +0000 "
+          "reason": "holds: [{HoldID:hold_b2r9s86a7fup375m BuyerID:buyer-b State:CONFIRMED CreatedAt:2026-12-26 19:59:47.828415 +0000 UTC ExpiresAt:2026-12-26 20:01:47.828415 +0000 "
         }
       ]
     }

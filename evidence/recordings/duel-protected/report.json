@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "runId": "run_nre6hnr4knb4ipqt",
+  "runId": "run_q3t8qfrn5hsegcp2",
   "strategy": "protected",
   "stage": "receipt",
   "source": "measured",
   "verdict": "ONE_WINNER",
   "method": "SQL over the booking tables in one read-only snapshot, compared with the payment provider's own database",
-  "verifiedAt": "2026-12-26T07:47:58.4100909Z",
+  "verifiedAt": "2026-12-26T19:23:04.7506808Z",
   "distinctRefs": 1,
   "holds": 1,
   "payments": {
@@ -95,7 +95,7 @@
       "id": "AGREE",
       "label": "Clients and database name the same order",
       "ok": true,
-      "detail": "database ord_ts56q9gnu7s87y3n, clients ord_ts56q9gnu7s87y3n"
+      "detail": "database ord_agimu72gtbztqtwm, clients ord_agimu72gtbztqtwm"
     }
   ],
   "expected": "ONE_WINNER",

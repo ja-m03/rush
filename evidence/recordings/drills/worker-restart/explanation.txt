@@ -1,27 +1,27 @@
-     0.0 ms  harness    The harness starts a worker for this sale [process 12952]
+     0.0 ms  harness    The harness starts a worker for this sale [process 26844]
      0.0 ms  buyers     Mara asks for C-07
-     1.9 ms  database   C-07 is held for Mara
-     4.4 ms  buyers     Mara pays
-     5.6 ms  database   Mara's payment is saved as a job for a worker
-    59.3 ms  spare      A worker takes Mara's payment, to ask for approval [process 12952]
-    62.0 ms  provider   The payment service gets the request and does not react
-    68.2 ms  harness    The harness ends the worker's process [process 12952]
-    71.4 ms  api        Jonah asks for the seat and is told that it is taken
-    75.3 ms  harness    The harness starts another worker [process 62416]
-  3070.1 ms  spare      Another worker takes over Mara's payment, to ask for approval [process 62416]
-  3073.7 ms  provider   The payment service approves Mara's payment  auth_w56fpijw87va469n
-  3079.5 ms  database   Order, receipt and sold seat are saved together for Mara  ord_426xib9czwibueav
-  3091.4 ms  spare      A worker takes Mara's payment, to collect the money [process 62416]
-  3093.2 ms  provider   The payment service gets the request and does not react
-  6100.6 ms  spare      The worker asks again about Mara's payment [process 62416]
-  6108.0 ms  provider   The payment service collects the money from Mara  eff_pvejhk4kn7nb34np
-  6110.7 ms  database   Booking notes that the money is there
+     1.4 ms  database   C-07 is held for Mara
+     4.0 ms  buyers     Mara pays
+     5.1 ms  database   Mara's payment is saved as a job for a worker
+    59.7 ms  spare      A worker takes Mara's payment, to ask for approval [process 26844]
+    62.3 ms  provider   The payment service gets the request and does not react
+    67.7 ms  harness    The harness ends the worker's process [process 26844]
+    70.6 ms  api        Jonah asks for the seat and is told that it is taken
+    74.3 ms  harness    The harness starts another worker [process 51364]
+  3063.5 ms  spare      Another worker takes over Mara's payment, to ask for approval [process 51364]
+  3072.1 ms  provider   The payment service approves Mara's payment  auth_muxegnu8i7grvapx
+  3078.5 ms  database   Order, receipt and sold seat are saved together for Mara  ord_pau33cezjcs8hkku
+  3091.4 ms  spare      A worker takes Mara's payment, to collect the money [process 51364]
+  3093.4 ms  provider   The payment service gets the request and does not react
+  6102.0 ms  spare      The worker asks again about Mara's payment [process 51364]
+  6104.7 ms  provider   The payment service collects the money from Mara  eff_nmnhc746qmszkapp
+  6107.0 ms  database   Booking notes that the money is there
 
-kept    The worker really died with the payment in its hands: process 12952 had taken it and never reported back
+kept    The worker really died with the payment in its hands: process 26844 had taken it and never reported back
 kept    The seat stays reserved for Mara: Jonah was refused, the order belongs to Mara
-kept    Another worker finishes it: process 62416 took it over 3.0 s later, once the dead one's claim on it had run out
-kept    One order for C-07: 1 order ord_426xib9czwibueav
-kept    The money is collected once: 1 collection eff_pvejhk4kn7nb34np
+kept    Another worker finishes it: process 51364 took it over 3.0 s later, once the dead one's claim on it had run out
+kept    One order for C-07: 1 order ord_pau33cezjcs8hkku
+kept    The money is collected once: 1 collection eff_nmnhc746qmszkapp
 
 Checked separately: ONE_WINNER
   ok    Every buyer is accounted for: 2 planned, 2 settled

@@ -1,29 +1,29 @@
 {
   "schema": 1,
-  "runId": "run_xcb82cmjudtevjga",
+  "runId": "run_aeu9eeyrq2nhu8r6",
   "strategy": "protected",
   "stage": "receipt",
   "source": "measured",
   "verdict": "ONE_WINNER",
   "method": "SQL over the booking tables in one read-only snapshot, compared with the payment provider's own database",
-  "verifiedAt": "2026-12-26T08:21:32.1214328Z",
-  "distinctRefs": 882,
-  "holds": 997,
+  "verifiedAt": "2026-12-26T19:54:22.51556Z",
+  "distinctRefs": 886,
+  "holds": 1009,
   "payments": {
-    "requests": 1817,
-    "authorizations": 882,
-    "captures": 882,
+    "requests": 1823,
+    "authorizations": 886,
+    "captures": 886,
     "voids": 0,
-    "declines": 31
+    "declines": 33
   },
   "conflictingRefs": [],
-  "seatCountAlone": "882 of 1000 seats occupied, looks fine",
+  "seatCountAlone": "886 of 1000 seats occupied, looks fine",
   "checks": [
     {
       "id": "LINE",
       "label": "Nobody jumped the line",
       "ok": true,
-      "detail": "tickets: 1371, called: 1307, numbers out of order: 0, called before somebody in front: 0, times over the limit of shoppers: 0, or of calls per second: 0, seats claimed without a valid turn: 0, counts that differ from the tickets: 0"
+      "detail": "tickets: 1384, called: 1320, numbers out of order: 0, called before somebody in front: 0, times over the limit of shoppers: 0, or of calls per second: 0, seats claimed without a valid turn: 0, counts that differ from the tickets: 0"
     },
     {
       "id": "I8",
@@ -65,19 +65,19 @@
       "id": "I4",
       "label": "Every payment is accounted for",
       "ok": true,
-      "detail": "requests at the provider: 1817, approved: 882, declined: 31, captured: 882, voided: 0"
+      "detail": "requests at the provider: 1823, approved: 886, declined: 33, captured: 886, voided: 0"
     },
     {
       "id": "I6",
       "label": "Every payment attempt is on record",
       "ok": true,
-      "detail": "attempts: 1817, of those repeats: 22, jobs with a gap in the log: 0, answers stored by a worker that no longer had the job: 0"
+      "detail": "attempts: 1823, of those repeats: 18, jobs with a gap in the log: 0, answers stored by a worker that no longer had the job: 0"
     },
     {
       "id": "I2",
       "label": "One owner per seat",
       "ok": true,
-      "detail": "orders: 882, holds granted: 997, seats: 1000, buyers with two at once: 0, reservations not on their seat: 0, sold twice: 0"
+      "detail": "orders: 886, holds granted: 1009, seats: 1000, buyers with two at once: 0, reservations not on their seat: 0, sold twice: 0"
     }
   ],
   "expected": "ONE_WINNER"

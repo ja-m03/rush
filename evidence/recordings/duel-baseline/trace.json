@@ -4,12 +4,12 @@
   "source": "measured",
   "strategy": "baseline",
   "stage": "receipt",
-  "runId": "run_casw9va36bsqp4d8",
+  "runId": "run_s88fw2vpqxnuuvi6",
   "seatId": "C-07",
   "event": "Night Service · Brooklyn",
   "venue": "Pier 09",
-  "recordedAt": "2026-12-26T07:47:54.4927034Z",
-  "revision": "worktree-4c5fbba4f0fd",
+  "recordedAt": "2026-12-26T19:23:00.6455029Z",
+  "revision": "worktree-76658eb15be7",
   "manifest": {
     "id": "duel",
     "sha256": "a08dd8e028297810cc21b28bd9bebf7a67959b0a0567cb6ef15eb954eff61e02",
@@ -42,128 +42,128 @@
   "steps": [
     {
       "seq": 1,
-      "atUs": 39,
-      "clock": "client",
-      "kind": "read.sent",
-      "buyerId": "buyer-b"
-    },
-    {
-      "seq": 2,
-      "atUs": 47,
+      "atUs": 77,
       "clock": "client",
       "kind": "read.sent",
       "buyerId": "buyer-a"
     },
     {
+      "seq": 2,
+      "atUs": 84,
+      "clock": "client",
+      "kind": "read.sent",
+      "buyerId": "buyer-b"
+    },
+    {
       "seq": 3,
-      "atUs": 5945,
+      "atUs": 6383,
       "clock": "client",
       "kind": "read.returned",
-      "buyerId": "buyer-a",
+      "buyerId": "buyer-b",
       "seatState": "AVAILABLE"
     },
     {
       "seq": 4,
-      "atUs": 5945,
+      "atUs": 6390,
       "clock": "client",
       "kind": "read.returned",
-      "buyerId": "buyer-b",
+      "buyerId": "buyer-a",
       "seatState": "AVAILABLE"
     },
     {
       "seq": 5,
-      "atUs": 5951,
-      "clock": "client",
-      "kind": "barrier.released",
-      "buyerId": "buyer-b"
-    },
-    {
-      "seq": 6,
-      "atUs": 5957,
+      "atUs": 6406,
       "clock": "client",
       "kind": "barrier.released",
       "buyerId": "buyer-a"
     },
     {
-      "seq": 7,
-      "atUs": 5960,
+      "seq": 6,
+      "atUs": 6417,
       "clock": "client",
       "kind": "write.sent",
       "buyerId": "buyer-a",
-      "ref": "ord_fwey4kejd8drgn6b"
+      "ref": "ord_wam5dgd2mjzqz43g"
+    },
+    {
+      "seq": 7,
+      "atUs": 6417,
+      "clock": "client",
+      "kind": "barrier.released",
+      "buyerId": "buyer-b"
     },
     {
       "seq": 8,
-      "atUs": 5960,
+      "atUs": 6439,
       "clock": "client",
       "kind": "write.sent",
       "buyerId": "buyer-b",
-      "ref": "ord_s89smczxdiu4s56u"
+      "ref": "ord_saungi8qe8t69yzq"
     },
     {
       "seq": 9,
-      "atUs": 21216,
+      "atUs": 21821,
       "clock": "client",
       "kind": "reply.received",
       "buyerId": "buyer-b",
       "outcome": "confirmed",
-      "ref": "ord_s89smczxdiu4s56u"
+      "ref": "ord_saungi8qe8t69yzq"
     },
     {
       "seq": 10,
-      "atUs": 21877,
+      "atUs": 22391,
       "clock": "client",
       "kind": "reply.received",
       "buyerId": "buyer-a",
       "outcome": "confirmed",
-      "ref": "ord_fwey4kejd8drgn6b"
+      "ref": "ord_wam5dgd2mjzqz43g"
     },
     {
       "seq": 11,
-      "atUs": 55530,
+      "atUs": 51048,
       "clock": "client",
       "kind": "seat.final",
       "seatState": "CONFIRMED",
       "seatVersion": 2,
-      "ref": "ord_fwey4kejd8drgn6b"
+      "ref": "ord_wam5dgd2mjzqz43g"
     }
   ],
   "replies": [
     {
       "buyerId": "buyer-a",
       "status": "confirmed",
-      "ref": "ord_fwey4kejd8drgn6b",
-      "backendPid": 59964,
-      "sentUs": 47,
-      "receivedUs": 21877
+      "ref": "ord_wam5dgd2mjzqz43g",
+      "backendPid": 27372,
+      "sentUs": 77,
+      "receivedUs": 22391
     },
     {
       "buyerId": "buyer-b",
       "status": "confirmed",
-      "ref": "ord_s89smczxdiu4s56u",
-      "backendPid": 43220,
-      "sentUs": 39,
-      "receivedUs": 21216
+      "ref": "ord_saungi8qe8t69yzq",
+      "backendPid": 62676,
+      "sentUs": 84,
+      "receivedUs": 21821
     }
   ],
   "issued": [
     {
-      "ref": "ord_fwey4kejd8drgn6b",
-      "buyerId": "buyer-a",
-      "seatId": "C-07",
-      "issuedAt": "2026-12-26T07:47:54.514287Z"
-    },
-    {
-      "ref": "ord_s89smczxdiu4s56u",
+      "ref": "ord_saungi8qe8t69yzq",
       "buyerId": "buyer-b",
       "seatId": "C-07",
-      "issuedAt": "2026-12-26T07:47:54.514294Z"
+      "issuedAt": "2026-12-26T19:23:00.702228Z"
+    },
+    {
+      "ref": "ord_wam5dgd2mjzqz43g",
+      "buyerId": "buyer-a",
+      "seatId": "C-07",
+      "issuedAt": "2026-12-26T19:23:00.702236Z"
     }
   ],
   "final": {
     "seatState": "CONFIRMED",
     "holderBuyerId": "buyer-a",
-    "ref": "ord_fwey4kejd8drgn6b",
+    "ref": "ord_wam5dgd2mjzqz43g",
     "seatVersion": 2,
     "occupiedSeats": 1,
     "capacity": 1

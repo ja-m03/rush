@@ -4,8 +4,8 @@
  "name": "waiting across the deadline",
  "command": "rush scenario F07",
  "source": "measured",
- "revision": "worktree-4c5fbba4f0fd",
- "startedAt": "2026-12-26T08:41:56.004Z",
+ "revision": "worktree-76658eb15be7",
+ "startedAt": "2026-12-26T20:26:34.718Z",
  "trigger": "The seat's row is locked from outside until the hold has run out",
  "passCondition": "A request that began in time is still judged by the clock when it gets the row",
  "cleanup": "every test has databases of its own, dropped when the test cluster stops",
@@ -15,32 +15,32 @@
   {
    "name": "TestF07BlockedRequestsJudgeTheDeadlineWhenTheyGetTheRow",
    "result": "PASS",
-   "seconds": 3.81
+   "seconds": 6.25
   },
   {
    "name": "TestF07CheckoutIsJudgedWhenItGetsTheRow",
    "result": "PASS",
-   "seconds": 4.38
+   "seconds": 4.33
   }
  ],
  "runs": [
   {
-   "runId": "run_9ja5pyq9jd6xmzzg",
-   "verdict": "ONE_WINNER",
-   "notHolding": [],
-   "unresolved": [],
-   "requests": 3,
-   "changes": 3,
-   "payments": 0
-  },
-  {
-   "runId": "run_k3w5vykmkrrztrwa",
+   "runId": "run_emittzdr5s3es9js",
    "verdict": "ONE_WINNER",
    "notHolding": [],
    "unresolved": [],
    "requests": 4,
    "changes": 5,
    "payments": 2
+  },
+  {
+   "runId": "run_ytabr5frmw2bqkjy",
+   "verdict": "ONE_WINNER",
+   "notHolding": [],
+   "unresolved": [],
+   "requests": 3,
+   "changes": 3,
+   "payments": 0
   }
  ],
  "runsInAll": 2,
@@ -53,8 +53,8 @@
      "version": 1,
      "kind": "seat.held",
      "buyer": "buyer-a",
-     "hold": "hold_633cahs25t9xw6z8",
-     "at": "2026-12-26T03:42:19.601239-05:00"
+     "hold": "hold_srdty6ecsuzyaac6",
+     "at": "2026-12-26T15:26:52.937746-05:00"
     },
     {
      "n": 2,
@@ -62,8 +62,8 @@
      "version": 2,
      "kind": "hold.expired",
      "buyer": "buyer-a",
-     "hold": "hold_633cahs25t9xw6z8",
-     "at": "2026-12-26T03:42:22.70628-05:00"
+     "hold": "hold_srdty6ecsuzyaac6",
+     "at": "2026-12-26T15:26:56.048471-05:00"
     },
     {
      "n": 3,
@@ -71,17 +71,17 @@
      "version": 3,
      "kind": "seat.held",
      "buyer": "buyer-b",
-     "hold": "hold_8waghsjtxbbb2q8z",
-     "at": "2026-12-26T03:42:22.70628-05:00"
+     "hold": "hold_ngeacv2ygw4p6d2r",
+     "at": "2026-12-26T15:26:56.048471-05:00"
     }
    ],
    "total": 3
   },
   "check": {
    "schema": 1,
-   "runId": "run_9ja5pyq9jd6xmzzg",
+   "runId": "run_ytabr5frmw2bqkjy",
    "verdict": "ONE_WINNER",
-   "verifiedAt": "2026-12-26T08:42:23.1352387Z",
+   "verifiedAt": "2026-12-26T20:26:56.7612081Z",
    "invariants": [
     {
      "id": "I1",
@@ -195,7 +195,7 @@
        "id": "SEATS",
        "label": "The view is what was booked",
        "ok": true,
-       "detail": "booked 5a900df6b8ea, view 5a900df6b8ea, rebuilt from the log 5a900df6b8ea"
+       "detail": "booked c5d9a5ce096b, view c5d9a5ce096b, rebuilt from the log c5d9a5ce096b"
       },
       {
        "id": "COUNTS",
@@ -207,7 +207,7 @@
        "id": "REPLAY",
        "label": "Played from the beginning it ends at the booked seats",
        "ok": true,
-       "detail": "3 changes, booked 5a900df6b8ea, replayed 5a900df6b8ea"
+       "detail": "3 changes, booked c5d9a5ce096b, replayed c5d9a5ce096b"
       },
       {
        "id": "SEEKS",
@@ -234,7 +234,7 @@
    ],
    "unresolved": [],
    "conflictingRefs": [],
-   "seatsDigest": "5a900df6b8ea1f872688674352393b9287ceb4d42a32e8caaedee6b697715825",
+   "seatsDigest": "c5d9a5ce096b507e34ae0944fdca94b2502311bd1c330537d15d2e2ec45fb43f",
    "holds": 2,
    "orders": 0,
    "payments": {
@@ -260,7 +260,7 @@
      "seat": "C-07",
      "status": 201,
      "code": null,
-     "at": "2026-12-26T03:42:19.601239-05:00",
+     "at": "2026-12-26T15:26:52.937746-05:00",
      "repeated": 0
     },
     {
@@ -271,7 +271,7 @@
      "seat": "C-07",
      "status": 201,
      "code": null,
-     "at": "2026-12-26T03:42:22.70628-05:00",
+     "at": "2026-12-26T15:26:56.048471-05:00",
      "repeated": 0
     },
     {
@@ -282,13 +282,13 @@
      "seat": "C-07",
      "status": 410,
      "code": "HOLD_EXPIRED",
-     "at": "2026-12-26T03:42:22.809869-05:00",
+     "at": "2026-12-26T15:26:56.103792-05:00",
      "repeated": 0
     }
    ],
    "total": 3
   },
-  "runId": "run_9ja5pyq9jd6xmzzg",
+  "runId": "run_ytabr5frmw2bqkjy",
   "schema": 1,
   "source": "measured",
   "test": "TestF07BlockedRequestsJudgeTheDeadlineWhenTheyGetTheRow"

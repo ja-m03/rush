@@ -2,11 +2,11 @@
   "gate": "P00 reproducible foundation",
   "source": "measured",
   "verdict": "passed",
-  "startedAt": "2026-12-26T07:47:36.630Z",
-  "elapsedMs": 11289,
-  "revision": "worktree-4c5fbba4f0fd",
+  "startedAt": "2026-12-26T19:22:44.660Z",
+  "elapsedMs": 11376,
+  "revision": "worktree-76658eb15be7",
   "commit": {
-    "id": "112f565009186bc4996096fb0de601cbefe3a627",
+    "id": "23b4a5bed5fc63a3549a51f943065996c9a94fde",
     "changed": false
   },
   "machine": {
@@ -21,22 +21,22 @@
     {
       "label": "build binaries and create an empty cluster",
       "ok": true,
-      "ms": 6224,
+      "ms": 6332,
       "detail": [
-        "worktree-4c5fbba4f0fd",
+        "worktree-76658eb15be7",
         "new cluster"
       ]
     },
     {
       "label": "start PostgreSQL",
       "ok": true,
-      "ms": 322,
+      "ms": 330,
       "detail": "started"
     },
     {
       "label": "apply migrations",
       "ok": true,
-      "ms": 1033,
+      "ms": 987,
       "detail": [
         "0001_runs.sql",
         "0002_claims.sql",
@@ -59,24 +59,24 @@
     {
       "label": "apply migrations again without change",
       "ok": true,
-      "ms": 291
+      "ms": 293
     },
     {
       "label": "write a sentinel row",
       "ok": true,
-      "ms": 71,
+      "ms": 70,
       "detail": ""
     },
     {
       "label": "API becomes ready",
       "ok": true,
-      "ms": 257,
+      "ms": 221,
       "detail": "ready"
     },
     {
       "label": "liveness and readiness answer 200",
       "ok": true,
-      "ms": 3,
+      "ms": 2,
       "detail": {
         "cache": {
           "rebuilds": 0,
@@ -93,7 +93,7 @@
     {
       "label": "stop PostgreSQL while the API runs",
       "ok": true,
-      "ms": 1807,
+      "ms": 1705,
       "detail": "stopped, data kept"
     },
     {
@@ -101,7 +101,7 @@
       "ok": true,
       "ms": 4,
       "detail": {
-        "checkMs": 1,
+        "checkMs": 0,
         "expectedSchemaVersion": 13,
         "schemaVersion": 0,
         "status": "unavailable"
@@ -110,17 +110,17 @@
     {
       "label": "restart PostgreSQL, readiness recovers without an API restart",
       "ok": true,
-      "ms": 365
+      "ms": 439
     },
     {
       "label": "sentinel survived the restart",
       "ok": true,
-      "ms": 78
+      "ms": 183
     },
     {
       "label": "stop the stack, storage is kept",
       "ok": true,
-      "ms": 812
+      "ms": 789
     }
   ]
 }

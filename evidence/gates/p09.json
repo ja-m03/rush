@@ -2,11 +2,11 @@
   "gate": "P09 the audience simulator",
   "source": "measured",
   "verdict": "passed",
-  "startedAt": "2026-12-26T08:10:15.005Z",
-  "elapsedMs": 314501,
-  "revision": "worktree-4c5fbba4f0fd",
+  "startedAt": "2026-12-26T19:44:08.079Z",
+  "elapsedMs": 288032,
+  "revision": "worktree-76658eb15be7",
   "commit": {
-    "id": "112f565009186bc4996096fb0de601cbefe3a627",
+    "id": "23b4a5bed5fc63a3549a51f943065996c9a94fde",
     "changed": true
   },
   "machine": {
@@ -20,12 +20,12 @@
     {
       "label": "build, and start an empty stack",
       "ok": true,
-      "ms": 6865
+      "ms": 7481
     },
     {
       "label": "the same inputs give the same bytes, for all eight presets",
       "ok": true,
-      "ms": 161,
+      "ms": 145,
       "detail": {
         "duel": "a08dd8e028297810cc21b28bd9bebf7a67959b0a0567cb6ef15eb954eff61e02",
         "collision": "0fce37935f99614f818d9fe94a2d67e0e0a3cb39821d8a31bee330fca155a5e2",
@@ -40,48 +40,48 @@
     {
       "label": "a crowd that is stopped says what is missing, and leaves nothing open",
       "ok": true,
-      "ms": 3521,
+      "ms": 3485,
       "detail": {
-        "run": "run_quchujqgepahiuu5",
+        "run": "run_9n8pewiw9n8s5dwf",
         "stream": {
-          "changes": 148,
+          "changes": 149,
           "parts": 1,
           "files": 6,
-          "bytes": 222472,
-          "digest": "e06bedf6c87935e80ce0c68cfdfd87a3a540d93def9ec90196f83bd1486103a9",
+          "bytes": 222437,
+          "digest": "626afc9d25ea0200e1641da0a865f5658a7c5c25e88623b0dfda996f5d02c747",
           "seats": {
             "rows": 2,
             "attempts": 147,
             "repeated": 3,
-            "receipts": 42,
-            "payments": 86
+            "receipts": 41,
+            "payments": 84
           }
         },
         "stopped": {
           "reason": "stopped",
-          "atMs": 2441,
+          "atMs": 2427,
           "neverStarted": 71,
-          "interrupted": 74,
-          "waiting": 27,
+          "interrupted": 73,
+          "waiting": 26,
           "shopping": 20,
-          "held": 5,
-          "paying": 1,
-          "givenBack": 52
+          "held": 7,
+          "paying": 0,
+          "givenBack": 53
         },
         "totals": {
           "planned": 200,
           "started": 129,
           "dropped": 0,
           "neverStarted": 71,
-          "finished": 55,
-          "interrupted": 74,
+          "finished": 56,
+          "interrupted": 73,
           "outcomes": {
             "booked": 41,
             "browsed": 9,
             "declined": 2,
-            "interrupted": 74,
+            "interrupted": 73,
             "never_started": 71,
-            "seats_gone": 3
+            "seats_gone": 4
           }
         },
         "first": [
@@ -95,20 +95,20 @@
     {
       "label": "smoke: 200 buyers for 80 seats, every one of them reconciled",
       "ok": true,
-      "ms": 9627,
+      "ms": 7694,
       "detail": {
-        "run": "run_qu7ckr6yvtm89h6f",
+        "run": "run_9a8h6vremkj42264",
         "stream": {
-          "changes": 265,
+          "changes": 260,
           "parts": 1,
           "files": 6,
-          "bytes": 473043,
-          "digest": "94331d4ec2b166967665915a66e694cee22efe6d0a399b11f6532bc43cd0ffa1",
+          "bytes": 470470,
+          "digest": "393a8c8a93e972762e2db28ed5900b9cd64a530bc717ceb55f2793e17e4334af",
           "seats": {
             "rows": 2,
-            "attempts": 636,
+            "attempts": 641,
             "repeated": 12,
-            "receipts": 77,
+            "receipts": 78,
             "payments": 158
           }
         },
@@ -120,53 +120,40 @@
           "finished": 200,
           "interrupted": 0,
           "outcomes": {
-            "booked": 77,
+            "booked": 78,
             "browsed": 14,
-            "declined": 4,
-            "gave_up": 2,
+            "declined": 2,
+            "gave_up": 1,
             "hold_ran_out": 3,
-            "seats_gone": 97,
+            "seats_gone": 99,
             "turned_away": 3
           }
         },
         "traffic": {
-          "requests": 2445,
+          "requests": 2448,
           "retries": 0,
           "lostReplies": 12,
-          "called": 181,
+          "called": 182,
           "peakInFlight": 6,
-          "peakActors": 80,
+          "peakActors": 81,
           "connectionsOpened": 6,
-          "requestsPerSecond": 276.1,
-          "latestStartMs": 1.51
+          "requestsPerSecond": 352.7,
+          "latestStartMs": 1.25
         }
       }
     },
     {
       "label": "soak: small mixed runs in a row, every buyer reconciled",
       "ok": true,
-      "ms": 20403,
+      "ms": 20775,
       "detail": [
         {
-          "run": "run_sm2cyqk3u92ttd5z",
+          "run": "run_7xwwzsym2mkbyfqf",
           "outcomes": {
             "booked": 38,
             "browsed": 7,
             "declined": 3,
             "gave_up": 7,
-            "hold_ran_out": 3,
-            "seats_gone": 28,
-            "turned_away": 14
-          },
-          "peakInFlight": 4
-        },
-        {
-          "run": "run_g65jweaic2knzri8",
-          "outcomes": {
-            "booked": 39,
-            "browsed": 7,
-            "declined": 4,
-            "gave_up": 5,
             "hold_ran_out": 2,
             "seats_gone": 29,
             "turned_away": 14
@@ -174,15 +161,28 @@
           "peakInFlight": 4
         },
         {
-          "run": "run_pxcpeygmu4z92ij2",
+          "run": "run_nfedw87jjka3hvjy",
           "outcomes": {
             "booked": 38,
             "browsed": 7,
-            "declined": 5,
-            "gave_up": 5,
-            "hold_ran_out": 2,
-            "seats_gone": 29,
-            "turned_away": 14
+            "declined": 3,
+            "gave_up": 9,
+            "hold_ran_out": 3,
+            "seats_gone": 25,
+            "turned_away": 15
+          },
+          "peakInFlight": 5
+        },
+        {
+          "run": "run_jbawcaei5pugjsj5",
+          "outcomes": {
+            "booked": 38,
+            "browsed": 7,
+            "declined": 4,
+            "gave_up": 10,
+            "hold_ran_out": 4,
+            "seats_gone": 25,
+            "turned_away": 12
           },
           "peakInFlight": 4
         }
@@ -197,7 +197,7 @@
     {
       "label": "a large crowd is refused unless asked for",
       "ok": true,
-      "ms": 87,
+      "ms": 90,
       "detail": {
         "show": "sim: 1500 buyers can slow this computer down for minutes. Ask for it explicitly with -heavy, or use smoke",
         "release": "sim: 10000 buyers can slow this computer down for minutes. Ask for it explicitly with -heavy, or use smoke"
@@ -235,16 +235,16 @@
     {
       "label": "browser: both recordings, then the button, the stop and the next crowd live",
       "ok": true,
-      "ms": 94795,
+      "ms": 93308,
       "detail": [
-        "8 passed (16.8s)",
+        "8 passed (15.6s)",
         "8 passed (1.2m)"
       ]
     },
     {
       "label": "Go tests on real PostgreSQL with the race detector",
       "ok": true,
-      "ms": 135691,
+      "ms": 112694,
       "detail": {
         "raceDetector": true,
         "tests": {
@@ -278,12 +278,12 @@
     {
       "label": "thirteen sabotaged versions are each caught",
       "ok": true,
-      "ms": 43308,
+      "ms": 42326,
       "detail": [
         {
           "sabotage": "another algorithm behind the same generator name",
           "caught": true,
-          "seconds": 1.6,
+          "seconds": 1.9,
           "failed": [
             "TestSameInputsSameBytes",
             "TestDiceAreTheKnownGenerator"
@@ -302,7 +302,7 @@
         {
           "sabotage": "the generator uses the proxy of the environment",
           "caught": true,
-          "seconds": 1.5,
+          "seconds": 1.7,
           "failed": [
             "TestGeneratorCannotLeaveThisMachine"
           ],
@@ -311,7 +311,7 @@
         {
           "sabotage": "a large crowd needs no explicit yes",
           "caught": true,
-          "seconds": 1.3,
+          "seconds": 1.7,
           "failed": [
             "TestPreflightRefusesSurprises"
           ],
@@ -320,7 +320,7 @@
         {
           "sabotage": "dropped buyers are not mentioned",
           "caught": true,
-          "seconds": 1.2,
+          "seconds": 2.5,
           "failed": [
             "TestTotalsCoverEverybody"
           ],
@@ -329,16 +329,16 @@
         {
           "sabotage": "the kill switch only stops people who are pausing",
           "caught": true,
-          "seconds": 8.8,
+          "seconds": 10.5,
           "failed": [
             "TestStoppedCrowdSaysWhatIsMissing"
           ],
-          "reason": "{Planned:100 Started:100 Dropped:0 NeverStarted:0 Finished:5 Interrupted:95 Outcomes:map[browsed:4 declined:1 interrupted:95]} &{Reason:stopped AtMs:760 NeverSt"
+          "reason": "{Planned:100 Started:100 Dropped:0 NeverStarted:0 Finished:4 Interrupted:96 Outcomes:map[browsed:4 interrupted:96]} &{Reason:stopped AtMs:781 NeverStarted:0 Int"
         },
         {
           "sabotage": "the time limit is not enforced",
           "caught": true,
-          "seconds": 19.9,
+          "seconds": 18.3,
           "failed": [
             "TestCrowdHasADeadlineAndALimit"
           ],
@@ -347,57 +347,57 @@
         {
           "sabotage": "people who were cut off count as gone",
           "caught": true,
-          "seconds": 6.7,
+          "seconds": 7.1,
           "failed": [
             "TestStoppedCrowdSaysWhatIsMissing"
           ],
-          "reason": "the last count {AtMs:809 Arrived:52 Waiting:0 Shopping:0 Booked:0 Gone:52} calls somebody finished who was interrupted: {Planned:100 Started:52 Dropped:0 NeverS"
+          "reason": "the last count {AtMs:813 Arrived:52 Waiting:0 Shopping:0 Booked:0 Gone:52} calls somebody finished who was interrupted: {Planned:100 Started:52 Dropped:0 NeverS"
         },
         {
           "sabotage": "a stopped crowd keeps its seats and places",
           "caught": true,
-          "seconds": 20.9,
+          "seconds": 21.3,
           "failed": [
             "TestStoppedCrowdSaysWhatIsMissing"
           ],
-          "reason": "nothing was open or nothing was given back: &{Reason:stopped AtMs:802 NeverStarted:48 Interrupted:48 Waiting:15 Shopping:12 Held:7 Paying:0 GivenBack:0}"
+          "reason": "nothing was open or nothing was given back: &{Reason:stopped AtMs:808 NeverStarted:48 Interrupted:47 Waiting:15 Shopping:12 Held:8 Paying:0 GivenBack:0}"
         },
         {
           "sabotage": "a retry uses a new key",
           "caught": true,
-          "seconds": 12.6,
+          "seconds": 14.1,
           "failed": [
             "TestCrowdIsReconciledBuyerByBuyer"
           ],
-          "reason": "INCOMPLETE [{ID:LINE Label:Nobody jumped the line OK:true Detail:tickets: 76, called: 63, numbers out of order: 0, called before somebody in front: 0, times ove"
+          "reason": "INCOMPLETE [{ID:LINE Label:Nobody jumped the line OK:true Detail:tickets: 74, called: 62, numbers out of order: 0, called before somebody in front: 0, times ove"
         },
         {
           "sabotage": "the verifier believes every buyer",
           "caught": true,
-          "seconds": 14.7,
+          "seconds": 15.7,
           "failed": [
             "TestCrowdIsReconciledBuyerByBuyer"
           ],
-          "reason": "a sale kept quiet: ONE_WINNER, failing []"
+          "reason": "another order number: ONE_WINNER, failing []"
         },
         {
           "sabotage": "the verifier overlooks who never came",
           "caught": true,
-          "seconds": 16.3,
+          "seconds": 16.8,
           "failed": [
             "TestCrowdIsReconciledBuyerByBuyer",
             "TestStoppedCrowdSaysWhatIsMissing"
           ],
-          "reason": "a dropped buyer: ONE_WINNER, failing []"
+          "reason": "somebody missing: ONE_WINNER, failing []"
         },
         {
           "sabotage": "the page can send any crowd",
           "caught": true,
-          "seconds": 6.3,
+          "seconds": 5.8,
           "failed": [
             "TestAudienceButton"
           ],
-          "reason": "{\"preset\":\"release\"}: 202 map[now:map[arrived:0 atMs:0 booked:0 gone:0 shopping:0 waiting:0] phase: planned:10000 seq:1 service:svc_ub4nyjhynvr898aq state:prepa"
+          "reason": "{\"preset\":\"release\"}: 202 map[now:map[arrived:0 atMs:0 booked:0 gone:0 shopping:0 waiting:0] phase: planned:10000 seq:1 service:svc_dpyq98euy2nk8ey2 state:prepa"
         }
       ]
     }

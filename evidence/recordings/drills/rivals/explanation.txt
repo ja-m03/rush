@@ -1,19 +1,19 @@
      0.0 ms  buyers     100 buyers ask for C-07 at once
-    32.0 ms  database   C-07 is held for Buyer 042
-   164.3 ms  api        99 buyers are told that the seat is taken
-   164.3 ms  buyers     Buyer 042 pays
-   165.2 ms  database   Buyer 042's payment is saved as a job for a worker
-   248.1 ms  worker     A worker takes Buyer 042's payment, to ask for approval [process 59380]
-   255.2 ms  provider   The payment service approves Buyer 042's payment  auth_ag65z66hu9nmhmwn
-   266.0 ms  database   Order, receipt and sold seat are saved together for Buyer 042  ord_tf2tw7c3sy3qmn9n
-   279.5 ms  worker     A worker takes Buyer 042's payment, to collect the money [process 59380]
-   281.3 ms  provider   The payment service collects the money from Buyer 042  eff_7y9zf3zkhsmsi6z2
-   284.6 ms  database   Booking notes that the money is there
+    35.0 ms  database   C-07 is held for Buyer 063
+   165.5 ms  api        99 buyers are told that the seat is taken
+   165.5 ms  buyers     Buyer 063 pays
+   166.4 ms  database   Buyer 063's payment is saved as a job for a worker
+   278.6 ms  worker     A worker takes Buyer 063's payment, to ask for approval [process 59448]
+   285.8 ms  provider   The payment service approves Buyer 063's payment  auth_nckibyp2npey3xuw
+   295.8 ms  database   Order, receipt and sold seat are saved together for Buyer 063  ord_dhcarim86gig6qr7
+   308.7 ms  worker     A worker takes Buyer 063's payment, to collect the money [process 59448]
+   310.5 ms  provider   The payment service collects the money from Buyer 063  eff_nsfpjfaiy8ffx4h6
+   313.5 ms  database   Booking notes that the money is there
 
 kept    They really asked at the same time: 100 requests were on their way before the first answer
 kept    Everybody else is told that it is taken: 99 of 99, 0 unclear answers
-kept    One order for C-07: 1 order ord_tf2tw7c3sy3qmn9n
-kept    The money is collected once: 1 collection eff_7y9zf3zkhsmsi6z2
+kept    One order for C-07: 1 order ord_dhcarim86gig6qr7
+kept    The money is collected once: 1 collection eff_nsfpjfaiy8ffx4h6
 
 Checked separately: ONE_WINNER
   ok    Every buyer is accounted for: 100 planned, 100 settled

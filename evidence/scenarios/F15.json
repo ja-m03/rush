@@ -4,8 +4,8 @@
  "name": "Redis lost",
  "command": "rush scenario F15",
  "source": "measured",
- "revision": "worktree-4c5fbba4f0fd",
- "startedAt": "2026-12-26T08:41:56.004Z",
+ "revision": "worktree-76658eb15be7",
+ "startedAt": "2026-12-26T20:26:34.718Z",
  "trigger": "Redis disappears and comes back empty",
  "passCondition": "The line goes on in the same order, nobody is called twice, and the service says what is missing",
  "cleanup": "every test has databases of its own, dropped when the test cluster stops",
@@ -15,28 +15,17 @@
   {
    "name": "TestF15PositionsSurviveLosingTheCache",
    "result": "PASS",
-   "seconds": 4.44
+   "seconds": 8.41
   },
   {
    "name": "TestF15UnreachableCacheIsReportedAndIgnored",
    "result": "PASS",
-   "seconds": 3.16
+   "seconds": 2.88
   }
  ],
  "runs": [
   {
-   "runId": "run_5rk26br7dvefgaki",
-   "verdict": "INCOMPLETE",
-   "notHolding": [
-    "I8, Every buyer is accounted for: 50 planned, 18 settled"
-   ],
-   "unresolved": [],
-   "requests": 0,
-   "changes": 0,
-   "payments": 0
-  },
-  {
-   "runId": "run_6karggvz7k8ake35",
+   "runId": "run_7qgdcj2faizhn3j7",
    "verdict": "INCOMPLETE",
    "notHolding": [
     "I8, Every buyer is accounted for: 5 planned, 0 settled"
@@ -47,10 +36,21 @@
    "payments": 0
   },
   {
-   "runId": "run_s3hypnbsrpikm3ef",
+   "runId": "run_k7sehzamy8ip9yhm",
    "verdict": "INCOMPLETE",
    "notHolding": [
     "I8, Every buyer is accounted for: 2 planned, 0 settled"
+   ],
+   "unresolved": [],
+   "requests": 0,
+   "changes": 0,
+   "payments": 0
+  },
+  {
+   "runId": "run_mif4iwvm6ixknrdk",
+   "verdict": "INCOMPLETE",
+   "notHolding": [
+    "I8, Every buyer is accounted for: 50 planned, 16 settled"
    ],
    "unresolved": [],
    "requests": 0,
@@ -66,9 +66,9 @@
   },
   "check": {
    "schema": 1,
-   "runId": "run_5rk26br7dvefgaki",
+   "runId": "run_7qgdcj2faizhn3j7",
    "verdict": "INCOMPLETE",
-   "verifiedAt": "2026-12-26T08:42:14.0918379Z",
+   "verifiedAt": "2026-12-26T20:27:04.4302459Z",
    "invariants": [
     {
      "id": "I1",
@@ -137,7 +137,7 @@
        "id": "LINE",
        "label": "Nobody jumped the line",
        "ok": true,
-       "detail": "tickets: 74, called: 9, numbers out of order: 0, called before somebody in front: 0, times over the limit of shoppers: 0, or of calls per second: 0, seats claimed without a valid turn: 0, counts that differ from the tickets: 0"
+       "detail": "tickets: 5, called: 0, numbers out of order: 0, called before somebody in front: 0, times over the limit of shoppers: 0, or of calls per second: 0, seats claimed without a valid turn: 0, counts that differ from the tickets: 0"
       },
       {
        "id": "I5",
@@ -220,7 +220,7 @@
        "id": "I8",
        "label": "Every buyer is accounted for",
        "ok": false,
-       "detail": "50 planned, 18 settled"
+       "detail": "5 planned, 0 settled"
       }
      ]
     }
@@ -247,7 +247,7 @@
    "first": [],
    "total": 0
   },
-  "runId": "run_5rk26br7dvefgaki",
+  "runId": "run_7qgdcj2faizhn3j7",
   "schema": 1,
   "source": "measured",
   "test": "TestF15PositionsSurviveLosingTheCache"

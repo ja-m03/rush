@@ -2,11 +2,11 @@
   "gate": "P14 operational visibility",
   "source": "measured",
   "verdict": "passed",
-  "startedAt": "2026-12-26T08:35:32.779Z",
-  "elapsedMs": 322265,
-  "revision": "worktree-4c5fbba4f0fd",
+  "startedAt": "2026-12-26T20:18:46.001Z",
+  "elapsedMs": 396639,
+  "revision": "worktree-76658eb15be7",
   "commit": {
-    "id": "112f565009186bc4996096fb0de601cbefe3a627",
+    "id": "ffd163eb197b8f0a9b914db99d9cc3384f5f2178",
     "changed": true
   },
   "machine": {
@@ -20,7 +20,7 @@
     {
       "label": "build, and start an empty stack without any dashboards",
       "ok": true,
-      "ms": 10424,
+      "ms": 9172,
       "detail": {
         "started": [
           "postgres",
@@ -40,23 +40,23 @@
     {
       "label": "a delayed payment: from the measured chart, to its trace, to the seat",
       "ok": true,
-      "ms": 5916,
+      "ms": 6117,
       "detail": {
         "chart": {
           "steps": 24,
           "late": 2,
-          "openAfterMs": 884,
-          "tookMs": 2247
+          "openAfterMs": 866,
+          "tookMs": 2394
         },
-        "trace": "req_hbmqqcksc3axzu25",
-        "run": "run_7sm3aiph5qgrydjf",
+        "trace": "req_4kj4hkv6wea5y9cd",
+        "run": "run_sx3na2fftsj62k2q",
         "seat": "C-36",
         "buyer": "buyer-008",
         "tries": [
           "authorize 1: no_answer after 2001 ms",
-          "authorize 2: settled after 7 ms",
+          "authorize 2: settled after 8 ms",
           "capture 1: no_answer after 2001 ms",
-          "capture 2: settled after 6 ms"
+          "capture 2: settled after 7 ms"
         ],
         "logLines": {
           "api": 2,
@@ -69,19 +69,19 @@
     {
       "label": "browser: the same way with the pointer, by address, and without a database",
       "ok": true,
-      "ms": 18868,
+      "ms": 21174,
       "detail": [
-        "3 passed (18.1s)"
+        "3 passed (20.3s)"
       ]
     },
     {
       "label": "the core demo sells correctly without dashboards, and the number of series stays the same from 200 to 1,500 more buyers",
       "ok": true,
-      "ms": 31205,
+      "ms": 32552,
       "detail": [
         {
           "after": "a few buyers",
-          "requests": 624,
+          "requests": 634,
           "series": {
             "api": 989,
             "worker": 355,
@@ -95,7 +95,7 @@
         },
         {
           "after": "smoke",
-          "requests": 3034,
+          "requests": 3076,
           "series": {
             "api": 989,
             "worker": 355,
@@ -109,7 +109,7 @@
         },
         {
           "after": "show",
-          "requests": 23309,
+          "requests": 23089,
           "series": {
             "api": 989,
             "worker": 355,
@@ -126,20 +126,20 @@
     {
       "label": "the view is recorded for visitors without a service",
       "ok": true,
-      "ms": 145,
+      "ms": 157,
       "detail": {
-        "payments": 2010,
+        "payments": 2009,
         "shown": 250,
-        "late": 28,
-        "traces": 14,
-        "samples": 29,
-        "bytes": 146104
+        "late": 26,
+        "traces": 13,
+        "samples": 30,
+        "bytes": 140019
       }
     },
     {
       "label": "the real Prometheus and Grafana load the files, and every panel gets its numbers",
       "ok": true,
-      "ms": 35842,
+      "ms": 40512,
       "detail": {
         "alertTests": "SUCCESS",
         "alerts": {
@@ -159,20 +159,20 @@
     {
       "label": "browser: from a diamond in the real Grafana to the trace and the seat, and nobody can change it",
       "ok": true,
-      "ms": 12536,
+      "ms": 12973,
       "detail": [
-        "2 passed (11.8s)"
+        "2 passed (12.2s)"
       ]
     },
     {
       "label": "runbook projection lag: without a worker the lag shows, with one it is gone, and nothing was lost",
       "ok": true,
-      "ms": 32469,
+      "ms": 36589,
       "detail": {
         "rush_projection_waiting_events": 6,
-        "rush_projection_oldest_waiting_seconds": 5.201,
+        "rush_projection_oldest_waiting_seconds": 6.248,
         "rush_payment_jobs{state=\"due\"}": 3,
-        "rush_payment_oldest_due_seconds": 5.188,
+        "rush_payment_oldest_due_seconds": 6.244,
         "alerts": {
           "ProjectionLag": "firing",
           "DelayedSettlement": "firing",
@@ -185,7 +185,7 @@
     {
       "label": "the dashboards ask only for what exists, every panel is explained, and no core container needs them",
       "ok": true,
-      "ms": 12,
+      "ms": 19,
       "detail": {
         "panels": 14,
         "rules": 5,
@@ -215,7 +215,7 @@
     {
       "label": "Prometheus and Grafana are ended in the middle of a sale, and it sells on",
       "ok": true,
-      "ms": 16308,
+      "ms": 16421,
       "detail": {
         "grafana": "stopped, nothing kept",
         "prometheus": "stopped, nothing kept",
@@ -225,10 +225,10 @@
     {
       "label": "without PostgreSQL the numbers are missing and not zero",
       "ok": true,
-      "ms": 18766,
+      "ms": 23610,
       "detail": {
         "missing": "all database numbers, in Prometheus as well",
-        "lastKnown": "2026-12-26T08:38:15.1488545Z",
+        "lastKnown": "2026-12-26T20:21:41.1410006Z",
         "alerts": {
           "ProjectionLag": "inactive",
           "DelayedSettlement": "inactive",
@@ -241,21 +241,21 @@
     {
       "label": "unit tests: nothing unknown becomes zero, where the time went, the recording agrees with its seats",
       "ok": true,
-      "ms": 823,
+      "ms": 872,
       "detail": "Tests 13 passed (13)"
     },
     {
       "label": "browser: the recorded view, keyboard, accessibility, 1440 to 320 pixels",
       "ok": true,
-      "ms": 6937,
+      "ms": 8244,
       "detail": [
-        "6 passed (3.4s)"
+        "6 passed (4.0s)"
       ]
     },
     {
       "label": "Go tests on real PostgreSQL with the race detector",
       "ok": true,
-      "ms": 113116,
+      "ms": 168270,
       "detail": {
         "raceDetector": true,
         "tests": [
@@ -272,12 +272,12 @@
     {
       "label": "six sabotaged versions are each caught",
       "ok": true,
-      "ms": 17268,
+      "ms": 18301,
       "detail": [
         {
           "sabotage": "a value from outside becomes a label",
           "caught": true,
-          "seconds": 4.4,
+          "seconds": 4,
           "failed": [
             "TestUnknownValuesDoNotCreateSeries"
           ],
@@ -286,7 +286,7 @@
         {
           "sabotage": "requests are counted by their path instead of their route",
           "caught": true,
-          "seconds": 10.4,
+          "seconds": 9.7,
           "failed": [
             "TestSeriesDoNotGrowWithBuyers"
           ],
@@ -295,7 +295,7 @@
         {
           "sabotage": "an old reading is passed off as a new one",
           "caught": true,
-          "seconds": 14.4,
+          "seconds": 13.9,
           "failed": [
             "TestOperationsViewWithoutADatabase"
           ],
@@ -304,7 +304,7 @@
         {
           "sabotage": "the end of an attempt is not written down",
           "caught": true,
-          "seconds": 9.5,
+          "seconds": 8.7,
           "failed": [
             "TestTraceShowsAnAttemptNobodyFinished"
           ],
@@ -313,20 +313,20 @@
         {
           "sabotage": "slow payments are not listed first",
           "caught": true,
-          "seconds": 10.2,
+          "seconds": 11,
           "failed": [
             "TestDelayedPaymentIsFoundByItsTrace"
           ],
-          "reason": "late: [{Trace:req_wk57ydxdzpcr7gi8 RunID:run_cc4r7e6x9gqvpxba SeatID:C-04 Operation:chk_kvdfcenhjuhf3c85:capture Kind:capture State:done Attempts:2 StartedAt:20"
+          "reason": "late: [{Trace:req_f799ms7w4ge5eiw7 RunID:run_yc3qrv5t8asinbya SeatID:C-04 Operation:chk_mx2fqmetd3bjqyak:capture Kind:capture State:done Attempts:2 StartedAt:20"
         },
         {
           "sabotage": "abandoned work does not count as waiting",
           "caught": true,
-          "seconds": 4.4,
+          "seconds": 5.1,
           "failed": [
             "TestReadingCountsWhatWaits"
           ],
-          "reason": "abandoned: {JobsDue:0 JobsWorking:1 JobsLater:0 OldestOpenMs:106 OldestDueMs:0 Exhausted:0 Refused:0 Unshown:2 OldestUnshownMs:112 Waiting:0 Shopping:0 changes:"
+          "reason": "abandoned: {JobsDue:0 JobsWorking:1 JobsLater:0 OldestOpenMs:110 OldestDueMs:0 Exhausted:0 Refused:0 Unshown:2 OldestUnshownMs:115 Waiting:0 Shopping:0 changes:"
         }
       ]
     }

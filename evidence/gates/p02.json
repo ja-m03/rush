@@ -2,11 +2,11 @@
   "gate": "P02 protected claim",
   "source": "measured",
   "verdict": "passed",
-  "startedAt": "2026-12-26T07:47:56.137Z",
-  "elapsedMs": 171871,
-  "revision": "worktree-4c5fbba4f0fd",
+  "startedAt": "2026-12-26T19:23:02.514Z",
+  "elapsedMs": 201178,
+  "revision": "worktree-76658eb15be7",
   "commit": {
-    "id": "112f565009186bc4996096fb0de601cbefe3a627",
+    "id": "23b4a5bed5fc63a3549a51f943065996c9a94fde",
     "changed": true
   },
   "machine": {
@@ -20,13 +20,13 @@
     {
       "label": "build and start both databases",
       "ok": true,
-      "ms": 691,
-      "detail": "worktree-4c5fbba4f0fd"
+      "ms": 676,
+      "detail": "worktree-76658eb15be7"
     },
     {
       "label": "migrate and start API, worker and provider",
       "ok": true,
-      "ms": 837,
+      "ms": 934,
       "detail": {
         "redis": "started",
         "provider": "ready",
@@ -38,11 +38,11 @@
     {
       "label": "record a protected duel, verified by a separate process",
       "ok": true,
-      "ms": 942,
+      "ms": 768,
       "detail": {
-        "runId": "run_nre6hnr4knb4ipqt",
+        "runId": "run_q3t8qfrn5hsegcp2",
         "orders": [
-          "ord_ts56q9gnu7s87y3n"
+          "ord_agimu72gtbztqtwm"
         ],
         "captures": 1
       }
@@ -50,10 +50,10 @@
     {
       "label": "ten 100-buyer races on the running service: 1 paid order, 99 conflicts each",
       "ok": true,
-      "ms": 5146,
+      "ms": 4864,
       "detail": [
         {
-          "run": "run_m5629tpbicz8ecfz",
+          "run": "run_mf2btz74akyitzsz",
           "sold": 1,
           "conflicts": 99,
           "other": 0,
@@ -68,7 +68,7 @@
           }
         },
         {
-          "run": "run_c6cvxz7rd8xxcu7r",
+          "run": "run_wgzkkgzykfxdbmz2",
           "sold": 1,
           "conflicts": 99,
           "other": 0,
@@ -83,7 +83,7 @@
           }
         },
         {
-          "run": "run_eb3ag6vxz3frzc8u",
+          "run": "run_kgu2fh7zye85r96q",
           "sold": 1,
           "conflicts": 99,
           "other": 0,
@@ -98,7 +98,7 @@
           }
         },
         {
-          "run": "run_erscafzy84jd4xfd",
+          "run": "run_ahenuz54ys6js8ut",
           "sold": 1,
           "conflicts": 99,
           "other": 0,
@@ -113,7 +113,7 @@
           }
         },
         {
-          "run": "run_8zbb27ngu7h6vzib",
+          "run": "run_ihj5x5y5vu2gwzfu",
           "sold": 1,
           "conflicts": 99,
           "other": 0,
@@ -128,7 +128,7 @@
           }
         },
         {
-          "run": "run_qxxym97qqceytqid",
+          "run": "run_ycn8y2jxdm8gqesn",
           "sold": 1,
           "conflicts": 99,
           "other": 0,
@@ -143,7 +143,7 @@
           }
         },
         {
-          "run": "run_idvnkepsev38m5s9",
+          "run": "run_cm2m6ev5vy9n3quy",
           "sold": 1,
           "conflicts": 99,
           "other": 0,
@@ -158,7 +158,7 @@
           }
         },
         {
-          "run": "run_64seiv2qvbj7zh2d",
+          "run": "run_gqw487jcrqe7gep6",
           "sold": 1,
           "conflicts": 99,
           "other": 0,
@@ -173,7 +173,7 @@
           }
         },
         {
-          "run": "run_ijqsaivrenefphta",
+          "run": "run_7wj5n5a487ffv65p",
           "sold": 1,
           "conflicts": 99,
           "other": 0,
@@ -188,7 +188,7 @@
           }
         },
         {
-          "run": "run_3pv9jert2cpe2sac",
+          "run": "run_fazehvrpnkv42fzw",
           "sold": 1,
           "conflicts": 99,
           "other": 0,
@@ -207,27 +207,27 @@
     {
       "label": "Go tests on real PostgreSQL with the race detector",
       "ok": true,
-      "ms": 119801,
+      "ms": 125699,
       "detail": {
         "raceDetector": true,
         "passed": 218,
         "notes": [
           "duel: 2 claims blocked on the same row at once, then one winner",
           "collision: 16 claims blocked on the same row at once, then one winner",
-          "duel: 20 races, one winner each, 20 used several database sessions, wins by buyer map[buyer-a:12 buyer-b:8]",
-          "collision: 5 races, one winner each, 5 used several database sessions, wins by buyer map[buyer-049:1 buyer-051:2 buyer-054:1 buyer-098:1]"
+          "collision: 5 races, one winner each, 5 used several database sessions, wins by buyer map[buyer-021:1 buyer-040:1 buyer-051:1 buyer-082:1 buyer-090:1]",
+          "duel: 20 races, one winner each, 19 used several database sessions, wins by buyer map[buyer-a:11 buyer-b:9]"
         ]
       }
     },
     {
       "label": "four sabotaged versions are each caught",
       "ok": true,
-      "ms": 15963,
+      "ms": 16410,
       "detail": [
         {
           "sabotage": "one database connection for everybody",
           "caught": true,
-          "seconds": 14.1,
+          "seconds": 13.8,
           "failed": [
             "TestRivalsQueueInsideTheDatabase"
           ],
@@ -236,16 +236,16 @@
         {
           "sabotage": "a global mutex around the claim",
           "caught": true,
-          "seconds": 13.8,
+          "seconds": 14,
           "failed": [
             "TestRivalsQueueInsideTheDatabase"
           ],
-          "reason": "collision: 1 claims were waiting in the database at once, want 16"
+          "reason": "duel: 1 claims were waiting in the database at once, want 2"
         },
         {
           "sabotage": "no lock on the seat row",
           "caught": true,
-          "seconds": 10.6,
+          "seconds": 10.3,
           "failed": [
             "TestRivalsQueueInsideTheDatabase",
             "TestF02OneWinnerPerRace"
@@ -255,11 +255,11 @@
         {
           "sabotage": "stored answers are ignored",
           "caught": true,
-          "seconds": 10.2,
+          "seconds": 9.9,
           "failed": [
             "TestF04IdenticalCommandsShareOneAnswer"
           ],
-          "reason": "answers differ: {status:500 replayed:false after: body:map[code:INTERNAL message:The outcome is unknown. Retry with the same key. requestId:req_aj5gsk3tf77ubstu"
+          "reason": "answers differ: {status:500 replayed:false after: body:map[code:INTERNAL message:The outcome is unknown. Retry with the same key. requestId:req_kg7ks3e6hhdwmvma"
         }
       ]
     }

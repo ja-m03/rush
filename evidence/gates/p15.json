@@ -2,11 +2,11 @@
   "gate": "P15 independent verification",
   "source": "measured",
   "verdict": "passed",
-  "startedAt": "2026-12-26T08:40:55.803Z",
-  "elapsedMs": 301394,
-  "revision": "worktree-4c5fbba4f0fd",
+  "startedAt": "2026-12-26T20:25:23.619Z",
+  "elapsedMs": 366424,
+  "revision": "worktree-76658eb15be7",
   "commit": {
-    "id": "112f565009186bc4996096fb0de601cbefe3a627",
+    "id": "ffd163eb197b8f0a9b914db99d9cc3384f5f2178",
     "changed": true
   },
   "machine": {
@@ -20,13 +20,13 @@
     {
       "label": "build, and start the test database",
       "ok": true,
-      "ms": 726,
-      "detail": "worktree-4c5fbba4f0fd"
+      "ms": 823,
+      "detail": "worktree-76658eb15be7"
     },
     {
       "label": "the model finds four broken services, makes each case small, and arrives at the stored files",
       "ok": true,
-      "ms": 1636,
+      "ms": 1625,
       "detail": [
         {
           "seed": 36,
@@ -61,10 +61,10 @@
     {
       "label": "sequences of holds, checkouts, deadlines, workers and late answers end as the model says",
       "ok": true,
-      "ms": 57776,
+      "ms": 68578,
       "detail": {
         "fixed": "600 from seed 1, 17604 steps",
-        "fresh": "1500 from seed 2605851968, 44363 steps",
+        "fresh": "1500 from seed 989175651, 43755 steps",
         "differences": 0
       }
     },
@@ -130,7 +130,7 @@
     {
       "label": "F01 to F24, each with its command and what was seen",
       "ok": true,
-      "ms": 44654,
+      "ms": 54307,
       "detail": {
         "scenarios": [
           "rush scenario F01: evidence/scenarios/F01.json",
@@ -162,61 +162,61 @@
           "I2, One owner per seat: distinct confirmed orders issued for C-07: 2"
         ],
         "leftUnfinishedByTheirTest": [
-          "F04 run_wz4zrefxuv63grz4: I8, Every buyer is accounted for: 2 planned, 1 settled",
-          "F05 run_ifgnzza4v4ea2v9w: I8, Every buyer is accounted for: 2 planned, 1 settled",
-          "F10 run_8u73sgnhcdg3vu2x: I8, Every buyer is accounted for: 2 planned, 1 settled",
-          "F15 run_5rk26br7dvefgaki: I8, Every buyer is accounted for: 50 planned, 18 settled",
-          "F15 run_6karggvz7k8ake35: I8, Every buyer is accounted for: 5 planned, 0 settled",
-          "F15 run_s3hypnbsrpikm3ef: I8, Every buyer is accounted for: 2 planned, 0 settled",
-          "F16 run_f5g2fdcjyq23ankn: I8, Every buyer is accounted for: 100 planned, 40 settled",
-          "F16 run_r839q82gbphr5vsr: I8, Every buyer is accounted for: 100 planned, 40 settled",
-          "F17 run_fks7fqnzivq6ajhp: I8, Every buyer is accounted for: 100 planned, 11 settled",
-          "F18 run_bxjvhs36wpvfi2ke: I8, Every buyer is accounted for: 40 planned, 0 settled",
-          "F18 run_hchn6c5wn2wvv42p: I8, Every buyer is accounted for: 86 planned, 0 settled",
-          "F19 run_2p7gdanrp99x86eh: I8, Every buyer is accounted for: 2 planned, 1 settled",
-          "F19 run_3x4asy56j5s6ph43: I8, Every buyer is accounted for: 8 planned, 0 settled",
-          "F19 run_6ce99a5ehxmjcapv: I8, Every buyer is accounted for: 2 planned, 1 settled",
-          "F19 run_epxiw3xmxrzxk2t2: I8, Every buyer is accounted for: 4 planned, 0 settled",
-          "F19 run_ht5c6hmx9kyscm87: I8, Every buyer is accounted for: 5 planned, 0 settled",
-          "F19 run_hvtj8ab782r92in4: I8, Every buyer is accounted for: 2 planned, 1 settled",
-          "F19 run_qz9x25nn5fprbf7f: I8, Every buyer is accounted for: 8 planned, 0 settled",
-          "F19 run_vinfyxs5w9imduqf: I8, Every buyer is accounted for: 2 planned, 1 settled",
-          "F20 run_s84vza5khcze6giq: I8, Every buyer is accounted for: 100 planned, 1 settled",
-          "F21 run_kwhkepfh3tmq2a8z: I8, Every buyer is accounted for: 2 planned, 1 settled",
-          "F22 run_ib3e7jpvtah8x3nb: I8, Every buyer is accounted for: 100 planned, 2 settled"
+          "F04 run_upyxihg2teuw63se: I8, Every buyer is accounted for: 2 planned, 1 settled",
+          "F05 run_wdb4rrjajime4u2j: I8, Every buyer is accounted for: 2 planned, 1 settled",
+          "F10 run_zc8j6qfqwfkhv3v6: I8, Every buyer is accounted for: 2 planned, 1 settled",
+          "F15 run_7qgdcj2faizhn3j7: I8, Every buyer is accounted for: 5 planned, 0 settled",
+          "F15 run_k7sehzamy8ip9yhm: I8, Every buyer is accounted for: 2 planned, 0 settled",
+          "F15 run_mif4iwvm6ixknrdk: I8, Every buyer is accounted for: 50 planned, 16 settled",
+          "F16 run_2geujndtrmjigmmn: I8, Every buyer is accounted for: 100 planned, 40 settled",
+          "F16 run_4s9x2i6rnitw2qhz: I8, Every buyer is accounted for: 100 planned, 40 settled",
+          "F17 run_re4tkdmhxihzmj5q: I8, Every buyer is accounted for: 100 planned, 11 settled",
+          "F18 run_542t59u9ntjn2j3s: I8, Every buyer is accounted for: 40 planned, 0 settled",
+          "F18 run_9cf346fmyqtx3bh9: I8, Every buyer is accounted for: 86 planned, 0 settled",
+          "F19 run_8zzfn7jhey8x9p5u: I8, Every buyer is accounted for: 2 planned, 1 settled",
+          "F19 run_a9gswjw2pwd69qgv: I8, Every buyer is accounted for: 2 planned, 1 settled",
+          "F19 run_dkdfg5qquq6ix58c: I8, Every buyer is accounted for: 8 planned, 0 settled",
+          "F19 run_ha6z8fw69y4tzmz2: I8, Every buyer is accounted for: 5 planned, 0 settled",
+          "F19 run_u4g5w5v4rbrzayeu: I8, Every buyer is accounted for: 2 planned, 1 settled",
+          "F19 run_uuvgvvhs64c24cdd: I8, Every buyer is accounted for: 2 planned, 1 settled",
+          "F19 run_vfrexzq8a6dpdjap: I8, Every buyer is accounted for: 8 planned, 0 settled",
+          "F19 run_xrgx5wbe9qqkin5i: I8, Every buyer is accounted for: 4 planned, 0 settled",
+          "F20 run_tkhuyiwhk33vmfdv: I8, Every buyer is accounted for: 100 planned, 1 settled",
+          "F21 run_zwh687jm2aamd4cx: I8, Every buyer is accounted for: 2 planned, 1 settled",
+          "F22 run_4hgvur3jnzckcp5x: I8, Every buyer is accounted for: 100 planned, 2 settled"
         ]
       }
     },
     {
       "label": "every clean sale of a fresh stack passes the complete check, and one that is not clean is named",
       "ok": true,
-      "ms": 35646,
+      "ms": 33842,
       "detail": {
-        "crowd": "run_gdcztekrzuhs79jh",
+        "crowd": "run_4urh45fx3newtrgy",
         "experiments": [
           {
             "name": "rivals",
-            "run": "run_f3eu25xficasep79"
+            "run": "run_8qadqks4uawm4mm9"
           },
           {
             "name": "double-click",
-            "run": "run_zt76c94e9x3tne99"
+            "run": "run_4a93amzqg6j7qfy4"
           },
           {
             "name": "late-approval",
-            "run": "run_h7ynzsarnmf56xjn"
+            "run": "run_xjfbkzqstgkw86tz"
           },
           {
             "name": "lost-reply",
-            "run": "run_5ve3yghaj63sxn3h"
+            "run": "run_ag2nygifk6aujz57"
           },
           {
             "name": "worker-restart",
-            "run": "run_qgtmfzjqccd2vydy"
+            "run": "run_mnfyhs62pktva8n7"
           },
           {
             "name": "spectator",
-            "run": "run_9y6yryi8kbccc85b"
+            "run": "run_f82tppvj87dmmad8"
           }
         ],
         "clean": 7,
@@ -225,19 +225,19 @@
           "clean": 7,
           "notClean": [
             {
-              "runId": "run_bi2sjudu29kjdw3z",
+              "runId": "run_q8she936mnnvafq4",
               "profile": "payments",
               "verdict": "INCOMPLETE",
               "broken": [
-                "I4 Every payment is accounted for: chk_43xwanjsc9va4rji is unresolved and needs attention"
+                "I4 Every payment is accounted for: chk_zqp8g97v4ygnr4rb is unresolved and needs attention"
               ],
               "unresolved": [
                 {
-                  "operation": "chk_43xwanjsc9va4rji:capture",
-                  "checkoutId": "chk_43xwanjsc9va4rji",
+                  "operation": "chk_zqp8g97v4ygnr4rb:capture",
+                  "checkoutId": "chk_zqp8g97v4ygnr4rb",
                   "seatId": "C-07",
                   "buyerId": "buyer-a",
-                  "orderId": "ord_rcx3rf6vrg4d4e9t",
+                  "orderId": "ord_kdn8v4xe5p6fgfie",
                   "state": "given_up",
                   "attempts": 12,
                   "lastError": "no clear answer: status 503"
@@ -255,7 +255,7 @@
     {
       "label": "Go tests on real PostgreSQL with the race detector",
       "ok": true,
-      "ms": 111429,
+      "ms": 124091,
       "detail": {
         "raceDetector": true,
         "names": [
@@ -271,25 +271,25 @@
     {
       "label": "ten sabotaged versions are each caught, and the real source is the same as before",
       "ok": true,
-      "ms": 32133,
+      "ms": 41361,
       "detail": {
-        "source": "worktree-4c5fbba4f0fd",
+        "source": "worktree-76658eb15be7",
         "results": [
           {
             "sabotage": "a late approval takes the seat, found by sequences",
             "caught": true,
-            "seconds": 6.2,
+            "seconds": 7.5,
             "failed": [
               "TestStoredSequencesAreRight",
               "TestStoredSequencesAreRight",
               "TestStoredSequencesAreRight"
             ],
-            "reason": "ERROR: reservation hold_ynv9fn7sqpadyfdm cannot go from HELD to CONFIRMED (SQLSTATE 23514)"
+            "reason": "ERROR: reservation hold_8nkizfz3kh555x7c cannot go from HELD to CONFIRMED (SQLSTATE 23514)"
           },
           {
             "sabotage": "nobody looks at the clock, found by sequences",
             "caught": true,
-            "seconds": 14.9,
+            "seconds": 15.8,
             "failed": [
               "TestSequencesAgreeWithTheModel"
             ],
@@ -298,7 +298,7 @@
           {
             "sabotage": "stored answers are ignored, found by sequences",
             "caught": true,
-            "seconds": 6.7,
+            "seconds": 7,
             "failed": [
               "TestStoredSequencesAreRight",
               "TestStoredSequencesAreRight"
@@ -308,7 +308,7 @@
           {
             "sabotage": "a replaced worker is believed, found by sequences",
             "caught": true,
-            "seconds": 6.7,
+            "seconds": 7,
             "failed": [
               "TestStoredSequencesAreRight",
               "TestStoredSequencesAreRight"
@@ -318,7 +318,7 @@
           {
             "sabotage": "a stranger may cancel, found by sequences",
             "caught": true,
-            "seconds": 13.3,
+            "seconds": 16,
             "failed": [
               "TestSequencesAgreeWithTheModel"
             ],
@@ -327,7 +327,7 @@
           {
             "sabotage": "the checker skips a step of a seat",
             "caught": true,
-            "seconds": 13.5,
+            "seconds": 15.3,
             "failed": [
               "TestCompleteCheckNoticesEveryKindOfDamage"
             ],
@@ -336,16 +336,16 @@
           {
             "sabotage": "the checker forgets what was there before",
             "caught": true,
-            "seconds": 12.9,
+            "seconds": 15.2,
             "failed": [
               "TestCompleteCheckNoticesEveryKindOfDamage"
             ],
-            "reason": "an order that was replaced: ONE_WINNER, 0 unresolved, [{ID:I1 Name:Every seat is in one place Status:holds Note: Checks:[{ID:I1 Label:State matches history OK:t"
+            "reason": "another effect than before: ONE_WINNER, 0 unresolved, [{ID:I1 Name:Every seat is in one place Status:holds Note: Checks:[{ID:I1 Label:State matches history OK:t"
           },
           {
             "sabotage": "a jump is only compared with itself",
             "caught": true,
-            "seconds": 10.5,
+            "seconds": 12.2,
             "failed": [
               "TestCompleteCheckNoticesEveryKindOfDamage"
             ],
@@ -354,7 +354,7 @@
           {
             "sabotage": "payments that were given up are not named",
             "caught": true,
-            "seconds": 10.3,
+            "seconds": 11.2,
             "failed": [
               "TestCompleteCheckNoticesEveryKindOfDamage"
             ],
@@ -363,7 +363,7 @@
           {
             "sabotage": "a run that is not clean disappears among the others",
             "caught": true,
-            "seconds": 10.2,
+            "seconds": 11.2,
             "failed": [
               "TestCompleteCheckNoticesEveryKindOfDamage"
             ],

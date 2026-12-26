@@ -2,8 +2,8 @@
  "schema": 1,
  "kind": "rush.recovery",
  "source": "measured",
- "recordedAt": "2026-12-26T08:02:19.994Z",
- "revision": "worktree-4c5fbba4f0fd",
+ "recordedAt": "2026-12-26T19:37:28.744Z",
+ "revision": "worktree-76658eb15be7",
  "environment": {
   "os": "win32 10.0.26100",
   "logicalCpus": 16
@@ -25,51 +25,51 @@
    "how": "process_killed",
    "title": "The worker dies right after the money is taken",
    "happens": "A background program collects Mara's payment. It is killed before it can write down that it did.",
-   "outcome": "The next worker asked the payment service what had happened instead of paying again. Same payment, same order, done 2.9 s after the crash.",
+   "outcome": "The next worker asked the payment service what had happened instead of paying again. Same payment, same order, done 2.8 s after the crash.",
    "boundary": "answered",
-   "operation": "chk_9mj9nj3wvsa92a7p:capture",
+   "operation": "chk_y2kges2vwcqezujn:capture",
    "work": "capture",
-   "run": "run_pss6c9ta294wkrwy",
-   "killedProcess": 53856,
-   "replacementProcess": 38180,
+   "run": "run_u8enskdxkxb56d54",
+   "killedProcess": 60756,
+   "replacementProcess": 63624,
    "attempts": [
     {
      "attempt": 1,
-     "worker": "wrk_us8za8ujt7bcmhvb",
-     "pid": 53856
+     "worker": "wrk_883mtz7yce5xphu2",
+     "pid": 60756
     },
     {
      "attempt": 2,
-     "worker": "wrk_gxwx4vtgkba2qph2",
-     "pid": 38180
+     "worker": "wrk_yfygb7bn8i75ijmn",
+     "pid": 63624
     }
    ],
-   "effectId": "eff_j42rhgeak2j3b2dg",
-   "orderId": "ord_5ybkbi2y7xseynrz",
-   "restartDelayMs": 287,
-   "finishedAfterKillMs": 2877,
+   "effectId": "eff_nwmyt9myxpeqtk99",
+   "orderId": "ord_tkxufmnwnsaqv46d",
+   "restartDelayMs": 314,
+   "finishedAfterKillMs": 2826,
    "openTransactionAtKill": false,
    "comparedRows": 12,
    "verdict": "ONE_WINNER",
    "before": {
     "seat": "CONFIRMED",
-    "orderId": "ord_5ybkbi2y7xseynrz",
+    "orderId": "ord_tkxufmnwnsaqv46d",
     "buyerId": "buyer-a",
     "orders": 1,
     "providerEffects": [
-     "approved auth_cz5q2a7gzkhyzgip",
-     "captured eff_j42rhgeak2j3b2dg"
+     "approved auth_mfx9rek5drv8gvtp",
+     "captured eff_nwmyt9myxpeqtk99"
     ],
     "unfinishedJobs": 1
    },
    "after": {
     "seat": "CONFIRMED",
-    "orderId": "ord_5ybkbi2y7xseynrz",
+    "orderId": "ord_tkxufmnwnsaqv46d",
     "buyerId": "buyer-a",
     "orders": 1,
     "providerEffects": [
-     "approved auth_cz5q2a7gzkhyzgip",
-     "captured eff_j42rhgeak2j3b2dg"
+     "approved auth_mfx9rek5drv8gvtp",
+     "captured eff_nwmyt9myxpeqtk99"
     ],
     "unfinishedJobs": 0
    },
@@ -79,66 +79,66 @@
      "text": "Mara holds the seat"
     },
     {
-     "atMs": 6,
+     "atMs": 4,
      "text": "Mara checks out, and the payment becomes a stored job"
     },
     {
-     "atMs": 1106,
+     "atMs": 1084,
      "text": "Worker takes the job: ask for approval",
-     "operation": "chk_9mj9nj3wvsa92a7p:authorize",
+     "operation": "chk_y2kges2vwcqezujn:authorize",
      "attempt": 1,
-     "worker": "wrk_us8za8ujt7bcmhvb",
-     "pid": 53856
+     "worker": "wrk_883mtz7yce5xphu2",
+     "pid": 60756
     },
     {
-     "atMs": 1110,
+     "atMs": 1087,
      "text": "The payment service approves",
-     "operation": "chk_9mj9nj3wvsa92a7p:authorize",
-     "ref": "auth_cz5q2a7gzkhyzgip"
+     "operation": "chk_y2kges2vwcqezujn:authorize",
+     "ref": "auth_mfx9rek5drv8gvtp"
     },
     {
-     "atMs": 1118,
+     "atMs": 1144,
      "text": "Order, receipt and sold seat are saved (Mara)",
-     "ref": "ord_5ybkbi2y7xseynrz"
+     "ref": "ord_tkxufmnwnsaqv46d"
     },
     {
-     "atMs": 1138,
+     "atMs": 1161,
      "text": "Worker takes the job: collect the money",
-     "operation": "chk_9mj9nj3wvsa92a7p:capture",
+     "operation": "chk_y2kges2vwcqezujn:capture",
      "attempt": 1,
-     "worker": "wrk_us8za8ujt7bcmhvb",
-     "pid": 53856
+     "worker": "wrk_883mtz7yce5xphu2",
+     "pid": 60756
     },
     {
-     "atMs": 1142,
+     "atMs": 1163,
      "text": "The payment service collects the money",
-     "operation": "chk_9mj9nj3wvsa92a7p:capture",
-     "ref": "eff_j42rhgeak2j3b2dg"
+     "operation": "chk_y2kges2vwcqezujn:capture",
+     "ref": "eff_nwmyt9myxpeqtk99"
     },
     {
-     "atMs": 1272,
+     "atMs": 1354,
      "text": "The worker is killed, after the payment service has acted, before booking knows",
-     "pid": 53856,
+     "pid": 60756,
      "mark": "process_killed"
     },
     {
-     "atMs": 1559,
+     "atMs": 1668,
      "text": "A new worker starts",
-     "pid": 38180,
+     "pid": 63624,
      "mark": "start"
     },
     {
-     "atMs": 4139,
+     "atMs": 4177,
      "text": "Worker takes the job: collect the money",
-     "operation": "chk_9mj9nj3wvsa92a7p:capture",
+     "operation": "chk_y2kges2vwcqezujn:capture",
      "attempt": 2,
-     "worker": "wrk_gxwx4vtgkba2qph2",
-     "pid": 38180
+     "worker": "wrk_yfygb7bn8i75ijmn",
+     "pid": 63624
     },
     {
-     "atMs": 4149,
+     "atMs": 4180,
      "text": "Booking notes the result after looking the payment up",
-     "operation": "chk_9mj9nj3wvsa92a7p:capture"
+     "operation": "chk_y2kges2vwcqezujn:capture"
     }
    ]
   },
@@ -147,29 +147,29 @@
    "how": "process_killed",
    "title": "The worker dies before it asks for the money",
    "happens": "The worker has just picked up Mara's payment when it is killed. Nobody has contacted the payment service.",
-   "outcome": "The job was only lent to the dead worker. When that ran out, a new worker took it and Mara had her order 2.9 s after the crash.",
+   "outcome": "The job was only lent to the dead worker. When that ran out, a new worker took it and Mara had her order 3.0 s after the crash.",
    "boundary": "leased",
-   "operation": "chk_cawku4bz3uyb4unt:authorize",
+   "operation": "chk_w3zh5evv2jsy7g43:authorize",
    "work": "authorize",
-   "run": "run_7tdgnb5b83g8xwxj",
-   "killedProcess": 51520,
-   "replacementProcess": 27440,
+   "run": "run_tvvz95x7bvpbyzn5",
+   "killedProcess": 62488,
+   "replacementProcess": 12692,
    "attempts": [
     {
      "attempt": 1,
-     "worker": "wrk_netfq49n99g3xvsi",
-     "pid": 51520
+     "worker": "wrk_j5d9m4r223ka6mza",
+     "pid": 62488
     },
     {
      "attempt": 2,
-     "worker": "wrk_fumu8n253jfnwyre",
-     "pid": 27440
+     "worker": "wrk_tgj4i9u5xzhzf63t",
+     "pid": 12692
     }
    ],
-   "effectId": "auth_xxkdstujgrsda7w3",
-   "orderId": "ord_vws68rr79fjgs7qi",
-   "restartDelayMs": 252,
-   "finishedAfterKillMs": 2866,
+   "effectId": "auth_8dwsqs8hiqu6zeiu",
+   "orderId": "ord_wp2ja3m7xa4st6nw",
+   "restartDelayMs": 297,
+   "finishedAfterKillMs": 3010,
    "openTransactionAtKill": false,
    "comparedRows": 3,
    "verdict": "ONE_WINNER",
@@ -183,12 +183,12 @@
    },
    "after": {
     "seat": "CONFIRMED",
-    "orderId": "ord_vws68rr79fjgs7qi",
+    "orderId": "ord_wp2ja3m7xa4st6nw",
     "buyerId": "buyer-a",
     "orders": 1,
     "providerEffects": [
-     "approved auth_xxkdstujgrsda7w3",
-     "captured eff_2cf4jvtqenu2h673"
+     "approved auth_8dwsqs8hiqu6zeiu",
+     "captured eff_9w3mncimjzma22kc"
     ],
     "unfinishedJobs": 0
    },
@@ -198,66 +198,66 @@
      "text": "Mara holds the seat"
     },
     {
-     "atMs": 28,
+     "atMs": 22,
      "text": "Mara checks out, and the payment becomes a stored job"
     },
     {
-     "atMs": 1263,
+     "atMs": 1239,
      "text": "Worker takes the job: ask for approval",
-     "operation": "chk_cawku4bz3uyb4unt:authorize",
+     "operation": "chk_w3zh5evv2jsy7g43:authorize",
      "attempt": 1,
-     "worker": "wrk_netfq49n99g3xvsi",
-     "pid": 51520
+     "worker": "wrk_j5d9m4r223ka6mza",
+     "pid": 62488
     },
     {
-     "atMs": 1488,
+     "atMs": 1394,
      "text": "The worker is killed, before it asks the payment service",
-     "pid": 51520,
+     "pid": 62488,
      "mark": "process_killed"
     },
     {
-     "atMs": 1740,
+     "atMs": 1691,
      "text": "A new worker starts",
-     "pid": 27440,
+     "pid": 12692,
      "mark": "start"
     },
     {
-     "atMs": 4288,
+     "atMs": 4333,
      "text": "Worker takes the job: ask for approval",
-     "operation": "chk_cawku4bz3uyb4unt:authorize",
+     "operation": "chk_w3zh5evv2jsy7g43:authorize",
      "attempt": 2,
-     "worker": "wrk_fumu8n253jfnwyre",
-     "pid": 27440
+     "worker": "wrk_tgj4i9u5xzhzf63t",
+     "pid": 12692
     },
     {
-     "atMs": 4293,
+     "atMs": 4379,
      "text": "The payment service approves",
-     "operation": "chk_cawku4bz3uyb4unt:authorize",
-     "ref": "auth_xxkdstujgrsda7w3"
+     "operation": "chk_w3zh5evv2jsy7g43:authorize",
+     "ref": "auth_8dwsqs8hiqu6zeiu"
     },
     {
-     "atMs": 4321,
+     "atMs": 4386,
      "text": "Order, receipt and sold seat are saved (Mara)",
-     "ref": "ord_vws68rr79fjgs7qi"
+     "ref": "ord_wp2ja3m7xa4st6nw"
     },
     {
-     "atMs": 4347,
+     "atMs": 4398,
      "text": "Worker takes the job: collect the money",
-     "operation": "chk_cawku4bz3uyb4unt:capture",
+     "operation": "chk_w3zh5evv2jsy7g43:capture",
      "attempt": 1,
-     "worker": "wrk_fumu8n253jfnwyre",
-     "pid": 27440
+     "worker": "wrk_tgj4i9u5xzhzf63t",
+     "pid": 12692
     },
     {
-     "atMs": 4351,
+     "atMs": 4401,
      "text": "The payment service collects the money",
-     "operation": "chk_cawku4bz3uyb4unt:capture",
-     "ref": "eff_2cf4jvtqenu2h673"
+     "operation": "chk_w3zh5evv2jsy7g43:capture",
+     "ref": "eff_9w3mncimjzma22kc"
     },
     {
-     "atMs": 4354,
+     "atMs": 4404,
      "text": "Booking notes the result from the reply",
-     "operation": "chk_cawku4bz3uyb4unt:capture"
+     "operation": "chk_w3zh5evv2jsy7g43:capture"
     }
    ]
   },
@@ -268,27 +268,27 @@
    "happens": "Order, receipt and seat are written but not yet saved when the worker is killed.",
    "outcome": "The database threw the half-written sale away. The next worker wrote it again, once and complete.",
    "boundary": "uncommitted",
-   "operation": "chk_w6peqs4dnunkbey2:authorize",
+   "operation": "chk_vyj4qup8rcu9s5y5:authorize",
    "work": "authorize",
-   "run": "run_f5du4v5b2fk9ez2c",
-   "killedProcess": 26664,
-   "replacementProcess": 15584,
+   "run": "run_zykjhck5k7yxuz8x",
+   "killedProcess": 49096,
+   "replacementProcess": 63372,
    "attempts": [
     {
      "attempt": 1,
-     "worker": "wrk_i62kknrxunnnxh8u",
-     "pid": 26664
+     "worker": "wrk_kw7ga8rv2t2scerg",
+     "pid": 49096
     },
     {
      "attempt": 2,
-     "worker": "wrk_iawffine8hfg3phe",
-     "pid": 15584
+     "worker": "wrk_752amevupcyfs5im",
+     "pid": 63372
     }
    ],
-   "effectId": "auth_ab4pwyggq6kqcw4i",
-   "orderId": "ord_8kekdaxzyzzeqtsg",
-   "restartDelayMs": 480,
-   "finishedAfterKillMs": 2768,
+   "effectId": "auth_qh8f53r83vcpfskh",
+   "orderId": "ord_2igtikqw9pysytp9",
+   "restartDelayMs": 214,
+   "finishedAfterKillMs": 2784,
    "openTransactionAtKill": true,
    "comparedRows": 5,
    "verdict": "ONE_WINNER",
@@ -298,18 +298,18 @@
     "buyerId": null,
     "orders": 0,
     "providerEffects": [
-     "approved auth_ab4pwyggq6kqcw4i"
+     "approved auth_qh8f53r83vcpfskh"
     ],
     "unfinishedJobs": 1
    },
    "after": {
     "seat": "CONFIRMED",
-    "orderId": "ord_8kekdaxzyzzeqtsg",
+    "orderId": "ord_2igtikqw9pysytp9",
     "buyerId": "buyer-a",
     "orders": 1,
     "providerEffects": [
-     "approved auth_ab4pwyggq6kqcw4i",
-     "captured eff_r8stq2m5pghf834u"
+     "approved auth_qh8f53r83vcpfskh",
+     "captured eff_7uhcwbzejfkfbmn9"
     ],
     "unfinishedJobs": 0
    },
@@ -319,66 +319,66 @@
      "text": "Mara holds the seat"
     },
     {
-     "atMs": 5,
+     "atMs": 14,
      "text": "Mara checks out, and the payment becomes a stored job"
     },
     {
-     "atMs": 1095,
+     "atMs": 1082,
      "text": "Worker takes the job: ask for approval",
-     "operation": "chk_w6peqs4dnunkbey2:authorize",
+     "operation": "chk_vyj4qup8rcu9s5y5:authorize",
      "attempt": 1,
-     "worker": "wrk_i62kknrxunnnxh8u",
-     "pid": 26664
+     "worker": "wrk_kw7ga8rv2t2scerg",
+     "pid": 49096
     },
     {
-     "atMs": 1099,
+     "atMs": 1086,
      "text": "The payment service approves",
-     "operation": "chk_w6peqs4dnunkbey2:authorize",
-     "ref": "auth_ab4pwyggq6kqcw4i"
+     "operation": "chk_vyj4qup8rcu9s5y5:authorize",
+     "ref": "auth_qh8f53r83vcpfskh"
     },
     {
-     "atMs": 1376,
+     "atMs": 1350,
      "text": "The worker is killed, with everything written but not saved",
-     "pid": 26664,
+     "pid": 49096,
      "mark": "process_killed"
     },
     {
-     "atMs": 1856,
+     "atMs": 1564,
      "text": "A new worker starts",
-     "pid": 15584,
+     "pid": 63372,
      "mark": "start"
     },
     {
-     "atMs": 4114,
+     "atMs": 4105,
      "text": "Worker takes the job: ask for approval",
-     "operation": "chk_w6peqs4dnunkbey2:authorize",
+     "operation": "chk_vyj4qup8rcu9s5y5:authorize",
      "attempt": 2,
-     "worker": "wrk_iawffine8hfg3phe",
-     "pid": 15584
+     "worker": "wrk_752amevupcyfs5im",
+     "pid": 63372
     },
     {
-     "atMs": 4125,
+     "atMs": 4117,
      "text": "Order, receipt and sold seat are saved (Mara)",
-     "ref": "ord_8kekdaxzyzzeqtsg"
+     "ref": "ord_2igtikqw9pysytp9"
     },
     {
-     "atMs": 4139,
+     "atMs": 4129,
      "text": "Worker takes the job: collect the money",
-     "operation": "chk_w6peqs4dnunkbey2:capture",
+     "operation": "chk_vyj4qup8rcu9s5y5:capture",
      "attempt": 1,
-     "worker": "wrk_iawffine8hfg3phe",
-     "pid": 15584
+     "worker": "wrk_752amevupcyfs5im",
+     "pid": 63372
     },
     {
-     "atMs": 4141,
+     "atMs": 4131,
      "text": "The payment service collects the money",
-     "operation": "chk_w6peqs4dnunkbey2:capture",
-     "ref": "eff_r8stq2m5pghf834u"
+     "operation": "chk_vyj4qup8rcu9s5y5:capture",
+     "ref": "eff_7uhcwbzejfkfbmn9"
     },
     {
-     "atMs": 4144,
+     "atMs": 4133,
      "text": "Booking notes the result from the reply",
-     "operation": "chk_w6peqs4dnunkbey2:capture"
+     "operation": "chk_vyj4qup8rcu9s5y5:capture"
     }
    ]
   },
@@ -388,51 +388,51 @@
    "title": "The booking service crashes after the sale",
    "happens": "Mara has her order. Then the booking service is killed and its database is stopped without a clean shutdown.",
    "outcome": "After the restart every row in 15 tables was the same. Mara asked for her order and got the same one.",
-   "run": "run_43fiketgur87zpbb",
+   "run": "run_hsx987ihcz6iahaf",
    "killedProcess": 56804,
-   "replacementProcess": 57360,
-   "restartDelayMs": 2564,
-   "orderId": "ord_f5vrpjhaiyxg5rdd",
-   "effectId": "eff_qcsexk2qzvzqwg95",
+   "replacementProcess": 58032,
+   "restartDelayMs": 2218,
+   "orderId": "ord_kdf82jcrxsgcm5q2",
+   "effectId": "eff_uwt2dt9zyryvrqbq",
    "comparedTables": 15,
    "digests": {
-    "runs": "20 rows, b5031fee6414a14a864c694d71eff82d",
-    "seats": "20 rows, f1d53e7957f6be2f7ca6331ddb489c67",
-    "reservations": "28 rows, e02a4a67eef47b8fc64ed6ccd86f4940",
-    "checkouts": "28 rows, 9d25871a3159ddb8c6cf895a6d6623a3",
-    "orders": "20 rows, 231ce87344a862ccb2ef39a271866b6e",
-    "receipt_ledger": "20 rows, b99074018ab7d7b3c7d60a5316918b0e",
-    "jobs": "52 rows, 8a739389b0234203b680edd65666ea9f",
-    "payment_answers": "52 rows, afc8eaedee58f7db70fa6cf883617f2d",
-    "job_attempts": "78 rows, 91f6afb3d8be515e705195330b482fe6",
-    "domain_events": "84 rows, 9075b64901f9920342aa33df5f1f87e2",
-    "commands": "68 rows, bce41a3236e3b664ceaea8dbd258f749",
-    "operations": "52 rows, e2b386ef30cb477b9bcb5ddefb657617",
-    "authorizations": "24 rows, ef76ac6101b8fdc4928b9b7a3edc7442",
-    "settlements": "24 rows, daaef8417249cd47f360bfc73aa51d83",
-    "attempts": "64 rows, 165e401fdc236e3990836fa9dd9414ca"
+    "runs": "20 rows, e540f437ddfeea49fe63b71f35d5529f",
+    "seats": "20 rows, b82e69ba7308277f5a834211f53532ec",
+    "reservations": "28 rows, c446e5a8f6b8d7bce8c1422956395ad3",
+    "checkouts": "28 rows, 79fefb0915b92cae89ff1bbc039143ac",
+    "orders": "20 rows, e1d5ca80136635774005412a912abfc0",
+    "receipt_ledger": "20 rows, 55761f569cca75c3a34c6206f538e8e9",
+    "jobs": "52 rows, f27b9ce2e82bf854a2a51871bec80049",
+    "payment_answers": "52 rows, 43e51c86161e98c1b60c886b5dc3d64f",
+    "job_attempts": "78 rows, f38138e6f792e2737da95b2e7b9bb3a9",
+    "domain_events": "84 rows, 6d255d1cfef45bc1b64e0256718a2f5d",
+    "commands": "68 rows, b7ac2937170f35ea8c1d8ac84248f4e8",
+    "operations": "52 rows, 0ed125aaed0ab3334f1a4c8de88161e1",
+    "authorizations": "24 rows, 6acacff7de49956ed88ab274960f7794",
+    "settlements": "24 rows, 2a7219ef09d0150d1ae475d2d2f8f9fc",
+    "attempts": "64 rows, 507663470b11e0907a8e8e7f0169b44f"
    },
    "comparedRows": 13,
    "verdict": "ONE_WINNER",
    "before": {
     "seat": "CONFIRMED",
-    "orderId": "ord_f5vrpjhaiyxg5rdd",
+    "orderId": "ord_kdf82jcrxsgcm5q2",
     "buyerId": "buyer-a",
     "orders": 1,
     "providerEffects": [
-     "approved auth_e699bq3mjmjit7cc",
-     "captured eff_qcsexk2qzvzqwg95"
+     "approved auth_zxvqehn93niw5h7f",
+     "captured eff_uwt2dt9zyryvrqbq"
     ],
     "unfinishedJobs": 0
    },
    "after": {
     "seat": "CONFIRMED",
-    "orderId": "ord_f5vrpjhaiyxg5rdd",
+    "orderId": "ord_kdf82jcrxsgcm5q2",
     "buyerId": "buyer-a",
     "orders": 1,
     "providerEffects": [
-     "approved auth_e699bq3mjmjit7cc",
-     "captured eff_qcsexk2qzvzqwg95"
+     "approved auth_zxvqehn93niw5h7f",
+     "captured eff_uwt2dt9zyryvrqbq"
     ],
     "unfinishedJobs": 0
    },
@@ -442,73 +442,73 @@
      "text": "Mara holds the seat"
     },
     {
-     "atMs": 4,
+     "atMs": 3,
      "text": "Mara checks out, and the payment becomes a stored job"
     },
     {
-     "atMs": 66,
+     "atMs": 61,
      "text": "Worker takes the job: ask for approval",
-     "operation": "chk_dfcbckm2knbt2tyj:authorize",
+     "operation": "chk_dicdjpcqnkpbvptd:authorize",
      "attempt": 1,
-     "worker": "wrk_ntru2qy3gaiqn62j",
-     "pid": 58004
+     "worker": "wrk_isdj2cgqv5jtuirh",
+     "pid": 29252
     },
     {
-     "atMs": 69,
+     "atMs": 64,
      "text": "The payment service approves",
-     "operation": "chk_dfcbckm2knbt2tyj:authorize",
-     "ref": "auth_e699bq3mjmjit7cc"
+     "operation": "chk_dicdjpcqnkpbvptd:authorize",
+     "ref": "auth_zxvqehn93niw5h7f"
     },
     {
-     "atMs": 76,
+     "atMs": 70,
      "text": "Order, receipt and sold seat are saved (Mara)",
-     "ref": "ord_f5vrpjhaiyxg5rdd"
+     "ref": "ord_kdf82jcrxsgcm5q2"
     },
     {
-     "atMs": 87,
+     "atMs": 81,
      "text": "Worker takes the job: collect the money",
-     "operation": "chk_dfcbckm2knbt2tyj:capture",
+     "operation": "chk_dicdjpcqnkpbvptd:capture",
      "attempt": 1,
-     "worker": "wrk_ntru2qy3gaiqn62j",
-     "pid": 58004
+     "worker": "wrk_isdj2cgqv5jtuirh",
+     "pid": 29252
     },
     {
-     "atMs": 89,
+     "atMs": 82,
      "text": "The payment service collects the money",
-     "operation": "chk_dfcbckm2knbt2tyj:capture",
-     "ref": "eff_qcsexk2qzvzqwg95"
+     "operation": "chk_dicdjpcqnkpbvptd:capture",
+     "ref": "eff_uwt2dt9zyryvrqbq"
     },
     {
-     "atMs": 91,
+     "atMs": 84,
      "text": "Booking notes the result from the reply",
-     "operation": "chk_dfcbckm2knbt2tyj:capture"
+     "operation": "chk_dicdjpcqnkpbvptd:capture"
     },
     {
-     "atMs": 1125,
+     "atMs": 974,
      "text": "The booking service is killed",
      "pid": 56804,
      "mark": "process_killed"
     },
     {
-     "atMs": 1310,
+     "atMs": 1142,
      "text": "Its database is stopped without a clean shutdown",
      "mark": "process_killed"
     },
     {
-     "atMs": 3595,
+     "atMs": 3097,
      "text": "The database is back and has repaired itself from its log",
      "mark": "start"
     },
     {
-     "atMs": 3689,
+     "atMs": 3192,
      "text": "A new booking service starts",
-     "pid": 57360,
+     "pid": 58032,
      "mark": "start"
     },
     {
-     "atMs": 3893,
+     "atMs": 3389,
      "text": "Mara asks for her order and gets the same one",
-     "ref": "ord_f5vrpjhaiyxg5rdd"
+     "ref": "ord_kdf82jcrxsgcm5q2"
     }
    ]
   },
@@ -518,23 +518,23 @@
    "title": "An old worker wakes up too late",
    "happens": "A worker freezes with the answer in its hands. Another worker finishes the job. Then the first one wakes up.",
    "outcome": "The database saw that the job had a new owner and ignored the old answer. Nothing changed.",
-   "run": "run_cb42h5ubkk7vcfvh",
-   "operation": "chk_xmpc8cpiyk6k3hef:authorize",
+   "run": "run_xbt46zuqifhtt46c",
+   "operation": "chk_ubaj9677tvd56arj:authorize",
    "attempts": [
     {
      "attempt": 1,
-     "worker": "wrk_6yhqnnicx5wiffiq",
-     "pid": 26184
+     "worker": "wrk_yrpcqx7mxnkvrbrg",
+     "pid": 54856
     },
     {
      "attempt": 2,
-     "worker": "wrk_srfn7kc5whqnmwmb",
-     "pid": 49572
+     "worker": "wrk_efcbitbtv222pra9",
+     "pid": 37696
     }
    ],
    "ignored": "another worker has taken this job over",
-   "orderId": "ord_imxet276nq3wjph7",
-   "effectId": "auth_expp67e7rijytkc7",
+   "orderId": "ord_n75t88t65g2t48yb",
+   "effectId": "auth_us3z75b5e8ey59x2",
    "comparedRows": 14,
    "verdict": "ONE_WINNER",
    "before": {
@@ -543,18 +543,18 @@
     "buyerId": null,
     "orders": 0,
     "providerEffects": [
-     "approved auth_expp67e7rijytkc7"
+     "approved auth_us3z75b5e8ey59x2"
     ],
     "unfinishedJobs": 1
    },
    "after": {
     "seat": "CONFIRMED",
-    "orderId": "ord_imxet276nq3wjph7",
+    "orderId": "ord_n75t88t65g2t48yb",
     "buyerId": "buyer-a",
     "orders": 1,
     "providerEffects": [
-     "approved auth_expp67e7rijytkc7",
-     "captured eff_v5psks2qf4dtncsr"
+     "approved auth_us3z75b5e8ey59x2",
+     "captured eff_j3xbbrm78ipyp75m"
     ],
     "unfinishedJobs": 0
    },
@@ -564,71 +564,71 @@
      "text": "Mara holds the seat"
     },
     {
-     "atMs": 4,
+     "atMs": 3,
      "text": "Mara checks out, and the payment becomes a stored job"
     },
     {
-     "atMs": 69,
+     "atMs": 65,
      "text": "Worker takes the job: ask for approval",
-     "operation": "chk_xmpc8cpiyk6k3hef:authorize",
+     "operation": "chk_ubaj9677tvd56arj:authorize",
      "attempt": 1,
-     "worker": "wrk_6yhqnnicx5wiffiq",
-     "pid": 26184
+     "worker": "wrk_yrpcqx7mxnkvrbrg",
+     "pid": 54856
     },
     {
-     "atMs": 72,
+     "atMs": 68,
      "text": "The payment service approves",
-     "operation": "chk_xmpc8cpiyk6k3hef:authorize",
-     "ref": "auth_expp67e7rijytkc7"
+     "operation": "chk_ubaj9677tvd56arj:authorize",
+     "ref": "auth_us3z75b5e8ey59x2"
     },
     {
      "atMs": 195,
      "text": "The first worker freezes with the answer in its hands",
-     "pid": 26184,
+     "pid": 54856,
      "mark": "process_frozen"
     },
     {
-     "atMs": 3100,
+     "atMs": 3097,
      "text": "Worker takes the job: ask for approval",
-     "operation": "chk_xmpc8cpiyk6k3hef:authorize",
+     "operation": "chk_ubaj9677tvd56arj:authorize",
      "attempt": 2,
-     "worker": "wrk_srfn7kc5whqnmwmb",
-     "pid": 49572
+     "worker": "wrk_efcbitbtv222pra9",
+     "pid": 37696
     },
     {
-     "atMs": 3108,
+     "atMs": 3104,
      "text": "Order, receipt and sold seat are saved (Mara)",
-     "ref": "ord_imxet276nq3wjph7"
+     "ref": "ord_n75t88t65g2t48yb"
     },
     {
-     "atMs": 3121,
+     "atMs": 3116,
      "text": "Worker takes the job: collect the money",
-     "operation": "chk_xmpc8cpiyk6k3hef:capture",
+     "operation": "chk_ubaj9677tvd56arj:capture",
      "attempt": 1,
-     "worker": "wrk_srfn7kc5whqnmwmb",
-     "pid": 49572
+     "worker": "wrk_efcbitbtv222pra9",
+     "pid": 37696
     },
     {
-     "atMs": 3123,
+     "atMs": 3118,
      "text": "The payment service collects the money",
-     "operation": "chk_xmpc8cpiyk6k3hef:capture",
-     "ref": "eff_v5psks2qf4dtncsr"
+     "operation": "chk_ubaj9677tvd56arj:capture",
+     "ref": "eff_j3xbbrm78ipyp75m"
     },
     {
-     "atMs": 3126,
+     "atMs": 3120,
      "text": "Booking notes the result from the reply",
-     "operation": "chk_xmpc8cpiyk6k3hef:capture"
+     "operation": "chk_ubaj9677tvd56arj:capture"
     },
     {
-     "atMs": 3229,
+     "atMs": 3217,
      "text": "The first worker wakes up and reports its answer",
-     "pid": 26184,
+     "pid": 54856,
      "mark": "start"
     },
     {
-     "atMs": 3231,
+     "atMs": 3230,
      "text": "Its answer is ignored, because the job has a new owner",
-     "pid": 26184,
+     "pid": 54856,
      "mark": "refused"
     }
    ]
@@ -639,103 +639,103 @@
    "title": "The payment service keeps failing",
    "happens": "Mara's payment is approved, but collecting the money fails 12 times in a row.",
    "outcome": "Mara kept her seat, and the payment was shown as unresolved, not as done. After one manual restart of that payment the money was collected once.",
-   "run": "run_umqxtnm9wdbgxj2e",
-   "operation": "chk_sxwq8jet54raf7v9:capture",
+   "run": "run_p44tcw8ekw6y3y5q",
+   "operation": "chk_pn9xe6cpmc3gwpx3:capture",
    "tries": 12,
    "hiddenTimelineRows": 21,
    "checkWhileUnresolved": {
     "verdict": "INCOMPLETE",
-    "detail": "chk_sxwq8jet54raf7v9 is unresolved and needs attention"
+    "detail": "chk_pn9xe6cpmc3gwpx3 is unresolved and needs attention"
    },
    "attempts": [
     {
      "attempt": 1,
-     "worker": "wrk_xudb9pyk95x6pzhw",
-     "pid": 22760
+     "worker": "wrk_p3yqb7tgetinsm4z",
+     "pid": 36924
     },
     {
      "attempt": 2,
-     "worker": "wrk_xudb9pyk95x6pzhw",
-     "pid": 22760
+     "worker": "wrk_p3yqb7tgetinsm4z",
+     "pid": 36924
     },
     {
      "attempt": 3,
-     "worker": "wrk_xudb9pyk95x6pzhw",
-     "pid": 22760
+     "worker": "wrk_p3yqb7tgetinsm4z",
+     "pid": 36924
     },
     {
      "attempt": 4,
-     "worker": "wrk_xudb9pyk95x6pzhw",
-     "pid": 22760
+     "worker": "wrk_p3yqb7tgetinsm4z",
+     "pid": 36924
     },
     {
      "attempt": 5,
-     "worker": "wrk_xudb9pyk95x6pzhw",
-     "pid": 22760
+     "worker": "wrk_p3yqb7tgetinsm4z",
+     "pid": 36924
     },
     {
      "attempt": 6,
-     "worker": "wrk_xudb9pyk95x6pzhw",
-     "pid": 22760
+     "worker": "wrk_p3yqb7tgetinsm4z",
+     "pid": 36924
     },
     {
      "attempt": 7,
-     "worker": "wrk_xudb9pyk95x6pzhw",
-     "pid": 22760
+     "worker": "wrk_p3yqb7tgetinsm4z",
+     "pid": 36924
     },
     {
      "attempt": 8,
-     "worker": "wrk_xudb9pyk95x6pzhw",
-     "pid": 22760
+     "worker": "wrk_p3yqb7tgetinsm4z",
+     "pid": 36924
     },
     {
      "attempt": 9,
-     "worker": "wrk_xudb9pyk95x6pzhw",
-     "pid": 22760
+     "worker": "wrk_p3yqb7tgetinsm4z",
+     "pid": 36924
     },
     {
      "attempt": 10,
-     "worker": "wrk_xudb9pyk95x6pzhw",
-     "pid": 22760
+     "worker": "wrk_p3yqb7tgetinsm4z",
+     "pid": 36924
     },
     {
      "attempt": 11,
-     "worker": "wrk_xudb9pyk95x6pzhw",
-     "pid": 22760
+     "worker": "wrk_p3yqb7tgetinsm4z",
+     "pid": 36924
     },
     {
      "attempt": 12,
-     "worker": "wrk_xudb9pyk95x6pzhw",
-     "pid": 22760
+     "worker": "wrk_p3yqb7tgetinsm4z",
+     "pid": 36924
     },
     {
      "attempt": 13,
-     "worker": "wrk_xudb9pyk95x6pzhw",
-     "pid": 22760
+     "worker": "wrk_p3yqb7tgetinsm4z",
+     "pid": 36924
     }
    ],
-   "orderId": "ord_v3wxbm8u6kgmiudb",
-   "effectId": "eff_gud6cur2bfr7mx62",
+   "orderId": "ord_2sh4n87g2iwe6w63",
+   "effectId": "eff_nrmj7bkgzexuh6dd",
    "comparedRows": 33,
    "verdict": "ONE_WINNER",
    "before": {
     "seat": "CONFIRMED",
-    "orderId": "ord_v3wxbm8u6kgmiudb",
+    "orderId": "ord_2sh4n87g2iwe6w63",
     "buyerId": "buyer-a",
     "orders": 1,
     "providerEffects": [
-     "approved auth_a7dnqbesvv7qyq6i"
+     "approved auth_kx6mf5r7429vdz8z"
     ],
     "unfinishedJobs": 0
    },
    "after": {
     "seat": "CONFIRMED",
-    "orderId": "ord_v3wxbm8u6kgmiudb",
+    "orderId": "ord_2sh4n87g2iwe6w63",
     "buyerId": "buyer-a",
     "orders": 1,
     "providerEffects": [
-     "approved auth_a7dnqbesvv7qyq6i",
-     "captured eff_gud6cur2bfr7mx62"
+     "approved auth_kx6mf5r7429vdz8z",
+     "captured eff_nrmj7bkgzexuh6dd"
     ],
     "unfinishedJobs": 0
    },
@@ -745,76 +745,76 @@
      "text": "Mara holds the seat"
     },
     {
-     "atMs": 4,
+     "atMs": 3,
      "text": "Mara checks out, and the payment becomes a stored job"
     },
     {
-     "atMs": 51,
+     "atMs": 49,
      "text": "Worker takes the job: ask for approval",
-     "operation": "chk_sxwq8jet54raf7v9:authorize",
+     "operation": "chk_pn9xe6cpmc3gwpx3:authorize",
      "attempt": 1,
-     "worker": "wrk_xudb9pyk95x6pzhw",
-     "pid": 22760
+     "worker": "wrk_p3yqb7tgetinsm4z",
+     "pid": 36924
     },
     {
-     "atMs": 55,
+     "atMs": 52,
      "text": "The payment service approves",
-     "operation": "chk_sxwq8jet54raf7v9:authorize",
-     "ref": "auth_a7dnqbesvv7qyq6i"
+     "operation": "chk_pn9xe6cpmc3gwpx3:authorize",
+     "ref": "auth_kx6mf5r7429vdz8z"
     },
     {
-     "atMs": 61,
+     "atMs": 58,
      "text": "Order, receipt and sold seat are saved (Mara)",
-     "ref": "ord_v3wxbm8u6kgmiudb"
+     "ref": "ord_2sh4n87g2iwe6w63"
     },
     {
-     "atMs": 74,
+     "atMs": 68,
      "text": "Worker takes the job: collect the money",
-     "operation": "chk_sxwq8jet54raf7v9:capture",
+     "operation": "chk_pn9xe6cpmc3gwpx3:capture",
      "attempt": 1,
-     "worker": "wrk_xudb9pyk95x6pzhw",
-     "pid": 22760
+     "worker": "wrk_p3yqb7tgetinsm4z",
+     "pid": 36924
     },
     {
-     "atMs": 76,
+     "atMs": 70,
      "text": "The payment service answers with an error, try 1 of 12",
-     "operation": "chk_sxwq8jet54raf7v9:capture",
+     "operation": "chk_pn9xe6cpmc3gwpx3:capture",
      "mark": "error_returned"
     },
     {
-     "atMs": 2972,
+     "atMs": 2756,
      "text": "The payment service answers with an error, try 12 of 12",
-     "operation": "chk_sxwq8jet54raf7v9:capture",
+     "operation": "chk_pn9xe6cpmc3gwpx3:capture",
      "mark": "error_returned"
     },
     {
-     "atMs": 2973,
+     "atMs": 2756,
      "text": "The tries are used up. The payment is shown as unresolved and the check fails",
      "mark": "refused"
     },
     {
-     "atMs": 3226,
+     "atMs": 3001,
      "text": "Somebody asks for a new round with the same payment key",
      "mark": "start"
     },
     {
-     "atMs": 3381,
+     "atMs": 3073,
      "text": "Worker takes the job: collect the money",
-     "operation": "chk_sxwq8jet54raf7v9:capture",
+     "operation": "chk_pn9xe6cpmc3gwpx3:capture",
      "attempt": 13,
-     "worker": "wrk_xudb9pyk95x6pzhw",
-     "pid": 22760
+     "worker": "wrk_p3yqb7tgetinsm4z",
+     "pid": 36924
     },
     {
-     "atMs": 3384,
+     "atMs": 3076,
      "text": "The payment service collects the money",
-     "operation": "chk_sxwq8jet54raf7v9:capture",
-     "ref": "eff_gud6cur2bfr7mx62"
+     "operation": "chk_pn9xe6cpmc3gwpx3:capture",
+     "ref": "eff_nrmj7bkgzexuh6dd"
     },
     {
-     "atMs": 3386,
+     "atMs": 3081,
      "text": "Booking notes the result from the reply",
-     "operation": "chk_sxwq8jet54raf7v9:capture"
+     "operation": "chk_pn9xe6cpmc3gwpx3:capture"
     }
    ]
   },
@@ -824,10 +824,10 @@
    "title": "Mara's connection drops",
    "happens": "Mara pays, and her connection drops before the answer reaches her.",
    "outcome": "She asked again with the same key and got the same checkout. She paid once.",
-   "run": "run_rbf22nxuaz9i38kz",
-   "checkoutId": "chk_2nm7z5sduviddxeb",
-   "orderId": "ord_tp3scgz4ti69vyn2",
-   "effectId": "eff_c6e2n4zjxpd8gk8g",
+   "run": "run_fm9yc5k7y92yi2ye",
+   "checkoutId": "chk_2h5hzvd5c6xctvk5",
+   "orderId": "ord_i3wmeevzk22jgsf7",
+   "effectId": "eff_x9x52afkir2haa6s",
    "comparedRows": 2,
    "verdict": "ONE_WINNER",
    "before": {
@@ -840,12 +840,12 @@
    },
    "after": {
     "seat": "CONFIRMED",
-    "orderId": "ord_tp3scgz4ti69vyn2",
+    "orderId": "ord_i3wmeevzk22jgsf7",
     "buyerId": "buyer-a",
     "orders": 1,
     "providerEffects": [
-     "approved auth_xicigyst4sjwg7n7",
-     "captured eff_c6e2n4zjxpd8gk8g"
+     "approved auth_seg8gfyjv5uu7fgw",
+     "captured eff_x9x52afkir2haa6s"
     ],
     "unfinishedJobs": 0
    },
@@ -855,57 +855,57 @@
      "text": "Mara holds the seat"
     },
     {
-     "atMs": 5,
+     "atMs": 4,
      "text": "Mara checks out, and the payment becomes a stored job"
     },
     {
-     "atMs": 28,
+     "atMs": 29,
      "text": "Mara's connection drops before the answer arrives",
      "mark": "connection_cut"
     },
     {
-     "atMs": 129,
+     "atMs": 233,
      "text": "Mara asks again with the same key and gets the same checkout",
-     "ref": "chk_2nm7z5sduviddxeb",
+     "ref": "chk_2h5hzvd5c6xctvk5",
      "mark": "start"
     },
     {
-     "atMs": 189,
+     "atMs": 293,
      "text": "Worker takes the job: ask for approval",
-     "operation": "chk_2nm7z5sduviddxeb:authorize",
+     "operation": "chk_2h5hzvd5c6xctvk5:authorize",
      "attempt": 1,
-     "worker": "wrk_pa2psg5j9fn9uxfq",
-     "pid": 28696
+     "worker": "wrk_8hvtde575hcdryhf",
+     "pid": 38108
     },
     {
-     "atMs": 192,
+     "atMs": 296,
      "text": "The payment service approves",
-     "operation": "chk_2nm7z5sduviddxeb:authorize",
-     "ref": "auth_xicigyst4sjwg7n7"
+     "operation": "chk_2h5hzvd5c6xctvk5:authorize",
+     "ref": "auth_seg8gfyjv5uu7fgw"
     },
     {
-     "atMs": 209,
+     "atMs": 310,
      "text": "Order, receipt and sold seat are saved (Mara)",
-     "ref": "ord_tp3scgz4ti69vyn2"
+     "ref": "ord_i3wmeevzk22jgsf7"
     },
     {
-     "atMs": 222,
+     "atMs": 322,
      "text": "Worker takes the job: collect the money",
-     "operation": "chk_2nm7z5sduviddxeb:capture",
+     "operation": "chk_2h5hzvd5c6xctvk5:capture",
      "attempt": 1,
-     "worker": "wrk_pa2psg5j9fn9uxfq",
-     "pid": 28696
+     "worker": "wrk_8hvtde575hcdryhf",
+     "pid": 38108
     },
     {
-     "atMs": 224,
+     "atMs": 323,
      "text": "The payment service collects the money",
-     "operation": "chk_2nm7z5sduviddxeb:capture",
-     "ref": "eff_c6e2n4zjxpd8gk8g"
+     "operation": "chk_2h5hzvd5c6xctvk5:capture",
+     "ref": "eff_x9x52afkir2haa6s"
     },
     {
-     "atMs": 229,
+     "atMs": 326,
      "text": "Booking notes the result from the reply",
-     "operation": "chk_2nm7z5sduviddxeb:capture"
+     "operation": "chk_2h5hzvd5c6xctvk5:capture"
     }
    ]
   }
