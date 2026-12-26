@@ -14,7 +14,7 @@ Written for somebody who wants to know where the claims end.
 - One Windows 11 computer with eight cores. Load, services and database share it, over loopback. On another one the numbers will differ, and [BENCHMARKS.md](BENCHMARKS.md) says why.
 - 10,000 scheduled buyers is the most that was tried. That is not 10,000 people at once: about 3,000 were under way together, with at most 64 requests.
 - How late spectators see a change was measured with the clocks of one computer. Somebody far away sees it later.
-- Docker ran here only. GitHub runs the database tests and a small sale on another Windows computer, and on Linux the Go unit tests, the build and the finished page. The services with a database are untried on Linux outside containers, and everything on macOS.
+- Docker ran here only. GitHub runs the database tests and a small sale on another Windows computer, and on Linux the Go unit tests, the build and the finished page. A green check there allows up to three tests to run out of time at first, if each then passes three times on its own. The gates on this computer allow none. The services with a database are untried on Linux outside containers, and everything on macOS.
 
 ## Not tried at all
 

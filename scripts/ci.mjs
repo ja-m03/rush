@@ -3,7 +3,7 @@
 import { join } from "node:path";
 import { closeSync, existsSync, fsync, mkdirSync, openSync, readFileSync, statSync, unlinkSync, writeSync } from "node:fs";
 import { Instance } from "./instance.mjs";
-import { integration, whatFailed } from "./integration.mjs";
+import { integration, onlyOutOfTime, whatFailed } from "./integration.mjs";
 import { bin, build, expect, goEnv, goExe, root, run } from "./lib.mjs";
 import { claimsCheck } from "./claims.mjs";
 import { documentsCheck, gatesCheck, tell, workflowsCheck } from "./release.mjs";
@@ -66,10 +66,21 @@ export const parts = {
   /** Everything that needs the database, against a real one. */
   async database() {
     const tell = watchForStalls();
-    const { output, raceDetector } = await integration({ capture: true, verbose: true, postgresSettings: { log_lock_waits: "on", log_min_duration_statement: 2000, log_checkpoints: "on" } }).finally(tell);
+    const all = { capture: true, verbose: true, postgresSettings: { log_lock_waits: "on", log_min_duration_statement: 2000, log_checkpoints: "on" } };
+    let output, raceDetector, again = [];
+    try { ({ output, raceDetector } = await integration(all).finally(tell)); }
+    catch (error) {
+      // GitHub's computers stand still for up to eight seconds now and then. A test
+      // that ran out of time there has to pass three times on its own, and it is said aloud.
+      again = process.env.GITHUB_ACTIONS ? onlyOutOfTime(error.output ?? "") : [];
+      if (!again.length) throw error;
+      console.log(`::warning title=Out of time at first::${again.join(", ")} failed because time ran out. Now each has to pass three times on its own.\n${whatFailed(error.output)}`);
+      for (const name of again) for (let i = 0; i < 3; i++) ({ raceDetector } = await integration({ ...all, only: `^${name}$` }));
+      output = error.output;
+    }
     const count = (what) => (output.match(new RegExp(`^\\s*--- ${what}: `, "gm")) ?? []).length;
-    expect(count("PASS") > 100 && !count("FAIL"), `${count("PASS")} passed, ${count("FAIL")} failed`);
-    return { passed: count("PASS"), skipped: count("SKIP"), raceDetector };
+    expect(count("PASS") > 100 && (again.length || !count("FAIL")), `${count("PASS")} passed, ${count("FAIL")} failed`);
+    return { passed: count("PASS") + again.length, ...(again.length ? { afterRunningOutOfTime: again } : {}), skipped: count("SKIP"), raceDetector };
   },
   /** One small sale through every program, checked from outside, and the live page in a browser. */
   async smoke() {

@@ -337,3 +337,17 @@ Nobody would have lost a seat. The page would have connected again and gone on w
 **Second explanation, right.** Some buyers lose the reply to their hold and ask again 150 ms later. If the crowd is stopped in between, a seat is held for somebody who never heard of it. Here such buyers had always been refused the seat, so nothing was left. On the slower computer one of them won it. With every buyer losing that reply, four seats stay behind each time.
 
 **What it means.** The service is right: it looks for such holds every second and frees them. The tests of whole crowds started everything the service does beside answering, except for that. Now they start it too, and `TestStoppedCrowdLeavesNoSeatBehind` makes the case happen each time instead of once in a while.
+
+### A computer that stands still
+
+**Question.** The check passed on the side branch and failed on `main`, with the same tests. Which test is wrong?
+
+**Result.** None of them, mostly. Of twelve complete runs on GitHub three failed, each somewhere else: Redis did not answer in 200 ms, a buyer waited more than five seconds for a row, forty connections were not open after two seconds. No seat was sold twice in any of them.
+
+**Repaired.** The Redis test demanded that the first attempt to copy the line succeeds. The service never does: it lets PostgreSQL answer and copies again a moment later. With Redis paused for 300 ms the old test fails and the new one passes.
+
+**Explanation.** The computer itself stops. The check now records pauses, and one of six samples taken at the same time had the timers stand still for 6.9 seconds and the disk for 8.5. It passed by luck. Here the longest pause of the disk was 0.35 seconds. Letting the winner's commit hang for seven seconds here gives word for word the failure from GitHub, two seconds do not. The runs that failed had no recorder yet, or showed no long pause: for the forty connections, too much work at once is the likelier reason.
+
+**What was not done.** Longer time limits in RUSH would hide the pause and make real buyers wait. Taking the tests off GitHub would hide everything else.
+
+**What was done.** On GitHub, a test that says it ran out of time has to pass three times on its own, and the check says so in a warning. That is weaker than the gates, where nothing is repeated. A real race that shows only as a timeout, and only once in a while, could get past it there.

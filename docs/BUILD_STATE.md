@@ -133,6 +133,7 @@ What a change has to respect:
 - Layout and keyboard were checked in Chromium, Firefox and WebKit. Everything else in the browser ran in Chromium only.
 - [check.yml](../.github/workflows/check.yml) runs on GitHub since 26 December 2026, in a private repository: Go, page, evidence and the finished site on Linux, all database tests and a small sale on Windows. `publish.yml` has never been started. A gate itself never runs there, only `rush ci`.
 - GitHub's computers are slower. The tests of one package take four minutes there and less than two here. A test must not depend on being quick.
+- They also stand still now and then, for 7 to 8 seconds in one recorded case. `rush ci database` therefore writes down how long the disk and the timers paused. Only on GitHub, a test that failed because time ran out may pass on its own instead, three times in a row, and the check then carries a warning. Data races, crashes, wrong verdicts and failures without a reason stay red. The rule is `onlyOutOfTime` in [integration.mjs](../scripts/integration.mjs). The gates do not have it.
 - Links to other websites in the documents are not looked up by the guard.
 
 ## Decisions that differ from the brief
