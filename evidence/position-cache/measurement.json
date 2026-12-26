@@ -1,0 +1,143 @@
+{
+ "schema": 1,
+ "kind": "rush.measurement",
+ "source": "measured",
+ "measuredAt": "2026-12-26T06:13:35.700Z",
+ "revision": "worktree-134a95d02983",
+ "machine": {
+  "os": "win32 10.0.26100",
+  "cpu": "AMD Ryzen 7 3700X 8-Core Processor",
+  "logicalCpus": 16,
+  "memoryGiB": 32,
+  "node": "v22.14.0"
+ },
+ "question": "GET /v1/runs/{run}/admissions/me for random people in the line",
+ "connections": 16,
+ "secondsPerRound": 2,
+ "order": [
+  "redis",
+  "postgres",
+  "postgres",
+  "redis"
+ ],
+ "generatorCeilingPerSecond": 7110,
+ "results": [
+  {
+   "waiting": 100,
+   "redis": {
+    "requestsPerSecond": 4851.5,
+    "p50Ms": 3.13,
+    "p95Ms": 4.01
+   },
+   "postgres": {
+    "requestsPerSecond": 4764,
+    "p50Ms": 3.22,
+    "p95Ms": 4.12
+   },
+   "rounds": {
+    "redis": [
+     {
+      "requestsPerSecond": 4977,
+      "p50Ms": 3.05,
+      "p95Ms": 3.86
+     },
+     {
+      "requestsPerSecond": 4726,
+      "p50Ms": 3.21,
+      "p95Ms": 4.17
+     }
+    ],
+    "postgres": [
+     {
+      "requestsPerSecond": 4512,
+      "p50Ms": 3.4,
+      "p95Ms": 4.32
+     },
+     {
+      "requestsPerSecond": 5016,
+      "p50Ms": 3.04,
+      "p95Ms": 3.91
+     }
+    ]
+   }
+  },
+  {
+   "waiting": 1000,
+   "redis": {
+    "requestsPerSecond": 4900.5,
+    "p50Ms": 3.2,
+    "p95Ms": 3.84
+   },
+   "postgres": {
+    "requestsPerSecond": 4381,
+    "p50Ms": 3.56,
+    "p95Ms": 4.42
+   },
+   "rounds": {
+    "redis": [
+     {
+      "requestsPerSecond": 4868,
+      "p50Ms": 3.22,
+      "p95Ms": 3.92
+     },
+     {
+      "requestsPerSecond": 4933,
+      "p50Ms": 3.18,
+      "p95Ms": 3.77
+     }
+    ],
+    "postgres": [
+     {
+      "requestsPerSecond": 4362,
+      "p50Ms": 3.58,
+      "p95Ms": 4.48
+     },
+     {
+      "requestsPerSecond": 4400,
+      "p50Ms": 3.54,
+      "p95Ms": 4.36
+     }
+    ]
+   }
+  },
+  {
+   "waiting": 10000,
+   "redis": {
+    "requestsPerSecond": 4569.5,
+    "p50Ms": 3.39,
+    "p95Ms": 4.2
+   },
+   "postgres": {
+    "requestsPerSecond": 1689.5,
+    "p50Ms": 9.51,
+    "p95Ms": 11.37
+   },
+   "rounds": {
+    "redis": [
+     {
+      "requestsPerSecond": 4358,
+      "p50Ms": 3.53,
+      "p95Ms": 4.56
+     },
+     {
+      "requestsPerSecond": 4781,
+      "p50Ms": 3.26,
+      "p95Ms": 3.83
+     }
+    ],
+    "postgres": [
+     {
+      "requestsPerSecond": 1830,
+      "p50Ms": 8.7,
+      "p95Ms": 10.45
+     },
+     {
+      "requestsPerSecond": 1549,
+      "p50Ms": 10.32,
+      "p95Ms": 12.29
+     }
+    ]
+   }
+  }
+ ]
+}

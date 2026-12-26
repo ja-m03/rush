@@ -1,0 +1,26 @@
+     0.0 ms  buyers     Mara asks for C-07
+     1.2 ms  database   C-07 is held for Mara
+    11.9 ms  buyers     Mara presses Pay 8 times
+    34.0 ms  database   Mara's payment is saved as a job for a worker
+    50.8 ms  api        8 answers name the same checkout  chk_imtfv78ndpui7ya9
+    53.2 ms  api        Jonah asks for the seat and is told that it is taken
+   117.1 ms  worker     A worker takes Mara's payment, to ask for approval [process 55672]
+   120.9 ms  provider   The payment service approves Mara's payment  auth_q66cs25cxqiiajt8
+   124.9 ms  database   Order, receipt and sold seat are saved together for Mara  ord_btxd3ie3yqxa4wx8
+   128.5 ms  worker     A worker takes Mara's payment, to collect the money [process 55672]
+   131.0 ms  provider   The payment service collects the money from Mara  eff_2vkdejsx8gwtcrs5
+   133.6 ms  database   Booking notes that the money is there
+
+kept    The clicks really overlapped: 8 of 8 were on their way before the first answer
+kept    Every click gets the same answer: 8 answers, 1 checkout, 7 of them repeated
+kept    One order for C-07: 1 order ord_btxd3ie3yqxa4wx8
+kept    The money is collected once: 1 collection eff_2vkdejsx8gwtcrs5
+
+Checked separately: ONE_WINNER
+  ok    Every buyer is accounted for: 2 planned, 2 settled
+  ok    State matches history: seats: 1, disagreements with the event history: 0
+  ok    Replies match the ledger: successful replies without a matching change: 0, orders, receipts and sold seats that do not match: 0
+  ok    Every decision fits the clock: reservations ended on the wrong side of their deadline: 0, refusals that were not true when decided: 0
+  ok    Every payment is accounted for: requests at the provider: 2, approved: 1, declined: 0, captured: 1, voided: 0
+  ok    Every payment attempt is on record: attempts: 2, of those repeats: 0, jobs with a gap in the log: 0, answers stored by a worker that no longer had the job: 0
+  ok    One owner per seat: orders: 1, holds granted: 1, seats: 1, buyers with two at once: 0, reservations not on their seat: 0, sold twice: 0

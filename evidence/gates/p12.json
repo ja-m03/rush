@@ -1,0 +1,372 @@
+{
+  "gate": "P12 breaking it on purpose",
+  "source": "measured",
+  "verdict": "passed",
+  "startedAt": "2026-12-26T06:35:55.599Z",
+  "elapsedMs": 285498,
+  "revision": "worktree-134a95d02983",
+  "machine": {
+    "os": "win32 10.0.26100",
+    "cpu": "AMD Ryzen 7 3700X 8-Core Processor",
+    "logicalCpus": 16,
+    "memoryGiB": 32,
+    "node": "v22.14.0"
+  },
+  "steps": [
+    {
+      "label": "build, and start an empty stack",
+      "ok": true,
+      "ms": 8027
+    },
+    {
+      "label": "all six controls to the end, each checked by a separate program and recorded",
+      "ok": true,
+      "ms": 15598,
+      "detail": {
+        "rivals": {
+          "run": "run_k8zuzfh2rbukdk9s",
+          "tookMs": 331,
+          "promises": [
+            "They really asked at the same time: 100 requests were on their way before the first answer",
+            "Everybody else is told that it is taken: 99 of 99, 0 unclear answers",
+            "One order for C-07: 1 order ord_vd3d7qd5jrtk3mgs",
+            "The money is collected once: 1 collection eff_yxywq6ynrjic7iv9"
+          ],
+          "tookPart": [
+            "buyers",
+            "api",
+            "database",
+            "worker",
+            "provider"
+          ]
+        },
+        "double-click": {
+          "run": "run_nng5vf775peuy4ic",
+          "tookMs": 138,
+          "promises": [
+            "The clicks really overlapped: 8 of 8 were on their way before the first answer",
+            "Every click gets the same answer: 8 answers, 1 checkout, 7 of them repeated",
+            "One order for C-07: 1 order ord_btxd3ie3yqxa4wx8",
+            "The money is collected once: 1 collection eff_2vkdejsx8gwtcrs5"
+          ],
+          "tookPart": [
+            "buyers",
+            "api",
+            "database",
+            "worker",
+            "provider"
+          ]
+        },
+        "late-approval": {
+          "run": "run_xy8mnzcqajih79bm",
+          "tookMs": 1645,
+          "promises": [
+            "The approval really came after Jonah had the seat: 573 ms after",
+            "Jonah keeps the seat: the order belongs to Jonah",
+            "Mara's approval is cancelled and Mara pays nothing: 1 cancellation eff_8gwqj9ccja2kymtb, 0 collections from Mara",
+            "One order for C-07: 1 order ord_8sqm4cgj2xv9p789",
+            "The money is collected once: 1 collection eff_n3qm55pmrd82mxcw"
+          ],
+          "tookPart": [
+            "buyers",
+            "api",
+            "database",
+            "worker",
+            "provider"
+          ]
+        },
+        "lost-reply": {
+          "run": "run_5g6et8fje7dve2s8",
+          "tookMs": 117,
+          "promises": [
+            "The first answer was really lost: 1 request without an answer, stored all the same",
+            "The second try finds the first one: 1 checkout, the answer was a repeat",
+            "One order for C-07: 1 order ord_qcmkwdbdiy8sarci",
+            "The money is collected once: 1 collection eff_qe2j9qvyp33cgc7w"
+          ],
+          "tookPart": [
+            "buyers",
+            "api",
+            "database",
+            "worker",
+            "provider"
+          ]
+        },
+        "worker-restart": {
+          "run": "run_gbc8d9t8tfge8pkd",
+          "tookMs": 6152,
+          "promises": [
+            "The worker really died with the payment in its hands: process 51308 had taken it and never reported back",
+            "The seat stays reserved for Mara: Jonah was refused, the order belongs to Mara",
+            "Another worker finishes it: process 47672 took it over 3.0 s later, once the dead one's claim on it had run out",
+            "One order for C-07: 1 order ord_ksc3z8e3uy2c2u59",
+            "The money is collected once: 1 collection eff_m4kfq6gu6pa9dqaq"
+          ],
+          "tookPart": [
+            "buyers",
+            "api",
+            "database",
+            "provider",
+            "spare",
+            "harness"
+          ]
+        },
+        "spectator": {
+          "run": "run_hi5azyhfwkpjbad5",
+          "tookMs": 232,
+          "promises": [
+            "The spectator really missed something: 5 changes while nobody was connected",
+            "The sale does not wait for spectators: Jonah bought the seat in the meantime",
+            "Every missed change arrives once: 5 of 5 arrived, 0 twice",
+            "The spectator ends with the right picture: both have fingerprint 91b73c65261c",
+            "One order for C-07: 1 order ord_fhdyvqmh4qvrcf5y",
+            "The money is collected once: 1 collection eff_gg7ybp2rmzjacgcz"
+          ],
+          "tookPart": [
+            "buyers",
+            "api",
+            "database",
+            "worker",
+            "provider",
+            "spectator"
+          ]
+        }
+      }
+    },
+    {
+      "label": "twenty clicks at once start one",
+      "ok": true,
+      "ms": 16167,
+      "detail": {
+        "rivals": {
+          "clicks": 20,
+          "started": 1,
+          "refused": 19,
+          "runs": 1
+        },
+        "double-click": {
+          "clicks": 20,
+          "started": 1,
+          "refused": 19,
+          "runs": 1
+        },
+        "late-approval": {
+          "clicks": 20,
+          "started": 1,
+          "refused": 19,
+          "runs": 1
+        },
+        "lost-reply": {
+          "clicks": 20,
+          "started": 1,
+          "refused": 19,
+          "runs": 1
+        },
+        "worker-restart": {
+          "clicks": 20,
+          "started": 1,
+          "refused": 19,
+          "runs": 1
+        },
+        "spectator": {
+          "clicks": 20,
+          "started": 1,
+          "refused": 19,
+          "runs": 1
+        }
+      }
+    },
+    {
+      "label": "stopped halfway: no open seat, no open payment, no worker left",
+      "ok": true,
+      "ms": 15516,
+      "detail": {
+        "rivals": {
+          "openSeats": 0,
+          "openJobs": 0,
+          "orders": 0,
+          "workers": 0,
+          "workersStillRunning": 0,
+          "tookMs": 126
+        },
+        "double-click": {
+          "openSeats": 0,
+          "openJobs": 0,
+          "orders": 1,
+          "workers": 0,
+          "workersStillRunning": 0,
+          "tookMs": 69
+        },
+        "late-approval": {
+          "openSeats": 0,
+          "openJobs": 0,
+          "orders": 0,
+          "workers": 0,
+          "workersStillRunning": 0,
+          "tookMs": 1614
+        },
+        "lost-reply": {
+          "openSeats": 0,
+          "openJobs": 0,
+          "orders": 1,
+          "workers": 0,
+          "workersStillRunning": 0,
+          "tookMs": 142
+        },
+        "worker-restart": {
+          "openSeats": 0,
+          "openJobs": 0,
+          "orders": 1,
+          "workers": 2,
+          "workersStillRunning": 0,
+          "tookMs": 6128
+        },
+        "spectator": {
+          "openSeats": 0,
+          "openJobs": 0,
+          "orders": 0,
+          "workers": 0,
+          "workersStillRunning": 0,
+          "tookMs": 23
+        }
+      }
+    },
+    {
+      "label": "nothing but a name can be chosen, and nothing leads to another computer",
+      "ok": true,
+      "ms": 117,
+      "detail": {
+        "{\"name\":\"http://example.com\"}": 422,
+        "{\"name\":\"rivals\",\"url\":\"http://example.com\"}": 400,
+        "{\"name\":\"rivals\",\"harness\":\"http://192.0.2.10\"}": 400,
+        "{\"name\":\"rivals\",\"command\":\"calc\"}": 400,
+        "{\"name\":\"rivals\",\"pid\":4}": 400,
+        "{\"name\":\"rivals\",\"buyers\":1000000}": 400,
+        "{\"name\":\"rivals\",\"limitMs\":1000000000}": 400,
+        "api with RUSH_HARNESS_URL=http://192.0.2.10:8096": "does not start",
+        "api with RUSH_PAYMENT_CONTROL_URL=http://192.0.2.10:8092": "does not start",
+        "harness with RUSH_HARNESS_ADDR=0.0.0.0:0": "does not start",
+        "harness with RUSH_HARNESS_SECRET=": "does not start",
+        "the harness without its secret": 401
+      }
+    },
+    {
+      "label": "browser: every control from its recording, the lab, the map, 1440 to 320 pixels",
+      "ok": true,
+      "ms": 12464,
+      "detail": [
+        "10 passed (8.4s)"
+      ]
+    },
+    {
+      "label": "unit tests: every order of events in the lab, damaged records, words for every state",
+      "ok": true,
+      "ms": 936,
+      "detail": "Tests 70 passed (70)"
+    },
+    {
+      "label": "browser: every control live, repeated clicks, reload and stop",
+      "ok": true,
+      "ms": 34791,
+      "detail": [
+        "5 passed (34.0s)"
+      ]
+    },
+    {
+      "label": "Go tests on real PostgreSQL with the race detector",
+      "ok": true,
+      "ms": 161593,
+      "detail": {
+        "raceDetector": true,
+        "tests": {
+          "promises, and records that lie": [
+            "TestDrillsKeepTheirPromises"
+          ],
+          "stopped at every point": [
+            "TestStoppedDrillsLeaveNothingBehind"
+          ],
+          "buttons": [
+            "TestDrillButtons"
+          ],
+          "local only": [
+            "TestDrillsOnlyReachThisMachine"
+          ],
+          "separate crews": [
+            "TestCrewsDoNotShareJobs"
+          ],
+          "harness": [
+            "TestHarnessControlsOneProcessOfItsOwn",
+            "TestForgottenWorkerIsEnded",
+            "TestSpareWorkerHasFixedSettings",
+            "TestWorkerHasNoWindow"
+          ]
+        }
+      }
+    },
+    {
+      "label": "five sabotaged versions are each caught",
+      "ok": true,
+      "ms": 20042,
+      "detail": [
+        {
+          "sabotage": "the worker that may be killed takes everybody's payments",
+          "caught": true,
+          "seconds": 8.4,
+          "failed": [
+            "TestCrewsDoNotShareJobs"
+          ],
+          "reason": "crew \"spare\" got [{RunID:run_ptyvtqnfr29nw3bq OperationKey:chk_nst64dwzttitqdpc:authorize Kind:authorize Attempt:1 Allowed:12 Token:1 CheckoutID:chk_nst64dwztti"
+        },
+        {
+          "sabotage": "a stopped experiment keeps its seat",
+          "caught": true,
+          "seconds": 17.8,
+          "failed": [
+            "TestStoppedDrillsLeaveNothingBehind",
+            "TestStoppedDrillsLeaveNothingBehind",
+            "TestStoppedDrillsLeaveNothingBehind",
+            "TestStoppedDrillsLeaveNothingBehind",
+            "TestStoppedDrillsLeaveNothingBehind",
+            "TestStoppedDrillsLeaveNothingBehind",
+            "TestStoppedDrillsLeaveNothingBehind",
+            "TestStoppedDrillsLeaveNothingBehind",
+            "TestStoppedDrillsLeaveNothingBehind",
+            "TestStoppedDrillsLeaveNothingBehind",
+            "TestStoppedDrillsLeaveNothingBehind",
+            "TestStoppedDrillsLeaveNothingBehind",
+            "TestStoppedDrillsLeaveNothingBehind"
+          ],
+          "reason": "1 seats and 0 jobs are still open <nil>"
+        },
+        {
+          "sabotage": "it does not matter whether the fault happened",
+          "caught": true,
+          "seconds": 17.1,
+          "failed": [
+            "TestDrillsKeepTheirPromises",
+            "TestDrillsKeepTheirPromises"
+          ],
+          "reason": "another process died: broken [], want happened <nil>"
+        },
+        {
+          "sabotage": "the next experiment may start at once",
+          "caught": true,
+          "seconds": 12.9,
+          "failed": [
+            "TestDrillButtons"
+          ],
+          "reason": "right after the last one: {status:202 replayed:false after: body:map[missing:map[] name:rivals seq:9 service:svc_gznrxg5rfr379snc state:preparing]}"
+        },
+        {
+          "sabotage": "the harness obeys anybody",
+          "caught": true,
+          "seconds": 4.5,
+          "failed": [
+            "TestHarnessControlsOneProcessOfItsOwn"
+          ],
+          "reason": "/worker with secret \"\": 200 {\"pid\":43136}"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+# Reads the three programs that have metrics. In Compose it shares their network
+# namespace, so the addresses are the same as on a machine without containers.
+global:
+  scrape_interval: 5s
+  evaluation_interval: 5s
+rule_files: [rules.yml]
+scrape_configs:
+  - job_name: rush
+    static_configs:
+      - { targets: ["127.0.0.1:8090"], labels: { program: api } }
+      - { targets: ["127.0.0.1:8094"], labels: { program: worker } }
+      - { targets: ["127.0.0.1:8092"], labels: { program: provider } }

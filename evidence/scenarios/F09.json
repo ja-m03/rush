@@ -1,0 +1,365 @@
+{
+ "schema": 1,
+ "id": "F09",
+ "name": "a declined payment",
+ "command": "rush scenario F09",
+ "source": "measured",
+ "revision": "worktree-134a95d02983",
+ "startedAt": "2026-12-26T06:54:04.431Z",
+ "trigger": "The provider declines",
+ "passCondition": "No order and no capture, and the next buyer gets the seat",
+ "cleanup": "every test has databases of its own, dropped when the test cluster stops",
+ "passed": true,
+ "problems": [],
+ "tests": [
+  {
+   "name": "TestF09DeclinedSeatIsSoldToSomebodyElse",
+   "result": "PASS",
+   "seconds": 4.39
+  }
+ ],
+ "runs": [
+  {
+   "runId": "run_fct5w6n58enua8i7",
+   "verdict": "ONE_WINNER",
+   "notHolding": [],
+   "unresolved": [],
+   "requests": 5,
+   "changes": 6,
+   "payments": 3
+  }
+ ],
+ "runsInAll": 1,
+ "observed": {
+  "changes": {
+   "first": [
+    {
+     "n": 1,
+     "seat": "C-07",
+     "version": 1,
+     "kind": "seat.held",
+     "buyer": "buyer-a",
+     "hold": "hold_zwemhrm55vtzriiq",
+     "at": "2026-12-26T01:54:23.755693-05:00"
+    },
+    {
+     "n": 2,
+     "seat": "C-07",
+     "version": 2,
+     "kind": "checkout.started",
+     "buyer": "buyer-a",
+     "hold": "hold_zwemhrm55vtzriiq",
+     "at": "2026-12-26T01:54:23.794003-05:00"
+    },
+    {
+     "n": 3,
+     "seat": "C-07",
+     "version": 3,
+     "kind": "payment.declined",
+     "buyer": "buyer-a",
+     "hold": "hold_zwemhrm55vtzriiq",
+     "at": "2026-12-26T01:54:23.975144-05:00"
+    },
+    {
+     "n": 4,
+     "seat": "C-07",
+     "version": 4,
+     "kind": "seat.held",
+     "buyer": "buyer-b",
+     "hold": "hold_kqwys5q5vmsptryt",
+     "at": "2026-12-26T01:54:24.008-05:00"
+    },
+    {
+     "n": 5,
+     "seat": "C-07",
+     "version": 5,
+     "kind": "checkout.started",
+     "buyer": "buyer-b",
+     "hold": "hold_kqwys5q5vmsptryt",
+     "at": "2026-12-26T01:54:24.015243-05:00"
+    },
+    {
+     "n": 6,
+     "seat": "C-07",
+     "version": 6,
+     "kind": "seat.confirmed",
+     "buyer": "buyer-b",
+     "hold": "hold_kqwys5q5vmsptryt",
+     "at": "2026-12-26T01:54:24.045192-05:00"
+    }
+   ],
+   "total": 6
+  },
+  "check": {
+   "schema": 1,
+   "runId": "run_fct5w6n58enua8i7",
+   "verdict": "ONE_WINNER",
+   "verifiedAt": "2026-12-26T06:54:24.4664808Z",
+   "invariants": [
+    {
+     "id": "I1",
+     "name": "Every seat is in one place",
+     "status": "holds",
+     "checks": [
+      {
+       "id": "I1",
+       "label": "State matches history",
+       "ok": true,
+       "detail": "seats: 1, disagreements with the event history: 0"
+      },
+      {
+       "id": "STEPS",
+       "label": "After every single change the seats add up",
+       "ok": true,
+       "detail": "6 changes replayed, 1 seats after each"
+      }
+     ]
+    },
+    {
+     "id": "I2",
+     "name": "One owner per seat and buyer",
+     "status": "holds",
+     "checks": [
+      {
+       "id": "I2",
+       "label": "One owner per seat",
+       "ok": true,
+       "detail": "orders: 1, holds granted: 2, seats: 1, buyers with two at once: 0, reservations not on their seat: 0, sold twice: 0"
+      }
+     ]
+    },
+    {
+     "id": "I3",
+     "name": "Every answer matches a record",
+     "status": "holds",
+     "checks": [
+      {
+       "id": "I3",
+       "label": "Replies match the ledger",
+       "ok": true,
+       "detail": "successful replies without a matching change: 0, orders, receipts and sold seats that do not match: 0"
+      }
+     ]
+    },
+    {
+     "id": "I4",
+     "name": "Every payment has one ending",
+     "status": "holds",
+     "checks": [
+      {
+       "id": "I4",
+       "label": "Every payment is accounted for",
+       "ok": true,
+       "detail": "requests at the provider: 3, approved: 1, declined: 1, captured: 1, voided: 0"
+      }
+     ]
+    },
+    {
+     "id": "I5",
+     "name": "Every decision fits the clock",
+     "status": "holds",
+     "checks": [
+      {
+       "id": "I5",
+       "label": "Every decision fits the clock",
+       "ok": true,
+       "detail": "reservations ended on the wrong side of their deadline: 0, refusals that were not true when decided: 0"
+      }
+     ]
+    },
+    {
+     "id": "I6",
+     "name": "Nothing is lost by a restart",
+     "status": "holds",
+     "note": "not compared with an earlier state, because none was given",
+     "checks": [
+      {
+       "id": "I6",
+       "label": "Every payment attempt is on record",
+       "ok": true,
+       "detail": "attempts: 3, of those repeats: 0, jobs with a gap in the log: 0, answers stored by a worker that no longer had the job: 0"
+      }
+     ]
+    },
+    {
+     "id": "I7",
+     "name": "The replay is the sale",
+     "status": "holds",
+     "checks": [
+      {
+       "id": "DENSE",
+       "label": "The log has no gaps",
+       "ok": true,
+       "detail": "6 entries, numbered 1 to 6, the view stands at 6"
+      },
+      {
+       "id": "ONCE",
+       "label": "Every change was shown exactly once",
+       "ok": true,
+       "detail": "not shown: 0, shown but never happened: 0, about another seat or version: 0, still waiting: 0"
+      },
+      {
+       "id": "ORDER",
+       "label": "Each seat's changes are in order",
+       "ok": true,
+       "detail": "versions out of order: 0, playback time running backwards: 0, shown before they were decided: 0"
+      },
+      {
+       "id": "SEATS",
+       "label": "The view is what was booked",
+       "ok": true,
+       "detail": "booked 1d7a14fa356f, view 1d7a14fa356f, rebuilt from the log 1d7a14fa356f"
+      },
+      {
+       "id": "COUNTS",
+       "label": "Nothing was counted twice",
+       "ok": true,
+       "detail": "held, paying, sold and claims: kept along the way 0 0 1 2, counted now 0 0 1 2"
+      },
+      {
+       "id": "REPLAY",
+       "label": "Played from the beginning it ends at the booked seats",
+       "ok": true,
+       "detail": "6 changes, booked 1d7a14fa356f, replayed 1d7a14fa356f"
+      },
+      {
+       "id": "SEEKS",
+       "label": "Jumping to any place gives the same room",
+       "ok": true,
+       "detail": "7 places, each reached in three ways"
+      }
+     ]
+    },
+    {
+     "id": "I8",
+     "name": "Everybody is accounted for",
+     "status": "holds",
+     "note": "from the database alone, without the crowd's own account",
+     "checks": [
+      {
+       "id": "I8",
+       "label": "Every buyer is accounted for",
+       "ok": true,
+       "detail": "2 planned, 2 settled"
+      }
+     ]
+    }
+   ],
+   "unresolved": [],
+   "conflictingRefs": [],
+   "seatsDigest": "1d7a14fa356f775416ae7851d49eebc6923b0cd682453735230abc3f9ae4d3f1",
+   "holds": 2,
+   "orders": 1,
+   "payments": {
+    "requests": 3,
+    "authorizations": 1,
+    "captures": 1,
+    "voids": 0,
+    "declines": 1
+   }
+  },
+  "passed": true,
+  "payments": {
+   "first": [
+    {
+     "n": 1,
+     "operation": "chk_98jgp62ffi43cpie:authorize",
+     "state": "DONE",
+     "attempts": 1,
+     "status": "declined",
+     "source": "reply",
+     "effect": "seat_released",
+     "id": null,
+     "at": "2026-12-26T01:54:23.975144-05:00"
+    },
+    {
+     "n": 2,
+     "operation": "chk_hchte4kp5txjf5fi:authorize",
+     "state": "DONE",
+     "attempts": 1,
+     "status": "approved",
+     "source": "reply",
+     "effect": "order_confirmed",
+     "id": "auth_7kedkhs7z6uzhd3q",
+     "at": "2026-12-26T01:54:24.045192-05:00"
+    },
+    {
+     "n": 3,
+     "operation": "chk_hchte4kp5txjf5fi:capture",
+     "state": "DONE",
+     "attempts": 1,
+     "status": "captured",
+     "source": "reply",
+     "effect": "settled",
+     "id": "eff_q7bkk5dvknb894zf",
+     "at": "2026-12-26T01:54:24.078064-05:00"
+    }
+   ],
+   "total": 3
+  },
+  "requests": {
+   "first": [
+    {
+     "n": 1,
+     "buyer": "buyer-a",
+     "operation": "hold",
+     "key": "hold-buyer-a",
+     "seat": "C-07",
+     "status": 201,
+     "code": null,
+     "at": "2026-12-26T01:54:23.755693-05:00",
+     "repeated": 0
+    },
+    {
+     "n": 2,
+     "buyer": "buyer-a",
+     "operation": "checkout",
+     "key": "pay-buyer-a",
+     "seat": "C-07",
+     "status": 202,
+     "code": null,
+     "at": "2026-12-26T01:54:23.794003-05:00",
+     "repeated": 0
+    },
+    {
+     "n": 3,
+     "buyer": "buyer-a",
+     "operation": "checkout",
+     "key": "again-mara",
+     "seat": "C-07",
+     "status": 409,
+     "code": "CHECKOUT_ALREADY_STARTED",
+     "at": "2026-12-26T01:54:24.003529-05:00",
+     "repeated": 0
+    },
+    {
+     "n": 4,
+     "buyer": "buyer-b",
+     "operation": "hold",
+     "key": "hold-buyer-b",
+     "seat": "C-07",
+     "status": 201,
+     "code": null,
+     "at": "2026-12-26T01:54:24.008-05:00",
+     "repeated": 0
+    },
+    {
+     "n": 5,
+     "buyer": "buyer-b",
+     "operation": "checkout",
+     "key": "pay-buyer-b",
+     "seat": "C-07",
+     "status": 202,
+     "code": null,
+     "at": "2026-12-26T01:54:24.015243-05:00",
+     "repeated": 0
+    }
+   ],
+   "total": 5
+  },
+  "runId": "run_fct5w6n58enua8i7",
+  "schema": 1,
+  "source": "measured",
+  "test": "TestF09DeclinedSeatIsSoldToSomebodyElse"
+ }
+}

@@ -1,0 +1,263 @@
+[
+ {
+  "atMs": 22,
+  "hostBusy": null,
+  "poolUsed": 0,
+  "poolWaits": 7,
+  "eventsWaiting": 0,
+  "lineWaiting": 0,
+  "paymentsDue": 0
+ },
+ {
+  "atMs": 1044,
+  "hostBusy": 0.34,
+  "poolUsed": 3,
+  "poolWaits": 7,
+  "eventsWaiting": 0,
+  "lineWaiting": 0,
+  "paymentsDue": 0
+ },
+ {
+  "atMs": 2061,
+  "hostBusy": 0.31,
+  "poolUsed": 4,
+  "poolWaits": 7,
+  "eventsWaiting": 0,
+  "lineWaiting": 624,
+  "paymentsDue": 0
+ },
+ {
+  "atMs": 3083,
+  "hostBusy": 0.5,
+  "poolUsed": 0,
+  "poolWaits": 7,
+  "eventsWaiting": 0,
+  "lineWaiting": 624,
+  "paymentsDue": 0
+ },
+ {
+  "atMs": 4117,
+  "hostBusy": 0.15,
+  "poolUsed": 1,
+  "poolWaits": 7,
+  "eventsWaiting": 0,
+  "lineWaiting": 1999,
+  "paymentsDue": 0
+ },
+ {
+  "atMs": 5126,
+  "hostBusy": 0.23,
+  "poolUsed": 1,
+  "poolWaits": 7,
+  "eventsWaiting": 0,
+  "lineWaiting": 1999,
+  "paymentsDue": 0
+ },
+ {
+  "atMs": 6149,
+  "hostBusy": 0.22,
+  "poolUsed": 0,
+  "poolWaits": 7,
+  "eventsWaiting": 0,
+  "lineWaiting": 1999,
+  "paymentsDue": 0
+ },
+ {
+  "atMs": 7172,
+  "hostBusy": 0.21,
+  "poolUsed": 0,
+  "poolWaits": 7,
+  "eventsWaiting": 0,
+  "lineWaiting": 1999,
+  "paymentsDue": 0
+ },
+ {
+  "atMs": 8203,
+  "hostBusy": 0.06,
+  "poolUsed": 0,
+  "poolWaits": 7,
+  "eventsWaiting": 0,
+  "lineWaiting": 1999,
+  "paymentsDue": 0
+ },
+ {
+  "atMs": 9224,
+  "hostBusy": 0.1,
+  "poolUsed": 0,
+  "poolWaits": 7,
+  "eventsWaiting": 0,
+  "lineWaiting": 1999,
+  "paymentsDue": 0
+ },
+ {
+  "atMs": 10254,
+  "hostBusy": 0.5,
+  "poolUsed": 2,
+  "poolWaits": 7,
+  "eventsWaiting": 0,
+  "lineWaiting": 1999,
+  "paymentsDue": 0
+ },
+ {
+  "atMs": 11279,
+  "hostBusy": 0.32,
+  "poolUsed": 1,
+  "poolWaits": 7,
+  "eventsWaiting": 0,
+  "lineWaiting": 1999,
+  "paymentsDue": 0
+ },
+ {
+  "atMs": 12289,
+  "hostBusy": 0.42,
+  "poolUsed": 1,
+  "poolWaits": 7,
+  "eventsWaiting": 0,
+  "lineWaiting": 1998,
+  "paymentsDue": 0
+ },
+ {
+  "atMs": 13317,
+  "hostBusy": 0.64,
+  "poolUsed": 1,
+  "poolWaits": 7,
+  "eventsWaiting": 0,
+  "lineWaiting": 1998,
+  "paymentsDue": 0
+ },
+ {
+  "atMs": 14360,
+  "hostBusy": 0.58,
+  "poolUsed": 3,
+  "poolWaits": 7,
+  "eventsWaiting": 0,
+  "lineWaiting": 1998,
+  "paymentsDue": 0
+ },
+ {
+  "atMs": 15389,
+  "hostBusy": 0.06,
+  "poolUsed": 0,
+  "poolWaits": 7,
+  "eventsWaiting": 0,
+  "lineWaiting": 1998,
+  "paymentsDue": 0
+ },
+ {
+  "atMs": 16416,
+  "hostBusy": 0.11,
+  "poolUsed": 0,
+  "poolWaits": 7,
+  "eventsWaiting": 0,
+  "lineWaiting": 1998,
+  "paymentsDue": 0
+ },
+ {
+  "atMs": 17433,
+  "hostBusy": 0.6,
+  "poolUsed": 2,
+  "poolWaits": 7,
+  "eventsWaiting": 0,
+  "lineWaiting": 1998,
+  "paymentsDue": 0
+ },
+ {
+  "atMs": 18473,
+  "hostBusy": 0.82,
+  "poolUsed": 3,
+  "poolWaits": 7,
+  "eventsWaiting": 0,
+  "lineWaiting": 1998,
+  "paymentsDue": 0
+ },
+ {
+  "atMs": 19510,
+  "hostBusy": 0.75,
+  "poolUsed": 4,
+  "poolWaits": 7,
+  "eventsWaiting": 0,
+  "lineWaiting": 1998,
+  "paymentsDue": 0
+ },
+ {
+  "atMs": 20548,
+  "hostBusy": 0.82,
+  "poolUsed": 4,
+  "poolWaits": 7,
+  "eventsWaiting": 0,
+  "lineWaiting": 1998,
+  "paymentsDue": 0
+ },
+ {
+  "atMs": 21588,
+  "hostBusy": 0.69,
+  "poolUsed": 1,
+  "poolWaits": 7,
+  "eventsWaiting": 0,
+  "lineWaiting": 1997,
+  "paymentsDue": 0
+ },
+ {
+  "atMs": 22610,
+  "hostBusy": 0.13,
+  "poolUsed": 0,
+  "poolWaits": 7,
+  "eventsWaiting": 0,
+  "lineWaiting": 1997,
+  "paymentsDue": 0
+ },
+ {
+  "atMs": 23639,
+  "hostBusy": 0.12,
+  "poolUsed": 0,
+  "poolWaits": 7,
+  "eventsWaiting": 0,
+  "lineWaiting": 1997,
+  "paymentsDue": 0
+ },
+ {
+  "atMs": 24651,
+  "hostBusy": 0.57,
+  "poolUsed": 3,
+  "poolWaits": 7,
+  "eventsWaiting": 0,
+  "lineWaiting": 1997,
+  "paymentsDue": 0
+ },
+ {
+  "atMs": 25678,
+  "hostBusy": 0.77,
+  "poolUsed": 4,
+  "poolWaits": 7,
+  "eventsWaiting": 0,
+  "lineWaiting": 1997,
+  "paymentsDue": 0
+ },
+ {
+  "atMs": 26718,
+  "hostBusy": 0.65,
+  "poolUsed": 3,
+  "poolWaits": 7,
+  "eventsWaiting": 0,
+  "lineWaiting": 1997,
+  "paymentsDue": 0
+ },
+ {
+  "atMs": 27747,
+  "hostBusy": 0.57,
+  "poolUsed": 3,
+  "poolWaits": 7,
+  "eventsWaiting": 0,
+  "lineWaiting": 1997,
+  "paymentsDue": 0
+ },
+ {
+  "atMs": 28782,
+  "hostBusy": 0.76,
+  "poolUsed": 0,
+  "poolWaits": 7,
+  "eventsWaiting": 0,
+  "lineWaiting": 1997,
+  "paymentsDue": 0
+ }
+]

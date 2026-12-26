@@ -1,0 +1,9 @@
+.tools
+.data
+.git
+bin
+dist
+rush-brief
+**/node_modules
+web/.next
+.env*

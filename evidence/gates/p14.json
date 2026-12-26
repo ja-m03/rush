@@ -1,0 +1,330 @@
+{
+  "gate": "P14 operational visibility",
+  "source": "measured",
+  "verdict": "passed",
+  "startedAt": "2026-12-26T06:46:18.715Z",
+  "elapsedMs": 397319,
+  "revision": "worktree-134a95d02983",
+  "machine": {
+    "os": "win32 10.0.26100",
+    "cpu": "AMD Ryzen 7 3700X 8-Core Processor",
+    "logicalCpus": 16,
+    "memoryGiB": 32,
+    "node": "v22.14.0"
+  },
+  "steps": [
+    {
+      "label": "build, and start an empty stack without any dashboards",
+      "ok": true,
+      "ms": 10570,
+      "detail": {
+        "started": [
+          "postgres",
+          "redis",
+          "api",
+          "worker",
+          "provider",
+          "harness"
+        ],
+        "series": {
+          "api": 1030,
+          "worker": 396,
+          "provider": 251
+        }
+      }
+    },
+    {
+      "label": "a delayed payment: from the measured chart, to its trace, to the seat",
+      "ok": true,
+      "ms": 6220,
+      "detail": {
+        "chart": {
+          "steps": 24,
+          "late": 2,
+          "openAfterMs": 893,
+          "tookMs": 2380
+        },
+        "trace": "req_jrkbrxyvnfg99tu2",
+        "run": "run_92z5fu34mn9arzih",
+        "seat": "C-36",
+        "buyer": "buyer-008",
+        "tries": [
+          "authorize 1: no_answer after 2002 ms",
+          "authorize 2: settled after 7 ms",
+          "capture 1: no_answer after 2001 ms",
+          "capture 2: settled after 6 ms"
+        ],
+        "logLines": {
+          "api": 2,
+          "worker": 4,
+          "provider": 4
+        },
+        "prometheusBucket": "11 of 12 within 2 s, the slow one names the trace"
+      }
+    },
+    {
+      "label": "browser: the same way with the pointer, by address, and without a database",
+      "ok": true,
+      "ms": 20882,
+      "detail": [
+        "3 passed (20.1s)"
+      ]
+    },
+    {
+      "label": "the core demo sells correctly without dashboards, and the number of series stays the same from 200 to 1,500 more buyers",
+      "ok": true,
+      "ms": 32796,
+      "detail": [
+        {
+          "after": "a few buyers",
+          "requests": 630,
+          "series": {
+            "api": 989,
+            "worker": 355,
+            "provider": 210
+          },
+          "kB": {
+            "api": 89,
+            "worker": 33,
+            "provider": 25
+          }
+        },
+        {
+          "after": "smoke",
+          "requests": 2953,
+          "series": {
+            "api": 989,
+            "worker": 355,
+            "provider": 210
+          },
+          "kB": {
+            "api": 89,
+            "worker": 33,
+            "provider": 25
+          }
+        },
+        {
+          "after": "show",
+          "requests": 23166,
+          "series": {
+            "api": 989,
+            "worker": 355,
+            "provider": 210
+          },
+          "kB": {
+            "api": 90,
+            "worker": 34,
+            "provider": 26
+          }
+        }
+      ]
+    },
+    {
+      "label": "the view is recorded for visitors without a service",
+      "ok": true,
+      "ms": 164,
+      "detail": {
+        "payments": 2008,
+        "shown": 250,
+        "late": 24,
+        "traces": 12,
+        "samples": 30,
+        "bytes": 133291
+      }
+    },
+    {
+      "label": "the real Prometheus and Grafana load the files, and every panel gets its numbers",
+      "ok": true,
+      "ms": 45765,
+      "detail": {
+        "alertTests": "SUCCESS",
+        "alerts": {
+          "ProjectionLag": "inactive",
+          "DelayedSettlement": "inactive",
+          "UnresolvedPayments": "inactive",
+          "ReadingMissing": "inactive",
+          "ProgramDown": "inactive"
+        },
+        "queries": 21,
+        "withoutNumbers": [
+          "Waits for rows and connections: no connection was waited for",
+          "How late spectators are: nobody was watching"
+        ]
+      }
+    },
+    {
+      "label": "browser: from a diamond in the real Grafana to the trace and the seat, and nobody can change it",
+      "ok": true,
+      "ms": 12765,
+      "detail": [
+        "2 passed (11.9s)"
+      ]
+    },
+    {
+      "label": "runbook projection lag: without a worker the lag shows, with one it is gone, and nothing was lost",
+      "ok": true,
+      "ms": 32451,
+      "detail": {
+        "rush_projection_waiting_events": 6,
+        "rush_projection_oldest_waiting_seconds": 5.098,
+        "rush_payment_jobs{state=\"due\"}": 3,
+        "rush_payment_oldest_due_seconds": 5.083,
+        "alerts": {
+          "ProjectionLag": "firing",
+          "DelayedSettlement": "firing",
+          "UnresolvedPayments": "inactive",
+          "ReadingMissing": "inactive",
+          "ProgramDown": "firing"
+        }
+      }
+    },
+    {
+      "label": "the dashboards ask only for what exists, every panel is explained, and no core container needs them",
+      "ok": true,
+      "ms": 21,
+      "detail": {
+        "panels": 14,
+        "rules": 5,
+        "queries": 26,
+        "wrong": [],
+        "mute": [],
+        "core": [
+          "postgres",
+          "redis",
+          "migrate",
+          "api",
+          "provider",
+          "worker"
+        ],
+        "optional": [
+          "grafana",
+          "prometheus"
+        ],
+        "published": [
+          "\"127.0.0.1:${RUSH_PG_PORT:-55432}:5432\"",
+          "\"127.0.0.1:${RUSH_API_PORT:-8090}:8090\"",
+          "\"127.0.0.1:${RUSH_GRAFANA_PORT:-3000}:3000\""
+        ],
+        "containersThemselves": "run by `rush gate containers`. Here the same versions ran as programs, with the settings from compose.yaml."
+      }
+    },
+    {
+      "label": "Prometheus and Grafana are ended in the middle of a sale, and it sells on",
+      "ok": true,
+      "ms": 17717,
+      "detail": {
+        "grafana": "stopped, nothing kept",
+        "prometheus": "stopped, nothing kept",
+        "sale": "ONE_WINNER"
+      }
+    },
+    {
+      "label": "without PostgreSQL the numbers are missing and not zero",
+      "ok": true,
+      "ms": 22283,
+      "detail": {
+        "missing": "all database numbers, in Prometheus as well",
+        "lastKnown": "2026-12-26T06:49:17.2234041Z",
+        "alerts": {
+          "ProjectionLag": "inactive",
+          "DelayedSettlement": "inactive",
+          "UnresolvedPayments": "inactive",
+          "ReadingMissing": "firing",
+          "ProgramDown": "inactive"
+        }
+      }
+    },
+    {
+      "label": "unit tests: nothing unknown becomes zero, where the time went, the recording agrees with its seats",
+      "ok": true,
+      "ms": 911,
+      "detail": "Tests 13 passed (13)"
+    },
+    {
+      "label": "browser: the recorded view, keyboard, accessibility, 1440 to 320 pixels",
+      "ok": true,
+      "ms": 8908,
+      "detail": [
+        "6 passed (4.3s)"
+      ]
+    },
+    {
+      "label": "Go tests on real PostgreSQL with the race detector",
+      "ok": true,
+      "ms": 167304,
+      "detail": {
+        "raceDetector": true,
+        "tests": [
+          "TestSeriesDoNotGrowWithBuyers",
+          "TestDelayedPaymentIsFoundByItsTrace",
+          "TestTraceShowsAnAttemptNobodyFinished",
+          "TestReadingCountsWhatWaits",
+          "TestOperationsViewWithoutADatabase",
+          "TestContractMatchesRoutes",
+          "TestUnknownValuesDoNotCreateSeries"
+        ]
+      }
+    },
+    {
+      "label": "six sabotaged versions are each caught",
+      "ok": true,
+      "ms": 16660,
+      "detail": [
+        {
+          "sabotage": "a value from outside becomes a label",
+          "caught": true,
+          "seconds": 3.6,
+          "failed": [
+            "TestUnknownValuesDoNotCreateSeries"
+          ],
+          "reason": "103 series after \"\", 101 before"
+        },
+        {
+          "sabotage": "requests are counted by their path instead of their route",
+          "caught": true,
+          "seconds": 8.2,
+          "failed": [
+            "TestSeriesDoNotGrowWithBuyers"
+          ],
+          "reason": "rush_http_requests_total{route=\"/\",status=\"4xx\"} is 0, want 220"
+        },
+        {
+          "sabotage": "an old reading is passed off as a new one",
+          "caught": true,
+          "seconds": 12.7,
+          "failed": [
+            "TestOperationsViewWithoutADatabase"
+          ],
+          "reason": "an old reading is passed off as a new one"
+        },
+        {
+          "sabotage": "the end of an attempt is not written down",
+          "caught": true,
+          "seconds": 7.9,
+          "failed": [
+            "TestTraceShowsAnAttemptNobodyFinished"
+          ],
+          "reason": "[\"wrk_first \\\"\\\" false\" \"wrk_second \\\"\\\" false\"], want [\"wrk_first \\\"\\\" false\" \"wrk_second \\\"settled\\\" true\"]"
+        },
+        {
+          "sabotage": "slow payments are not listed first",
+          "caught": true,
+          "seconds": 10.2,
+          "failed": [
+            "TestDelayedPaymentIsFoundByItsTrace"
+          ],
+          "reason": "late: [{Trace:req_i3ug4tigebmbma9k RunID:run_ez9kf6c4uhehaayy SeatID:C-04 Operation:chk_px3hw6b6ezb7cjif:capture Kind:capture State:done Attempts:2 StartedAt:20"
+        },
+        {
+          "sabotage": "abandoned work does not count as waiting",
+          "caught": true,
+          "seconds": 4.6,
+          "failed": [
+            "TestReadingCountsWhatWaits"
+          ],
+          "reason": "abandoned: {JobsDue:0 JobsWorking:1 JobsLater:0 OldestOpenMs:108 OldestDueMs:0 Exhausted:0 Refused:0 Unshown:2 OldestUnshownMs:112 Waiting:0 Shopping:0 changes:"
+        }
+      ]
+    }
+  ]
+}

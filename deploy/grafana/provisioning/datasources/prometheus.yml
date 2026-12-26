@@ -1,0 +1,16 @@
+apiVersion: 1
+datasources:
+  - name: Prometheus
+    uid: rush-prometheus
+    type: prometheus
+    access: proxy
+    url: ${RUSH_PROMETHEUS_URL}
+    isDefault: true
+    editable: false
+    jsonData:
+      timeInterval: 5s
+      # A diamond on the settlement chart is one payment. It opens in the page.
+      exemplarTraceIdDestinations:
+        - name: trace
+          url: "${RUSH_PAGE_URL}/#trace=$${__value.raw}"
+          urlDisplayLabel: Where the time went

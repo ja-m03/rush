@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "name": "checkout does not look at the clock",
+  "seed": 4,
+  "buyers": 1,
+  "seats": 1,
+  "steps": [
+    {
+      "do": "hold"
+    },
+    {
+      "do": "until",
+      "ms": 1
+    },
+    {
+      "do": "checkout"
+    }
+  ],
+  "found": {
+    "by": "a copy of the model that is broken on purpose, not RUSH",
+    "stepsWhenFound": 40,
+    "triesToShrink": 39,
+    "difference": "step 3, buyer 1 sends checkout for hold 1: wanted 410 HOLD_EXPIRED hold 1 seat version 2, got 202 hold 1 seat version 2"
+  }
+}

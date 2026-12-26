@@ -1,0 +1,253 @@
+{
+ "schema": 1,
+ "source": "damaged copies, made on purpose. Nothing in here is a result of RUSH",
+ "revision": "worktree-134a95d02983",
+ "control": [
+  {
+   "what": "the crowd's sale, after a database crash, with its journal and its earlier state",
+   "exitCode": 0,
+   "verdict": "ONE_WINNER"
+  },
+  {
+   "what": "the plain sale",
+   "exitCode": 0,
+   "verdict": "ONE_WINNER"
+  },
+  {
+   "what": "every sale of the stack",
+   "exitCode": 0,
+   "verdict": "2 clean, 0 not"
+  },
+  {
+   "what": "the recording of a crowd",
+   "exitCode": 0,
+   "verdict": "VALID"
+  },
+  {
+   "what": "the recorded duel on RUSH",
+   "exitCode": 0,
+   "verdict": "ONE_OBSERVED_WINNER"
+  }
+ ],
+ "results": [
+  {
+   "category": "accounting",
+   "damage": "a buyer the crowd's journal does not know",
+   "noticed": true,
+   "exitCode": 2,
+   "wanted": 2,
+   "reason": "I8 Every buyer is accounted for: 201 planned, 200 finished, 0 interrupted, 0 never started, 0 dropped by the generator, 0 failed, totals do not add up",
+   "alsoFailing": 0
+  },
+  {
+   "category": "accounting",
+   "damage": "a crowd checked without its journal, which alone knows who never came",
+   "noticed": true,
+   "exitCode": 2,
+   "wanted": 2,
+   "reason": "{\"schema\":1,\"clean\":1,\"notClean\":[{\"runId\":\"run_cun43uiywiqxca5v\",\"profile\":\"smoke\",\"verdict\":\"INCOMPLETE\",\"broken\":[\"I8 Every buyer is accounted for: 200 planned, 175 settled\"],\"unresolved\":[]}],\"notLookedAt\":0}",
+   "alsoFailing": 0
+  },
+  {
+   "category": "attempts",
+   "damage": "an attempt to pay that is not on record",
+   "noticed": true,
+   "exitCode": 2,
+   "wanted": 2,
+   "reason": "I6 Every payment attempt is on record: attempts: 152, of those repeats: 2, jobs with a gap in the log: 1, answers stored by a worker that no longer had the job: 1",
+   "alsoFailing": 0
+  },
+  {
+   "category": "before a restart",
+   "damage": "an order that was replaced later, everywhere",
+   "noticed": true,
+   "exitCode": 2,
+   "wanted": 2,
+   "reason": "I6 What was there before is still there: gone or changed: ord_2uc38pqzfkfk5fj5 C-22 buyer-026 hold_qc2s433w6bfp2rq8 auth_rq6p3pquc3egakrg",
+   "alsoFailing": 1
+  },
+  {
+   "category": "client account",
+   "damage": "a buyer missing from the journal",
+   "noticed": true,
+   "exitCode": 2,
+   "wanted": 2,
+   "reason": "I8 Every buyer is accounted for: 200 planned, 200 finished, 0 interrupted, 0 never started, 0 dropped by the generator, 0 failed, totals do not add up",
+   "alsoFailing": 0
+  },
+  {
+   "category": "client account",
+   "damage": "a buyer who says they got another order",
+   "noticed": true,
+   "exitCode": 2,
+   "wanted": 2,
+   "reason": "I3 What each buyer saw is what was stored: buyers compared: 200, contradictions: 1 (buyer-001 said booked: holds the receipt ord_zzzzzzzzzzzzzzzz for C-35, stored are [ord_g2s9dwj7sijew9km C-35] and a hold that is CONFIRMED), same input file: true",
+   "alsoFailing": 0
+  },
+  {
+   "category": "client account",
+   "damage": "a journal that was cut off",
+   "noticed": true,
+   "exitCode": 2,
+   "wanted": 2,
+   "reason": "verify: unexpected EOF",
+   "alsoFailing": 0
+  },
+  {
+   "category": "client account",
+   "damage": "the journal of another run",
+   "noticed": true,
+   "exitCode": 2,
+   "wanted": 2,
+   "reason": "verify: the file belongs to another run",
+   "alsoFailing": 0
+  },
+  {
+   "category": "clock",
+   "damage": "a sale after its deadline",
+   "noticed": true,
+   "exitCode": 2,
+   "wanted": 2,
+   "reason": "I5 Every decision fits the clock: reservations ended on the wrong side of their deadline: 1, refusals that were not true when decided: 0",
+   "alsoFailing": 2
+  },
+  {
+   "category": "events",
+   "damage": "a change of a seat that is missing",
+   "noticed": true,
+   "exitCode": 2,
+   "wanted": 2,
+   "reason": "I1 State matches history: seats: 80, disagreements with the event history: 2",
+   "alsoFailing": 5
+  },
+  {
+   "category": "line",
+   "damage": "a number in the line that is missing",
+   "noticed": true,
+   "exitCode": 2,
+   "wanted": 2,
+   "reason": "I5 Nobody jumped the line: tickets: 175, called: 172, numbers out of order: 2, called before somebody in front: 0, times over the limit of shoppers: 0, or of calls per second: 0, seats claimed without a valid turn: 0, counts that differ from the tickets: 0",
+   "alsoFailing": 1
+  },
+  {
+   "category": "ownership",
+   "damage": "an order given to a buyer who never had the seat",
+   "noticed": true,
+   "exitCode": 2,
+   "wanted": 2,
+   "reason": "I3 What each buyer saw is what was stored: buyers compared: 200, contradictions: 2 (buyer-002 said browsed: never heard of the stored order [ord_2uc38pqzfkfk5fj5 C-22]; buyer-026 said booked: holds the receipt ord_2uc38pqzfkfk5fj5 for C-22, stored are [] and a hold that is CONFIRMED), same input fil",
+   "alsoFailing": 2
+  },
+  {
+   "category": "payments",
+   "damage": "a capture the provider does not know",
+   "noticed": true,
+   "exitCode": 2,
+   "wanted": 2,
+   "reason": "I4 Every payment is accounted for: booking and provider remember chk_3gab9kv6ivm8fx4a differently; ord_hzct2xaxa9n32n3a has 0 captures, wanted 1",
+   "alsoFailing": 1
+  },
+  {
+   "category": "payments",
+   "damage": "a payment nobody could finish",
+   "noticed": true,
+   "exitCode": 2,
+   "wanted": 2,
+   "reason": "I4 Every payment is accounted for: chk_2jd6me6bf6bth85f is unresolved and needs attention",
+   "alsoFailing": 0,
+   "named": [
+    {
+     "operation": "chk_2jd6me6bf6bth85f:capture",
+     "checkoutId": "chk_2jd6me6bf6bth85f",
+     "seatId": "C-37",
+     "buyerId": "buyer-016",
+     "orderId": "ord_s9ki3ngrw52skfsm",
+     "state": "given_up",
+     "attempts": 1,
+     "lastError": "no answer"
+    }
+   ]
+  },
+  {
+   "category": "receipts",
+   "damage": "a receipt that is missing",
+   "noticed": true,
+   "exitCode": 2,
+   "wanted": 2,
+   "reason": "I3 Replies match the ledger: successful replies without a matching change: 0, orders, receipts and sold seats that do not match: 1",
+   "alsoFailing": 0
+  },
+  {
+   "category": "receipts",
+   "damage": "a second receipt for a sold seat, with another order",
+   "noticed": true,
+   "exitCode": 1,
+   "wanted": 1,
+   "reason": "I2 One owner per seat: orders: 74, holds granted: 95, seats: 80, buyers with two at once: 0, reservations not on their seat: 0, sold twice: 1",
+   "alsoFailing": 1
+  },
+  {
+   "category": "recording",
+   "damage": "a file that was cut off",
+   "noticed": true,
+   "exitCode": 2,
+   "wanted": 2,
+   "reason": "FILES Every file is as it was: stream/000.json has 72246 bytes instead of 90308",
+   "alsoFailing": 0
+  },
+  {
+   "category": "recording",
+   "damage": "a race with one reply missing",
+   "noticed": true,
+   "exitCode": 2,
+   "wanted": 2,
+   "reason": "I8 Every buyer is accounted for: no reply recorded for buyer-b",
+   "alsoFailing": 2
+  },
+  {
+   "category": "recording",
+   "damage": "an order that was changed",
+   "noticed": true,
+   "exitCode": 2,
+   "wanted": 2,
+   "reason": "FILES Every file is as it was: trace.json was changed",
+   "alsoFailing": 0
+  },
+  {
+   "category": "second checker",
+   "damage": "a buyer whose answer is missing",
+   "noticed": true,
+   "exitCode": 2,
+   "wanted": 2,
+   "reason": "{\"verdict\":\"INVALID_OR_INCOMPLETE\",\"error\":\"missing a final buyer observation\"}",
+   "alsoFailing": 0
+  },
+  {
+   "category": "second checker",
+   "damage": "a second order for the seat",
+   "noticed": true,
+   "exitCode": 1,
+   "wanted": 1,
+   "reason": "{\"distinctOrders\":2,\"repeatedReplies\":0,\"runId\":\"run_wvyjhx5gxzwcpt2y\",\"seatId\":\"C-07\",\"source\":\"fixture\",\"verdict\":\"OVERSOLD\"}",
+   "alsoFailing": 0
+  },
+  {
+   "category": "second checker",
+   "damage": "the real race without protection",
+   "noticed": true,
+   "exitCode": 1,
+   "wanted": 1,
+   "reason": "{\"distinctOrders\":2,\"repeatedReplies\":0,\"runId\":\"run_jifc46qxj7v7dcyi\",\"seatId\":\"C-07\",\"source\":\"measured\",\"verdict\":\"OVERSOLD\"}",
+   "alsoFailing": 0
+  },
+  {
+   "category": "spectators",
+   "damage": "a change spectators were never shown",
+   "noticed": true,
+   "exitCode": 2,
+   "wanted": 2,
+   "reason": "I7 The log has no gaps: 267 entries, numbered 1 to 268, the view stands at 268",
+   "alsoFailing": 4
+  }
+ ]
+}

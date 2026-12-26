@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "name": "a replaced worker is believed",
+  "seed": 60,
+  "buyers": 1,
+  "seats": 1,
+  "steps": [
+    {
+      "do": "hold"
+    },
+    {
+      "do": "checkout"
+    },
+    {
+      "do": "take"
+    },
+    {
+      "do": "callback"
+    },
+    {
+      "do": "take"
+    },
+    {
+      "do": "until",
+      "ms": 1
+    },
+    {
+      "do": "take"
+    },
+    {
+      "do": "reply",
+      "which": 1
+    }
+  ],
+  "found": {
+    "by": "a copy of the model that is broken on purpose, not RUSH",
+    "stepsWhenFound": 32,
+    "triesToShrink": 115,
+    "difference": "step 8, reply for the capture of hold 1 under lease 1: wanted STALE_LEASE hold 1, got settled"
+  }
+}

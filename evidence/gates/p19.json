@@ -1,0 +1,152 @@
+{
+  "gate": "P19 release candidate, ready to be shown and not published",
+  "source": "measured",
+  "verdict": "passed",
+  "startedAt": "2026-12-26T07:16:46.634Z",
+  "elapsedMs": 146026,
+  "revision": "worktree-134a95d02983",
+  "machine": {
+    "os": "win32 10.0.26100",
+    "cpu": "AMD Ryzen 7 3700X 8-Core Processor",
+    "logicalCpus": 16,
+    "memoryGiB": 32,
+    "node": "v22.14.0"
+  },
+  "steps": [
+    {
+      "label": "documents: every link, every line of code they point to, every quoted number",
+      "ok": true,
+      "ms": 123,
+      "detail": [
+        "395 links in 37 documents",
+        "34 sentences"
+      ]
+    },
+    {
+      "label": "the first screen of the README, and nothing in it that is only a promise",
+      "ok": true,
+      "ms": 11,
+      "detail": {
+        "words": 1363,
+        "top": 114
+      }
+    },
+    {
+      "label": "each change that the study sheet and the incident report offer does what they say",
+      "ok": true,
+      "ms": 39892,
+      "detail": [
+        {
+          "change": "no lock on the seat row",
+          "fails": "TestRivalsQueueInsideTheDatabase",
+          "says": "duel: statuses map[201:1 500:1]"
+        },
+        {
+          "change": "stored answers are ignored",
+          "fails": "TestF04IdenticalCommandsShareOneAnswer",
+          "says": "answers differ: {status:500 replayed:false after: body:map[code:INTERNAL message:The outcome is unknown. Retry with the same key. requestId:req_qvqwvhq7x452gpui"
+        },
+        {
+          "change": "every retry gets a new payment key",
+          "fails": "TestProviderFaultsEndInOneCapture",
+          "says": "{CheckoutID:chk_ftdnnth8rzwzx847 RunID:run_z2zx895epw27vhya HoldID:hold_wnwj457yvrqn4nk4 SeatID:C-07 BuyerID:buyer-a Status:unresolved Settlement:unresolved Ord"
+        },
+        {
+          "change": "expiry judged by when the transaction began",
+          "fails": "TestF07BlockedRequestsJudgeTheDeadlineWhenTheyGetTheRow",
+          "says": "late cancellation: {status:200 replayed:false after: body:map[commandId:cmd_5w2w2r6zf9kzr3az decidedAt:2026-12-26T07:16:57.087733Z holdId:hold_76mdvm6ms7s4bpbd "
+        },
+        {
+          "change": "an order without a receipt goes unnoticed",
+          "fails": "TestF20RecordingIsCheckedWithoutADatabase",
+          "says": "an order that nobody received, new digests true: VALID [{ID:INDEX Label:There is an index OK:true Detail:test, crowd, source unknown} {ID:FILES Label:Every file"
+        },
+        {
+          "change": "a late approval takes the seat anyway",
+          "fails": "TestF10LateApprovalAtEveryStageOfTheNextSale",
+          "says": "held: the late approval got 500 INTERNAL"
+        },
+        {
+          "change": "the copy forgets who has left",
+          "fails": "TestF15PositionsSurviveLosingTheCache",
+          "says": "round 0: ticket 5 has 4 ahead from the cache, want 0 from the cache"
+        },
+        {
+          "change": "the projector remembers how far it got instead of taking what is there",
+          "fails": "TestF22LowerEventCommitsAfterAHigherOne",
+          "says": "the late event: {Shown:0 Repeated:1 Waiting:0}"
+        },
+        {
+          "change": "dropped buyers are not mentioned",
+          "fails": "TestTotalsCoverEverybody",
+          "says": "{Planned:6 Started:4 Dropped:0 NeverStarted:1 Finished:3 Interrupted:1 Outcomes:map[booked:1 browsed:1 dropped:1 failed:1 interrupted:1 never_started:1]}"
+        },
+        {
+          "change": "a newcomer is counted as standing in front of themselves",
+          "fails": "TestNewcomerKnowsHowManyAreAhead",
+          "says": "{status:201 replayed:false after: body:map[ahead:26 aheadFrom:database enqueuedAt:2026-12-26T07:17:20.238307Z requestId:req_fmm85947kena7f9a runId:run_47h79fwkr"
+        },
+        {
+          "change": "plans made for empty tables are kept for the whole sale",
+          "fails": "TestLongSaleCostsNoMoreThanAShortOne",
+          "says": "showing 100 events of 2740, and sending them once, read 151666"
+        }
+      ]
+    },
+    {
+      "label": "60 seconds and five minutes, gone through with the real page and the real command",
+      "ok": true,
+      "ms": 27751,
+      "detail": {
+        "minute": "47.2 s of 60, 118 words",
+        "five": "275.2 s of 300, 508 words"
+      }
+    },
+    {
+      "label": "the candidate is made, and a changed file in it is noticed",
+      "ok": true,
+      "ms": 11839,
+      "detail": {
+        "folder": "dist\\rush-rc1",
+        "files": 853,
+        "source": "worktree-134a95d02983",
+        "rules": 10
+      }
+    },
+    {
+      "label": "somebody who has only the candidate: its page alone, then everything by its README",
+      "ok": true,
+      "ms": 66410,
+      "detail": {
+        "page": [
+          "2 passed (4.2s)"
+        ],
+        "said": {
+          "bootstrap": "4 tools ready",
+          "demo": "http://127.0.0.1:28372",
+          "duel": [
+            "Without protection: 2 orders for one seat. The seat count said: 1 of 1 seats occupied, looks fine.",
+            "With protection:    1 order for one seat, paid once. The other buyer was told it is taken."
+          ],
+          "verify": "ONE_WINNER",
+          "test": "Tests 298 passed | 1 skipped (299)",
+          "replay": "answers without any service"
+        },
+        "seconds": {
+          "bootstrap": 0.1,
+          "doctor": 0.3,
+          "demo": 26.8,
+          "duel": 2.3,
+          "verify run_42ug5b84rk8ihfne": 0.2,
+          "test": 21,
+          "down": 3
+        },
+        "made": [
+          ".data",
+          ".env.local",
+          "bin"
+        ]
+      }
+    }
+  ]
+}

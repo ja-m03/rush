@@ -1,0 +1,44 @@
+{
+ "schema": 1,
+ "source": "measured",
+ "revision": "worktree-134a95d02983",
+ "clean": {
+  "schema": 1,
+  "clean": 7,
+  "notClean": [],
+  "notLookedAt": 0
+ },
+ "whileOpen": {
+  "schema": 1,
+  "clean": 7,
+  "notClean": [
+   {
+    "runId": "run_yxzc67yp7pff787b",
+    "profile": "payments",
+    "verdict": "INCOMPLETE",
+    "broken": [
+     "I4 Every payment is accounted for: chk_typnq9ph6vjni3ef is unresolved and needs attention"
+    ],
+    "unresolved": [
+     {
+      "operation": "chk_typnq9ph6vjni3ef:capture",
+      "checkoutId": "chk_typnq9ph6vjni3ef",
+      "seatId": "C-07",
+      "buyerId": "buyer-a",
+      "orderId": "ord_6hivy9dd539kt63h",
+      "state": "given_up",
+      "attempts": 12,
+      "lastError": "no clear answer: status 503"
+     }
+    ]
+   }
+  ],
+  "notLookedAt": 0
+ },
+ "afterReconciling": {
+  "schema": 1,
+  "clean": 8,
+  "notClean": [],
+  "notLookedAt": 0
+ }
+}

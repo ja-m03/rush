@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "runId": "run_275y9x43u2ce4n48",
+  "strategy": "protected",
+  "stage": "receipt",
+  "source": "measured",
+  "verdict": "ONE_WINNER",
+  "method": "SQL over the booking tables in one read-only snapshot, compared with the payment provider's own database",
+  "verifiedAt": "2026-12-26T06:13:35.5746654Z",
+  "distinctRefs": 5,
+  "holds": 5,
+  "payments": {
+    "requests": 10,
+    "authorizations": 5,
+    "captures": 5,
+    "voids": 0,
+    "declines": 0
+  },
+  "conflictingRefs": [],
+  "seatCountAlone": "5 of 5 seats occupied, looks fine",
+  "checks": [
+    {
+      "id": "LINE",
+      "label": "Nobody jumped the line",
+      "ok": true,
+      "detail": "tickets: 12, called: 9, numbers out of order: 0, called before somebody in front: 0, times over the limit of shoppers: 0, or of calls per second: 0, seats claimed without a valid turn: 0, counts that differ from the tickets: 0"
+    },
+    {
+      "id": "I8",
+      "label": "Every buyer is accounted for",
+      "ok": true,
+      "detail": "12 planned, 12 settled"
+    },
+    {
+      "id": "I1",
+      "label": "State matches history",
+      "ok": true,
+      "detail": "seats: 5, disagreements with the event history: 0"
+    },
+    {
+      "id": "I3",
+      "label": "Replies match the ledger",
+      "ok": true,
+      "detail": "successful replies without a matching change: 0, orders, receipts and sold seats that do not match: 0"
+    },
+    {
+      "id": "I5",
+      "label": "Every decision fits the clock",
+      "ok": true,
+      "detail": "reservations ended on the wrong side of their deadline: 0, refusals that were not true when decided: 0"
+    },
+    {
+      "id": "I4",
+      "label": "Every payment is accounted for",
+      "ok": true,
+      "detail": "requests at the provider: 10, approved: 5, declined: 0, captured: 5, voided: 0"
+    },
+    {
+      "id": "I6",
+      "label": "Every payment attempt is on record",
+      "ok": true,
+      "detail": "attempts: 10, of those repeats: 0, jobs with a gap in the log: 0, answers stored by a worker that no longer had the job: 0"
+    },
+    {
+      "id": "I2",
+      "label": "One owner per seat",
+      "ok": true,
+      "detail": "orders: 5, holds granted: 5, seats: 5, buyers with two at once: 0, reservations not on their seat: 0, sold twice: 0"
+    }
+  ],
+  "expected": "ONE_WINNER"
+}

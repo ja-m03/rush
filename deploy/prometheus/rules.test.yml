@@ -1,0 +1,45 @@
+# promtool test rules rules.test.yml. Each alert just below its limit and just above it.
+rule_files: [rules.yml]
+evaluation_interval: 5s
+tests:
+  - name: nothing is wrong, or almost
+    interval: 5s
+    input_series:
+      - { series: rush_projection_oldest_waiting_seconds, values: "5x12" }
+      - { series: rush_payment_oldest_open_seconds, values: "10x12" }
+      - { series: 'rush_payment_unresolved{reason="exhausted"}', values: "0x12" }
+      - { series: 'rush_payment_unresolved{reason="refused"}', values: "0x12" }
+      - { series: rush_reading_ok, values: "1x12" }
+      - { series: 'up{job="rush"}', values: "1x12" }
+    alert_rule_test: &none
+      - { eval_time: 1m, alertname: ProjectionLag, exp_alerts: [] }
+      - { eval_time: 1m, alertname: DelayedSettlement, exp_alerts: [] }
+      - { eval_time: 1m, alertname: UnresolvedPayments, exp_alerts: [] }
+      - { eval_time: 1m, alertname: ReadingMissing, exp_alerts: [] }
+      - { eval_time: 1m, alertname: ProgramDown, exp_alerts: [] }
+  - name: one bad moment wakes nobody
+    interval: 5s
+    input_series:
+      - { series: rush_projection_oldest_waiting_seconds, values: "0 6 0x10" }
+      - { series: rush_payment_oldest_open_seconds, values: "0 11 0x10" }
+      - { series: rush_reading_ok, values: "1 0 1x10" }
+      - { series: 'up{job="rush"}', values: "1 0 1x10" }
+    alert_rule_test: *none
+  - name: all of them
+    interval: 5s
+    input_series:
+      - { series: rush_projection_oldest_waiting_seconds, values: "6x12" }
+      - { series: rush_payment_oldest_open_seconds, values: "11x12" }
+      - { series: 'rush_payment_unresolved{reason="exhausted"}', values: "1x12" }
+      - { series: 'rush_payment_unresolved{reason="refused"}', values: "0x12" }
+      - { series: rush_reading_ok, values: "0x12" }
+      - { series: 'up{job="rush",program="worker"}', values: "0x12" }
+    promql_expr_test:
+      - expr: sort(count by (alertname) (ALERTS{alertstate="firing"}))
+        eval_time: 1m
+        exp_samples:
+          - { labels: '{alertname="ProjectionLag"}', value: 1 }
+          - { labels: '{alertname="DelayedSettlement"}', value: 1 }
+          - { labels: '{alertname="UnresolvedPayments"}', value: 1 }
+          - { labels: '{alertname="ReadingMissing"}', value: 1 }
+          - { labels: '{alertname="ProgramDown"}', value: 1 }

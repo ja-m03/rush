@@ -1,0 +1,6 @@
+apiVersion: 1
+providers:
+  - name: rush
+    type: file
+    allowUiUpdates: false
+    options: { path: "${RUSH_DASHBOARDS}" }

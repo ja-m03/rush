@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "id": "worker-restart",
+  "generator": "hand-written-1",
+  "seed": 42,
+  "event": "Night Service · Brooklyn",
+  "venue": "Pier 09",
+  "seats": ["C-07"],
+  "buyers": [
+    { "buyerId": "buyer-a", "alias": "A", "name": "Mara", "targetSeat": "C-07" },
+    { "buyerId": "buyer-b", "alias": "B", "name": "Jonah", "targetSeat": "C-07" }
+  ],
+  "eligibility": "all",
+  "approval": "scripted",
+  "crew": "spare",
+  "holdTtlMs": 120000,
+  "priceMinor": 8500,
+  "currency": "USD",
+  "paymentTtlMs": 30000,
+  "maxRunMs": 20000
+}

@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "id": "waiting-room",
+  "generator": "hand-written-1",
+  "seed": 42,
+  "event": "Night Service · Brooklyn",
+  "venue": "Pier 09",
+  "seats": ["C-05", "C-06", "C-07", "C-08", "C-09"],
+  "buyers": [
+    {"buyerId": "buyer-01", "alias": "01", "name": "Mara", "targetSeat": "C-05", "arrivesMs": 0, "plan": "buy"},
+    {"buyerId": "buyer-02", "alias": "02", "name": "Jonah", "targetSeat": "C-06", "arrivesMs": 60, "plan": "wander"},
+    {"buyerId": "buyer-03", "alias": "03", "name": "Priya", "targetSeat": "C-06", "arrivesMs": 120, "plan": "buy"},
+    {"buyerId": "buyer-04", "alias": "04", "name": "Tomas", "targetSeat": "C-07", "arrivesMs": 180, "plan": "leave"},
+    {"buyerId": "buyer-05", "alias": "05", "name": "Aiko", "targetSeat": "C-07", "arrivesMs": 240, "plan": "skip"},
+    {"buyerId": "buyer-06", "alias": "06", "name": "Leon", "targetSeat": "C-08", "arrivesMs": 300, "plan": "buy"},
+    {"buyerId": "buyer-07", "alias": "07", "name": "Noor", "targetSeat": "C-05", "arrivesMs": 360, "plan": "buy"},
+    {"buyerId": "buyer-08", "alias": "08", "name": "Elif", "targetSeat": "C-09", "arrivesMs": 420, "plan": "buy"},
+    {"buyerId": "buyer-09", "alias": "09", "name": "Ravi", "targetSeat": "C-06", "arrivesMs": 480, "plan": "buy"},
+    {"buyerId": "buyer-10", "alias": "10", "name": "Greta", "targetSeat": "C-07", "arrivesMs": 540, "plan": "buy"},
+    {"buyerId": "buyer-11", "alias": "11", "name": "Samir", "targetSeat": "C-08", "arrivesMs": 600, "plan": "buy"},
+    {"buyerId": "buyer-12", "alias": "12", "name": "Bea", "targetSeat": "C-09", "arrivesMs": 660, "plan": "buy"}
+  ],
+  "eligibility": "queue",
+  "queue": { "slots": 3, "waitingLimit": 6, "grantTtlMs": 1500, "admitPerSecond": 5 },
+  "approval": "immediate",
+  "holdTtlMs": 10000,
+  "priceMinor": 8500,
+  "currency": "USD",
+  "paymentTtlMs": 10000,
+  "maxRunMs": 12000
+}

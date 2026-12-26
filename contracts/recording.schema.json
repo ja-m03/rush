@@ -1,0 +1,248 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://rush.example/contracts/recording.schema.json",
+  "title": "The index of a recording",
+  "description": "recording.json lists everything else in its folder. trace.json is the account of the clients, report.json what a separate program found, stream has the changes of all seats in parts, and seats has the evidence for each row. Crowds always have a stream.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "kind",
+    "name",
+    "scene",
+    "source",
+    "runId",
+    "event",
+    "venue",
+    "revision",
+    "recordedAt",
+    "manifest",
+    "expected",
+    "verdict",
+    "verifiedAt",
+    "files"
+  ],
+  "properties": {
+    "schema": {
+      "const": 1
+    },
+    "kind": {
+      "const": "rush.recording"
+    },
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]{1,40}(/[a-z0-9-]{1,40})?$"
+    },
+    "scene": {
+      "enum": [
+        "duel",
+        "line",
+        "crowd",
+        "drill"
+      ]
+    },
+    "source": {
+      "enum": [
+        "measured",
+        "fixture"
+      ]
+    },
+    "runId": {
+      "type": "string",
+      "pattern": "^run_[a-z0-9]{16}$"
+    },
+    "event": {
+      "type": "string"
+    },
+    "venue": {
+      "type": "string"
+    },
+    "revision": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The Go source that ran"
+    },
+    "recordedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "manifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "sha256",
+        "seed"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "seed": {
+          "type": "integer"
+        }
+      },
+      "description": "The input, frozen before the run"
+    },
+    "expected": {
+      "enum": [
+        "ONE_WINNER",
+        "OVERSOLD",
+        "INCOMPLETE"
+      ],
+      "description": "What this recording is meant to show. A failure is recorded on purpose and never called a success."
+    },
+    "verdict": {
+      "enum": [
+        "ONE_WINNER",
+        "OVERSOLD",
+        "INCOMPLETE"
+      ],
+      "description": "What the separate check found. Always the same as expected, or there would be no recording."
+    },
+    "verifiedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "stream": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "startedAt",
+        "elapsedMs",
+        "cursor",
+        "seats",
+        "counts",
+        "digest",
+        "chunks"
+      ],
+      "properties": {
+        "startedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "elapsedMs counts from here"
+        },
+        "elapsedMs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cursor": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,17})$"
+        },
+        "seats": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "counts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "available",
+            "held",
+            "paying",
+            "sold",
+            "claims"
+          ],
+          "properties": {
+            "available": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "held": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "paying": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "sold": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "claims": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "digest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "Of all seats, computed by the database from its booking tables. Playing the parts has to end with the same."
+        },
+        "chunks": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "path",
+              "after",
+              "through",
+              "fromMs",
+              "digest"
+            ],
+            "properties": {
+              "path": {
+                "type": "string",
+                "pattern": "^stream/[0-9]{3}\\.json$"
+              },
+              "after": {
+                "type": "string",
+                "pattern": "^(0|[1-9][0-9]{0,17})$"
+              },
+              "through": {
+                "type": "string",
+                "pattern": "^(0|[1-9][0-9]{0,17})$"
+              },
+              "fromMs": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "digest": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$",
+                "description": "Of all seats after its last event"
+              }
+            }
+          }
+        }
+      }
+    },
+    "files": {
+      "type": "array",
+      "minItems": 2,
+      "description": "Every other file. A file that is not listed, or a listed one that is missing, makes the recording invalid.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "path",
+          "bytes",
+          "sha256"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "pattern": "^([a-z0-9-]{1,40}/)?[A-Za-z0-9-]{1,40}\\.(json|txt)$"
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "kind": "rush.recording",
+  "name": "audience-smoke",
+  "scene": "crowd",
+  "source": "measured",
+  "runId": "run_8uhpz3wjhd8kn67w",
+  "event": "Night Service · Brooklyn",
+  "venue": "Pier 09",
+  "revision": "worktree-134a95d02983",
+  "recordedAt": "2026-12-26T06:18:09.285044Z",
+  "manifest": {
+    "id": "smoke",
+    "sha256": "4d44993717f5297f1b2f78fbe47be216e82db075b395d4805893139156292e9b",
+    "seed": 42
+  },
+  "expected": "ONE_WINNER",
+  "verdict": "ONE_WINNER",
+  "verifiedAt": "2026-12-26T06:18:17.868265Z",
+  "stream": {
+    "startedAt": "2026-12-26T06:18:09.246136Z",
+    "elapsedMs": 8120,
+    "cursor": "269",
+    "seats": 80,
+    "counts": {
+      "available": 8,
+      "held": 0,
+      "paying": 0,
+      "sold": 72,
+      "claims": 96
+    },
+    "digest": "19e411e515a603ff9a0c6485c63254d5cf6d74c6e4a0e17ef42075b4d4d4b9c4",
+    "chunks": [
+      {
+        "path": "stream/000.json",
+        "after": "0",
+        "through": "269",
+        "fromMs": 394,
+        "digest": "19e411e515a603ff9a0c6485c63254d5cf6d74c6e4a0e17ef42075b4d4d4b9c4"
+      }
+    ]
+  },
+  "files": [
+    {
+      "path": "explanation.txt",
+      "bytes": 1808,
+      "sha256": "5cce0a945f58da75f2c1aa3d35e78c7368e5bf140b99e9027b3411f3a0c28f35"
+    },
+    {
+      "path": "report.json",
+      "bytes": 2806,
+      "sha256": "8eac1c2f7907c567c60dc5a41a37dd798ead9df81f30db33905fb28fd13a0120"
+    },
+    {
+      "path": "seats/C.json",
+      "bytes": 184554,
+      "sha256": "0c16f3e244d9769e8a84ce80d23ddc16d332e9af37e82b8b8859ffac5e35214e"
+    },
+    {
+      "path": "seats/D.json",
+      "bytes": 146795,
+      "sha256": "1b4d781ec90d0d60033a577e9c65d3840bf7d3ec6879cbf290f9a40fd5a6e128"
+    },
+    {
+      "path": "stream/000.json",
+      "bytes": 90308,
+      "sha256": "ae4a8b285bbd050119006b72858dff02de3d051f0e8ba89d25c7b8f0dc049cef"
+    },
+    {
+      "path": "trace.json",
+      "bytes": 37919,
+      "sha256": "61b4683c77bfaa9faed65e8ac642bbfd6a397900d9b7c5310925e7e9888d5501"
+    }
+  ]
+}

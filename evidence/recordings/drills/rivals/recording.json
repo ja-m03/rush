@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "kind": "rush.recording",
+  "name": "drills/rivals",
+  "scene": "drill",
+  "source": "measured",
+  "runId": "run_k8zuzfh2rbukdk9s",
+  "event": "Night Service · Brooklyn",
+  "venue": "Pier 09",
+  "revision": "worktree-134a95d02983",
+  "recordedAt": "2026-12-26T06:36:03.6516979Z",
+  "manifest": {
+    "id": "collision",
+    "sha256": "0fce37935f99614f818d9fe94a2d67e0e0a3cb39821d8a31bee330fca155a5e2",
+    "seed": 42
+  },
+  "expected": "ONE_WINNER",
+  "verdict": "ONE_WINNER",
+  "verifiedAt": "2026-12-26T06:36:04.4774046Z",
+  "files": [
+    {
+      "path": "explanation.txt",
+      "bytes": 2033,
+      "sha256": "d327182dfc5b0ccd0cb7fe44f5360beca557a83d2ce7087baac75c85e7d0f3a6"
+    },
+    {
+      "path": "report.json",
+      "bytes": 1984,
+      "sha256": "3c11435002a21eb8c52a2e1405a9dfc757873f9c53b76bd5fca0901eee6ea1c1"
+    },
+    {
+      "path": "trace.json",
+      "bytes": 57649,
+      "sha256": "3bbd216943cfc87f978aef08900be9f10098c5fe28b4af1e0187b6cda20d691c"
+    }
+  ]
+}

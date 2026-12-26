@@ -1,0 +1,184 @@
+{
+  "gate": "P17 the page reviewed at every size, without a pointer and without pictures",
+  "source": "measured",
+  "verdict": "passed",
+  "startedAt": "2026-12-26T07:03:41.817Z",
+  "elapsedMs": 232094,
+  "revision": "worktree-134a95d02983",
+  "machine": {
+    "os": "win32 10.0.26100",
+    "cpu": "AMD Ryzen 7 3700X 8-Core Processor",
+    "logicalCpus": 16,
+    "memoryGiB": 32,
+    "node": "v22.14.0"
+  },
+  "steps": [
+    {
+      "label": "types and unit tests of the page",
+      "ok": true,
+      "ms": 5723,
+      "detail": "Tests 298 passed | 1 skipped (299)"
+    },
+    {
+      "label": "Chromium: nine sizes with a scanner, the tour by keyboard with every picture hidden, focus, dead buttons, little data, high contrast",
+      "ok": true,
+      "ms": 94292,
+      "detail": {
+        "result": [
+          "15 passed (1.6m)"
+        ],
+        "engine": "chromium"
+      }
+    },
+    {
+      "label": "Firefox: nine sizes and the keyboard",
+      "ok": true,
+      "ms": 21564,
+      "detail": {
+        "result": [
+          "3 skipped",
+          "12 passed (20.8s)"
+        ],
+        "engine": "firefox"
+      }
+    },
+    {
+      "label": "WebKit: nine sizes and the keyboard",
+      "ok": true,
+      "ms": 22675,
+      "detail": {
+        "result": [
+          "3 skipped",
+          "12 passed (21.8s)"
+        ],
+        "engine": "webkit"
+      }
+    },
+    {
+      "label": "the first load stays small, on a phone and on a laptop",
+      "ok": true,
+      "ms": 21460,
+      "detail": {
+        "phone": {
+          "says": "390 by 844, 1.6 Mbit/s, 150 ms delay, processor slowed down four times",
+          "runs": 5,
+          "paintMs": [
+            1096,
+            1056,
+            1076,
+            1112,
+            1092
+          ],
+          "usefulMs": [
+            2574,
+            2588,
+            2557,
+            2577,
+            2556
+          ],
+          "medianUsefulMs": 2574,
+          "medianPaintMs": 1092,
+          "bytes": {
+            "page": 32903,
+            "styles": 10851,
+            "fonts": 75788,
+            "programs": 194856,
+            "recording": 3062
+          },
+          "total": 317460
+        },
+        "laptop": {
+          "says": "1440 by 900, 10 Mbit/s, 40 ms delay",
+          "runs": 5,
+          "paintMs": [
+            284,
+            280,
+            280,
+            276,
+            280
+          ],
+          "usefulMs": [
+            630,
+            626,
+            621,
+            621,
+            624
+          ],
+          "medianUsefulMs": 624,
+          "medianPaintMs": 280,
+          "bytes": {
+            "page": 32903,
+            "styles": 10851,
+            "fonts": 75788,
+            "programs": 194856,
+            "recording": 3062
+          },
+          "total": 317460
+        }
+      }
+    },
+    {
+      "label": "the pictures from before and after are there, and the review names them",
+      "ok": true,
+      "ms": 11,
+      "detail": [
+        "images/review/zoom-before.png, images/review/zoom-after.png, 720 by 450",
+        "images/review/short-before.png, images/review/short-after.png, 1280 by 600",
+        "images/review/tour-before.png, images/review/tour-after.png, 1440 by 900",
+        "images/review/phone-before.png, images/review/phone-after.png, 390 by 844"
+      ]
+    },
+    {
+      "label": "nine pages made worse are each caught",
+      "ok": true,
+      "ms": 66367,
+      "detail": [
+        {
+          "sabotage": "the focus cannot be seen",
+          "caught": true,
+          "seconds": 6.7
+        },
+        {
+          "sabotage": "a bar covers what has the focus",
+          "caught": true,
+          "seconds": 6.7
+        },
+        {
+          "sabotage": "the page jumps while it loads",
+          "caught": true,
+          "seconds": 2.9
+        },
+        {
+          "sabotage": "buttons too small for a finger",
+          "caught": true,
+          "seconds": 4
+        },
+        {
+          "sabotage": "the arrow of a list lies on its words",
+          "caught": true,
+          "seconds": 3.9
+        },
+        {
+          "sabotage": "text that is hard to read",
+          "caught": true,
+          "seconds": 11.8
+        },
+        {
+          "sabotage": "no way to the sections on a phone",
+          "caught": true,
+          "seconds": 42.3
+        },
+        {
+          "sabotage": "a button that does nothing",
+          "caught": true,
+          "seconds": 43.4
+        },
+        {
+          "sabotage": "seats that differ by nothing in a high-contrast theme",
+          "caught": true,
+          "seconds": 3.7
+        }
+      ]
+    }
+  ]
+}

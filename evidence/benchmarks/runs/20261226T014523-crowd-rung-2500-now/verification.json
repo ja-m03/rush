@@ -1,0 +1,185 @@
+{
+ "schema": 1,
+ "runId": "run_pavuvcs6cfy6ycnq",
+ "verdict": "ONE_WINNER",
+ "verifiedAt": "2026-12-26T01:46:13.613715Z",
+ "invariants": [
+  {
+   "id": "I1",
+   "name": "Every seat is in one place",
+   "status": "holds",
+   "checks": [
+    {
+     "id": "I1",
+     "label": "State matches history",
+     "ok": true,
+     "detail": "seats: 1000, disagreements with the event history: 0"
+    },
+    {
+     "id": "STEPS",
+     "label": "After every single change the seats add up",
+     "ok": true,
+     "detail": "3218 changes replayed, 1000 seats after each"
+    }
+   ]
+  },
+  {
+   "id": "I2",
+   "name": "One owner per seat and buyer",
+   "status": "holds",
+   "checks": [
+    {
+     "id": "I2",
+     "label": "One owner per seat",
+     "ok": true,
+     "detail": "orders: 988, holds granted: 1101, seats: 1000, buyers with two at once: 0, reservations not on their seat: 0, sold twice: 0"
+    }
+   ]
+  },
+  {
+   "id": "I3",
+   "name": "Every answer matches a record",
+   "status": "holds",
+   "checks": [
+    {
+     "id": "CLIENTS",
+     "label": "What each buyer saw is what was stored",
+     "ok": true,
+     "detail": "buyers compared: 2500, contradictions: 0, same input file: true"
+    },
+    {
+     "id": "I3",
+     "label": "Replies match the ledger",
+     "ok": true,
+     "detail": "successful replies without a matching change: 0, orders, receipts and sold seats that do not match: 0"
+    }
+   ]
+  },
+  {
+   "id": "I4",
+   "name": "Every payment has one ending",
+   "status": "holds",
+   "checks": [
+    {
+     "id": "I4",
+     "label": "Every payment is accounted for",
+     "ok": true,
+     "detail": "requests at the provider: 2020, approved: 988, declined: 28, captured: 988, voided: 0"
+    }
+   ]
+  },
+  {
+   "id": "I5",
+   "name": "Every decision fits the clock",
+   "status": "holds",
+   "checks": [
+    {
+     "id": "LINE",
+     "label": "Nobody jumped the line",
+     "ok": true,
+     "detail": "tickets: 2300, called: 2300, numbers out of order: 0, called before somebody in front: 0, times over the limit of shoppers: 0, or of calls per second: 0, seats claimed without a valid turn: 0, counts that differ from the tickets: 0"
+    },
+    {
+     "id": "I5",
+     "label": "Every decision fits the clock",
+     "ok": true,
+     "detail": "reservations ended on the wrong side of their deadline: 0, refusals that were not true when decided: 0"
+    }
+   ]
+  },
+  {
+   "id": "I6",
+   "name": "Nothing is lost by a restart",
+   "status": "holds",
+   "note": "not compared with an earlier state, because none was given",
+   "checks": [
+    {
+     "id": "I6",
+     "label": "Every payment attempt is on record",
+     "ok": true,
+     "detail": "attempts: 2020, of those repeats: 16, jobs with a gap in the log: 0, answers stored by a worker that no longer had the job: 0"
+    }
+   ]
+  },
+  {
+   "id": "I7",
+   "name": "The replay is the sale",
+   "status": "holds",
+   "checks": [
+    {
+     "id": "DENSE",
+     "label": "The log has no gaps",
+     "ok": true,
+     "detail": "3218 entries, numbered 1 to 3218, the view stands at 3218"
+    },
+    {
+     "id": "ONCE",
+     "label": "Every change was shown exactly once",
+     "ok": true,
+     "detail": "not shown: 0, shown but never happened: 0, about another seat or version: 0, still waiting: 0"
+    },
+    {
+     "id": "ORDER",
+     "label": "Each seat's changes are in order",
+     "ok": true,
+     "detail": "versions out of order: 0, playback time running backwards: 0, shown before they were decided: 0"
+    },
+    {
+     "id": "SEATS",
+     "label": "The view is what was booked",
+     "ok": true,
+     "detail": "booked 8bfc3426cb72, view 8bfc3426cb72, rebuilt from the log 8bfc3426cb72"
+    },
+    {
+     "id": "COUNTS",
+     "label": "Nothing was counted twice",
+     "ok": true,
+     "detail": "held, paying, sold and claims: kept along the way 0 0 988 1101, counted now 0 0 988 1101"
+    },
+    {
+     "id": "REPLAY",
+     "label": "Played from the beginning it ends at the booked seats",
+     "ok": true,
+     "detail": "3218 changes, booked 8bfc3426cb72, replayed 8bfc3426cb72"
+    },
+    {
+     "id": "SEEKS",
+     "label": "Jumping to any place gives the same room",
+     "ok": true,
+     "detail": "24 places, each reached in three ways"
+    }
+   ]
+  },
+  {
+   "id": "I8",
+   "name": "Everybody is accounted for",
+   "status": "holds",
+   "checks": [
+    {
+     "id": "I8",
+     "label": "Every buyer is accounted for",
+     "ok": true,
+     "detail": "2500 planned, 2500 finished, 0 interrupted, 0 never started, 0 dropped by the generator, 0 failed, totals add up"
+    },
+    {
+     "id": "DRAINED",
+     "label": "Nothing is left open",
+     "ok": true,
+     "detail": "waiting: 0, shopping: 0, seats held: 0, payments under way: 0, jobs open: 0"
+    }
+   ]
+  }
+ ],
+ "unresolved": [],
+ "conflictingRefs": [],
+ "seatsDigest": "8bfc3426cb72542593654532f49372d2de77f674f7b98923500cd588998d635a",
+ "holds": 1101,
+ "orders": 988,
+ "payments": {
+  "requests": 2020,
+  "authorizations": 988,
+  "captures": 988,
+  "voids": 0,
+  "declines": 28
+ }
+}

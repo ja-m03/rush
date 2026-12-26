@@ -1,0 +1,431 @@
+{
+ "schema": 1,
+ "kind": "rush.benchmark",
+ "source": "measured",
+ "id": "20261226T015704-endpoint-claim-now",
+ "set": "2026-12-26T01:48:40Z endpoints",
+ "order": 11,
+ "scenario": {
+  "kind": "endpoint",
+  "name": "claim",
+  "variant": "now"
+ },
+ "generator": "k6",
+ "revision": "worktree-304447bd5157",
+ "commit": "none, the project is not under version control here. The revision is a digest of the source",
+ "machine": {
+  "os": "win32 10.0.26100",
+  "cpu": "AMD Ryzen 7 3700X 8-Core Processor",
+  "logicalCpus": 16,
+  "memoryGiB": 32,
+  "node": "v22.14.0"
+ },
+ "versions": {
+  "go": "1.27.5",
+  "postgresql": "18.1",
+  "redis": "8.12.2",
+  "k6": "v2.4.0 (commit/dd9395906d, go1.26.11, windows/amd64)",
+  "node": "22.14.0"
+ },
+ "startedAt": "2026-12-26T01:57:04.128Z",
+ "hostBusyBefore": 0.17,
+ "warmUp": "one smoke crowd (200 buyers) on the same stack, not measured",
+ "topology": "load generator, API, payment worker, synthetic provider, PostgreSQL and Redis on one computer, over loopback",
+ "command": "node scripts/rush.mjs bench endpoints --heavy",
+ "clean": true,
+ "input": {
+  "preset": "release",
+  "what": "its 10,000 sessions and 1,000 seats, without its crowd",
+  "line": "none"
+ },
+ "buyers": 10000,
+ "seats": 1000,
+ "profile": "claim",
+ "sends": "POST a hold on a seat nobody else wants, then cancel it. One step is two requests",
+ "run": "run_3jnh73zjfpe3uwjn",
+ "workers": 400,
+ "peakWorkers": 9,
+ "exitCode": 0,
+ "failedThresholds": [],
+ "steps": [
+  {
+   "requestedPerSecond": 200,
+   "seconds": 5,
+   "planned": 1000,
+   "sent": 1000,
+   "dropped": 0,
+   "okPerSecond": 200,
+   "answers": {
+    "ok": 2000
+   },
+   "latency": {
+    "ok": {
+     "count": 2000,
+     "p50Ms": 4.09,
+     "p95Ms": 13.32,
+     "p99Ms": 54.87,
+     "maxMs": 153.34
+    }
+   }
+  },
+  {
+   "requestedPerSecond": 400,
+   "seconds": 5,
+   "planned": 2000,
+   "sent": 2000,
+   "dropped": 0,
+   "okPerSecond": 400,
+   "answers": {
+    "ok": 4000
+   },
+   "latency": {
+    "ok": {
+     "count": 4000,
+     "p50Ms": 4.2,
+     "p95Ms": 5.4,
+     "p99Ms": 43.22,
+     "maxMs": 121.78
+    }
+   }
+  },
+  {
+   "requestedPerSecond": 600,
+   "seconds": 5,
+   "planned": 3000,
+   "sent": 3000,
+   "dropped": 0,
+   "okPerSecond": 600,
+   "answers": {
+    "ok": 6000
+   },
+   "latency": {
+    "ok": {
+     "count": 6000,
+     "p50Ms": 4.27,
+     "p95Ms": 6.02,
+     "p99Ms": 26.75,
+     "maxMs": 89.88
+    }
+   }
+  },
+  {
+   "requestedPerSecond": 800,
+   "seconds": 5,
+   "planned": 4000,
+   "sent": 4001,
+   "dropped": 0,
+   "okPerSecond": 800.2,
+   "answers": {
+    "ok": 8002
+   },
+   "latency": {
+    "ok": {
+     "count": 8002,
+     "p50Ms": 4.39,
+     "p95Ms": 121.26,
+     "p99Ms": 264.26,
+     "maxMs": 318.99
+    }
+   }
+  }
+ ],
+ "observed": {
+  "pool": {
+   "limit": 16,
+   "peakUsed": 16,
+   "waits": 3662,
+   "waitedSeconds": 135.2
+  },
+  "databaseSessions": {
+   "rush-api: running": 1.26,
+   "rush-api: idle in transaction": 1.16,
+   "rush-api: Client:ClientRead": 0.56,
+   "rush-api: LWLock:WALWrite": 0.37,
+   "rush-worker: running": 0.17,
+   "rush-api: IO:WalWrite": 0.1,
+   "rush-worker: idle in transaction": 0.06,
+   "rush-provider: running": 0.03,
+   "rush-worker: Client:ClientRead": 0.03,
+   "rush-api: IO:WalInitSync": 0.02,
+   "rush-worker: LWLock:WALWrite": 0.02
+  },
+  "hostBusy": {
+   "average": 0.41,
+   "peak": 0.82
+  },
+  "cores": {
+   "api": {
+    "average": 0.93,
+    "peak": 2.11
+   },
+   "redis-server": {
+    "average": 0.02,
+    "peak": 0.06
+   },
+   "node": {
+    "average": 0.02,
+    "peak": 0.09
+   },
+   "postgres": {
+    "average": 2.69,
+    "peak": 5.96
+   },
+   "psql": {
+    "average": 0,
+    "peak": 0.02
+   },
+   "worker": {
+    "average": 0.03,
+    "peak": 0.11
+   },
+   "provider": {
+    "average": 0.01,
+    "peak": 0.05
+   },
+   "harness": {
+    "average": 0,
+    "peak": 0
+   },
+   "k6": {
+    "average": 0.38,
+    "peak": 0.86
+   }
+  },
+  "generatorCores": {
+   "average": 0.38,
+   "peak": 0.86
+  },
+  "eventsWaitingPeak": 31,
+  "oldestPaymentDueSecondsPeak": 0,
+  "serviceSecondsAtMost": {
+   "route=POST /v1/runs": [
+    [
+     "1",
+     1
+    ],
+    [
+     "2.5",
+     1
+    ],
+    [
+     "5",
+     1
+    ],
+    [
+     "10",
+     1
+    ],
+    [
+     "+Inf",
+     1
+    ]
+   ],
+   "route=POST /v1/runs/{run}/holds": [
+    [
+     "0.005",
+     8063
+    ],
+    [
+     "0.01",
+     8983
+    ],
+    [
+     "0.025",
+     9168
+    ],
+    [
+     "0.05",
+     9346
+    ],
+    [
+     "0.1",
+     9594
+    ],
+    [
+     "0.25",
+     9910
+    ],
+    [
+     "0.5",
+     10001
+    ],
+    [
+     "1",
+     10001
+    ],
+    [
+     "2.5",
+     10001
+    ],
+    [
+     "5",
+     10001
+    ],
+    [
+     "10",
+     10001
+    ],
+    [
+     "+Inf",
+     10001
+    ]
+   ],
+   "route=POST /v1/runs/{run}/holds/{hold}/cancel": [
+    [
+     "0.0025",
+     6
+    ],
+    [
+     "0.005",
+     8771
+    ],
+    [
+     "0.01",
+     9082
+    ],
+    [
+     "0.025",
+     9352
+    ],
+    [
+     "0.05",
+     9541
+    ],
+    [
+     "0.1",
+     9690
+    ],
+    [
+     "0.25",
+     9998
+    ],
+    [
+     "0.5",
+     10001
+    ],
+    [
+     "1",
+     10001
+    ],
+    [
+     "2.5",
+     10001
+    ],
+    [
+     "5",
+     10001
+    ],
+    [
+     "10",
+     10001
+    ],
+    [
+     "+Inf",
+     10001
+    ]
+   ]
+  },
+  "statements": {
+   "calls": 482463,
+   "runningMs": 33539,
+   "planningMs": 22986,
+   "plans": 398743,
+   "countingTheLine": {
+    "calls": 0,
+    "runningMs": 0,
+    "meanMs": null
+   },
+   "top": [
+    {
+     "calls": 20002,
+     "runningMs": 7185,
+     "planningMs": 414,
+     "meanMs": 0.359,
+     "statement": "INSERT INTO commands (run_id, buyer_id, operation, idempotency_key, command_id, fingerprint, status, response, seat_id, reservation_id, arrived_at, decided_at, "
+    },
+    {
+     "calls": 20002,
+     "runningMs": 6756,
+     "planningMs": 358,
+     "meanMs": 0.338,
+     "statement": "INSERT INTO domain_events (run_id, event_id, seat_id, seat_version, kind, from_state, to_state, buyer_id, reservation_id, command_id, operation_key, occurred_at"
+    },
+    {
+     "calls": 10001,
+     "runningMs": 6173,
+     "planningMs": 791,
+     "meanMs": 0.617,
+     "statement": "INSERT INTO reservations (run_id, reservation_id, seat_id, buyer_id, state, created_at, expires_at, ticket) SELECT run_id, $2, $3, $4, 'HELD', $5::timestamptz, "
+    },
+    {
+     "calls": 80008,
+     "runningMs": 930,
+     "planningMs": 3748,
+     "meanMs": 0.012,
+     "statement": "SELECT 1 FROM ONLY \"public\".\"seats\" x WHERE \"run_id\" OPERATOR(pg_catalog.=) $1 AND \"seat_id\" OPERATOR(pg_catalog.=) $2 FOR KEY SHARE OF x"
+    },
+    {
+     "calls": 10001,
+     "runningMs": 2008,
+     "planningMs": 936,
+     "meanMs": 0.201,
+     "statement": "UPDATE reservations SET state = $3, closed_at = $4 WHERE run_id = $1 AND reservation_id = $2 AND state = $5"
+    },
+    {
+     "calls": 780,
+     "runningMs": 2885,
+     "planningMs": 56,
+     "meanMs": 3.699,
+     "statement": "WITH now AS MATERIALIZED (SELECT clock_timestamp() AS at), added AS (INSERT INTO stream_events (run_id, cursor, event_id, seat_id, seat_version, elapsed_ms, vis"
+    },
+    {
+     "calls": 30003,
+     "runningMs": 383,
+     "planningMs": 2252,
+     "meanMs": 0.013,
+     "statement": "SELECT 1 FROM ONLY \"public\".\"reservations\" x WHERE \"run_id\" OPERATOR(pg_catalog.=) $1 AND \"seat_id\" OPERATOR(pg_catalog.=) $2 AND \"reservation_id\" OPERATOR(pg_c"
+    },
+    {
+     "calls": 10001,
+     "runningMs": 79,
+     "planningMs": 2370,
+     "meanMs": 0.008,
+     "statement": "EXISTS (SELECT FROM queues WHERE run_id = NEW.run_id) AND NOT EXISTS ( SELECT FROM admission_grants g JOIN queue_entries e USING (run_id, ticket) WHERE g.run_id"
+    },
+    {
+     "calls": 10001,
+     "runningMs": 1822,
+     "planningMs": 488,
+     "meanMs": 0.182,
+     "statement": "UPDATE seats SET state = $5, version = version + $6, active_reservation_id = $3 WHERE run_id = $1 AND seat_id = $2 AND state = $7 AND version = $4"
+    },
+    {
+     "calls": 20002,
+     "runningMs": 218,
+     "planningMs": 1833,
+     "meanMs": 0.011,
+     "statement": "SELECT fingerprint, status, response FROM commands WHERE run_id = $1 AND buyer_id = $2 AND operation = $3 AND idempotency_key = $4"
+    },
+    {
+     "calls": 20002,
+     "runningMs": 258,
+     "planningMs": 1518,
+     "meanMs": 0.013,
+     "statement": "SELECT 1 FROM ONLY \"public\".\"commands\" x WHERE \"run_id\" OPERATOR(pg_catalog.=) $1 AND \"command_id\" OPERATOR(pg_catalog.=) $2 FOR KEY SHARE OF x"
+    },
+    {
+     "calls": 20002,
+     "runningMs": 454,
+     "planningMs": 1053,
+     "meanMs": 0.023,
+     "statement": "SELECT seat_id, version, coalesce(active_reservation_id, '') FROM seats WHERE run_id = $1 AND seat_id = ANY($2) ORDER BY seat_id FOR UPDATE"
+    }
+   ]
+  }
+ },
+ "finishedAt": "2026-12-26T01:57:57.527Z",
+ "files": {
+  "k6-summary.json": "a632e316229c736333b8d27bf286d83b6101a430fa51dd07dad6c6535b45f39a",
+  "samples.json": "03642ddda4d38ec07c0e0d60e46fd8379886aedfba1b516806ce225ada3bb2e1"
+ }
+}

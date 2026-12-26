@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "kind": "rush.recording",
+  "name": "duel-protected",
+  "scene": "duel",
+  "source": "measured",
+  "runId": "run_wvyjhx5gxzwcpt2y",
+  "event": "Night Service · Brooklyn",
+  "venue": "Pier 09",
+  "revision": "worktree-134a95d02983",
+  "recordedAt": "2026-12-26T05:55:33.1660031Z",
+  "manifest": {
+    "id": "duel",
+    "sha256": "a08dd8e028297810cc21b28bd9bebf7a67959b0a0567cb6ef15eb954eff61e02",
+    "seed": 42
+  },
+  "expected": "ONE_WINNER",
+  "verdict": "ONE_WINNER",
+  "verifiedAt": "2026-12-26T05:55:33.4818175Z",
+  "files": [
+    {
+      "path": "explanation.txt",
+      "bytes": 1109,
+      "sha256": "fc0f52b7980c6a9a12b5342dfaac2e1f664c558563b3cf465028ca9debd37788"
+    },
+    {
+      "path": "receipts.json",
+      "bytes": 499,
+      "sha256": "47f074c9c9467e5cf685c55e09fbfd055b11e2f116e5c6f8c2913436b89bfac9"
+    },
+    {
+      "path": "report.json",
+      "bytes": 3160,
+      "sha256": "524d345fc8b5d848d882b0888969dbff35df9d0ab8b5b03f1adcb7eeb87f950f"
+    },
+    {
+      "path": "trace.json",
+      "bytes": 4912,
+      "sha256": "e76828dbca36073d9abe86cebbc9486d9ab584ec97e08e4f53b6d70d33a28ffc"
+    }
+  ]
+}

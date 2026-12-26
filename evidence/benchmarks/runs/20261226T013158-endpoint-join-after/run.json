@@ -1,0 +1,334 @@
+{
+ "schema": 1,
+ "kind": "rush.benchmark",
+ "source": "measured",
+ "id": "20261226T013158-endpoint-join-after",
+ "set": "2026-12-26T01:28:39Z compare",
+ "order": 5,
+ "scenario": {
+  "kind": "endpoint",
+  "name": "join",
+  "variant": "after"
+ },
+ "generator": "k6",
+ "revision": "worktree-304447bd5157",
+ "commit": "none, the project is not under version control here. The revision is a digest of the source",
+ "machine": {
+  "os": "win32 10.0.26100",
+  "cpu": "AMD Ryzen 7 3700X 8-Core Processor",
+  "logicalCpus": 16,
+  "memoryGiB": 32,
+  "node": "v22.14.0"
+ },
+ "versions": {
+  "go": "1.27.5",
+  "postgresql": "18.1",
+  "redis": "8.12.2",
+  "k6": "v2.4.0 (commit/dd9395906d, go1.26.11, windows/amd64)",
+  "node": "22.14.0"
+ },
+ "startedAt": "2026-12-26T01:31:58.115Z",
+ "hostBusyBefore": 0.04,
+ "warmUp": "one smoke crowd (200 buyers) on the same stack, not measured",
+ "topology": "load generator, API, payment worker, synthetic provider, PostgreSQL and Redis on one computer, over loopback",
+ "command": "node scripts/rush.mjs bench compare --heavy",
+ "clean": true,
+ "input": {
+  "preset": "release",
+  "what": "its 10,000 sessions and 1,000 seats, without its crowd",
+  "line": "long"
+ },
+ "buyers": 10000,
+ "seats": 1000,
+ "joined": {
+  "tickets": 8168,
+  "perSecond": 1326.5
+ },
+ "profile": "join",
+ "sends": "POST admissions, each by a buyer who was not in the line",
+ "run": "run_j9wm3xwvnzrd683w",
+ "workers": 400,
+ "peakWorkers": 257,
+ "exitCode": 0,
+ "failedThresholds": [],
+ "steps": [
+  {
+   "requestedPerSecond": 1600,
+   "seconds": 6,
+   "planned": 9600,
+   "sent": 9600,
+   "dropped": 0,
+   "okPerSecond": 1361.33,
+   "answers": {
+    "ok": 8168,
+    "INTAKE_BUSY": 1432
+   },
+   "latency": {
+    "ok": {
+     "count": 8168,
+     "p50Ms": 186.65,
+     "p95Ms": 241.7,
+     "p99Ms": 266.23,
+     "maxMs": 269.49
+    },
+    "INTAKE_BUSY": {
+     "count": 1432,
+     "p50Ms": 0,
+     "p95Ms": 0,
+     "p99Ms": 2.01,
+     "maxMs": 4.71
+    }
+   }
+  }
+ ],
+ "observed": {
+  "pool": {
+   "limit": 16,
+   "peakUsed": 5,
+   "waits": 0,
+   "waitedSeconds": 0
+  },
+  "databaseSessions": {
+   "rush-api: running": 1,
+   "rush-api: Lock:transactionid": 0.77,
+   "rush-api: idle in transaction": 0.5,
+   "rush-api: Lock:tuple": 0.37,
+   "rush-api: Client:ClientRead": 0.13,
+   "rush-api: IO:WalWrite": 0.13,
+   "rush-worker: running": 0.03,
+   "rush-api: LWLock:BufferContent": 0.03
+  },
+  "hostBusy": {
+   "average": 0.25,
+   "peak": 0.35
+  },
+  "cores": {
+   "api": {
+    "average": 0.85,
+    "peak": 1.11
+   },
+   "redis-server": {
+    "average": 0.01,
+    "peak": 0.02
+   },
+   "node": {
+    "average": 0.03,
+    "peak": 0.08
+   },
+   "postgres": {
+    "average": 1.73,
+    "peak": 2.2
+   },
+   "psql": {
+    "average": 0,
+    "peak": 0
+   },
+   "worker": {
+    "average": 0.02,
+    "peak": 0.08
+   },
+   "provider": {
+    "average": 0.01,
+    "peak": 0.03
+   },
+   "harness": {
+    "average": 0,
+    "peak": 0
+   },
+   "k6": {
+    "average": 0.46,
+    "peak": 0.83
+   }
+  },
+  "generatorCores": {
+   "average": 0.46,
+   "peak": 0.83
+  },
+  "eventsWaitingPeak": 0,
+  "oldestPaymentDueSecondsPeak": 0,
+  "serviceSecondsAtMost": {
+   "route=POST /v1/runs": [
+    [
+     "1",
+     1
+    ],
+    [
+     "2.5",
+     1
+    ],
+    [
+     "5",
+     1
+    ],
+    [
+     "10",
+     1
+    ],
+    [
+     "+Inf",
+     1
+    ]
+   ],
+   "route=POST /v1/runs/{run}/admissions": [
+    [
+     "0.001",
+     1432
+    ],
+    [
+     "0.0025",
+     1432
+    ],
+    [
+     "0.005",
+     1432
+    ],
+    [
+     "0.01",
+     1433
+    ],
+    [
+     "0.025",
+     1456
+    ],
+    [
+     "0.05",
+     1539
+    ],
+    [
+     "0.1",
+     1883
+    ],
+    [
+     "0.25",
+     9344
+    ],
+    [
+     "0.5",
+     9600
+    ],
+    [
+     "1",
+     9600
+    ],
+    [
+     "2.5",
+     9600
+    ],
+    [
+     "5",
+     9600
+    ],
+    [
+     "10",
+     9600
+    ],
+    [
+     "+Inf",
+     9600
+    ]
+   ]
+  },
+  "statements": {
+   "calls": 86881,
+   "runningMs": 13882,
+   "planningMs": 4184,
+   "plans": 69352,
+   "countingTheLine": {
+    "calls": 0,
+    "runningMs": 0,
+    "meanMs": null
+   },
+   "top": [
+    {
+     "calls": 8168,
+     "runningMs": 10729,
+     "planningMs": 385,
+     "meanMs": 1.314,
+     "statement": "UPDATE queues SET last_ticket = last_ticket + $2, waiting = waiting + $3, revision = revision + $4 WHERE run_id = $1 AND closed_at IS NULL AND waiting < waiting"
+    },
+    {
+     "calls": 8168,
+     "runningMs": 1773,
+     "planningMs": 442,
+     "meanMs": 0.217,
+     "statement": "INSERT INTO queue_entries (run_id, ticket, buyer_id, join_key, enqueued_at, revision) SELECT run_id, $2, $3, $4, clock_timestamp(), revision FROM queues WHERE r"
+    },
+    {
+     "calls": 8168,
+     "runningMs": 179,
+     "planningMs": 2001,
+     "meanMs": 0.022,
+     "statement": "SELECT closed_at IS NOT NULL, waiting >= waiting_limit, EXISTS (SELECT FROM orders o WHERE o.run_id = q.run_id AND o.buyer_id = $2), coalesce((SELECT ticket FRO"
+    },
+    {
+     "calls": 19169,
+     "runningMs": 95,
+     "planningMs": 421,
+     "meanMs": 0.005,
+     "statement": "SELECT 1 FROM ONLY \"public\".\"runs\" x WHERE \"run_id\" OPERATOR(pg_catalog.=) $1 FOR KEY SHARE OF x"
+    },
+    {
+     "calls": 8168,
+     "runningMs": 102,
+     "planningMs": 365,
+     "meanMs": 0.013,
+     "statement": "SELECT buyer_id FROM buyers WHERE run_id = $1 AND session_sha256 = $2"
+    },
+    {
+     "calls": 1,
+     "runningMs": 458,
+     "planningMs": 0,
+     "meanMs": 458.316,
+     "statement": "copy \"buyers\" ( \"run_id\", \"buyer_id\", \"alias\", \"name\", \"session_sha256\" ) from stdin binary"
+    },
+    {
+     "calls": 8168,
+     "runningMs": 78,
+     "planningMs": 266,
+     "meanMs": 0.01,
+     "statement": "SELECT 1 FROM ONLY \"public\".\"buyers\" x WHERE \"run_id\" OPERATOR(pg_catalog.=) $1 AND \"buyer_id\" OPERATOR(pg_catalog.=) $2 FOR KEY SHARE OF x"
+    },
+    {
+     "calls": 142,
+     "runningMs": 280,
+     "planningMs": 7,
+     "meanMs": 1.972,
+     "statement": "SELECT slots, admit_per_second, grant_ttl_ms, last_grant, closed_at IS NOT NULL FROM queues WHERE run_id = $1 FOR UPDATE"
+    },
+    {
+     "calls": 8168,
+     "runningMs": 21,
+     "planningMs": 105,
+     "meanMs": 0.003,
+     "statement": "SELECT pg_advisory_xact_lock(hashtextextended($1, 0))"
+    },
+    {
+     "calls": 156,
+     "runningMs": 46,
+     "planningMs": 44,
+     "meanMs": 0.295,
+     "statement": "SELECT c.run_id, c.operation_key, c.says, c.copy, count(d.try) + 1 FROM callbacks c LEFT JOIN deliveries d USING (run_id, operation_key, says, copy) WHERE c.due"
+    },
+    {
+     "calls": 79,
+     "runningMs": 1,
+     "planningMs": 40,
+     "meanMs": 0.019,
+     "statement": "WITH due AS MATERIALIZED ( SELECT run_id, operation_key FROM jobs WHERE state = 'OPEN' AND attempts < attempts_allowed AND available_at <= coalesce($5::timestam"
+    },
+    {
+     "calls": 142,
+     "runningMs": 2,
+     "planningMs": 38,
+     "meanMs": 0.017,
+     "statement": "SELECT e.ticket, e.state, CASE WHEN o.order_id IS NOT NULL THEN 'SERVED' WHEN $2 THEN 'SOLD_OUT' ELSE 'LAPSED' END FROM queue_entries e LEFT JOIN admission_gran"
+    }
+   ]
+  }
+ },
+ "finishedAt": "2026-12-26T01:32:25.465Z",
+ "files": {
+  "k6-summary.json": "d2c8ea60e25def43138084adc927f4b467ffb8fa563df2c828ae5172c7677646",
+  "samples.json": "4298ce9a94cd52a093f8387145288b273991c958ff76ccbd4579637ee897ad62"
+ }
+}

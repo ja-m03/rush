@@ -1,0 +1,155 @@
+openapi: 3.1.0
+info:
+  title: RUSH synthetic payment provider
+  version: 0.2.0
+  description: |
+    Loopback only. There is no real money here, and no field for a card or
+    bank detail. Unknown fields are refused.
+
+    An operation is one URL. PUT performs it, GET looks it up. The caller picks
+    the key once per intent and reuses it for every retry. If no usable reply
+    arrives, the outcome is unknown, never declined: GET the same URL, or PUT
+    the same body again.
+
+    Answers are also announced to the callback address the provider was started
+    with, see worker.openapi.yaml. Announcements are signed. They repeat until
+    they are acknowledged, and they do not wait for each other.
+servers:
+  - url: http://127.0.0.1:8092
+paths:
+  /health/live:
+    get:
+      summary: The process answers. Says nothing about the database.
+      responses: { "200": { description: Live } }
+  /health/ready:
+    get:
+      summary: The database is reachable at the expected schema version.
+      responses:
+        "200": { description: Ready }
+        "503": { description: Not ready }
+  /metrics:
+    get:
+      summary: Counters, gauges and histograms in the format Prometheus reads.
+      description: |
+        Every label has a closed list of values and every series exists from the
+        start, so their number does not depend on buyers, runs or seats. Asked
+        for OpenMetrics it adds exemplars, which name traces.
+      responses:
+        "200": { description: All series of this program }
+  /v1/runs/{run}/operations/{key}:
+    put:
+      summary: Authorize, capture or void. Takes effect at most once per key.
+      description: |
+        The first request settles the operation for good. Repeating it returns
+        the same answer with Idempotent-Replayed: true. A capture or void covers
+        the whole authorization, and an authorization ends once: captured or
+        voided, never both.
+      parameters: [{ $ref: "#/components/parameters/run" }, { $ref: "#/components/parameters/key" }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              oneOf:
+                - type: object
+                  additionalProperties: false
+                  required: [kind, paymentId, buyerId, amountMinor, currency]
+                  properties:
+                    kind: { const: authorize }
+                    paymentId: { type: string, pattern: "^[a-z0-9_-]{1,64}$" }
+                    buyerId: { type: string, pattern: "^[a-z0-9-]{1,32}$" }
+                    amountMinor: { type: integer, minimum: 1, maximum: 100000000 }
+                    currency: { type: string, pattern: "^[A-Z]{3}$" }
+                - type: object
+                  additionalProperties: false
+                  required: [kind, authorizationId]
+                  properties:
+                    kind: { enum: [capture, void] }
+                    authorizationId: { type: string, pattern: "^auth_[a-z0-9]{16}$" }
+            examples:
+              authorize: { value: { kind: authorize, paymentId: hold_…, buyerId: buyer-a, amountMinor: 8500, currency: USD } }
+              capture: { value: { kind: capture, authorizationId: auth_… } }
+      responses:
+        "200": { $ref: "#/components/responses/Final" }
+        "202": { $ref: "#/components/responses/Pending" }
+        "400": { $ref: "#/components/responses/Problem" }
+        "404":
+          description: AUTHORIZATION_NOT_FOUND. Also sent while that authorization is still pending.
+          content: { application/json: { schema: { $ref: "#/components/schemas/Problem" } } }
+        "409":
+          description: OPERATION_KEY_REUSED or PAYMENT_ALREADY_SUBMITTED
+          content: { application/json: { schema: { $ref: "#/components/schemas/Problem" } } }
+        "422": { $ref: "#/components/responses/Problem" }
+        "503": { $ref: "#/components/responses/Problem" }
+    get:
+      summary: What became of this operation. Changes nothing.
+      parameters: [{ $ref: "#/components/parameters/run" }, { $ref: "#/components/parameters/key" }]
+      responses:
+        "200": { $ref: "#/components/responses/Final" }
+        "202": { $ref: "#/components/responses/Pending" }
+        "404":
+          description: |
+            OPERATION_NOT_RECORDED. Not a decline: an earlier request may still
+            be on its way. Send the operation again with the same key.
+          content: { application/json: { schema: { $ref: "#/components/schemas/Problem" } } }
+        "422": { $ref: "#/components/responses/Problem" }
+        "503": { $ref: "#/components/responses/Problem" }
+  /test/runs/{run}/buyers/{buyer}/scenario:
+    put:
+      summary: Fix how one synthetic buyer is treated. Test harness only.
+      description: |
+        approve: the default. decline: every authorization is declined.
+        timeout_first: the first attempt of each operation is ignored and
+        nothing is recorded. lose_first_reply: the first attempt takes effect,
+        then the connection drops. answer_late: an authorization stays pending
+        for a short, fixed time. shuffled_callbacks: every answer is announced
+        three times, with an outdated "pending" in between. capture_outage: the
+        first twelve attempts at a capture get 503 and nothing is recorded.
+        The choice is final, and must come before the buyer's first operation.
+      parameters:
+        - $ref: "#/components/parameters/run"
+        - { name: buyer, in: path, required: true, schema: { type: string, pattern: "^[a-z0-9-]{1,32}$" } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, additionalProperties: false, required: [name], properties: { name: { enum: [approve, decline, timeout_first, lose_first_reply, answer_late, shuffled_callbacks, capture_outage] } } }
+      responses:
+        "200": { description: Fixed }
+        "409": { $ref: "#/components/responses/Problem" }
+        "422": { $ref: "#/components/responses/Problem" }
+components:
+  parameters:
+    run: { name: run, in: path, required: true, schema: { type: string, pattern: "^run_[a-z0-9]{16}$" } }
+    key: { name: key, in: path, required: true, schema: { type: string, pattern: "^[A-Za-z0-9._:-]{8,128}$" } }
+  schemas:
+    Problem:
+      type: object
+      required: [code, message, requestId, retryable]
+      properties: { code: { type: string }, message: { type: string }, requestId: { type: string }, retryable: { type: boolean } }
+    Result:
+      type: object
+      required: [runId, operationKey, kind, status, paymentId, amountMinor, currency, acceptedAt]
+      properties:
+        runId: { type: string }
+        operationKey: { type: string }
+        kind: { enum: [authorize, capture, void] }
+        status: { enum: [approved, declined, captured, voided, refused, pending] }
+        reason: { enum: [SYNTHETIC_DECLINE, ALREADY_CAPTURED, ALREADY_VOIDED] }
+        paymentId: { type: string }
+        authorizationId: { type: string }
+        effectId: { type: string }
+        amountMinor: { type: integer }
+        currency: { type: string }
+        acceptedAt: { type: string, format: date-time }
+        availableAt: { type: string, format: date-time }
+  responses:
+    Final:
+      description: approved, declined, captured, voided or refused. This never changes.
+      content: { application/json: { schema: { $ref: "#/components/schemas/Result" } } }
+    Pending:
+      description: Accepted, the answer comes later. Says nothing about which answer.
+      content: { application/json: { schema: { $ref: "#/components/schemas/Result" } } }
+    Problem:
+      description: The error shape shared by every endpoint
+      content: { application/json: { schema: { $ref: "#/components/schemas/Problem" } } }

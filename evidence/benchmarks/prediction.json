@@ -1,0 +1,30 @@
+{
+  "what": "Written before the change was made or measured, and not edited since.",
+  "recordedAt": "2026-12-26T01:04:46.478Z",
+  "revision": "worktree-7cc9519175ba",
+  "observed": [
+    "10,000 buyers over 30 s: joining the line took 66 to 74 ms in the middle, buying steps 4 to 8 ms (four exploratory runs)",
+    "joining alone: 600 a second without trouble, at 900 a second about 790 were served, the rest was sent away, and the middle answer took 325 ms",
+    "after each join one statement counts everybody in front: 6,633 counts for 6,639 joins, 0.90 ms each with up to 2,500 people waiting, more with a longer line",
+    "joins take turns at one row of the database, and four may work at once"
+  ],
+  "change": "A new ticket is answered from the row that was just updated: everybody who waits is in front of the newest ticket. The count, and the lookup before it, are no longer made while joining.",
+  "predictions": [
+    {
+      "id": "ceiling",
+      "text": "Joining alone, more requests than can be served: at least 25% more joins are served per second",
+      "atLeast": 1.25
+    },
+    {
+      "id": "crowd",
+      "text": "10,000 buyers: the middle time to join falls by at least 20%, because each of the four places at the door is free sooner",
+      "atMost": 0.8
+    },
+    {
+      "id": "others",
+      "text": "10,000 buyers: the middle time to hold a seat stays within 15%, because buying does not count anybody",
+      "within": 0.15
+    }
+  ],
+  "wrongIf": "If the row itself is the limit and not the four places at the door, serving faster around it changes little, and the ceiling stays where it is."
+}

@@ -1,0 +1,372 @@
+{
+  "gate": "P15 independent verification",
+  "source": "measured",
+  "verdict": "passed",
+  "startedAt": "2026-12-26T06:52:56.941Z",
+  "elapsedMs": 377074,
+  "revision": "worktree-134a95d02983",
+  "machine": {
+    "os": "win32 10.0.26100",
+    "cpu": "AMD Ryzen 7 3700X 8-Core Processor",
+    "logicalCpus": 16,
+    "memoryGiB": 32,
+    "node": "v22.14.0"
+  },
+  "steps": [
+    {
+      "label": "build, and start the test database",
+      "ok": true,
+      "ms": 549,
+      "detail": "worktree-134a95d02983"
+    },
+    {
+      "label": "the model finds four broken services, makes each case small, and arrives at the stored files",
+      "ok": true,
+      "ms": 1600,
+      "detail": [
+        {
+          "seed": 36,
+          "steps": 41,
+          "smallest": 6,
+          "tries": 97,
+          "difference": "step 6, callback for the authorize of hold 1 under lease 1: wanted void_queued hold 1, got order_confirmed"
+        },
+        {
+          "seed": 4,
+          "steps": 40,
+          "smallest": 3,
+          "tries": 39,
+          "difference": "step 3, buyer 1 sends checkout for hold 1: wanted 410 HOLD_EXPIRED hold 1 seat version 2, got 202 hold 1 seat version 2"
+        },
+        {
+          "seed": 1,
+          "steps": 41,
+          "smallest": 2,
+          "tries": 27,
+          "difference": "step 2, buyer 1 wants seat 1: wanted 201 hold 1 seat version 1 repeated, got 409 BUYER_HAS_ACTIVE_HOLD seat version 1"
+        },
+        {
+          "seed": 60,
+          "steps": 32,
+          "smallest": 8,
+          "tries": 115,
+          "difference": "step 8, reply for the capture of hold 1 under lease 1: wanted STALE_LEASE hold 1, got settled"
+        }
+      ]
+    },
+    {
+      "label": "sequences of holds, checkouts, deadlines, workers and late answers end as the model says",
+      "ok": true,
+      "ms": 65269,
+      "detail": {
+        "fixed": "600 from seed 1, 17604 steps",
+        "fresh": "1500 from seed 1870746214, 44511 steps",
+        "differences": 0
+      }
+    },
+    {
+      "label": "every kind of evidence is damaged on a copy, and each damage is noticed for the right reason",
+      "ok": true,
+      "ms": 1,
+      "detail": {
+        "control": [
+          {
+            "what": "the crowd's sale, after a database crash, with its journal and its earlier state",
+            "exitCode": 0,
+            "verdict": "ONE_WINNER"
+          },
+          {
+            "what": "the plain sale",
+            "exitCode": 0,
+            "verdict": "ONE_WINNER"
+          },
+          {
+            "what": "every sale of the stack",
+            "exitCode": 0,
+            "verdict": "2 clean, 0 not"
+          },
+          {
+            "what": "the recording of a crowd",
+            "exitCode": 0,
+            "verdict": "VALID"
+          },
+          {
+            "what": "the recorded duel on RUSH",
+            "exitCode": 0,
+            "verdict": "ONE_OBSERVED_WINNER"
+          }
+        ],
+        "noticed": [
+          "accounting: a buyer the crowd's journal does not know",
+          "accounting: a crowd checked without its journal, which alone knows who never came",
+          "attempts: an attempt to pay that is not on record",
+          "before a restart: an order that was replaced later, everywhere",
+          "client account: a buyer missing from the journal",
+          "client account: a buyer who says they got another order",
+          "client account: a journal that was cut off",
+          "client account: the journal of another run",
+          "clock: a sale after its deadline",
+          "events: a change of a seat that is missing",
+          "line: a number in the line that is missing",
+          "ownership: an order given to a buyer who never had the seat",
+          "payments: a capture the provider does not know",
+          "payments: a payment nobody could finish",
+          "receipts: a receipt that is missing",
+          "receipts: a second receipt for a sold seat, with another order",
+          "recording: a file that was cut off",
+          "recording: a race with one reply missing",
+          "recording: an order that was changed",
+          "second checker: a buyer whose answer is missing",
+          "second checker: a second order for the seat",
+          "second checker: the real race without protection",
+          "spectators: a change spectators were never shown"
+        ]
+      }
+    },
+    {
+      "label": "F01 to F24, each with its command and what was seen",
+      "ok": true,
+      "ms": 51231,
+      "detail": {
+        "scenarios": [
+          "rush scenario F01: evidence/scenarios/F01.json",
+          "rush scenario F02: evidence/scenarios/F02.json",
+          "rush scenario F03: evidence/scenarios/F03.json",
+          "rush scenario F04: evidence/scenarios/F04.json",
+          "rush scenario F05: evidence/scenarios/F05.json",
+          "rush scenario F06: evidence/scenarios/F06.json",
+          "rush scenario F07: evidence/scenarios/F07.json",
+          "rush scenario F08: evidence/scenarios/F08.json",
+          "rush scenario F09: evidence/scenarios/F09.json",
+          "rush scenario F10: evidence/scenarios/F10.json",
+          "rush scenario F11: evidence/scenarios/F11.json",
+          "rush scenario F12: evidence/scenarios/F12.json",
+          "rush scenario F13: evidence/scenarios/F13.json",
+          "rush scenario F14: evidence/scenarios/F14.json",
+          "rush scenario F15: evidence/scenarios/F15.json",
+          "rush scenario F16: evidence/scenarios/F16.json",
+          "rush scenario F17: evidence/scenarios/F17.json",
+          "rush scenario F18: evidence/scenarios/F18.json",
+          "rush scenario F19: evidence/scenarios/F19.json",
+          "rush scenario F20: evidence/scenarios/F20.json",
+          "rush scenario F21: evidence/scenarios/F21.json",
+          "rush scenario F22: evidence/scenarios/F22.json",
+          "rush scenario F23: evidence/scenarios/F23.json",
+          "rush scenario F24: evidence/scenarios/F24.json"
+        ],
+        "unprotected": [
+          "I2, One owner per seat: distinct confirmed orders issued for C-07: 2"
+        ],
+        "leftUnfinishedByTheirTest": [
+          "F04 run_i5xh6jpu6yhniuwm: I8, Every buyer is accounted for: 2 planned, 1 settled",
+          "F05 run_rmuiciq9zi6c9626: I8, Every buyer is accounted for: 2 planned, 1 settled",
+          "F10 run_vkwe898tnnumjigp: I8, Every buyer is accounted for: 2 planned, 1 settled",
+          "F15 run_ead9bj7q988jnjzf: I8, Every buyer is accounted for: 50 planned, 16 settled",
+          "F15 run_ivhc4v4tmv6t7apx: I8, Every buyer is accounted for: 5 planned, 0 settled",
+          "F15 run_xpxhh3q86387tp32: I8, Every buyer is accounted for: 2 planned, 0 settled",
+          "F16 run_e6fkbkge8qgntgs5: I8, Every buyer is accounted for: 100 planned, 40 settled",
+          "F16 run_p3cfdf5v59qynu5j: I8, Every buyer is accounted for: 100 planned, 40 settled",
+          "F17 run_ytmup7e4qam52b9r: I8, Every buyer is accounted for: 100 planned, 11 settled",
+          "F18 run_tqrc6agzv2dufbiz: I8, Every buyer is accounted for: 40 planned, 0 settled",
+          "F18 run_wx2wzhx88pnfgieu: I8, Every buyer is accounted for: 86 planned, 0 settled",
+          "F19 run_2shuwd5pgqfbhb2i: I8, Every buyer is accounted for: 8 planned, 0 settled",
+          "F19 run_9asrtwh52zagqigc: I8, Every buyer is accounted for: 4 planned, 0 settled",
+          "F19 run_cmaytcgttzp5uw9j: I8, Every buyer is accounted for: 8 planned, 0 settled",
+          "F19 run_ep7w5itxzhy3fk7m: I8, Every buyer is accounted for: 2 planned, 1 settled",
+          "F19 run_knzmz2pmr67x77ze: I8, Every buyer is accounted for: 2 planned, 1 settled",
+          "F19 run_st8fvfuiqqpkkgzz: I8, Every buyer is accounted for: 2 planned, 1 settled",
+          "F19 run_uzyiv5zhgjq3epai: I8, Every buyer is accounted for: 2 planned, 1 settled",
+          "F19 run_x6hfa4sttpnxqxgm: I8, Every buyer is accounted for: 5 planned, 0 settled",
+          "F20 run_exefq4b3dz5kwg7c: I8, Every buyer is accounted for: 100 planned, 1 settled",
+          "F21 run_swxp3fgrj5m6gj3r: I8, Every buyer is accounted for: 2 planned, 1 settled",
+          "F22 run_rsbxx9q3h956wpa3: I8, Every buyer is accounted for: 100 planned, 2 settled"
+        ]
+      }
+    },
+    {
+      "label": "every clean sale of a fresh stack passes the complete check, and one that is not clean is named",
+      "ok": true,
+      "ms": 35475,
+      "detail": {
+        "crowd": "run_qd3y6dcviz4xyvsk",
+        "experiments": [
+          {
+            "name": "rivals",
+            "run": "run_pfpjsxy5nmz9vgxe"
+          },
+          {
+            "name": "double-click",
+            "run": "run_5hhzznu9tw5hve3f"
+          },
+          {
+            "name": "late-approval",
+            "run": "run_jvfdnukwft57wtfb"
+          },
+          {
+            "name": "lost-reply",
+            "run": "run_yrzdjyyt2dmz7d4f"
+          },
+          {
+            "name": "worker-restart",
+            "run": "run_9ekh8sh6nsh8vc6j"
+          },
+          {
+            "name": "spectator",
+            "run": "run_c467kztqyut4qxw6"
+          }
+        ],
+        "clean": 7,
+        "whileOpen": {
+          "exitCode": 2,
+          "clean": 7,
+          "notClean": [
+            {
+              "runId": "run_yxzc67yp7pff787b",
+              "profile": "payments",
+              "verdict": "INCOMPLETE",
+              "broken": [
+                "I4 Every payment is accounted for: chk_typnq9ph6vjni3ef is unresolved and needs attention"
+              ],
+              "unresolved": [
+                {
+                  "operation": "chk_typnq9ph6vjni3ef:capture",
+                  "checkoutId": "chk_typnq9ph6vjni3ef",
+                  "seatId": "C-07",
+                  "buyerId": "buyer-a",
+                  "orderId": "ord_6hivy9dd539kt63h",
+                  "state": "given_up",
+                  "attempts": 12,
+                  "lastError": "no clear answer: status 503"
+                }
+              ]
+            }
+          ]
+        },
+        "afterReconciling": {
+          "exitCode": 0,
+          "clean": 8
+        }
+      }
+    },
+    {
+      "label": "Go tests on real PostgreSQL with the race detector",
+      "ok": true,
+      "ms": 120326,
+      "detail": {
+        "raceDetector": true,
+        "names": [
+          "TestCompleteCheckNoticesEveryKindOfDamage",
+          "TestStoredSequencesAreRight",
+          "TestSequencesAgreeWithTheModel",
+          "TestBrokenServiceIsFoundAndMadeSmall",
+          "TestModelAgreesWithItself",
+          "TestVerifierImportsNeitherBookingPath"
+        ]
+      }
+    },
+    {
+      "label": "ten sabotaged versions are each caught, and the real source is the same as before",
+      "ok": true,
+      "ms": 41649,
+      "detail": {
+        "source": "worktree-134a95d02983",
+        "results": [
+          {
+            "sabotage": "a late approval takes the seat, found by sequences",
+            "caught": true,
+            "seconds": 8,
+            "failed": [
+              "TestStoredSequencesAreRight",
+              "TestStoredSequencesAreRight",
+              "TestStoredSequencesAreRight"
+            ],
+            "reason": "ERROR: reservation hold_n63c55m9mn8wfj8w cannot go from HELD to CONFIRMED (SQLSTATE 23514)"
+          },
+          {
+            "sabotage": "nobody looks at the clock, found by sequences",
+            "caught": true,
+            "seconds": 16.8,
+            "failed": [
+              "TestSequencesAgreeWithTheModel"
+            ],
+            "reason": "seed 1: step 7, buyer 4 wants seat 1: wanted 201 hold 2 seat version 3, got 409 SEAT_UNAVAILABLE seat version 1"
+          },
+          {
+            "sabotage": "stored answers are ignored, found by sequences",
+            "caught": true,
+            "seconds": 7.5,
+            "failed": [
+              "TestStoredSequencesAreRight",
+              "TestStoredSequencesAreRight"
+            ],
+            "reason": "ERROR: duplicate key value violates unique constraint \"commands_pkey\" (SQLSTATE 23505)"
+          },
+          {
+            "sabotage": "a replaced worker is believed, found by sequences",
+            "caught": true,
+            "seconds": 7.5,
+            "failed": [
+              "TestStoredSequencesAreRight",
+              "TestStoredSequencesAreRight"
+            ],
+            "reason": "step 8, reply for the capture of hold 1 under lease 1: wanted STALE_LEASE hold 1, got settled"
+          },
+          {
+            "sabotage": "a stranger may cancel, found by sequences",
+            "caught": true,
+            "seconds": 15.2,
+            "failed": [
+              "TestSequencesAgreeWithTheModel"
+            ],
+            "reason": "seed 1: step 17, buyer 4 wants seat 1 and buyer 1 sends checkout for hold 2 at once: got 409 BUYER_HAS_ACTIVE_HOLD seat version 4 and 409 CHECKOUT_ALREADY_START"
+          },
+          {
+            "sabotage": "the checker skips a step of a seat",
+            "caught": true,
+            "seconds": 15.2,
+            "failed": [
+              "TestCompleteCheckNoticesEveryKindOfDamage"
+            ],
+            "reason": "a gap in the version numbers: INCOMPLETE, 0 unresolved, [{ID:I1 Name:Every seat is in one place Status:broken Note: Checks:[{ID:I1 Label:State matches history O"
+          },
+          {
+            "sabotage": "the checker forgets what was there before",
+            "caught": true,
+            "seconds": 15,
+            "failed": [
+              "TestCompleteCheckNoticesEveryKindOfDamage"
+            ],
+            "reason": "another effect than before: ONE_WINNER, 0 unresolved, [{ID:I1 Name:Every seat is in one place Status:holds Note: Checks:[{ID:I1 Label:State matches history OK:t"
+          },
+          {
+            "sabotage": "a jump is only compared with itself",
+            "caught": true,
+            "seconds": 13.4,
+            "failed": [
+              "TestCompleteCheckNoticesEveryKindOfDamage"
+            ],
+            "reason": "an entry filed under another seat: INCOMPLETE, 0 unresolved, [{ID:I1 Name:Every seat is in one place Status:holds Note: Checks:[{ID:I1 Label:State matches histo"
+          },
+          {
+            "sabotage": "payments that were given up are not named",
+            "caught": true,
+            "seconds": 12.4,
+            "failed": [
+              "TestCompleteCheckNoticesEveryKindOfDamage"
+            ],
+            "reason": "a payment that was given up: INCOMPLETE, 0 unresolved, [{ID:I1 Name:Every seat is in one place Status:holds Note: Checks:[{ID:I1 Label:State matches history OK:"
+          },
+          {
+            "sabotage": "a run that is not clean disappears among the others",
+            "caught": true,
+            "seconds": 12.3,
+            "failed": [
+              "TestCompleteCheckNoticesEveryKindOfDamage"
+            ],
+            "reason": "{Schema:1 Clean:1 Others:[] NotSeen:0} <nil>"
+          }
+        ]
+      }
+    }
+  ]
+}

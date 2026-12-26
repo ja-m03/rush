@@ -1,0 +1,82 @@
+# Builds, tests and checks. It publishes nothing and may only read this repository.
+# Every step is a command that anybody can run here: node scripts/rush.mjs ci <part>
+name: check
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  # Go, page, evidence and the finished site need no database.
+  page:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+      - run: npm ci --no-audit --no-fund
+        working-directory: web
+      - run: npx playwright install --with-deps chromium
+        working-directory: web
+      - run: node scripts/rush.mjs ci go
+      - run: node scripts/rush.mjs ci web
+      - run: node scripts/rush.mjs ci evidence
+      - name: the finished page, below the path a project has on GitHub Pages
+        env:
+          REPOSITORY: ${{ github.event.repository.name }}
+        run: node scripts/rush.mjs ci site --base "/$REPOSITORY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: rush-recorded-page
+          path: dist
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+
+  # Real PostgreSQL and a real sale, with the same pinned portable tools as on a desk.
+  database:
+    runs-on: windows-2025
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            .tools
+            !.tools/gocache
+          key: tools-${{ runner.os }}-${{ hashFiles('scripts/toolchain.json', 'go.sum') }}
+      - run: node scripts/rush.mjs bootstrap
+      - run: npm ci --no-audit --no-fund
+        working-directory: web
+      - run: npx playwright install chromium
+        working-directory: web
+      - run: node scripts/rush.mjs ci database
+      - run: node scripts/rush.mjs ci smoke

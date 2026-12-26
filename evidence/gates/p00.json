@@ -1,0 +1,122 @@
+{
+  "gate": "P00 reproducible foundation",
+  "source": "measured",
+  "verdict": "passed",
+  "startedAt": "2026-12-26T05:55:09.714Z",
+  "elapsedMs": 18643,
+  "revision": "worktree-134a95d02983",
+  "machine": {
+    "os": "win32 10.0.26100",
+    "cpu": "AMD Ryzen 7 3700X 8-Core Processor",
+    "logicalCpus": 16,
+    "memoryGiB": 32,
+    "node": "v22.14.0"
+  },
+  "runtime": "native PostgreSQL 18.1, no container",
+  "steps": [
+    {
+      "label": "build binaries and create an empty cluster",
+      "ok": true,
+      "ms": 10014,
+      "detail": [
+        "worktree-134a95d02983",
+        "new cluster"
+      ]
+    },
+    {
+      "label": "start PostgreSQL",
+      "ok": true,
+      "ms": 436,
+      "detail": "started"
+    },
+    {
+      "label": "apply migrations",
+      "ok": true,
+      "ms": 2009,
+      "detail": [
+        "0001_runs.sql",
+        "0002_claims.sql",
+        "0003_reports.sql",
+        "0004_lifecycle.sql",
+        "0005_checkout.sql",
+        "0006_recovery.sql",
+        "0007_waiting_room.sql",
+        "0008_audience.sql",
+        "0009_stream.sql",
+        "0010_seat_evidence.sql",
+        "0011_drills.sql",
+        "0012_traces.sql",
+        "0013_rungs.sql",
+        "provider/0001_operations.sql",
+        "provider/0002_callbacks.sql",
+        "provider/0003_outage.sql"
+      ]
+    },
+    {
+      "label": "apply migrations again without change",
+      "ok": true,
+      "ms": 309
+    },
+    {
+      "label": "write a sentinel row",
+      "ok": true,
+      "ms": 72,
+      "detail": ""
+    },
+    {
+      "label": "API becomes ready",
+      "ok": true,
+      "ms": 1743,
+      "detail": "ready"
+    },
+    {
+      "label": "liveness and readiness answer 200",
+      "ok": true,
+      "ms": 4,
+      "detail": {
+        "cache": {
+          "rebuilds": 0,
+          "status": "not_configured"
+        },
+        "postgres": {
+          "checkMs": 0,
+          "expectedSchemaVersion": 13,
+          "schemaVersion": 13,
+          "status": "ok"
+        }
+      }
+    },
+    {
+      "label": "stop PostgreSQL while the API runs",
+      "ok": true,
+      "ms": 2888,
+      "detail": "stopped, data kept"
+    },
+    {
+      "label": "readiness answers 503, liveness stays 200",
+      "ok": true,
+      "ms": 4,
+      "detail": {
+        "checkMs": 0,
+        "expectedSchemaVersion": 13,
+        "schemaVersion": 0,
+        "status": "unavailable"
+      }
+    },
+    {
+      "label": "restart PostgreSQL, readiness recovers without an API restart",
+      "ok": true,
+      "ms": 359
+    },
+    {
+      "label": "sentinel survived the restart",
+      "ok": true,
+      "ms": 78
+    },
+    {
+      "label": "stop the stack, storage is kept",
+      "ok": true,
+      "ms": 707
+    }
+  ]
+}

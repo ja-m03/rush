@@ -1,0 +1,1168 @@
+{
+ "schema": 1,
+ "kind": "rush.audience",
+ "source": "measured",
+ "runId": "run_yh37384fecyjvubv",
+ "event": "Night Service · Brooklyn",
+ "venue": "Pier 09",
+ "recordedAt": "2026-12-26T02:03:11.8335504Z",
+ "revision": "worktree-304447bd5157",
+ "manifest": {
+  "id": "release",
+  "sha256": "05e7f8e530a9f82acbfe0990ddf8ae3a5dbf6d80ffe52a6c78c6dd0d9c71618b",
+  "seed": 42
+ },
+ "environment": {
+  "os": "windows/amd64",
+  "logicalCpus": 16,
+  "go": "go1.27.5",
+  "postgresql": "18.1",
+  "topology": "clients, API, payment worker, synthetic provider and database on one machine"
+ },
+ "capacity": 1000,
+ "limits": {
+  "shopping": 250,
+  "waiting": 2500,
+  "actors": 6000,
+  "connections": 64,
+  "arrivalsMs": 29991,
+  "deadlineMs": 120000
+ },
+ "elapsedMs": 29993,
+ "totals": {
+  "planned": 10000,
+  "started": 10000,
+  "dropped": 0,
+  "neverStarted": 0,
+  "finished": 10000,
+  "interrupted": 0,
+  "outcomes": {
+   "booked": 1000,
+   "browsed": 800,
+   "declined": 50,
+   "gave_up": 262,
+   "hold_ran_out": 20,
+   "seats_gone": 2618,
+   "sold_out": 5247,
+   "turned_away": 3
+  }
+ },
+ "traffic": {
+  "requests": 73115,
+  "retries": 0,
+  "lostReplies": 68,
+  "called": 3834,
+  "peakInFlight": 64,
+  "peakActors": 3082,
+  "connectionsOpened": 64,
+  "requestsPerSecond": 2437.7,
+  "latestStartMs": 11.21
+ },
+ "latency": [
+  {
+   "request": "ask",
+   "answer": "ok",
+   "count": 20836,
+   "p50Ms": 4.04,
+   "p95Ms": 35.07,
+   "p99Ms": 44.81,
+   "maxMs": 142.63,
+   "queuedP95Ms": 185.62
+  },
+  {
+   "request": "cancel",
+   "answer": "ok",
+   "count": 59,
+   "p50Ms": 6.6,
+   "p95Ms": 16.38,
+   "p99Ms": 114.22,
+   "maxMs": 114.22,
+   "queuedP95Ms": 233.74
+  },
+  {
+   "request": "checkout",
+   "answer": "ok",
+   "count": 1059,
+   "p50Ms": 8.44,
+   "p95Ms": 15.56,
+   "p99Ms": 22.62,
+   "maxMs": 116.96,
+   "queuedP95Ms": 224.64
+  },
+  {
+   "request": "checkout",
+   "answer": "refused",
+   "count": 20,
+   "p50Ms": 6.1,
+   "p95Ms": 8.47,
+   "p99Ms": 8.48,
+   "maxMs": 8.48,
+   "queuedP95Ms": 232.93
+  },
+  {
+   "request": "follow",
+   "answer": "ok",
+   "count": 2232,
+   "p50Ms": 4.36,
+   "p95Ms": 8.56,
+   "p99Ms": 13.12,
+   "maxMs": 24.91,
+   "queuedP95Ms": 206.67
+  },
+  {
+   "request": "hold",
+   "answer": "ok",
+   "count": 1141,
+   "p50Ms": 7.99,
+   "p95Ms": 15.71,
+   "p99Ms": 23.67,
+   "maxMs": 59.14,
+   "queuedP95Ms": 212.43
+  },
+  {
+   "request": "hold",
+   "answer": "refused",
+   "count": 12067,
+   "p50Ms": 4.06,
+   "p95Ms": 7.9,
+   "p99Ms": 12.18,
+   "maxMs": 119.69,
+   "queuedP95Ms": 175.13
+  },
+  {
+   "request": "join",
+   "answer": "busy",
+   "count": 2554,
+   "p50Ms": 8.75,
+   "p95Ms": 56.81,
+   "p99Ms": 74.57,
+   "maxMs": 155.92,
+   "queuedP95Ms": 147.91
+  },
+  {
+   "request": "join",
+   "answer": "ok",
+   "count": 6694,
+   "p50Ms": 60.44,
+   "p95Ms": 125,
+   "p99Ms": 210.81,
+   "maxMs": 238.25,
+   "queuedP95Ms": 214.61
+  },
+  {
+   "request": "join",
+   "answer": "refused",
+   "count": 2503,
+   "p50Ms": 1.08,
+   "p95Ms": 2.34,
+   "p99Ms": 106.34,
+   "maxMs": 169.82,
+   "queuedP95Ms": 7
+  },
+  {
+   "request": "leave",
+   "answer": "ok",
+   "count": 2950,
+   "p50Ms": 15.77,
+   "p95Ms": 46.1,
+   "p99Ms": 59.02,
+   "maxMs": 157.96,
+   "queuedP95Ms": 157.64
+  },
+  {
+   "request": "look",
+   "answer": "ok",
+   "count": 20000,
+   "p50Ms": 0.82,
+   "p95Ms": 2.7,
+   "p99Ms": 5.63,
+   "maxMs": 110.81,
+   "queuedP95Ms": 203.42
+  },
+  {
+   "request": "receipt",
+   "answer": "ok",
+   "count": 1000,
+   "p50Ms": 1.25,
+   "p95Ms": 4.09,
+   "p99Ms": 7.02,
+   "maxMs": 19.08,
+   "queuedP95Ms": 227.8
+  }
+ ],
+ "timeline": [
+  {
+   "atMs": 0,
+   "arrived": 0,
+   "waiting": 0,
+   "shopping": 0,
+   "booked": 0,
+   "gone": 0
+  },
+  {
+   "atMs": 250,
+   "arrived": 187,
+   "waiting": 144,
+   "shopping": 23,
+   "booked": 0,
+   "gone": 18
+  },
+  {
+   "atMs": 500,
+   "arrived": 353,
+   "waiting": 156,
+   "shopping": 158,
+   "booked": 0,
+   "gone": 37
+  },
+  {
+   "atMs": 750,
+   "arrived": 526,
+   "waiting": 217,
+   "shopping": 246,
+   "booked": 3,
+   "gone": 56
+  },
+  {
+   "atMs": 1001,
+   "arrived": 707,
+   "waiting": 293,
+   "shopping": 251,
+   "booked": 21,
+   "gone": 68
+  },
+  {
+   "atMs": 1251,
+   "arrived": 889,
+   "waiting": 368,
+   "shopping": 261,
+   "booked": 32,
+   "gone": 86
+  },
+  {
+   "atMs": 1502,
+   "arrived": 1060,
+   "waiting": 446,
+   "shopping": 276,
+   "booked": 50,
+   "gone": 95
+  },
+  {
+   "atMs": 1752,
+   "arrived": 1228,
+   "waiting": 501,
+   "shopping": 279,
+   "booked": 66,
+   "gone": 103
+  },
+  {
+   "atMs": 2002,
+   "arrived": 1386,
+   "waiting": 551,
+   "shopping": 314,
+   "booked": 88,
+   "gone": 122
+  },
+  {
+   "atMs": 2254,
+   "arrived": 1548,
+   "waiting": 671,
+   "shopping": 321,
+   "booked": 101,
+   "gone": 137
+  },
+  {
+   "atMs": 2505,
+   "arrived": 1726,
+   "waiting": 721,
+   "shopping": 319,
+   "booked": 174,
+   "gone": 162
+  },
+  {
+   "atMs": 2755,
+   "arrived": 1913,
+   "waiting": 880,
+   "shopping": 288,
+   "booked": 205,
+   "gone": 178
+  },
+  {
+   "atMs": 3006,
+   "arrived": 2059,
+   "waiting": 966,
+   "shopping": 269,
+   "booked": 260,
+   "gone": 193
+  },
+  {
+   "atMs": 3256,
+   "arrived": 2232,
+   "waiting": 1082,
+   "shopping": 256,
+   "booked": 296,
+   "gone": 206
+  },
+  {
+   "atMs": 3506,
+   "arrived": 2397,
+   "waiting": 1173,
+   "shopping": 246,
+   "booked": 340,
+   "gone": 218
+  },
+  {
+   "atMs": 3757,
+   "arrived": 2571,
+   "waiting": 1264,
+   "shopping": 242,
+   "booked": 371,
+   "gone": 255
+  },
+  {
+   "atMs": 4007,
+   "arrived": 2740,
+   "waiting": 1402,
+   "shopping": 234,
+   "booked": 415,
+   "gone": 286
+  },
+  {
+   "atMs": 4257,
+   "arrived": 2901,
+   "waiting": 1525,
+   "shopping": 267,
+   "booked": 431,
+   "gone": 303
+  },
+  {
+   "atMs": 4508,
+   "arrived": 3067,
+   "waiting": 1650,
+   "shopping": 269,
+   "booked": 462,
+   "gone": 321
+  },
+  {
+   "atMs": 4758,
+   "arrived": 3208,
+   "waiting": 1764,
+   "shopping": 280,
+   "booked": 485,
+   "gone": 348
+  },
+  {
+   "atMs": 5008,
+   "arrived": 3394,
+   "waiting": 1876,
+   "shopping": 274,
+   "booked": 516,
+   "gone": 371
+  },
+  {
+   "atMs": 5258,
+   "arrived": 3574,
+   "waiting": 1962,
+   "shopping": 275,
+   "booked": 546,
+   "gone": 400
+  },
+  {
+   "atMs": 5509,
+   "arrived": 3739,
+   "waiting": 2078,
+   "shopping": 273,
+   "booked": 576,
+   "gone": 429
+  },
+  {
+   "atMs": 5759,
+   "arrived": 3908,
+   "waiting": 2138,
+   "shopping": 270,
+   "booked": 588,
+   "gone": 437
+  },
+  {
+   "atMs": 6009,
+   "arrived": 4077,
+   "waiting": 2212,
+   "shopping": 286,
+   "booked": 612,
+   "gone": 462
+  },
+  {
+   "atMs": 6260,
+   "arrived": 4152,
+   "waiting": 2369,
+   "shopping": 245,
+   "booked": 639,
+   "gone": 501
+  },
+  {
+   "atMs": 6510,
+   "arrived": 4216,
+   "waiting": 2531,
+   "shopping": 229,
+   "booked": 665,
+   "gone": 521
+  },
+  {
+   "atMs": 6760,
+   "arrived": 4293,
+   "waiting": 2572,
+   "shopping": 208,
+   "booked": 687,
+   "gone": 569
+  },
+  {
+   "atMs": 7011,
+   "arrived": 4373,
+   "waiting": 2576,
+   "shopping": 175,
+   "booked": 732,
+   "gone": 617
+  },
+  {
+   "atMs": 7261,
+   "arrived": 4451,
+   "waiting": 2568,
+   "shopping": 171,
+   "booked": 772,
+   "gone": 659
+  },
+  {
+   "atMs": 7513,
+   "arrived": 4519,
+   "waiting": 2576,
+   "shopping": 152,
+   "booked": 795,
+   "gone": 715
+  },
+  {
+   "atMs": 7763,
+   "arrived": 4585,
+   "waiting": 2608,
+   "shopping": 137,
+   "booked": 817,
+   "gone": 760
+  },
+  {
+   "atMs": 8013,
+   "arrived": 4664,
+   "waiting": 2613,
+   "shopping": 134,
+   "booked": 844,
+   "gone": 800
+  },
+  {
+   "atMs": 8264,
+   "arrived": 4743,
+   "waiting": 2613,
+   "shopping": 128,
+   "booked": 864,
+   "gone": 855
+  },
+  {
+   "atMs": 8514,
+   "arrived": 4815,
+   "waiting": 2615,
+   "shopping": 126,
+   "booked": 877,
+   "gone": 918
+  },
+  {
+   "atMs": 8765,
+   "arrived": 4885,
+   "waiting": 2618,
+   "shopping": 123,
+   "booked": 896,
+   "gone": 964
+  },
+  {
+   "atMs": 9014,
+   "arrived": 4964,
+   "waiting": 2629,
+   "shopping": 107,
+   "booked": 915,
+   "gone": 1023
+  },
+  {
+   "atMs": 9265,
+   "arrived": 5027,
+   "waiting": 2636,
+   "shopping": 106,
+   "booked": 926,
+   "gone": 1079
+  },
+  {
+   "atMs": 9515,
+   "arrived": 5107,
+   "waiting": 2636,
+   "shopping": 99,
+   "booked": 938,
+   "gone": 1143
+  },
+  {
+   "atMs": 9765,
+   "arrived": 5178,
+   "waiting": 2629,
+   "shopping": 119,
+   "booked": 943,
+   "gone": 1187
+  },
+  {
+   "atMs": 10016,
+   "arrived": 5242,
+   "waiting": 2581,
+   "shopping": 159,
+   "booked": 950,
+   "gone": 1258
+  },
+  {
+   "atMs": 10266,
+   "arrived": 5315,
+   "waiting": 2524,
+   "shopping": 216,
+   "booked": 951,
+   "gone": 1335
+  },
+  {
+   "atMs": 10516,
+   "arrived": 5380,
+   "waiting": 2529,
+   "shopping": 213,
+   "booked": 955,
+   "gone": 1353
+  },
+  {
+   "atMs": 10767,
+   "arrived": 5452,
+   "waiting": 2522,
+   "shopping": 211,
+   "booked": 960,
+   "gone": 1419
+  },
+  {
+   "atMs": 11017,
+   "arrived": 5518,
+   "waiting": 2577,
+   "shopping": 156,
+   "booked": 960,
+   "gone": 1512
+  },
+  {
+   "atMs": 11268,
+   "arrived": 5594,
+   "waiting": 2589,
+   "shopping": 148,
+   "booked": 968,
+   "gone": 1594
+  },
+  {
+   "atMs": 11518,
+   "arrived": 5672,
+   "waiting": 2623,
+   "shopping": 113,
+   "booked": 975,
+   "gone": 1675
+  },
+  {
+   "atMs": 11768,
+   "arrived": 5741,
+   "waiting": 2644,
+   "shopping": 82,
+   "booked": 977,
+   "gone": 1772
+  },
+  {
+   "atMs": 12018,
+   "arrived": 5818,
+   "waiting": 2658,
+   "shopping": 80,
+   "booked": 978,
+   "gone": 1840
+  },
+  {
+   "atMs": 12268,
+   "arrived": 5884,
+   "waiting": 2665,
+   "shopping": 80,
+   "booked": 981,
+   "gone": 1897
+  },
+  {
+   "atMs": 12519,
+   "arrived": 5969,
+   "waiting": 2641,
+   "shopping": 100,
+   "booked": 982,
+   "gone": 1963
+  },
+  {
+   "atMs": 12769,
+   "arrived": 6061,
+   "waiting": 2642,
+   "shopping": 98,
+   "booked": 984,
+   "gone": 2042
+  },
+  {
+   "atMs": 13019,
+   "arrived": 6118,
+   "waiting": 2651,
+   "shopping": 79,
+   "booked": 985,
+   "gone": 2109
+  },
+  {
+   "atMs": 13269,
+   "arrived": 6200,
+   "waiting": 2520,
+   "shopping": 216,
+   "booked": 986,
+   "gone": 2182
+  },
+  {
+   "atMs": 13519,
+   "arrived": 6265,
+   "waiting": 2491,
+   "shopping": 223,
+   "booked": 989,
+   "gone": 2268
+  },
+  {
+   "atMs": 13770,
+   "arrived": 6345,
+   "waiting": 2554,
+   "shopping": 168,
+   "booked": 990,
+   "gone": 2345
+  },
+  {
+   "atMs": 14020,
+   "arrived": 6421,
+   "waiting": 2574,
+   "shopping": 141,
+   "booked": 992,
+   "gone": 2433
+  },
+  {
+   "atMs": 14270,
+   "arrived": 6498,
+   "waiting": 2613,
+   "shopping": 129,
+   "booked": 994,
+   "gone": 2515
+  },
+  {
+   "atMs": 14520,
+   "arrived": 6577,
+   "waiting": 2560,
+   "shopping": 147,
+   "booked": 996,
+   "gone": 2604
+  },
+  {
+   "atMs": 14771,
+   "arrived": 6643,
+   "waiting": 2586,
+   "shopping": 145,
+   "booked": 996,
+   "gone": 2684
+  },
+  {
+   "atMs": 15021,
+   "arrived": 6727,
+   "waiting": 2587,
+   "shopping": 141,
+   "booked": 996,
+   "gone": 2774
+  },
+  {
+   "atMs": 15272,
+   "arrived": 6809,
+   "waiting": 2615,
+   "shopping": 117,
+   "booked": 998,
+   "gone": 2865
+  },
+  {
+   "atMs": 15522,
+   "arrived": 6875,
+   "waiting": 2641,
+   "shopping": 94,
+   "booked": 998,
+   "gone": 2948
+  },
+  {
+   "atMs": 15772,
+   "arrived": 6942,
+   "waiting": 2633,
+   "shopping": 83,
+   "booked": 999,
+   "gone": 3033
+  },
+  {
+   "atMs": 16022,
+   "arrived": 7022,
+   "waiting": 2633,
+   "shopping": 89,
+   "booked": 999,
+   "gone": 3108
+  },
+  {
+   "atMs": 16272,
+   "arrived": 7094,
+   "waiting": 2638,
+   "shopping": 87,
+   "booked": 999,
+   "gone": 3180
+  },
+  {
+   "atMs": 16522,
+   "arrived": 7170,
+   "waiting": 2652,
+   "shopping": 84,
+   "booked": 999,
+   "gone": 3258
+  },
+  {
+   "atMs": 16773,
+   "arrived": 7237,
+   "waiting": 2615,
+   "shopping": 115,
+   "booked": 999,
+   "gone": 3325
+  },
+  {
+   "atMs": 17023,
+   "arrived": 7307,
+   "waiting": 2587,
+   "shopping": 127,
+   "booked": 999,
+   "gone": 3412
+  },
+  {
+   "atMs": 17273,
+   "arrived": 7364,
+   "waiting": 2545,
+   "shopping": 118,
+   "booked": 999,
+   "gone": 3519
+  },
+  {
+   "atMs": 17523,
+   "arrived": 7442,
+   "waiting": 2565,
+   "shopping": 143,
+   "booked": 999,
+   "gone": 3546
+  },
+  {
+   "atMs": 17774,
+   "arrived": 7504,
+   "waiting": 2205,
+   "shopping": 29,
+   "booked": 1000,
+   "gone": 4217
+  },
+  {
+   "atMs": 18024,
+   "arrived": 7582,
+   "waiting": 1872,
+   "shopping": 4,
+   "booked": 1000,
+   "gone": 4650
+  },
+  {
+   "atMs": 18274,
+   "arrived": 7663,
+   "waiting": 1502,
+   "shopping": 0,
+   "booked": 1000,
+   "gone": 5108
+  },
+  {
+   "atMs": 18525,
+   "arrived": 7732,
+   "waiting": 1181,
+   "shopping": 0,
+   "booked": 1000,
+   "gone": 5496
+  },
+  {
+   "atMs": 18775,
+   "arrived": 7798,
+   "waiting": 889,
+   "shopping": 0,
+   "booked": 1000,
+   "gone": 5909
+  },
+  {
+   "atMs": 19025,
+   "arrived": 7854,
+   "waiting": 594,
+   "shopping": 0,
+   "booked": 1000,
+   "gone": 6260
+  },
+  {
+   "atMs": 19275,
+   "arrived": 7931,
+   "waiting": 292,
+   "shopping": 0,
+   "booked": 1000,
+   "gone": 6638
+  },
+  {
+   "atMs": 19526,
+   "arrived": 8015,
+   "waiting": 80,
+   "shopping": 0,
+   "booked": 1000,
+   "gone": 6935
+  },
+  {
+   "atMs": 19776,
+   "arrived": 8100,
+   "waiting": 0,
+   "shopping": 0,
+   "booked": 1000,
+   "gone": 7100
+  },
+  {
+   "atMs": 20026,
+   "arrived": 8185,
+   "waiting": 0,
+   "shopping": 0,
+   "booked": 1000,
+   "gone": 7185
+  },
+  {
+   "atMs": 20277,
+   "arrived": 8264,
+   "waiting": 0,
+   "shopping": 0,
+   "booked": 1000,
+   "gone": 7263
+  },
+  {
+   "atMs": 20527,
+   "arrived": 8340,
+   "waiting": 0,
+   "shopping": 0,
+   "booked": 1000,
+   "gone": 7338
+  },
+  {
+   "atMs": 20777,
+   "arrived": 8415,
+   "waiting": 0,
+   "shopping": 0,
+   "booked": 1000,
+   "gone": 7414
+  },
+  {
+   "atMs": 21028,
+   "arrived": 8500,
+   "waiting": 0,
+   "shopping": 0,
+   "booked": 1000,
+   "gone": 7498
+  },
+  {
+   "atMs": 21278,
+   "arrived": 8541,
+   "waiting": 0,
+   "shopping": 0,
+   "booked": 1000,
+   "gone": 7541
+  },
+  {
+   "atMs": 21529,
+   "arrived": 8576,
+   "waiting": 0,
+   "shopping": 0,
+   "booked": 1000,
+   "gone": 7574
+  },
+  {
+   "atMs": 21780,
+   "arrived": 8615,
+   "waiting": 0,
+   "shopping": 0,
+   "booked": 1000,
+   "gone": 7615
+  },
+  {
+   "atMs": 22030,
+   "arrived": 8659,
+   "waiting": 0,
+   "shopping": 0,
+   "booked": 1000,
+   "gone": 7659
+  },
+  {
+   "atMs": 22281,
+   "arrived": 8704,
+   "waiting": 0,
+   "shopping": 0,
+   "booked": 1000,
+   "gone": 7704
+  },
+  {
+   "atMs": 22531,
+   "arrived": 8755,
+   "waiting": 0,
+   "shopping": 0,
+   "booked": 1000,
+   "gone": 7755
+  },
+  {
+   "atMs": 22782,
+   "arrived": 8806,
+   "waiting": 0,
+   "shopping": 0,
+   "booked": 1000,
+   "gone": 7805
+  },
+  {
+   "atMs": 23032,
+   "arrived": 8869,
+   "waiting": 0,
+   "shopping": 0,
+   "booked": 1000,
+   "gone": 7867
+  },
+  {
+   "atMs": 23283,
+   "arrived": 8910,
+   "waiting": 0,
+   "shopping": 0,
+   "booked": 1000,
+   "gone": 7909
+  },
+  {
+   "atMs": 23533,
+   "arrived": 8947,
+   "waiting": 0,
+   "shopping": 0,
+   "booked": 1000,
+   "gone": 7946
+  },
+  {
+   "atMs": 23783,
+   "arrived": 8987,
+   "waiting": 0,
+   "shopping": 0,
+   "booked": 1000,
+   "gone": 7987
+  },
+  {
+   "atMs": 24034,
+   "arrived": 9039,
+   "waiting": 0,
+   "shopping": 0,
+   "booked": 1000,
+   "gone": 8037
+  },
+  {
+   "atMs": 24284,
+   "arrived": 9082,
+   "waiting": 0,
+   "shopping": 0,
+   "booked": 1000,
+   "gone": 8081
+  },
+  {
+   "atMs": 24535,
+   "arrived": 9126,
+   "waiting": 0,
+   "shopping": 0,
+   "booked": 1000,
+   "gone": 8126
+  },
+  {
+   "atMs": 24785,
+   "arrived": 9180,
+   "waiting": 0,
+   "shopping": 0,
+   "booked": 1000,
+   "gone": 8179
+  },
+  {
+   "atMs": 25036,
+   "arrived": 9234,
+   "waiting": 0,
+   "shopping": 0,
+   "booked": 1000,
+   "gone": 8233
+  },
+  {
+   "atMs": 25286,
+   "arrived": 9274,
+   "waiting": 0,
+   "shopping": 0,
+   "booked": 1000,
+   "gone": 8274
+  },
+  {
+   "atMs": 25536,
+   "arrived": 9314,
+   "waiting": 0,
+   "shopping": 0,
+   "booked": 1000,
+   "gone": 8314
+  },
+  {
+   "atMs": 25787,
+   "arrived": 9355,
+   "waiting": 0,
+   "shopping": 0,
+   "booked": 1000,
+   "gone": 8355
+  },
+  {
+   "atMs": 26037,
+   "arrived": 9398,
+   "waiting": 0,
+   "shopping": 0,
+   "booked": 1000,
+   "gone": 8398
+  },
+  {
+   "atMs": 26288,
+   "arrived": 9443,
+   "waiting": 0,
+   "shopping": 0,
+   "booked": 1000,
+   "gone": 8443
+  },
+  {
+   "atMs": 26538,
+   "arrived": 9472,
+   "waiting": 0,
+   "shopping": 0,
+   "booked": 1000,
+   "gone": 8472
+  },
+  {
+   "atMs": 26788,
+   "arrived": 9521,
+   "waiting": 0,
+   "shopping": 0,
+   "booked": 1000,
+   "gone": 8521
+  },
+  {
+   "atMs": 27038,
+   "arrived": 9562,
+   "waiting": 0,
+   "shopping": 0,
+   "booked": 1000,
+   "gone": 8562
+  },
+  {
+   "atMs": 27289,
+   "arrived": 9602,
+   "waiting": 0,
+   "shopping": 0,
+   "booked": 1000,
+   "gone": 8602
+  },
+  {
+   "atMs": 27539,
+   "arrived": 9632,
+   "waiting": 0,
+   "shopping": 0,
+   "booked": 1000,
+   "gone": 8630
+  },
+  {
+   "atMs": 27789,
+   "arrived": 9670,
+   "waiting": 0,
+   "shopping": 0,
+   "booked": 1000,
+   "gone": 8670
+  },
+  {
+   "atMs": 28039,
+   "arrived": 9710,
+   "waiting": 0,
+   "shopping": 0,
+   "booked": 1000,
+   "gone": 8710
+  },
+  {
+   "atMs": 28290,
+   "arrived": 9742,
+   "waiting": 0,
+   "shopping": 0,
+   "booked": 1000,
+   "gone": 8742
+  },
+  {
+   "atMs": 28541,
+   "arrived": 9776,
+   "waiting": 0,
+   "shopping": 0,
+   "booked": 1000,
+   "gone": 8776
+  },
+  {
+   "atMs": 28791,
+   "arrived": 9817,
+   "waiting": 0,
+   "shopping": 0,
+   "booked": 1000,
+   "gone": 8817
+  },
+  {
+   "atMs": 29042,
+   "arrived": 9856,
+   "waiting": 0,
+   "shopping": 0,
+   "booked": 1000,
+   "gone": 8856
+  },
+  {
+   "atMs": 29292,
+   "arrived": 9888,
+   "waiting": 0,
+   "shopping": 0,
+   "booked": 1000,
+   "gone": 8888
+  },
+  {
+   "atMs": 29543,
+   "arrived": 9930,
+   "waiting": 0,
+   "shopping": 0,
+   "booked": 1000,
+   "gone": 8930
+  },
+  {
+   "atMs": 29793,
+   "arrived": 9971,
+   "waiting": 0,
+   "shopping": 0,
+   "booked": 1000,
+   "gone": 8971
+  },
+  {
+   "atMs": 29993,
+   "arrived": 10000,
+   "waiting": 0,
+   "shopping": 0,
+   "booked": 1000,
+   "gone": 9000
+  }
+ ],
+ "actorsLeftOut": {
+  "count": 10000,
+  "sha256OfTheWholeJournal": "210af37588069e0c863583be1268cb2b23345f2193987f3a01da988f74991cdd",
+  "why": "one line for each buyer, more than a megabyte. The command makes a new one"
+ }
+}

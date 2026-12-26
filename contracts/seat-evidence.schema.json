@@ -1,0 +1,286 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "The recorded evidence for one row of seats",
+  "description": "Everything stored about each seat once the run was quiet, as GET /v1/runs/{run}/seats/{seat}/history tells it. The changes are the same as in the stream of this recording. Without database session numbers.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "kind",
+    "source",
+    "revision",
+    "runId",
+    "row",
+    "seats"
+  ],
+  "properties": {
+    "schema": {
+      "const": 1
+    },
+    "kind": {
+      "const": "rush.seats"
+    },
+    "source": {
+      "enum": [
+        "measured",
+        "fixture"
+      ]
+    },
+    "revision": {
+      "type": "string"
+    },
+    "runId": {
+      "type": "string",
+      "pattern": "^run_[a-z0-9]{16}$"
+    },
+    "row": {
+      "type": "string",
+      "pattern": "^[A-Y]$"
+    },
+    "seats": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 40,
+      "propertyNames": {
+        "pattern": "^[A-Y]-(0[1-9]|[1-3][0-9]|40)$"
+      },
+      "additionalProperties": {
+        "$ref": "#/definitions/seat"
+      }
+    }
+  },
+  "definitions": {
+    "seat": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "changes",
+        "receipts",
+        "holds",
+        "payments",
+        "attempts"
+      ],
+      "properties": {
+        "changes": {
+          "type": "array",
+          "description": "In order, versions 1, 2, 3 without gaps",
+          "items": {
+            "$ref": "https://rush.example/contracts/stream.schema.json#/definitions/event"
+          }
+        },
+        "receipts": {
+          "type": "array",
+          "description": "Every order number ever issued for the seat. Two would mean it was sold twice.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "orderId",
+              "buyerId",
+              "issuedAt"
+            ],
+            "properties": {
+              "orderId": {
+                "type": "string",
+                "pattern": "^ord_[a-z0-9]{16}$"
+              },
+              "buyerId": {
+                "type": "string"
+              },
+              "issuedAt": {
+                "type": "string",
+                "format": "date-time"
+              }
+            }
+          }
+        },
+        "holds": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "holdId",
+              "buyerId",
+              "state",
+              "createdAt",
+              "expiresAt"
+            ],
+            "properties": {
+              "holdId": {
+                "type": "string",
+                "pattern": "^hold_[a-z0-9]{16}$"
+              },
+              "buyerId": {
+                "type": "string"
+              },
+              "state": {
+                "enum": [
+                  "HELD",
+                  "PAYMENT_PENDING",
+                  "CONFIRMED",
+                  "CANCELLED",
+                  "EXPIRED",
+                  "DECLINED"
+                ]
+              },
+              "createdAt": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "expiresAt": {
+                "type": "string",
+                "format": "date-time",
+                "description": "Checkout has to start before this."
+              },
+              "paymentDeadline": {
+                "type": "string",
+                "format": "date-time",
+                "description": "The payment has to be approved before this."
+              },
+              "closedAt": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "orderId": {
+                "type": "string",
+                "pattern": "^ord_[a-z0-9]{16}$"
+              }
+            }
+          }
+        },
+        "payments": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "operationKey",
+              "kind",
+              "holdId",
+              "deliveries",
+              "status"
+            ],
+            "properties": {
+              "operationKey": {
+                "type": "string",
+                "description": "The same on every delivery, which is why a repeat has no second effect."
+              },
+              "kind": {
+                "enum": [
+                  "authorize",
+                  "capture",
+                  "void"
+                ]
+              },
+              "holdId": {
+                "type": "string",
+                "pattern": "^hold_[a-z0-9]{16}$"
+              },
+              "deliveries": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "How often a worker took it up."
+              },
+              "status": {
+                "enum": [
+                  "",
+                  "pending",
+                  "approved",
+                  "declined",
+                  "captured",
+                  "voided",
+                  "refused"
+                ]
+              },
+              "authorizationId": {
+                "type": "string"
+              },
+              "effectId": {
+                "type": "string"
+              },
+              "answeredAt": {
+                "type": "string",
+                "format": "date-time"
+              }
+            }
+          }
+        },
+        "attempts": {
+          "type": "array",
+          "description": "Every settled request for the seat, refusals included.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "commandId",
+              "operation",
+              "buyerId",
+              "status",
+              "seatVersion",
+              "arrivedAt",
+              "decidedAt",
+              "rowWaitUs",
+              "replays"
+            ],
+            "properties": {
+              "commandId": {
+                "type": "string",
+                "pattern": "^cmd_[a-z0-9]{16}$"
+              },
+              "operation": {
+                "enum": [
+                  "hold",
+                  "cancel",
+                  "checkout"
+                ]
+              },
+              "buyerId": {
+                "type": "string"
+              },
+              "status": {
+                "type": "integer"
+              },
+              "code": {
+                "type": "string"
+              },
+              "holdId": {
+                "type": "string"
+              },
+              "seatVersion": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "arrivedAt": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "decidedAt": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "rowWaitUs": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "requestId": {
+                "type": "string",
+                "description": "The request that was decided."
+              },
+              "replays": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "How often its stored answer was given out again."
+              },
+              "repeatedAt": {
+                "type": "string",
+                "format": "date-time",
+                "description": "The last time that happened."
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

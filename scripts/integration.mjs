@@ -1,0 +1,30 @@
+import { delimiter, join } from "node:path";
+import { existsSync } from "node:fs";
+import { availableParallelism } from "node:os";
+import { Instance } from "./instance.mjs";
+import { exe, gccDir, goEnv, goExe, run } from "./lib.mjs";
+
+// Each of these tests has a database and a crowd of its own. More of them than
+// there are real cores only makes them wait for each other, until connections
+// time out and a test fails that has found nothing.
+const atOnce = Math.max(2, Math.floor(availableParallelism() / 2));
+
+/** Real PostgreSQL on a separate, reusable test cluster. Tests create and drop their own databases. */
+export async function integration({ race = true, verbose = false, capture = false, packages = ["./..."], only, env = {} } = {}) {
+  const cluster = Instance.test();
+  const [pg, cache] = await Promise.all([cluster.startPostgres(), cluster.startCache()]);
+  const compiler = existsSync(join(gccDir, exe("gcc"))) || process.platform !== "win32";
+  const detector = race && compiler;
+  try {
+    const result = await run(goExe, ["test", "-count=1", "-timeout=180s", `-parallel=${atOnce}`, ...(verbose ? ["-v"] : []), ...(detector ? ["-race"] : []), ...(only ? ["-run", only] : []), ...packages], {
+      capture,
+      env: { ...goEnv(), ...env, RUSH_REQUIRE_DB: "1", ...(cluster.cache ? { RUSH_TEST_REDIS_URL: cluster.redisUrl } : {}), RUSH_TEST_SWEEP: "1", RUSH_TEST_ADMIN_URL: cluster.toolEnv().RUSH_ADMIN_DATABASE_URL,
+        ...(detector ? { CGO_ENABLED: "1", PATH: `${gccDir}${delimiter}${process.env.PATH}` } : {}) } });
+    if (!capture && !cluster.cache) console.log("Redis: not here, tests of the position cache were skipped");
+    if (!capture) console.log(`race detector: ${detector ? "on" : "OFF, no C compiler found"}`);
+    return { raceDetector: detector, output: result.stdout };
+  } finally {
+    if (pg !== "already running") await cluster.stopPostgres();
+    if (cache === "started") await cluster.stopCache();
+  }
+}

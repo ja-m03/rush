@@ -1,0 +1,264 @@
+{
+ "schema": 1,
+ "id": "F22",
+ "name": "events saved out of order",
+ "command": "rush scenario F22",
+ "source": "measured",
+ "revision": "worktree-134a95d02983",
+ "startedAt": "2026-12-26T06:54:04.431Z",
+ "trigger": "An event with a higher number is saved first",
+ "passCondition": "Both are shown once, each seat's changes in order",
+ "cleanup": "every test has databases of its own, dropped when the test cluster stops",
+ "passed": true,
+ "problems": [],
+ "tests": [
+  {
+   "name": "TestF22LowerEventCommitsAfterAHigherOne",
+   "result": "PASS",
+   "seconds": 6
+  }
+ ],
+ "runs": [
+  {
+   "runId": "run_rsbxx9q3h956wpa3",
+   "verdict": "INCOMPLETE",
+   "notHolding": [
+    "I8, Every buyer is accounted for: 100 planned, 2 settled"
+   ],
+   "unresolved": [],
+   "requests": 2,
+   "changes": 2,
+   "payments": 0
+  }
+ ],
+ "runsInAll": 1,
+ "observed": {
+  "changes": {
+   "first": [
+    {
+     "n": 1,
+     "seat": "C-01",
+     "version": 1,
+     "kind": "seat.held",
+     "buyer": "buyer-001",
+     "hold": "hold_g5dcwfdg4hxyrdbv",
+     "at": "2026-12-26T01:54:29.358059-05:00"
+    },
+    {
+     "n": 2,
+     "seat": "C-02",
+     "version": 1,
+     "kind": "seat.held",
+     "buyer": "buyer-002",
+     "hold": "hold_frfwg6isvdd876h2",
+     "at": "2026-12-26T01:54:29.671366-05:00"
+    }
+   ],
+   "total": 2
+  },
+  "check": {
+   "schema": 1,
+   "runId": "run_rsbxx9q3h956wpa3",
+   "verdict": "INCOMPLETE",
+   "verifiedAt": "2026-12-26T06:54:30.4053092Z",
+   "invariants": [
+    {
+     "id": "I1",
+     "name": "Every seat is in one place",
+     "status": "holds",
+     "checks": [
+      {
+       "id": "I1",
+       "label": "State matches history",
+       "ok": true,
+       "detail": "seats: 40, disagreements with the event history: 0"
+      },
+      {
+       "id": "STEPS",
+       "label": "After every single change the seats add up",
+       "ok": true,
+       "detail": "2 changes replayed, 40 seats after each"
+      }
+     ]
+    },
+    {
+     "id": "I2",
+     "name": "One owner per seat and buyer",
+     "status": "holds",
+     "checks": [
+      {
+       "id": "I2",
+       "label": "One owner per seat",
+       "ok": true,
+       "detail": "orders: 0, holds granted: 2, seats: 40, buyers with two at once: 0, reservations not on their seat: 0, sold twice: 0"
+      }
+     ]
+    },
+    {
+     "id": "I3",
+     "name": "Every answer matches a record",
+     "status": "holds",
+     "checks": [
+      {
+       "id": "I3",
+       "label": "Replies match the ledger",
+       "ok": true,
+       "detail": "successful replies without a matching change: 0, orders, receipts and sold seats that do not match: 0"
+      }
+     ]
+    },
+    {
+     "id": "I4",
+     "name": "Every payment has one ending",
+     "status": "holds",
+     "checks": [
+      {
+       "id": "I4",
+       "label": "Every payment is accounted for",
+       "ok": true,
+       "detail": "requests at the provider: 0, approved: 0, declined: 0, captured: 0, voided: 0"
+      }
+     ]
+    },
+    {
+     "id": "I5",
+     "name": "Every decision fits the clock",
+     "status": "holds",
+     "checks": [
+      {
+       "id": "I5",
+       "label": "Every decision fits the clock",
+       "ok": true,
+       "detail": "reservations ended on the wrong side of their deadline: 0, refusals that were not true when decided: 0"
+      }
+     ]
+    },
+    {
+     "id": "I6",
+     "name": "Nothing is lost by a restart",
+     "status": "holds",
+     "note": "not compared with an earlier state, because none was given",
+     "checks": [
+      {
+       "id": "I6",
+       "label": "Every payment attempt is on record",
+       "ok": true,
+       "detail": "attempts: 0, of those repeats: 0, jobs with a gap in the log: 0, answers stored by a worker that no longer had the job: 0"
+      }
+     ]
+    },
+    {
+     "id": "I7",
+     "name": "The replay is the sale",
+     "status": "holds",
+     "checks": [
+      {
+       "id": "DENSE",
+       "label": "The log has no gaps",
+       "ok": true,
+       "detail": "2 entries, numbered 1 to 2, the view stands at 2"
+      },
+      {
+       "id": "ONCE",
+       "label": "Every change was shown exactly once",
+       "ok": true,
+       "detail": "not shown: 0, shown but never happened: 0, about another seat or version: 0, still waiting: 0"
+      },
+      {
+       "id": "ORDER",
+       "label": "Each seat's changes are in order",
+       "ok": true,
+       "detail": "versions out of order: 0, playback time running backwards: 0, shown before they were decided: 0"
+      },
+      {
+       "id": "SEATS",
+       "label": "The view is what was booked",
+       "ok": true,
+       "detail": "booked 3b02e7082e1b, view 3b02e7082e1b, rebuilt from the log 3b02e7082e1b"
+      },
+      {
+       "id": "COUNTS",
+       "label": "Nothing was counted twice",
+       "ok": true,
+       "detail": "held, paying, sold and claims: kept along the way 2 0 0 2, counted now 2 0 0 2"
+      },
+      {
+       "id": "REPLAY",
+       "label": "Played from the beginning it ends at the booked seats",
+       "ok": true,
+       "detail": "2 changes, booked 3b02e7082e1b, replayed 3b02e7082e1b"
+      },
+      {
+       "id": "SEEKS",
+       "label": "Jumping to any place gives the same room",
+       "ok": true,
+       "detail": "3 places, each reached in three ways"
+      }
+     ]
+    },
+    {
+     "id": "I8",
+     "name": "Everybody is accounted for",
+     "status": "broken",
+     "note": "from the database alone, without the crowd's own account",
+     "checks": [
+      {
+       "id": "I8",
+       "label": "Every buyer is accounted for",
+       "ok": false,
+       "detail": "100 planned, 2 settled"
+      }
+     ]
+    }
+   ],
+   "unresolved": [],
+   "conflictingRefs": [],
+   "seatsDigest": "3b02e7082e1bb93e56a0c1f57381f4d5e727a6bb40043d10c64fde78cb15665d",
+   "holds": 2,
+   "orders": 0,
+   "payments": {
+    "requests": 0,
+    "authorizations": 0,
+    "captures": 0,
+    "voids": 0,
+    "declines": 0
+   }
+  },
+  "passed": true,
+  "payments": {
+   "first": [],
+   "total": 0
+  },
+  "requests": {
+   "first": [
+    {
+     "n": 1,
+     "buyer": "buyer-001",
+     "operation": "hold",
+     "key": "the-slow-one",
+     "seat": "C-01",
+     "status": 201,
+     "code": null,
+     "at": "2026-12-26T01:54:29.358059-05:00",
+     "repeated": 0
+    },
+    {
+     "n": 2,
+     "buyer": "buyer-002",
+     "operation": "hold",
+     "key": "the-fast-one",
+     "seat": "C-02",
+     "status": 201,
+     "code": null,
+     "at": "2026-12-26T01:54:29.671366-05:00",
+     "repeated": 0
+    }
+   ],
+   "total": 2
+  },
+  "runId": "run_rsbxx9q3h956wpa3",
+  "schema": 1,
+  "source": "measured",
+  "test": "TestF22LowerEventCommitsAfterAHigherOne"
+ }
+}

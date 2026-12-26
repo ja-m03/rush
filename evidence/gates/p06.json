@@ -1,0 +1,416 @@
+{
+  "gate": "P06 complete durable checkout",
+  "source": "measured",
+  "verdict": "passed",
+  "startedAt": "2026-12-26T06:05:47.243Z",
+  "elapsedMs": 177158,
+  "revision": "worktree-134a95d02983",
+  "machine": {
+    "os": "win32 10.0.26100",
+    "cpu": "AMD Ryzen 7 3700X 8-Core Processor",
+    "logicalCpus": 16,
+    "memoryGiB": 32,
+    "node": "v22.14.0"
+  },
+  "steps": [
+    {
+      "label": "build, and start API, worker and provider on an empty stack",
+      "ok": true,
+      "ms": 7705,
+      "detail": [
+        "0001_runs.sql",
+        "0002_claims.sql",
+        "0003_reports.sql",
+        "0004_lifecycle.sql",
+        "0005_checkout.sql",
+        "0006_recovery.sql",
+        "0007_waiting_room.sql",
+        "0008_audience.sql",
+        "0009_stream.sql",
+        "0010_seat_evidence.sql",
+        "0011_drills.sql",
+        "0012_traces.sql",
+        "0013_rungs.sql",
+        "provider/0001_operations.sql",
+        "provider/0002_callbacks.sql",
+        "provider/0003_outage.sql"
+      ]
+    },
+    {
+      "label": "F02: two buyers race to a paid order, three separate checks agree",
+      "ok": true,
+      "ms": 437,
+      "detail": {
+        "runId": "run_ex6jdypi8yus24a2",
+        "orders": [
+          "ord_cwrnxpah346anzui"
+        ],
+        "captures": 1
+      }
+    },
+    {
+      "label": "F03: a hundred buyers, immediate checkout, five times",
+      "ok": true,
+      "ms": 2973,
+      "detail": [
+        {
+          "run": "run_xs929ayj8rx78q4k",
+          "verdict": "ONE_WINNER",
+          "orders": 1,
+          "payments": {
+            "requests": 2,
+            "authorizations": 1,
+            "captures": 1,
+            "voids": 0,
+            "declines": 0
+          }
+        },
+        {
+          "run": "run_d9u7fmc9jbdg4vaj",
+          "verdict": "ONE_WINNER",
+          "orders": 1,
+          "payments": {
+            "requests": 2,
+            "authorizations": 1,
+            "captures": 1,
+            "voids": 0,
+            "declines": 0
+          }
+        },
+        {
+          "run": "run_rtek3uca7z3t48uz",
+          "verdict": "ONE_WINNER",
+          "orders": 1,
+          "payments": {
+            "requests": 2,
+            "authorizations": 1,
+            "captures": 1,
+            "voids": 0,
+            "declines": 0
+          }
+        },
+        {
+          "run": "run_tyjq36whknubqbvc",
+          "verdict": "ONE_WINNER",
+          "orders": 1,
+          "payments": {
+            "requests": 2,
+            "authorizations": 1,
+            "captures": 1,
+            "voids": 0,
+            "declines": 0
+          }
+        },
+        {
+          "run": "run_3hfrbf5zkrcvktae",
+          "verdict": "ONE_WINNER",
+          "orders": 1,
+          "payments": {
+            "requests": 2,
+            "authorizations": 1,
+            "captures": 1,
+            "voids": 0,
+            "declines": 0
+          }
+        }
+      ]
+    },
+    {
+      "label": "F06: the checkout is stored, its answer is never read, and the retry finds it",
+      "ok": true,
+      "ms": 266,
+      "detail": {
+        "retries": 20,
+        "checkout": "chk_wq7fetg9iyyapwqk",
+        "order": "ord_gk4zwrswpm2vxhi7",
+        "run": "run_eepj66d5n3wz579p",
+        "verdict": "ONE_WINNER",
+        "orders": 1,
+        "payments": {
+          "requests": 2,
+          "authorizations": 1,
+          "captures": 1,
+          "voids": 0,
+          "declines": 0
+        }
+      }
+    },
+    {
+      "label": "F09: a declined seat is bought by somebody else",
+      "ok": true,
+      "ms": 464,
+      "detail": {
+        "story": [
+          "     0 ms  booking    A seat.held, seat version 1",
+          "    13 ms  booking    A checkout.started, seat version 2",
+          "    49 ms  booking    A payment.declined, seat version 3",
+          "    49 ms  answer     A authorize declined by reply: seat released",
+          "    83 ms  booking    B seat.held, seat version 4",
+          "    87 ms  booking    B checkout.started, seat version 5",
+          "   192 ms  booking    B seat.confirmed, seat version 6",
+          "   192 ms  answer     B authorize approved by reply: order confirmed",
+          "   200 ms  answer     B capture captured by reply: settled"
+        ],
+        "run": "run_wk3f4q9akaawtuhg",
+        "verdict": "ONE_WINNER",
+        "orders": 1,
+        "payments": {
+          "requests": 3,
+          "authorizations": 1,
+          "captures": 1,
+          "voids": 0,
+          "declines": 1
+        }
+      }
+    },
+    {
+      "label": "F10: A's approval arrives after B has bought the seat",
+      "ok": true,
+      "ms": 1951,
+      "detail": {
+        "approvalAfterOrderMs": 557,
+        "story": [
+          "     0 ms  booking    A seat.held, seat version 1",
+          "     4 ms  booking    A checkout.started, seat version 2",
+          "    89 ms  answer     A authorize pending by reply: none",
+          "  1027 ms  booking    A payment.expired, seat version 3",
+          "  1027 ms  booking    B seat.held, seat version 4",
+          "  1033 ms  booking    B checkout.started, seat version 5",
+          "  1061 ms  booking    B seat.confirmed, seat version 6",
+          "  1061 ms  answer     B authorize approved by reply: order confirmed",
+          "  1069 ms  answer     B capture captured by reply: settled",
+          "  1618 ms  answer     A authorize approved by callback: void queued",
+          "  1625 ms  answer     A void voided by reply: settled"
+        ],
+        "run": "run_v26p86kbdbccxuh3",
+        "verdict": "ONE_WINNER",
+        "orders": 1,
+        "payments": {
+          "requests": 4,
+          "authorizations": 2,
+          "captures": 1,
+          "voids": 1,
+          "declines": 0
+        }
+      }
+    },
+    {
+      "label": "F11: the provider announces every answer three times, with outdated news in between",
+      "ok": true,
+      "ms": 899,
+      "detail": {
+        "announcements": 8,
+        "seatChanges": [
+          "seat.held",
+          "checkout.started",
+          "seat.confirmed"
+        ],
+        "run": "run_px4ewrhg7yq346i2",
+        "verdict": "ONE_WINNER",
+        "orders": 1,
+        "payments": {
+          "requests": 2,
+          "authorizations": 1,
+          "captures": 1,
+          "voids": 0,
+          "declines": 0
+        }
+      }
+    },
+    {
+      "label": "checkout is accepted while the provider, or the worker, is stopped",
+      "ok": true,
+      "ms": 3687,
+      "detail": [
+        {
+          "stopped": "provider",
+          "workerAttempts": 5,
+          "run": "run_jdi8n99an9h7wtqk",
+          "verdict": "ONE_WINNER",
+          "orders": 1,
+          "payments": {
+            "requests": 2,
+            "authorizations": 1,
+            "captures": 1,
+            "voids": 0,
+            "declines": 0
+          }
+        },
+        {
+          "stopped": "worker",
+          "workerAttempts": 2,
+          "run": "run_pitf58b5kri9tjac",
+          "verdict": "ONE_WINNER",
+          "orders": 1,
+          "payments": {
+            "requests": 2,
+            "authorizations": 1,
+            "captures": 1,
+            "voids": 0,
+            "declines": 0
+          }
+        }
+      ]
+    },
+    {
+      "label": "over all runs: every order has one capture, every capture an order",
+      "ok": true,
+      "ms": 118,
+      "detail": {
+        "orders": 12,
+        "receipts": 12,
+        "captures": 12,
+        "unfinishedJobs": 0,
+        "seatsSoldTwice": 0
+      }
+    },
+    {
+      "label": "Go tests on real PostgreSQL with the race detector",
+      "ok": true,
+      "ms": 113108,
+      "detail": {
+        "raceDetector": true,
+        "scenarios": {
+          "F02, F03": [
+            "TestF02OneWinnerPerRace",
+            "TestF03OneOfAHundredWins"
+          ],
+          "F06": [
+            "TestF06LostReplyLeadsToTheSameOrder"
+          ],
+          "F07 for checkout": [
+            "TestF07CheckoutIsJudgedWhenItGetsTheRow",
+            "TestPaymentDeadlineIsExactOnEveryPath"
+          ],
+          "F09": [
+            "TestF09DeclinedSeatIsSoldToSomebodyElse"
+          ],
+          "F10": [
+            "TestF10LateApprovalIsVoidedAndLeavesTheNewOwnerAlone",
+            "TestF10LateApprovalAtEveryStageOfTheNextSale"
+          ],
+          "F11": [
+            "TestF11RepeatedAndOutOfOrderCallbacks"
+          ],
+          "F19 for payments": [
+            "TestF19PaymentsOfDifferentRunsStayApart"
+          ],
+          "payment jobs": [
+            "TestJobLeases",
+            "TestExhaustedPaymentsStayVisibleAndCanBeReconciled",
+            "TestProviderFaultsEndInOneCapture"
+          ],
+          "checkout rules": [
+            "TestCheckoutRules",
+            "TestCheckoutRacesCancellation"
+          ],
+          "database rules": [
+            "TestDatabaseRefusesWhatCheckoutShouldNeverTry"
+          ],
+          "verifier": [
+            "TestVerifierNoticesDamagedSalesAndPayments"
+          ]
+        },
+        "notes": [
+          "checkout came first 10 times, cancellation 5 times",
+          "worker attempts: 2, requests at the provider: 2, captures: 1",
+          "worker attempts: 2, requests at the provider: 2, captures: 1",
+          "worker attempts: 5, requests at the provider: 2, captures: 1",
+          "worker attempts: 4, requests at the provider: 4, captures: 1"
+        ]
+      }
+    },
+    {
+      "label": "nine sabotaged versions are each caught",
+      "ok": true,
+      "ms": 37331,
+      "detail": [
+        {
+          "sabotage": "a late approval takes the seat anyway",
+          "caught": true,
+          "seconds": 12.2,
+          "failed": [
+            "TestF10LateApprovalAtEveryStageOfTheNextSale"
+          ],
+          "reason": "held: the late approval got 500 INTERNAL"
+        },
+        {
+          "sabotage": "copies of a callback do not take turns",
+          "caught": true,
+          "seconds": 8.5,
+          "failed": [
+            "TestF11RepeatedAndOutOfOrderCallbacks"
+          ],
+          "reason": "approval: map[200 none:1 200 order_confirmed:1 200 repeated:12 500 INTERNAL:2]"
+        },
+        {
+          "sabotage": "anybody may report a payment",
+          "caught": true,
+          "seconds": 7.9,
+          "failed": [
+            "TestF11RepeatedAndOutOfOrderCallbacks"
+          ],
+          "reason": "a forged signature: 200 repeated, want 401 BAD_SIGNATURE"
+        },
+        {
+          "sabotage": "a worker that lost its lease is still believed",
+          "caught": true,
+          "seconds": 8.1,
+          "failed": [
+            "TestJobLeases"
+          ],
+          "reason": "the old worker's answer: <nil>"
+        },
+        {
+          "sabotage": "two workers may take the same job",
+          "caught": true,
+          "seconds": 11.1,
+          "failed": [
+            "TestJobLeases"
+          ],
+          "reason": "timeout: context deadline exceeded"
+        },
+        {
+          "sabotage": "every retry gets a new payment key",
+          "caught": true,
+          "seconds": 27.5,
+          "failed": [
+            "TestProviderFaultsEndInOneCapture",
+            "TestProviderFaultsEndInOneCapture",
+            "TestProviderFaultsEndInOneCapture",
+            "TestProviderFaultsEndInOneCapture",
+            "TestProviderFaultsEndInOneCapture"
+          ],
+          "reason": "{CheckoutID:chk_7tg5vgd9cqe3rfs4 RunID:run_xevrzczysc3n58mk HoldID:hold_6a96z4jz6cdtehe8 SeatID:C-07 BuyerID:buyer-a Status:unresolved Settlement:unresolved Ord"
+        },
+        {
+          "sabotage": "the sale forgets to collect the money",
+          "caught": true,
+          "seconds": 8,
+          "failed": [
+            "TestF06LostReplyLeadsToTheSameOrder"
+          ],
+          "reason": "INCOMPLETE &{Requests:1 Authorizations:1 Captures:0 Voids:0 Declines:0} [{ID:I8 Label:Every buyer is accounted for OK:true Detail:2 planned, 2 settled} {ID:I1 L"
+        },
+        {
+          "sabotage": "the hold's deadline still ends a started payment",
+          "caught": true,
+          "seconds": 4.2,
+          "failed": [
+            "TestPaymentDeadlineIsExactOnEveryPath"
+          ],
+          "reason": "owner cancels, -1µs from the deadline: ERROR: new row for relation \"reservations\" violates check constraint \"expired_after_deadline\" (SQLSTATE 23514)"
+        },
+        {
+          "sabotage": "the verifier overlooks an unpaid order",
+          "caught": true,
+          "seconds": 8.4,
+          "failed": [
+            "TestVerifierNoticesDamagedSalesAndPayments"
+          ],
+          "reason": "an unpaid order nobody noticed: verdict ONE_WINNER, want INCOMPLETE with I4 failing: [{ID:I8 Label:Every buyer is accounted for OK:true Detail:2 planned, 2 sett"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+Night Service · Brooklyn, seat C-07, protected strategy, run run_wvyjhx5gxzwcpt2y
+Every buyer reads the seat, then all of them send their request on one start signal. Nothing waits inside the claim. The winner then checks out and waits for the receipt.
+    3.197 ms  Mara sees C-07 available
+    3.235 ms  Jonah sees C-07 available
+   23.731 ms  Jonah asks to hold C-07
+   23.739 ms  Mara asks to hold C-07
+   26.657 ms  PostgreSQL decides for Jonah: held, seat version 1, waited 1021 us for the row
+   38.472 ms  PostgreSQL decides for Mara: unavailable, seat version 1, waited 12650 us for the row
+   39.233 ms  Jonah is told held hold_8jkdd4ggc7mbr6ww
+   41.398 ms  Mara is told unavailable 
+   41.412 ms  Jonah checks out
+   49.319 ms  Jonah is told that payment chk_ihasqfsqwjmjbgbx has started
+   78.286 ms  Payment approved. PostgreSQL stores order ord_tvrgyk8zebda4uhk for Jonah
+   90.237 ms  Jonah is told confirmed ord_tvrgyk8zebda4uhk
+  101.830 ms  The payment is captured once, as eff_ewynib5tjng9xg2p
+  110.519 ms  The seat row says CONFIRMED for Jonah, version 3
+Orders issued for one seat: 1.

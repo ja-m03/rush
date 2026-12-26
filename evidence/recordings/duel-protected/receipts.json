@@ -1,0 +1,26 @@
+{
+  "buyers": [
+    "buyer-a",
+    "buyer-b"
+  ],
+  "observations": [
+    {
+      "buyerId": "buyer-a",
+      "orderId": null,
+      "runId": "run_wvyjhx5gxzwcpt2y",
+      "seatId": "C-07",
+      "status": "unavailable"
+    },
+    {
+      "buyerId": "buyer-b",
+      "orderId": "ord_tvrgyk8zebda4uhk",
+      "runId": "run_wvyjhx5gxzwcpt2y",
+      "seatId": "C-07",
+      "status": "confirmed"
+    }
+  ],
+  "runId": "run_wvyjhx5gxzwcpt2y",
+  "schema": 1,
+  "seatId": "C-07",
+  "source": "measured"
+}

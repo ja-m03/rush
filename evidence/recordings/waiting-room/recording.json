@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "kind": "rush.recording",
+  "name": "waiting-room",
+  "scene": "line",
+  "source": "measured",
+  "runId": "run_275y9x43u2ce4n48",
+  "event": "Night Service · Brooklyn",
+  "venue": "Pier 09",
+  "revision": "worktree-134a95d02983",
+  "recordedAt": "2026-12-26T06:13:32.907589Z",
+  "manifest": {
+    "id": "waiting-room",
+    "sha256": "2ef7ed45130fc7ce998c1606905cc1951c3c48dc277573ed1199856de5d8403a",
+    "seed": 42
+  },
+  "expected": "ONE_WINNER",
+  "verdict": "ONE_WINNER",
+  "verifiedAt": "2026-12-26T06:13:35.5746654Z",
+  "files": [
+    {
+      "path": "explanation.txt",
+      "bytes": 1309,
+      "sha256": "c87a99ae02654105db203d3564bb6fb03fa940f533b509f25d1f65a6fe7c5010"
+    },
+    {
+      "path": "report.json",
+      "bytes": 2322,
+      "sha256": "05d64e81db5534750200e21f7db1c18c07f0977187830a499c41f64493476341"
+    },
+    {
+      "path": "trace.json",
+      "bytes": 4183,
+      "sha256": "d031633d47261468830a408847d43703f3aa731cabda649f062d1e3adb48541e"
+    }
+  ]
+}

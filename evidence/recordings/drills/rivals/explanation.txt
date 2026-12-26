@@ -1,0 +1,25 @@
+     0.0 ms  buyers     100 buyers ask for C-07 at once
+    33.4 ms  database   C-07 is held for Buyer 063
+   172.7 ms  api        99 buyers are told that the seat is taken
+   172.7 ms  buyers     Buyer 063 pays
+   173.6 ms  database   Buyer 063's payment is saved as a job for a worker
+   287.2 ms  worker     A worker takes Buyer 063's payment, to ask for approval [process 55672]
+   294.9 ms  provider   The payment service approves Buyer 063's payment  auth_i29huey6nvnbp7jn
+   306.4 ms  database   Order, receipt and sold seat are saved together for Buyer 063  ord_vd3d7qd5jrtk3mgs
+   321.0 ms  worker     A worker takes Buyer 063's payment, to collect the money [process 55672]
+   323.5 ms  provider   The payment service collects the money from Buyer 063  eff_yxywq6ynrjic7iv9
+   327.1 ms  database   Booking notes that the money is there
+
+kept    They really asked at the same time: 100 requests were on their way before the first answer
+kept    Everybody else is told that it is taken: 99 of 99, 0 unclear answers
+kept    One order for C-07: 1 order ord_vd3d7qd5jrtk3mgs
+kept    The money is collected once: 1 collection eff_yxywq6ynrjic7iv9
+
+Checked separately: ONE_WINNER
+  ok    Every buyer is accounted for: 100 planned, 100 settled
+  ok    State matches history: seats: 1, disagreements with the event history: 0
+  ok    Replies match the ledger: successful replies without a matching change: 0, orders, receipts and sold seats that do not match: 0
+  ok    Every decision fits the clock: reservations ended on the wrong side of their deadline: 0, refusals that were not true when decided: 0
+  ok    Every payment is accounted for: requests at the provider: 2, approved: 1, declined: 0, captured: 1, voided: 0
+  ok    Every payment attempt is on record: attempts: 2, of those repeats: 0, jobs with a gap in the log: 0, answers stored by a worker that no longer had the job: 0
+  ok    One owner per seat: orders: 1, holds granted: 1, seats: 1, buyers with two at once: 0, reservations not on their seat: 0, sold twice: 0

@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "runId": "run_agziyymfzn4rju4y",
+  "strategy": "protected",
+  "stage": "receipt",
+  "source": "measured",
+  "verdict": "INCOMPLETE",
+  "method": "SQL over the booking tables in one read-only snapshot, compared with the payment provider's own database",
+  "verifiedAt": "2026-12-26T06:18:08.9401476Z",
+  "distinctRefs": 42,
+  "holds": 54,
+  "payments": {
+    "requests": 88,
+    "authorizations": 42,
+    "captures": 42,
+    "voids": 0,
+    "declines": 2
+  },
+  "conflictingRefs": [],
+  "seatCountAlone": "42 of 80 seats occupied, looks fine",
+  "checks": [
+    {
+      "id": "LINE",
+      "label": "Nobody jumped the line",
+      "ok": true,
+      "detail": "tickets: 91, called: 77, numbers out of order: 0, called before somebody in front: 0, times over the limit of shoppers: 0, or of calls per second: 0, seats claimed without a valid turn: 0, counts that differ from the tickets: 0"
+    },
+    {
+      "id": "I8",
+      "label": "Every buyer is accounted for",
+      "ok": false,
+      "detail": "200 planned, 53 finished, 76 interrupted, 71 never started, 0 dropped by the generator, 0 failed, totals add up"
+    },
+    {
+      "id": "CLIENTS",
+      "label": "What each buyer saw is what was stored",
+      "ok": true,
+      "detail": "buyers compared: 200, contradictions: 0, same input file: true"
+    },
+    {
+      "id": "DRAINED",
+      "label": "Nothing is left open",
+      "ok": true,
+      "detail": "waiting: 0, shopping: 0, seats held: 0, payments under way: 0, jobs open: 0"
+    },
+    {
+      "id": "I1",
+      "label": "State matches history",
+      "ok": true,
+      "detail": "seats: 80, disagreements with the event history: 0"
+    },
+    {
+      "id": "I3",
+      "label": "Replies match the ledger",
+      "ok": true,
+      "detail": "successful replies without a matching change: 0, orders, receipts and sold seats that do not match: 0"
+    },
+    {
+      "id": "I5",
+      "label": "Every decision fits the clock",
+      "ok": true,
+      "detail": "reservations ended on the wrong side of their deadline: 0, refusals that were not true when decided: 0"
+    },
+    {
+      "id": "I4",
+      "label": "Every payment is accounted for",
+      "ok": true,
+      "detail": "requests at the provider: 88, approved: 42, declined: 2, captured: 42, voided: 0"
+    },
+    {
+      "id": "I6",
+      "label": "Every payment attempt is on record",
+      "ok": true,
+      "detail": "attempts: 88, of those repeats: 2, jobs with a gap in the log: 0, answers stored by a worker that no longer had the job: 0"
+    },
+    {
+      "id": "I2",
+      "label": "One owner per seat",
+      "ok": true,
+      "detail": "orders: 42, holds granted: 54, seats: 80, buyers with two at once: 0, reservations not on their seat: 0, sold twice: 0"
+    }
+  ],
+  "expected": "INCOMPLETE"
+}

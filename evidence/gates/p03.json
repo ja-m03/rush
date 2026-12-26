@@ -1,0 +1,65 @@
+{
+  "gate": "P03 first vertical slice",
+  "source": "measured",
+  "verdict": "passed",
+  "startedAt": "2026-12-26T05:59:12.779Z",
+  "elapsedMs": 189130,
+  "revision": "worktree-134a95d02983",
+  "machine": {
+    "os": "win32 10.0.26100",
+    "cpu": "AMD Ryzen 7 3700X 8-Core Processor",
+    "logicalCpus": 16,
+    "memoryGiB": 32,
+    "node": "v22.14.0"
+  },
+  "steps": [
+    {
+      "label": "build the page and the programs",
+      "ok": true,
+      "ms": 8730,
+      "detail": "worktree-134a95d02983"
+    },
+    {
+      "label": "fast checks: Go vet and unit tests, reducer, schema and venue tests",
+      "ok": true,
+      "ms": 7664,
+      "detail": "298 passed | 1 skipped (299)"
+    },
+    {
+      "label": "start the live stack",
+      "ok": true,
+      "ms": 547,
+      "detail": {
+        "redis": "already running",
+        "provider": "ready",
+        "worker": "ready",
+        "harness": "ready",
+        "api": "ready"
+      }
+    },
+    {
+      "label": "recordings shown on the page came from the current Go source",
+      "ok": true,
+      "ms": 465,
+      "detail": "worktree-134a95d02983"
+    },
+    {
+      "label": "browser: live page against the database, then the replay with the service stopped",
+      "ok": true,
+      "ms": 171347,
+      "detail": [
+        "21 passed (2.3m)",
+        "10 passed (29.0s)"
+      ]
+    },
+    {
+      "label": "the last live run still verifies from a separate process",
+      "ok": true,
+      "ms": 375,
+      "detail": {
+        "run": "run_sf3h6xq82gpeup8h",
+        "verdict": "ONE_WINNER"
+      }
+    }
+  ]
+}

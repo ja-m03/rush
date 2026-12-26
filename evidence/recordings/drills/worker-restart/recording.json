@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "kind": "rush.recording",
+  "name": "drills/worker-restart",
+  "scene": "drill",
+  "source": "measured",
+  "runId": "run_gbc8d9t8tfge8pkd",
+  "event": "Night Service · Brooklyn",
+  "venue": "Pier 09",
+  "revision": "worktree-134a95d02983",
+  "recordedAt": "2026-12-26T06:36:11.3345043Z",
+  "manifest": {
+    "id": "worker-restart",
+    "sha256": "86518ee5b66b3fdbf5c22ff2c81d0f264c7740354099ff4f16f0b8240074c704",
+    "seed": 42
+  },
+  "expected": "ONE_WINNER",
+  "verdict": "ONE_WINNER",
+  "verifiedAt": "2026-12-26T06:36:17.6367089Z",
+  "files": [
+    {
+      "path": "explanation.txt",
+      "bytes": 2710,
+      "sha256": "d593425104c7ea5bfed11bad0a1d8353614e8b8e9ac8429c8c82fbcd0e104f59"
+    },
+    {
+      "path": "report.json",
+      "bytes": 1980,
+      "sha256": "4d7a8111030344db1434130f30e4f9955392e91397677f0dce0db8694da7d688"
+    },
+    {
+      "path": "trace.json",
+      "bytes": 9268,
+      "sha256": "eab554d804432a00793b8c5df7cd0bf66510333d0fbd4426e731ee4075ee0341"
+    }
+  ]
+}

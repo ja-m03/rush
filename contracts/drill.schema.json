@@ -1,0 +1,50 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "RUSH experiment recording",
+  "description": "One experiment from the page: a short sale in which one thing goes wrong. The steps are read from the stored rows of both databases, except those the experiment did itself (clock: client). Written by the booking service, checked by a separate program.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "kind", "source", "name", "runId", "seatId", "event", "venue", "recordedAt", "revision", "manifest", "environment", "buyers", "tookMs", "clockErrorMs", "steps", "parts", "promises", "evidence"],
+  "properties": {
+    "schema": { "const": 1 },
+    "kind": { "const": "rush.drill" },
+    "source": { "enum": ["measured", "fixture"] },
+    "name": { "enum": ["rivals", "double-click", "late-approval", "lost-reply", "worker-restart", "spectator"] },
+    "runId": { "type": "string", "pattern": "^run_[a-z0-9]{16}$" },
+    "seatId": { "type": "string" }, "event": { "type": "string" }, "venue": { "type": "string" },
+    "recordedAt": { "type": "string", "format": "date-time" },
+    "revision": { "type": "string" },
+    "manifest": { "type": "object", "required": ["id", "sha256", "seed"] },
+    "environment": { "type": "object" },
+    "buyers": { "type": "array", "minItems": 2, "items": { "type": "object", "additionalProperties": false, "required": ["buyerId", "alias", "name"], "properties": { "buyerId": { "type": "string" }, "alias": { "type": "string" }, "name": { "type": "string" } } } },
+    "stopped": { "description": "Why it was cut short. Then nothing is promised, but whatever had begun was finished or given back.", "enum": ["asked", "time"] },
+    "tookMs": { "type": "integer", "minimum": 0 },
+    "clockErrorMs": { "description": "How far a time from the database may be off after the two clocks were compared.", "type": "number", "exclusiveMinimum": 0 },
+    "steps": { "type": "array", "items": {
+      "type": "object", "additionalProperties": false, "required": ["seq", "atMs", "clock", "by", "text"],
+      "properties": {
+        "seq": { "type": "integer", "minimum": 1 }, "atMs": { "type": "number", "minimum": 0 },
+        "clock": { "enum": ["client", "database"] },
+        "by": { "$ref": "#/definitions/part" }, "text": { "type": "string", "minLength": 1 },
+        "mark": { "enum": ["fault", "start", "refused", "good"] },
+        "seat": { "description": "The state of the seat from here on.", "enum": ["AVAILABLE", "HELD", "PAYMENT_PENDING", "CONFIRMED"] },
+        "ref": { "type": "string" }, "requestId": { "type": "string" }, "pid": { "type": "integer" }, "attempt": { "type": "integer" }
+      } } },
+    "parts": { "description": "How much each program had to do with this run, counted from the evidence. 0 means that it took no part.", "type": "array", "minItems": 9, "maxItems": 9, "items": {
+      "type": "object", "additionalProperties": false, "required": ["id", "count", "did"],
+      "properties": { "id": { "$ref": "#/definitions/part" }, "count": { "type": "integer", "minimum": 0 }, "did": { "type": "string", "minLength": 1 } } } },
+    "promises": { "type": "array", "items": {
+      "type": "object", "additionalProperties": false, "required": ["id", "label", "ok", "found"],
+      "properties": { "id": { "type": "string" }, "label": { "type": "string" }, "ok": { "type": "boolean" }, "found": { "type": "string" } } } },
+    "evidence": { "type": "object", "additionalProperties": false, "required": ["requests", "seat", "attempts", "answers", "provider"], "properties": {
+      "requests": { "description": "Every request as its client saw it. Status 0 means that no answer arrived.", "type": "array", "items": { "type": "object", "required": ["buyer", "does", "key", "sentMs", "endedMs", "status"] } },
+      "seat": { "description": "The seat's history, as in openapi.yaml, without database process numbers.", "type": "object", "not": { "required": ["backendPid"] } },
+      "attempts": { "description": "Every time a worker took a payment up.", "type": "array", "items": { "type": "object", "required": ["operation", "attempt", "worker", "pid", "crew", "leasedAt", "leaseEnds"] } },
+      "answers": { "description": "What booking wrote down about each payment and what it did then.", "type": "array" },
+      "provider": { "description": "The payment service's own records.", "type": "array" },
+      "spectator": { "type": "object" },
+      "endedProcess": { "description": "The worker whose process the harness ended.", "type": "integer" }
+    } }
+  },
+  "definitions": { "part": { "enum": ["buyers", "api", "database", "worker", "provider", "spare", "harness", "spectator", "cache"] } }
+}

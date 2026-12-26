@@ -1,0 +1,52 @@
+openapi: 3.1.0
+info:
+  title: RUSH payment worker
+  version: 0.1.0
+  description: |
+    Loopback only. The worker mostly calls others. It listens for health checks
+    and for what the payment provider announces.
+servers:
+  - url: http://127.0.0.1:8094
+paths:
+  /health/live:
+    get:
+      summary: The process answers.
+      responses: { "200": { description: Live } }
+  /health/ready:
+    get:
+      summary: The booking database is reachable at the expected schema version.
+      responses:
+        "200": { description: Ready }
+        "503": { description: Not ready }
+  /metrics:
+    get:
+      summary: Counters, gauges and histograms in the format Prometheus reads.
+      description: |
+        Every label has a closed list of values and every series exists from the
+        start, so their number does not depend on buyers, runs or seats. Asked
+        for OpenMetrics it adds exemplars, which name traces.
+      responses:
+        "200": { description: All series of this program }
+  /payments/callbacks:
+    post:
+      summary: Take in one answer from the payment provider.
+      description: |
+        The body is the Result from provider.openapi.yaml. It may come more than
+        once and in any order. A 200 means it is stored, so anything else makes
+        the provider deliver it again.
+      parameters:
+        - name: X-Provider-Signature
+          in: header
+          required: true
+          description: "sha256= and the HMAC of the exact body under the shared secret"
+          schema: { type: string, pattern: "^sha256=[0-9a-f]{64}$" }
+      responses:
+        "200":
+          description: What it changed. "repeated" when it was already known.
+          content: { application/json: { example: { effect: order_confirmed } } }
+        "401": { description: BAD_SIGNATURE }
+        "404": { description: UNKNOWN_OPERATION }
+        "409": { description: "CONTRADICTION: differs from an earlier final answer, or from what was agreed" }
+        "413": { description: BODY_TOO_LARGE }
+        "422": { description: INVALID_CALLBACK }
+        "503": { description: BUSY or DATABASE_UNAVAILABLE }

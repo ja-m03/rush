@@ -1,0 +1,67 @@
+# Puts the recorded page on GitHub Pages. It never starts by itself. It needs all of this, from the owner:
+#   1. Settings, Pages, Source: GitHub Actions
+#   2. Settings, Variables, Actions: RUSH_PUBLISH = yes
+#   3. Actions, publish, Run workflow, with the name of the repository typed in
+# Only files that the guard has let through are delivered. There is no server and no database behind them.
+name: publish
+on:
+  workflow_dispatch:
+    inputs:
+      repository:
+        description: Type this repository's name to publish it for everybody
+        required: true
+        type: string
+
+permissions: {}
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: vars.RUSH_PUBLISH == 'yes' && inputs.repository == github.event.repository.name && github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+          cache: false
+      - run: npm ci --no-audit --no-fund
+        working-directory: web
+      - run: npx playwright install --with-deps chromium
+        working-directory: web
+      - run: node scripts/rush.mjs ci evidence
+      - name: the finished page, below the path a project has on GitHub Pages
+        env:
+          REPOSITORY: ${{ github.event.repository.name }}
+        run: node scripts/rush.mjs ci site --base "/$REPOSITORY"
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: dist/site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - id: pages
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

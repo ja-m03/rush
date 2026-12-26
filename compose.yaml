@@ -1,0 +1,125 @@
+# Container path. Start it with `rush up --docker`, which first writes the
+# generated local credentials to .env.local. Everything publishes on loopback.
+name: rush
+
+services:
+  postgres:
+    image: postgres:18.1-alpine@sha256:aa6eb304ddb6dd26df23d05db4e5cb05af8951cda3e0dc57731b771e0ef4ab29
+    environment:
+      POSTGRES_PASSWORD: ${RUSH_ADMIN_PASSWORD:?run rush up --docker}
+      POSTGRES_INITDB_ARGS: --auth-host=scram-sha-256 --locale=C --encoding=UTF8
+    ports: ["127.0.0.1:${RUSH_PG_PORT:-55432}:5432"]
+    # PostgreSQL 18 images keep the cluster in a versioned directory below this path.
+    volumes: ["postgres:/var/lib/postgresql"]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres", "-h", "127.0.0.1"]
+      interval: 1s
+      timeout: 3s
+      retries: 40
+
+  # Optional. It only answers "how many are ahead of me", and keeps nothing.
+  redis:
+    image: redis:8.12.2-alpine@sha256:7c001f908c1ff6b7cb87fabf75dce17abea4de0f4a4a1e26d94a43a7c2a4ddb2
+    command: ["sh", "-c", "exec redis-server --save '' --appendonly no --maxmemory 64mb --maxmemory-policy noeviction --requirepass \"$$RUSH_REDIS_PASSWORD\""]
+    environment:
+      RUSH_REDIS_PASSWORD: ${RUSH_REDIS_PASSWORD}
+
+  migrate:
+    image: rush-local # one image holds every program
+    pull_policy: build # never somebody else's image of this name
+    build: { context: ., dockerfile: deploy/Dockerfile, args: { REVISION: "${RUSH_REVISION:-container-unversioned}" } }
+    entrypoint: ["/migrate"]
+    environment:
+      RUSH_OWNER_PASSWORD: ${RUSH_OWNER_PASSWORD}
+      RUSH_APP_PASSWORD: ${RUSH_APP_PASSWORD}
+      RUSH_VERIFY_PASSWORD: ${RUSH_VERIFY_PASSWORD}
+      RUSH_PROVIDER_PASSWORD: ${RUSH_PROVIDER_PASSWORD}
+      RUSH_ADMIN_DATABASE_URL: postgres://postgres:${RUSH_ADMIN_PASSWORD}@postgres:5432/postgres?sslmode=disable
+      RUSH_OWNER_DATABASE_URL: postgres://rush_owner:${RUSH_OWNER_PASSWORD}@postgres:5432/rush?sslmode=disable
+      RUSH_PROVIDER_OWNER_DATABASE_URL: postgres://rush_owner:${RUSH_OWNER_PASSWORD}@postgres:5432/rush_provider?sslmode=disable
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  api:
+    image: rush-local
+    pull_policy: never # migrate builds it
+    entrypoint: ["/api"]
+    environment:
+      RUSH_API_ADDR: 0.0.0.0:8090
+      RUSH_ALLOW_NON_LOOPBACK: "1" # published on loopback only, below
+      RUSH_INSTANCE: compose
+      RUSH_WEB_DIR: /web
+      RUSH_DATABASE_URL: postgres://rush_app:${RUSH_APP_PASSWORD}@postgres:5432/rush?sslmode=disable
+      RUSH_VERIFY_DATABASE_URL: postgres://rush_verify:${RUSH_VERIFY_PASSWORD}@postgres:5432/rush?sslmode=disable
+      RUSH_PROVIDER_VERIFY_DATABASE_URL: postgres://rush_verify:${RUSH_VERIFY_PASSWORD}@postgres:5432/rush_provider?sslmode=disable
+      RUSH_PAYMENT_CONTROL_URL: http://127.0.0.1:8092 # the provider shares this network namespace
+      RUSH_REDIS_URL: redis://:${RUSH_REDIS_PASSWORD}@redis:6379/0
+    ports: ["127.0.0.1:${RUSH_API_PORT:-8090}:8090"]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+
+  # The provider has fault controls, and both of these refuse any address but
+  # loopback. They share the API's network namespace, so 127.0.0.1 is the same
+  # place for all three, and neither port is published. The namespace ends with
+  # the API, so whoever lives in it is restarted along with it.
+  provider:
+    image: rush-local
+    pull_policy: never # migrate builds it
+    entrypoint: ["/provider"]
+    network_mode: service:api
+    environment:
+      RUSH_INSTANCE: compose
+      RUSH_PROVIDER_DATABASE_URL: postgres://rush_provider:${RUSH_PROVIDER_PASSWORD}@postgres:5432/rush_provider?sslmode=disable
+      RUSH_CALLBACK_URL: http://127.0.0.1:8094/payments/callbacks
+      RUSH_CALLBACK_SECRET: ${RUSH_CALLBACK_SECRET}
+    depends_on: &with-api { api: { condition: service_started, restart: true } }
+
+  worker:
+    image: rush-local
+    pull_policy: never # migrate builds it
+    entrypoint: ["/worker"]
+    network_mode: service:api
+    environment:
+      RUSH_INSTANCE: compose
+      RUSH_DATABASE_URL: postgres://rush_app:${RUSH_APP_PASSWORD}@postgres:5432/rush?sslmode=disable
+      RUSH_PROVIDER_URL: http://127.0.0.1:8092
+      RUSH_CALLBACK_SECRET: ${RUSH_CALLBACK_SECRET}
+    depends_on: *with-api
+
+  # Optional: `rush up --docker --observe`. Nothing above needs these two, and
+  # the page has its own operations view. Prometheus shares the namespace of the
+  # programs because their metrics answer to loopback only. Its own port is not
+  # published. Grafana is, on loopback, and lets visitors look but not change.
+  prometheus:
+    profiles: [observe]
+    image: prom/prometheus:v3.16.0@sha256:e04987641b57704f408e31f6373ba4138ecf27cb4a165d24aabb6c38fddd0f06
+    network_mode: service:api
+    command: [--config.file=/etc/prometheus/prometheus.yml, --storage.tsdb.path=/prometheus, --storage.tsdb.retention.time=1d, --enable-feature=exemplar-storage]
+    volumes: ["./deploy/prometheus:/etc/prometheus:ro"]
+    depends_on: *with-api
+
+  grafana:
+    profiles: [observe]
+    image: grafana/grafana:13.4.1@sha256:5733544633c2af3000acf7cb689848aaa9a87f8562d15e3f27b3f0f1341263a7
+    environment:
+      RUSH_PROMETHEUS_URL: http://api:9090 # Prometheus lives in that namespace
+      RUSH_PAGE_URL: http://127.0.0.1:${RUSH_API_PORT:-8090}
+      RUSH_DASHBOARDS: /dashboards
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_AUTH_DISABLE_LOGIN_FORM: "true"
+      GF_SECURITY_DISABLE_INITIAL_ADMIN_CREATION: "true"
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /dashboards/rush.json
+      # It asks nobody outside for anything.
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_ANALYTICS_CHECK_FOR_PLUGIN_UPDATES: "false"
+      GF_NEWS_NEWS_FEED_ENABLED: "false"
+      GF_PLUGINS_PREINSTALL_DISABLED: "true"
+      # Each would be a process of its own, 1 GB in all. Only Prometheus is asked.
+      GF_PLUGINS_DISABLE_PLUGINS: cloudwatch,elasticsearch,grafana-azure-monitor-datasource,grafana-postgresql-datasource,grafana-pyroscope-datasource,influxdb,jaeger,loki,mssql,mysql,opentsdb,stackdriver,tempo,zipkin
+    ports: ["127.0.0.1:${RUSH_GRAFANA_PORT:-3000}:3000"]
+    volumes: ["./deploy/grafana/provisioning:/etc/grafana/provisioning:ro", "./deploy/grafana/dashboards:/dashboards:ro"]
+
+volumes:
+  postgres:

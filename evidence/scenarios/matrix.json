@@ -1,0 +1,506 @@
+{
+ "schema": 1,
+ "source": "measured",
+ "revision": "worktree-134a95d02983",
+ "failed": [],
+ "missing": [],
+ "scenarios": [
+  {
+   "id": "F01",
+   "name": "forced race on the unprotected copy",
+   "command": "rush scenario F01",
+   "artifact": "evidence/scenarios/F01.json",
+   "passed": true,
+   "tests": [
+    "TestF01ForcedRaceIssuesTwoReceipts"
+   ],
+   "runs": 0,
+   "processes": [
+    "run_vqi3jw6iznrje86n"
+   ]
+  },
+  {
+   "id": "F02",
+   "name": "the same race on RUSH",
+   "command": "rush scenario F02",
+   "artifact": "evidence/scenarios/F02.json",
+   "passed": true,
+   "tests": [
+    "TestF02OneWinnerPerRace"
+   ],
+   "runs": 20
+  },
+  {
+   "id": "F03",
+   "name": "a hundred buyers for one seat",
+   "command": "rush scenario F03",
+   "artifact": "evidence/scenarios/F03.json",
+   "passed": true,
+   "tests": [
+    "TestF03OneOfAHundredWins"
+   ],
+   "runs": 5
+  },
+  {
+   "id": "F04",
+   "name": "the same claim twenty times",
+   "command": "rush scenario F04",
+   "artifact": "evidence/scenarios/F04.json",
+   "passed": true,
+   "tests": [
+    "TestF04IdenticalCommandsShareOneAnswer"
+   ],
+   "runs": 1
+  },
+  {
+   "id": "F05",
+   "name": "a key used for another seat",
+   "command": "rush scenario F05",
+   "artifact": "evidence/scenarios/F05.json",
+   "passed": true,
+   "tests": [
+    "TestF05KeyReuseWithAnotherSeatIsRefused"
+   ],
+   "runs": 1
+  },
+  {
+   "id": "F06",
+   "name": "a lost reply",
+   "command": "rush scenario F06",
+   "artifact": "evidence/scenarios/F06.json",
+   "passed": true,
+   "tests": [
+    "TestF06LostReplyLeadsToTheSameOrder"
+   ],
+   "runs": 1
+  },
+  {
+   "id": "F07",
+   "name": "waiting across the deadline",
+   "command": "rush scenario F07",
+   "artifact": "evidence/scenarios/F07.json",
+   "passed": true,
+   "tests": [
+    "TestF07BlockedRequestsJudgeTheDeadlineWhenTheyGetTheRow",
+    "TestF07CheckoutIsJudgedWhenItGetsTheRow"
+   ],
+   "runs": 2
+  },
+  {
+   "id": "F08",
+   "name": "two sweepers and a new buyer",
+   "command": "rush scenario F08",
+   "artifact": "evidence/scenarios/F08.json",
+   "passed": true,
+   "tests": [
+    "TestF08SweepersAndNewBuyerRaceForAnExpiredHold"
+   ],
+   "runs": 6
+  },
+  {
+   "id": "F09",
+   "name": "a declined payment",
+   "command": "rush scenario F09",
+   "artifact": "evidence/scenarios/F09.json",
+   "passed": true,
+   "tests": [
+    "TestF09DeclinedSeatIsSoldToSomebodyElse"
+   ],
+   "runs": 1
+  },
+  {
+   "id": "F10",
+   "name": "a late approval",
+   "command": "rush scenario F10",
+   "artifact": "evidence/scenarios/F10.json",
+   "passed": true,
+   "tests": [
+    "TestF10LateApprovalIsVoidedAndLeavesTheNewOwnerAlone",
+    "TestF10LateApprovalAtEveryStageOfTheNextSale"
+   ],
+   "runs": 5
+  },
+  {
+   "id": "F11",
+   "name": "repeated and disordered callbacks",
+   "command": "rush scenario F11",
+   "artifact": "evidence/scenarios/F11.json",
+   "passed": true,
+   "tests": [
+    "TestF11RepeatedAndOutOfOrderCallbacks"
+   ],
+   "runs": 1
+  },
+  {
+   "id": "F12",
+   "name": "worker killed after claiming a job",
+   "command": "rush scenario F12",
+   "artifact": "evidence/scenarios/F12.json",
+   "passed": true,
+   "tests": [
+    "TestAbandonedAttemptsAreFinishedByTheNextWorker"
+   ],
+   "runs": 8,
+   "processes": [
+    "run_4i7c5qk9dg8gz7zt",
+    "run_6e6p3ucvaidpjuga",
+    "run_ut89y7cfpadc7svb",
+    "run_kuwy97bzc5dsvxkt"
+   ]
+  },
+  {
+   "id": "F13",
+   "name": "worker killed after the payment",
+   "command": "rush scenario F13",
+   "artifact": "evidence/scenarios/F13.json",
+   "passed": true,
+   "tests": [
+    "TestAbandonedAttemptsAreFinishedByTheNextWorker"
+   ],
+   "runs": 8,
+   "processes": [
+    "run_485vppxdf56txq7k",
+    "run_enmbkkkpv57m497q",
+    "run_mptjm7bjcm4avn7w",
+    "run_8jrpe6bgwuzj5c2z"
+   ]
+  },
+  {
+   "id": "F14",
+   "name": "API restarted after a sale",
+   "command": "rush scenario F14",
+   "artifact": "evidence/scenarios/F14.json",
+   "passed": true,
+   "tests": [],
+   "runs": 0,
+   "processes": [
+    "run_a6z3x4i8udbszqmf"
+   ]
+  },
+  {
+   "id": "F15",
+   "name": "Redis lost",
+   "command": "rush scenario F15",
+   "artifact": "evidence/scenarios/F15.json",
+   "passed": true,
+   "tests": [
+    "TestF15PositionsSurviveLosingTheCache",
+    "TestF15UnreachableCacheIsReportedAndIgnored"
+   ],
+   "runs": 3
+  },
+  {
+   "id": "F16",
+   "name": "a spectator comes back",
+   "command": "rush scenario F16",
+   "artifact": "evidence/scenarios/F16.json",
+   "passed": true,
+   "tests": [
+    "TestF16SpectatorsResumeWithoutAGap"
+   ],
+   "runs": 2
+  },
+  {
+   "id": "F17",
+   "name": "a spectator stops reading",
+   "command": "rush scenario F17",
+   "artifact": "evidence/scenarios/F17.json",
+   "passed": true,
+   "tests": [
+    "TestF17SpectatorWhoStopsReading"
+   ],
+   "runs": 1
+  },
+  {
+   "id": "F18",
+   "name": "a full line",
+   "command": "rush scenario F18",
+   "artifact": "evidence/scenarios/F18.json",
+   "passed": true,
+   "tests": [
+    "TestF18FullLineRefusesTheRest",
+    "TestF18StuckLineDoesNotStopTheSale"
+   ],
+   "runs": 2
+  },
+  {
+   "id": "F19",
+   "name": "two runs with the same labels",
+   "command": "rush scenario F19",
+   "artifact": "evidence/scenarios/F19.json",
+   "passed": true,
+   "tests": [
+    "TestF19RunsDoNotInterfere",
+    "TestF19PaymentsOfDifferentRunsStayApart",
+    "TestF19LinesOfDifferentRunsStayApart",
+    "TestF19CachesOfDifferentInstancesStayApart"
+   ],
+   "runs": 8
+  },
+  {
+   "id": "F20",
+   "name": "a damaged recording",
+   "command": "rush scenario F20",
+   "artifact": "evidence/scenarios/F20.json",
+   "passed": true,
+   "tests": [
+    "TestF20RecordingIsCheckedWithoutADatabase"
+   ],
+   "runs": 2,
+   "browser": [
+    "1 passed (4.7s)"
+   ]
+  },
+  {
+   "id": "F21",
+   "name": "one buyer, two seats",
+   "command": "rush scenario F21",
+   "artifact": "evidence/scenarios/F21.json",
+   "passed": true,
+   "tests": [
+    "TestF21OneBuyerCannotHoldTwoSeats",
+    "TestF21ExpiredHoldFreesItsBuyerForExactlyOneSeat"
+   ],
+   "runs": 11
+  },
+  {
+   "id": "F22",
+   "name": "events saved out of order",
+   "command": "rush scenario F22",
+   "artifact": "evidence/scenarios/F22.json",
+   "passed": true,
+   "tests": [
+    "TestF22LowerEventCommitsAfterAHigherOne"
+   ],
+   "runs": 1
+  },
+  {
+   "id": "F23",
+   "name": "an old worker comes back",
+   "command": "rush scenario F23",
+   "artifact": "evidence/scenarios/F23.json",
+   "passed": true,
+   "tests": [
+    "TestF23ReturningWorkerChangesNothing"
+   ],
+   "runs": 1,
+   "processes": [
+    "run_jpbbbctt2hes4evc"
+   ]
+  },
+  {
+   "id": "F24",
+   "name": "the provider stays down",
+   "command": "rush scenario F24",
+   "artifact": "evidence/scenarios/F24.json",
+   "passed": true,
+   "tests": [
+    "TestF24OutageLeavesAnUnresolvedCaptureUntilReconciled"
+   ],
+   "runs": 1,
+   "processes": [
+    "run_uuiacywidyriq67q"
+   ]
+  }
+ ],
+ "runsLeftUnfinishedByTheirTest": [
+  {
+   "scenario": "F04",
+   "runId": "run_i5xh6jpu6yhniuwm",
+   "verdict": "INCOMPLETE",
+   "notHolding": [
+    "I8, Every buyer is accounted for: 2 planned, 1 settled"
+   ],
+   "unresolved": []
+  },
+  {
+   "scenario": "F05",
+   "runId": "run_rmuiciq9zi6c9626",
+   "verdict": "INCOMPLETE",
+   "notHolding": [
+    "I8, Every buyer is accounted for: 2 planned, 1 settled"
+   ],
+   "unresolved": []
+  },
+  {
+   "scenario": "F10",
+   "runId": "run_vkwe898tnnumjigp",
+   "verdict": "INCOMPLETE",
+   "notHolding": [
+    "I8, Every buyer is accounted for: 2 planned, 1 settled"
+   ],
+   "unresolved": []
+  },
+  {
+   "scenario": "F15",
+   "runId": "run_ead9bj7q988jnjzf",
+   "verdict": "INCOMPLETE",
+   "notHolding": [
+    "I8, Every buyer is accounted for: 50 planned, 16 settled"
+   ],
+   "unresolved": []
+  },
+  {
+   "scenario": "F15",
+   "runId": "run_ivhc4v4tmv6t7apx",
+   "verdict": "INCOMPLETE",
+   "notHolding": [
+    "I8, Every buyer is accounted for: 5 planned, 0 settled"
+   ],
+   "unresolved": []
+  },
+  {
+   "scenario": "F15",
+   "runId": "run_xpxhh3q86387tp32",
+   "verdict": "INCOMPLETE",
+   "notHolding": [
+    "I8, Every buyer is accounted for: 2 planned, 0 settled"
+   ],
+   "unresolved": []
+  },
+  {
+   "scenario": "F16",
+   "runId": "run_e6fkbkge8qgntgs5",
+   "verdict": "INCOMPLETE",
+   "notHolding": [
+    "I8, Every buyer is accounted for: 100 planned, 40 settled"
+   ],
+   "unresolved": []
+  },
+  {
+   "scenario": "F16",
+   "runId": "run_p3cfdf5v59qynu5j",
+   "verdict": "INCOMPLETE",
+   "notHolding": [
+    "I8, Every buyer is accounted for: 100 planned, 40 settled"
+   ],
+   "unresolved": []
+  },
+  {
+   "scenario": "F17",
+   "runId": "run_ytmup7e4qam52b9r",
+   "verdict": "INCOMPLETE",
+   "notHolding": [
+    "I8, Every buyer is accounted for: 100 planned, 11 settled"
+   ],
+   "unresolved": []
+  },
+  {
+   "scenario": "F18",
+   "runId": "run_tqrc6agzv2dufbiz",
+   "verdict": "INCOMPLETE",
+   "notHolding": [
+    "I8, Every buyer is accounted for: 40 planned, 0 settled"
+   ],
+   "unresolved": []
+  },
+  {
+   "scenario": "F18",
+   "runId": "run_wx2wzhx88pnfgieu",
+   "verdict": "INCOMPLETE",
+   "notHolding": [
+    "I8, Every buyer is accounted for: 86 planned, 0 settled"
+   ],
+   "unresolved": []
+  },
+  {
+   "scenario": "F19",
+   "runId": "run_2shuwd5pgqfbhb2i",
+   "verdict": "INCOMPLETE",
+   "notHolding": [
+    "I8, Every buyer is accounted for: 8 planned, 0 settled"
+   ],
+   "unresolved": []
+  },
+  {
+   "scenario": "F19",
+   "runId": "run_9asrtwh52zagqigc",
+   "verdict": "INCOMPLETE",
+   "notHolding": [
+    "I8, Every buyer is accounted for: 4 planned, 0 settled"
+   ],
+   "unresolved": []
+  },
+  {
+   "scenario": "F19",
+   "runId": "run_cmaytcgttzp5uw9j",
+   "verdict": "INCOMPLETE",
+   "notHolding": [
+    "I8, Every buyer is accounted for: 8 planned, 0 settled"
+   ],
+   "unresolved": []
+  },
+  {
+   "scenario": "F19",
+   "runId": "run_ep7w5itxzhy3fk7m",
+   "verdict": "INCOMPLETE",
+   "notHolding": [
+    "I8, Every buyer is accounted for: 2 planned, 1 settled"
+   ],
+   "unresolved": []
+  },
+  {
+   "scenario": "F19",
+   "runId": "run_knzmz2pmr67x77ze",
+   "verdict": "INCOMPLETE",
+   "notHolding": [
+    "I8, Every buyer is accounted for: 2 planned, 1 settled"
+   ],
+   "unresolved": []
+  },
+  {
+   "scenario": "F19",
+   "runId": "run_st8fvfuiqqpkkgzz",
+   "verdict": "INCOMPLETE",
+   "notHolding": [
+    "I8, Every buyer is accounted for: 2 planned, 1 settled"
+   ],
+   "unresolved": []
+  },
+  {
+   "scenario": "F19",
+   "runId": "run_uzyiv5zhgjq3epai",
+   "verdict": "INCOMPLETE",
+   "notHolding": [
+    "I8, Every buyer is accounted for: 2 planned, 1 settled"
+   ],
+   "unresolved": []
+  },
+  {
+   "scenario": "F19",
+   "runId": "run_x6hfa4sttpnxqxgm",
+   "verdict": "INCOMPLETE",
+   "notHolding": [
+    "I8, Every buyer is accounted for: 5 planned, 0 settled"
+   ],
+   "unresolved": []
+  },
+  {
+   "scenario": "F20",
+   "runId": "run_exefq4b3dz5kwg7c",
+   "verdict": "INCOMPLETE",
+   "notHolding": [
+    "I8, Every buyer is accounted for: 100 planned, 1 settled"
+   ],
+   "unresolved": []
+  },
+  {
+   "scenario": "F21",
+   "runId": "run_swxp3fgrj5m6gj3r",
+   "verdict": "INCOMPLETE",
+   "notHolding": [
+    "I8, Every buyer is accounted for: 2 planned, 1 settled"
+   ],
+   "unresolved": []
+  },
+  {
+   "scenario": "F22",
+   "runId": "run_rsbxx9q3h956wpa3",
+   "verdict": "INCOMPLETE",
+   "notHolding": [
+    "I8, Every buyer is accounted for: 100 planned, 2 settled"
+   ],
+   "unresolved": []
+  }
+ ]
+}

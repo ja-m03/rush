@@ -1,0 +1,273 @@
+{
+  "gate": "P10 the event stream",
+  "source": "measured",
+  "verdict": "passed",
+  "startedAt": "2026-12-26T06:23:50.488Z",
+  "elapsedMs": 346129,
+  "revision": "worktree-134a95d02983",
+  "machine": {
+    "os": "win32 10.0.26100",
+    "cpu": "AMD Ryzen 7 3700X 8-Core Processor",
+    "logicalCpus": 16,
+    "memoryGiB": 32,
+    "node": "v22.14.0"
+  },
+  "steps": [
+    {
+      "label": "build, and start an empty stack",
+      "ok": true,
+      "ms": 7529
+    },
+    {
+      "label": "102 spectators of one sale: some leave, the projector is killed, all end with the booked seats",
+      "ok": true,
+      "ms": 10844,
+      "detail": {
+        "runId": "run_6f4tpx7b2yg98myz",
+        "events": 263,
+        "digest": "dc9b09ed586f797e47ade0aaf6457a9ad733c6e5e534d48aacc39aa7dbd2488b",
+        "spectators": 102,
+        "leaver": {
+          "leftAfter": 31,
+          "missedWhileAway": 106
+        },
+        "connectionsOfTheNervousOne": 17,
+        "projectorKilledAt": 101,
+        "changesThatWaitedForTheNextOne": 5,
+        "bookedReadableMs": {
+          "p50Ms": 19.158,
+          "p95Ms": 84.268,
+          "maxMs": 140.815
+        },
+        "overtaken": 13,
+        "lagOfTheFirstSpectator": {
+          "events": 263,
+          "decidedToReadableMs": {
+            "p50": 19,
+            "p95": 84
+          },
+          "readableToHereMs": {
+            "p50": 14,
+            "p95": 28
+          },
+          "decidedToHereMs": {
+            "p50": 33,
+            "p95": 101,
+            "max": 163
+          }
+        },
+        "service": {
+          "watching": 0,
+          "limit": 200,
+          "messages": 13024,
+          "resyncs": {},
+          "overflows": 0,
+          "brokenOff": 0,
+          "sending": {
+            "count": 1024,
+            "p50Ms": 12.182,
+            "p95Ms": 12.844,
+            "maxMs": 13.285
+          },
+          "waiting": 0,
+          "oldestWaitingMs": 0
+        }
+      }
+    },
+    {
+      "label": "events that come again change nothing",
+      "ok": true,
+      "ms": 218,
+      "detail": {
+        "eventsRepeated": 526,
+        "unchanged": {
+          "cursor": "263",
+          "counts": {
+            "available": 4,
+            "held": 0,
+            "paying": 0,
+            "sold": 76,
+            "claims": 92
+          },
+          "digest": "dc9b09ed586f797e47ade0aaf6457a9ad733c6e5e534d48aacc39aa7dbd2488b"
+        }
+      }
+    },
+    {
+      "label": "the service stops, and is killed in mid-show: spectators resume",
+      "ok": true,
+      "ms": 6495,
+      "detail": {
+        "stopped": 1012,
+        "killed": 1006,
+        "resumedAt": 182,
+        "endedAt": 195,
+        "digest": "f74ffcd6c487c492a5a16a09bfdaf1925ba96a5d6081eea3c63aafe8bd248d74"
+      }
+    },
+    {
+      "label": "unit tests of the page's reducer and connection",
+      "ok": true,
+      "ms": 1213,
+      "detail": "Tests 42 passed (42)"
+    },
+    {
+      "label": "browser: recorded, then live with a lost message, an old one and a broken line",
+      "ok": true,
+      "ms": 110619,
+      "detail": [
+        "8 passed (19.3s)",
+        "8 passed (1.4m)"
+      ]
+    },
+    {
+      "label": "Go tests on real PostgreSQL with the race detector",
+      "ok": true,
+      "ms": 164903,
+      "detail": {
+        "raceDetector": true,
+        "tests": {
+          "F16 disconnect, gaps, old events": [
+            "TestF16SpectatorsResumeWithoutAGap",
+            "TestSpectatorsAreToldWhenTheServiceStops"
+          ],
+          "F17 slow spectators": [
+            "TestF17SpectatorWhoStopsReading",
+            "TestQueuesAreShortAndLateArrivalsMissNothing"
+          ],
+          "F22 commits out of order": [
+            "TestF22LowerEventCommitsAfterAHigherOne",
+            "TestLaterChangeOfASeatWaitsForTheEarlierOne"
+          ],
+          "counted once": [
+            "TestRepeatedEventsAreCountedOnce",
+            "TestVerifierNoticesDamagedLogs"
+          ],
+          "the sale does not wait": [
+            "TestStuckProjectorDoesNotHoldUpTheSale",
+            "TestLongSaleCostsNoMoreThanAShortOne"
+          ],
+          "who may listen": [
+            "TestStreamRefusals",
+            "TestContractMatchesRoutes"
+          ]
+        }
+      }
+    },
+    {
+      "label": "twelve sabotaged versions are each caught",
+      "ok": true,
+      "ms": 44286,
+      "detail": [
+        {
+          "sabotage": "the projector remembers how far it got instead of taking what is there",
+          "caught": true,
+          "seconds": 7.8,
+          "failed": [
+            "TestF22LowerEventCommitsAfterAHigherOne"
+          ],
+          "reason": "the late event: {Shown:0 Repeated:1 Waiting:0}"
+        },
+        {
+          "sabotage": "an event that comes again is shown again",
+          "caught": true,
+          "seconds": 8.3,
+          "failed": [
+            "TestRepeatedEventsAreCountedOnce"
+          ],
+          "reason": "event evt_dx4c3pp5pxra2zqg takes seat C-31 from AVAILABLE to version 1, but it is AVAILABLE at version 4"
+        },
+        {
+          "sabotage": "a change is shown before the one it follows",
+          "caught": true,
+          "seconds": 7.7,
+          "failed": [
+            "TestLaterChangeOfASeatWaitsForTheEarlierOne"
+          ],
+          "reason": "event evt_hvfw88u339mzdw48 takes seat C-01 from HELD to version 2, but it is AVAILABLE at version 0"
+        },
+        {
+          "sabotage": "everybody waits for the slowest spectator",
+          "caught": true,
+          "seconds": 22,
+          "failed": [
+            "TestQueuesAreShortAndLateArrivalsMissNothing"
+          ],
+          "reason": "steady stands at 5"
+        },
+        {
+          "sabotage": "a slow spectator's queue has no end",
+          "caught": true,
+          "seconds": 20.9,
+          "failed": [
+            "TestQueuesAreShortAndLateArrivalsMissNothing"
+          ],
+          "reason": "slow stands at 12"
+        },
+        {
+          "sabotage": "what happens while somebody joins is lost",
+          "caught": true,
+          "seconds": 21.2,
+          "failed": [
+            "TestQueuesAreShortAndLateArrivalsMissNothing"
+          ],
+          "reason": "late stands at 2"
+        },
+        {
+          "sabotage": "any page may listen in",
+          "caught": true,
+          "seconds": 6,
+          "failed": [
+            "TestStreamRefusals"
+          ],
+          "reason": "another page's crowd: 403 "
+        },
+        {
+          "sabotage": "the service leaves without a word",
+          "caught": true,
+          "seconds": 4.8,
+          "failed": [
+            "TestSpectatorsAreToldWhenTheServiceStops"
+          ],
+          "reason": "/local/audience/stream: failed to get reader: failed to read frame header: EOF"
+        },
+        {
+          "sabotage": "a message on its way is cut off when the service stops",
+          "caught": true,
+          "seconds": 5.4,
+          "failed": [
+            "TestStoppingDoesNotCutAMessageShort"
+          ],
+          "reason": "/v1/runs/run_aapggvq8b4bg3d4q/stream: failed to get reader: failed to read frame header: EOF"
+        },
+        {
+          "sabotage": "plans made for empty tables are kept for the whole sale",
+          "caught": true,
+          "seconds": 9.9,
+          "failed": [
+            "TestLongSaleCostsNoMoreThanAShortOne"
+          ],
+          "reason": "showing 100 events of 2740, and sending them once, read 142082"
+        },
+        {
+          "sabotage": "the view locks the seats that buyers need",
+          "caught": true,
+          "seconds": 12.5,
+          "failed": [
+            "TestStuckProjectorDoesNotHoldUpTheSale"
+          ],
+          "reason": "ERROR: canceling statement due to lock timeout (SQLSTATE 55P03)"
+        },
+        {
+          "sabotage": "the verifier does not look at the seats",
+          "caught": true,
+          "seconds": 7.2,
+          "failed": [
+            "TestVerifierNoticesDamagedLogs"
+          ],
+          "reason": "another owner: MATCHES, failing [], <nil>"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "drills": [
+    {
+      "name": "rivals", "scenario": "F03", "preset": "collision", "limitMs": 15000, "fault": "none",
+      "title": "A hundred buyers want one seat",
+      "happens": "A hundred people press the button for seat C-07 at the same moment.",
+      "trigger": "100 HTTP clients wait at one start signal, then each sends one claim. Whoever gets the seat pays for it.",
+      "expect": "One person gets the seat and one order. The other 99 are told that it is taken."
+    },
+    {
+      "name": "double-click", "scenario": "F04", "preset": "duel", "limitMs": 10000, "fault": "none",
+      "title": "Mara presses Pay eight times",
+      "happens": "Nothing seems to happen, so Mara keeps clicking.",
+      "trigger": "Eight copies of the same checkout go out at once, each on its own connection, all with the same key.",
+      "expect": "All eight get the same answer. Mara has one order and pays once."
+    },
+    {
+      "name": "late-approval", "scenario": "F10", "preset": "late-approval", "limitMs": 15000, "fault": "answer_delayed",
+      "title": "The approval comes too late",
+      "happens": "The payment service thinks about Mara's payment for longer than Mara may take. The seat goes to Jonah. Then the approval arrives.",
+      "trigger": "The payment service answers after 1.5 seconds. Mara has 1 second.",
+      "expect": "Jonah keeps the seat. Mara's approval is cancelled and no money is taken from Mara."
+    },
+    {
+      "name": "lost-reply", "scenario": "F06", "preset": "duel", "limitMs": 10000, "fault": "connection_cut",
+      "title": "The answer never arrives",
+      "happens": "Mara pays, the service saves it, and the connection drops before the answer reaches Mara.",
+      "trigger": "The client closes its connection as soon as the checkout is stored, without reading the answer. Then it asks again with the same key.",
+      "expect": "The second try finds the first one. Mara has one order and pays once."
+    },
+    {
+      "name": "worker-restart", "scenario": "F12", "preset": "worker-restart", "limitMs": 20000, "fault": "process_killed",
+      "title": "The payment worker is killed",
+      "happens": "A worker is waiting for the payment service when its process is ended. Nobody told it to finish first.",
+      "trigger": "A test harness starts a worker for this sale only, ends its process with the payment in its hands, and starts another one. The worker that serves everybody else is never touched.",
+      "expect": "The seat stays reserved for Mara. The second worker finishes the payment, once."
+    },
+    {
+      "name": "spectator", "scenario": "F16", "preset": "payments", "limitMs": 15000, "fault": "connection_cut",
+      "title": "A spectator drops out",
+      "happens": "Somebody watches the sale and loses the connection. The sale goes on without them.",
+      "trigger": "The spectator's connection is cut after the first change. Meanwhile Mara's payment is declined and Jonah buys the seat. Then the spectator comes back.",
+      "expect": "Buyers notice nothing. The spectator gets every missed change once and ends with the right picture."
+    }
+  ]
+}

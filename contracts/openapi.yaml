@@ -1,0 +1,622 @@
+openapi: 3.1.0
+info:
+  title: RUSH local booking API
+  version: 0.8.0
+  description: |
+    Loopback only. Synthetic buyers and synthetic payments. A booking goes from
+    HELD to PAYMENT_PENDING to CONFIRMED. Every response carries
+    X-Request-Id. Requests with a foreign Host or Origin get 403.
+servers:
+  - url: http://127.0.0.1:8090
+paths:
+  /health/live:
+    get:
+      summary: The process answers. Says nothing about the database.
+      responses: { "200": { description: Live } }
+  /health/ready:
+    get:
+      summary: The database is reachable at the expected schema version.
+      responses:
+        "200": { description: Ready }
+        "503": { description: Not ready. The body names the dependency. }
+  /local/session:
+    post:
+      summary: Open a control session for this machine's page or command line.
+      description: Sets an HttpOnly, SameSite=Strict cookie. It is not a buyer session.
+      responses: { "200": { description: Cookie set } }
+  /local/scenarios:
+    post:
+      summary: Race real HTTP clients through this API, then verify the run.
+      description: |
+        Differs from the brief, which placed scenarios under an existing run.
+        Each scenario makes its own run so it always starts from fresh
+        inventory. One scenario runs at a time.
+      security: [{ control: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, additionalProperties: false, required: [name], properties: { name: { enum: [duel, waiting-room] } } }
+            example: { name: duel }
+      responses:
+        "200": { description: "The recording (trace.schema.json, or waiting-room.schema.json) and the separate check of it" }
+        "401": { $ref: "#/components/responses/Problem" }
+        "409": { $ref: "#/components/responses/Problem" }
+        "422": { $ref: "#/components/responses/Problem" }
+  /local/audience:
+    get:
+      summary: How the simulated crowd is doing.
+      description: Afterwards /v1/runs/{run}/report has what every buyer saw (audience.schema.json) and the separate check.
+      responses: { "200": { $ref: "#/components/responses/Crowd" } }
+    post:
+      summary: Send the frozen 200-buyer crowd through this API.
+      description: |
+        Answers at once. The buyers are HTTP clients that can only connect to
+        this machine. Nothing but the preset can be chosen, and no larger one:
+        those run from the command line in a program of their own.
+      security: [{ control: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, additionalProperties: false, required: [preset], properties: { preset: { enum: [smoke] } } }
+      responses:
+        "202": { $ref: "#/components/responses/Crowd" }
+        "401": { $ref: "#/components/responses/Problem" }
+        "409": { $ref: "#/components/responses/Problem" }
+        "422": { $ref: "#/components/responses/Problem" }
+        "503": { $ref: "#/components/responses/Problem" }
+    delete:
+      summary: The kill switch.
+      description: Nobody new starts. Requests that are out may still return, for at most 10 seconds. The report then says what was missing.
+      security: [{ control: [] }]
+      responses:
+        "202": { $ref: "#/components/responses/Crowd" }
+        "401": { $ref: "#/components/responses/Problem" }
+  /local/audience/stream:
+    get:
+      summary: The same state over WebSocket, sent whenever it changes.
+      description: Not a log. Whoever is behind gets only the newest state. It is repeated every 2 seconds as a sign of life.
+      responses:
+        "101": { description: "Text messages with the same body as GET /local/audience" }
+        "403": { $ref: "#/components/responses/Problem" }
+        "426": { $ref: "#/components/responses/Problem" }
+        "503": { $ref: "#/components/responses/Problem" }
+  /local/drills:
+    get:
+      summary: How the experiment is going.
+      description: |
+        doing is one sentence about right now. missing names the experiments that
+        cannot run here and why. Afterwards /v1/runs/{run}/report has what happened
+        (drill.schema.json) and the separate check of it.
+      responses: { "200": { $ref: "#/components/responses/DrillState" } }
+    post:
+      summary: Start one of the listed experiments.
+      description: |
+        Answers at once. Differs from the brief, which placed scenarios under an
+        existing run: each experiment makes a run of its own. Only a name from the
+        list can be chosen, never an address, a time, a program or an amount. One
+        runs at a time (409), and the next one may start a second later (429).
+      security: [{ control: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, additionalProperties: false, required: [name], properties: { name: { enum: [rivals, double-click, late-approval, lost-reply, worker-restart, spectator] } } }
+            example: { name: late-approval }
+      responses:
+        "202": { $ref: "#/components/responses/DrillState" }
+        "401": { $ref: "#/components/responses/Problem" }
+        "409": { $ref: "#/components/responses/Problem" }
+        "422": { $ref: "#/components/responses/Problem" }
+        "429": { $ref: "#/components/responses/Problem" }
+        "503": { $ref: "#/components/responses/Problem" }
+    delete:
+      summary: Stop the experiment.
+      description: Nothing new is done. Seats that are held are given back, and payments that have begun are finished. Doing it twice, or when nothing runs, changes nothing.
+      security: [{ control: [] }]
+      responses:
+        "202": { $ref: "#/components/responses/DrillState" }
+        "401": { $ref: "#/components/responses/Problem" }
+  /local/drills/catalog:
+    get:
+      summary: Every experiment there is, in plain words.
+      responses: { "200": { description: The content of drills.json } }
+  /local/drills/stream:
+    get:
+      summary: The state of the experiment over WebSocket, sent whenever it changes.
+      description: Not a log. Whoever is behind gets only the newest state. It is repeated every 2 seconds as a sign of life.
+      responses:
+        "101": { description: "Text messages with the same body as GET /local/drills" }
+        "403": { $ref: "#/components/responses/Problem" }
+        "426": { $ref: "#/components/responses/Problem" }
+        "503": { $ref: "#/components/responses/Problem" }
+  /local/operations:
+    get:
+      summary: The last ten minutes of the service, for the operations view.
+      description: |
+        A sample every two seconds, and the payment operations worth a look:
+        unresolved and unfinished ones first, then the slowest, 250 at most.
+        This needs no monitoring system. It answers without a database too. Then
+        payments is null, and so are the database parts of the samples: that is
+        not the same as zero. readAt says when the database last answered.
+      parameters:
+        - name: after
+          in: query
+          description: The number of the last sample you have. They start again at 1 when service changes.
+          schema: { type: integer, minimum: 0 }
+      responses:
+        "200":
+          description: Samples after that one, and payments
+          content:
+            application/json:
+              example:
+                service: svc_0123456789abcdef
+                at: "2026-12-25T10:00:04.1Z"
+                everyMs: 2000
+                windowMs: 600000
+                lateMs: 2000
+                readAt: "2026-12-25T10:00:04Z"
+                samples:
+                  - seq: 2
+                    at: "2026-12-25T10:00:04Z"
+                    overMs: 2000
+                    requests: 14
+                    errors: 0
+                    p95Ms: 9.4
+                    poolWaits: 0
+                    changes: 6
+                    database: { jobsDue: 0, jobsWorking: 1, jobsLater: 0, oldestOpenMs: 1204, oldestDueMs: 0, exhausted: 0, refused: 0, unshown: 0, oldestUnshownMs: 0, waiting: 0, shopping: 0 }
+                payments:
+                  - { trace: req_0123456789abcdef, runId: run_0123456789abcdef, seatId: C-07, operation: "chk_0123456789abcdef:authorize", kind: authorize, state: open, attempts: 1, startedAt: "2026-12-25T10:00:03Z", tookMs: 1204 }
+                paymentsTotal: 1
+        "422": { description: INVALID_SAMPLE }
+  /local/stream:
+    get:
+      summary: How spectators are being served.
+      description: |
+        Who is watching, who was let go and why, how long sending takes, and how
+        many events are committed but not in the log yet. Never affects readiness:
+        seats can be sold while nobody can watch.
+      responses: { "200": { description: Counts since the process started } }
+  /local/traces/{trace}:
+    get:
+      summary: Everything that followed from one request to pay.
+      description: |
+        Put together from what each program wrote down: the request, its payment
+        operations, every try with its beginning, end and result, every answer
+        and every change of the seat. The name is the X-Request-Id of the
+        checkout. The API, the worker and the provider have it in their logs.
+      parameters:
+        - { name: trace, in: path, required: true, schema: { type: string, pattern: "^req_[a-z0-9]{16}$" } }
+      responses:
+        "200":
+          description: The steps in the order they happened, 200 at most. A step without endedAt is under way, or its worker died.
+          content:
+            application/json:
+              example:
+                trace: req_0123456789abcdef
+                runId: run_0123456789abcdef
+                seatId: C-07
+                buyerId: buyer-a
+                holdId: hold_0123456789abcdef
+                checkoutId: chk_0123456789abcdef
+                state: CONFIRMED
+                startedAt: "2026-12-25T10:00:03Z"
+                readAt: "2026-12-25T10:00:09Z"
+                steps:
+                  - { what: attempt, by: worker, at: "2026-12-25T10:00:03.1Z", endedAt: "2026-12-25T10:00:05.1Z", operation: "chk_0123456789abcdef:authorize", kind: authorize, attempt: 1, worker: wrk_0123456789abcdef, result: no_answer, leaseEndsAt: "2026-12-25T10:00:18.1Z" }
+                truncated: false
+        "404": { description: NO_TRACE }
+        "503": { description: BUSY or DATABASE_UNAVAILABLE }
+  /metrics:
+    get:
+      summary: Counters, gauges and histograms in the format Prometheus reads.
+      description: |
+        Every label has a closed list of values and every series exists from the
+        start, so their number does not depend on buyers, runs or seats. Asked
+        for OpenMetrics it adds exemplars, which name traces.
+      responses:
+        "200": { description: All series of this program }
+  /v1/runs:
+    post:
+      summary: Create isolated inventory from a frozen preset.
+      security: [{ control: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, additionalProperties: false, required: [preset], properties: { preset: { enum: [duel, collision, payments, late-approval, waiting-room, smoke, soak, show, rung-2500, rung-5000, release] } } }
+            example: { preset: duel }
+      responses:
+        "201": { description: "Run ID, manifest digest and one session token per synthetic buyer. Tokens are shown once." }
+        "401": { $ref: "#/components/responses/Problem" }
+        "422": { $ref: "#/components/responses/Problem" }
+  /v1/runs/{run}:
+    get:
+      summary: Run identity and current counts.
+      parameters: [{ $ref: "#/components/parameters/run" }]
+      responses:
+        "200": { description: Run }
+        "404": { $ref: "#/components/responses/Problem" }
+  /v1/runs/{run}/report:
+    get:
+      summary: The stored recording and its verification.
+      parameters: [{ $ref: "#/components/parameters/run" }]
+      responses:
+        "200": { description: Recording and report }
+        "404": { $ref: "#/components/responses/Problem" }
+  /v1/runs/{run}/snapshot:
+    get:
+      summary: Every seat as spectators see it, and the cursor it belongs to.
+      description: |
+        One consistent read (stream.schema.json). Follow it with the stream, from
+        this cursor. It can be a moment behind the booking tables, never ahead,
+        and nothing is ever booked by it.
+      parameters: [{ $ref: "#/components/parameters/run" }]
+      responses:
+        "200": { description: Seats, counts, digest and cursor }
+        "404": { $ref: "#/components/responses/Problem" }
+  /v1/runs/{run}/stream:
+    get:
+      summary: What happens to the seats, over WebSocket.
+      description: |
+        Messages are described in stream.schema.json. Sends everything after the
+        given cursor and then each event as it becomes visible. Events may arrive
+        twice, so skip every cursor you have. If one is missing, connect again
+        with the cursor you have. After a resync message read a new snapshot.
+        A client that does not keep up is disconnected. Clients send nothing.
+      parameters:
+        - $ref: "#/components/parameters/run"
+        - { name: after, in: query, required: false, schema: { type: string, pattern: "^(0|[1-9][0-9]{0,17})$" }, description: Cursor of the last event you have }
+      responses:
+        "101": { description: Connected }
+        "403": { $ref: "#/components/responses/Problem" }
+        "404": { $ref: "#/components/responses/Problem" }
+        "422": { $ref: "#/components/responses/Problem" }
+        "426": { $ref: "#/components/responses/Problem" }
+        "503": { $ref: "#/components/responses/Problem" }
+  /v1/runs/{run}/admissions:
+    get:
+      summary: The waiting room of a run, with its tickets in order, 200 at a time.
+      parameters:
+        - $ref: "#/components/parameters/run"
+        - { name: after, in: query, required: false, schema: { type: integer, minimum: 0 }, description: Only tickets after this number }
+      responses:
+        "200": { description: "Limits, counts and tickets, with truncated set when more follow" }
+        "404":
+          description: NO_WAITING_ROOM, buyers of this run may claim seats right away
+          content: { application/json: { schema: { $ref: "#/components/schemas/Problem" } } }
+        "422": { $ref: "#/components/responses/Problem" }
+    post:
+      summary: Join the line once, or get the ticket back.
+      description: |
+        Tickets are numbered 1, 2, 3 in the order in which joining was committed,
+        and people are called strictly in that order. When two arrive together,
+        the one whose transaction gets the line first is first. Nothing a client
+        sends, and nothing about its connection afterwards, changes the order.
+
+        The same Idempotency-Key always returns the same ticket, whatever became
+        of it. While a ticket is waiting or admitted, any key returns it. After
+        leaving or running out of time, a new key gives a new ticket at the end.
+
+        A grant is time to shop: grantTtlMs from grantedAt. It ends with an
+        order, by leaving, at grantExpiresAt, or when every seat is sold. It is
+        needed to claim a seat, and for nothing after that. A hold, a payment
+        or an order never ends because a grant did.
+
+        429 never means that a seat is gone. QUEUE_FULL: the line has reached
+        its limit. INTAKE_BUSY: too many requests at once. In both cases nothing
+        was changed.
+      security: [{ buyer: [] }]
+      parameters:
+        - $ref: "#/components/parameters/run"
+        - { name: Idempotency-Key, in: header, required: true, schema: { type: string, pattern: "^[A-Za-z0-9._:-]{8,128}$" } }
+      responses:
+        "200":
+          description: The ticket this buyer already had, or state OPEN in a run without a waiting room
+          content: { application/json: { schema: { $ref: "#/components/schemas/Ticket" } } }
+        "201":
+          description: A new ticket
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Ticket" }
+              example: { requestId: req_…, runId: run_…, state: WAITING, ticket: 12, ahead: 8, aheadFrom: cache, enqueuedAt: "2026-01-01T00:00:00.123456Z" }
+        "400": { $ref: "#/components/responses/Problem" }
+        "401": { $ref: "#/components/responses/Problem" }
+        "403": { $ref: "#/components/responses/Problem" }
+        "409":
+          description: SOLD_OUT or BUYER_ALREADY_BOOKED
+          content: { application/json: { schema: { $ref: "#/components/schemas/Problem" } } }
+        "429":
+          description: QUEUE_FULL or INTAKE_BUSY, with Retry-After in seconds
+          content: { application/json: { schema: { $ref: "#/components/schemas/Problem" } } }
+        "503": { $ref: "#/components/responses/Problem" }
+  /v1/runs/{run}/admissions/me:
+    get:
+      summary: This buyer's newest ticket, its state, and the grant once there is one.
+      description: |
+        ahead counts the people in front who are still waiting. aheadFrom says
+        who counted. The cache can be a moment behind and is then too high,
+        never too low. State and grant always come from the database.
+      security: [{ buyer: [] }]
+      parameters: [{ $ref: "#/components/parameters/run" }]
+      responses:
+        "200":
+          description: Ticket
+          content: { application/json: { schema: { $ref: "#/components/schemas/Ticket" } } }
+        "401": { $ref: "#/components/responses/Problem" }
+        "403": { $ref: "#/components/responses/Problem" }
+        "404":
+          description: NOT_IN_LINE
+          content: { application/json: { schema: { $ref: "#/components/schemas/Problem" } } }
+        "429": { $ref: "#/components/responses/Problem" }
+        "503": { $ref: "#/components/responses/Problem" }
+    delete:
+      summary: Give the place up. A seat already held is not touched.
+      description: Leaving twice is the same as leaving once.
+      security: [{ buyer: [] }]
+      parameters: [{ $ref: "#/components/parameters/run" }]
+      responses:
+        "200":
+          description: The ticket as it ended
+          content: { application/json: { schema: { $ref: "#/components/schemas/Ticket" } } }
+        "401": { $ref: "#/components/responses/Problem" }
+        "403": { $ref: "#/components/responses/Problem" }
+        "404": { $ref: "#/components/responses/Problem" }
+        "429": { $ref: "#/components/responses/Problem" }
+        "503": { $ref: "#/components/responses/Problem" }
+  /v1/runs/{run}/holds:
+    post:
+      summary: Claim one seat for the buyer the session belongs to.
+      description: |
+        Repeating a command with the same Idempotency-Key and body returns the
+        stored answer with Idempotent-Replayed: true. That includes refusals.
+        A 5xx answer is never stored: the outcome is unknown, so retry with the
+        same key.
+
+        A stored 201 describes the original decision. It does not renew the
+        hold or take the seat again: read the seat for the current state.
+
+        In a run with a waiting room the buyer needs a grant that is good when
+        the seat is decided. Otherwise the answer is 403 ADMISSION_REQUIRED or
+        410 ADMISSION_EXPIRED. Losing a seat to somebody else does not end the grant.
+
+        A hold is live while the database clock, read after the seat is locked,
+        is before expiresAt. At that exact time it has expired and another
+        buyer's claim succeeds.
+      security: [{ buyer: [] }]
+      parameters:
+        - $ref: "#/components/parameters/run"
+        - { name: Idempotency-Key, in: header, required: true, schema: { type: string, pattern: "^[A-Za-z0-9._:-]{8,128}$" } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, additionalProperties: false, required: [seatId], properties: { seatId: { type: string, pattern: "^[A-Y]-(0[1-9]|[1-3][0-9]|40)$" } } }
+            example: { seatId: C-07 }
+      responses:
+        "201":
+          description: Held
+          content:
+            application/json:
+              example: { requestId: req_…, commandId: cmd_…, runId: run_…, seatId: C-07, seatVersion: 1, holdId: hold_…, state: HELD, decidedAt: "2026-01-01T00:00:00.123456Z", expiresAt: "2026-01-01T00:02:00.123456Z" }
+        "400": { $ref: "#/components/responses/Problem" }
+        "401": { $ref: "#/components/responses/Problem" }
+        "403": { $ref: "#/components/responses/Problem" }
+        "404": { $ref: "#/components/responses/Problem" }
+        "409":
+          description: SEAT_UNAVAILABLE, BUYER_HAS_ACTIVE_HOLD, BUYER_ALREADY_BOOKED, SOLD_OUT or IDEMPOTENCY_KEY_REUSED
+          content: { application/json: { schema: { $ref: "#/components/schemas/Problem" } } }
+        "413": { $ref: "#/components/responses/Problem" }
+        "422": { $ref: "#/components/responses/Problem" }
+        "503": { $ref: "#/components/responses/Problem" }
+  /v1/runs/{run}/holds/{hold}/cancel:
+    post:
+      summary: Give a live hold back. Only the buyer who has it can.
+      description: No body. Answers are stored and replayed exactly as for holds.
+      security: [{ buyer: [] }]
+      parameters:
+        - $ref: "#/components/parameters/run"
+        - { name: hold, in: path, required: true, schema: { type: string, pattern: "^hold_[a-z0-9]{16}$" } }
+        - { name: Idempotency-Key, in: header, required: true, schema: { type: string, pattern: "^[A-Za-z0-9._:-]{8,128}$" } }
+      responses:
+        "200":
+          description: Cancelled. The seat is on sale again.
+          content:
+            application/json:
+              example: { requestId: req_…, commandId: cmd_…, runId: run_…, seatId: C-07, seatVersion: 2, holdId: hold_…, state: CANCELLED, decidedAt: "2026-01-01T00:00:30.123456Z" }
+        "400": { $ref: "#/components/responses/Problem" }
+        "401": { $ref: "#/components/responses/Problem" }
+        "403":
+          description: NOT_HOLD_OWNER, UNKNOWN_SESSION or FORBIDDEN_ORIGIN
+          content: { application/json: { schema: { $ref: "#/components/schemas/Problem" } } }
+        "404":
+          description: HOLD_NOT_FOUND, or no such run
+          content: { application/json: { schema: { $ref: "#/components/schemas/Problem" } } }
+        "409":
+          description: HOLD_ALREADY_CANCELLED, PAYMENT_IN_PROGRESS, PAYMENT_DECLINED, BOOKING_CONFIRMED or IDEMPOTENCY_KEY_REUSED
+          content: { application/json: { schema: { $ref: "#/components/schemas/Problem" } } }
+        "410":
+          description: HOLD_EXPIRED
+          content: { application/json: { schema: { $ref: "#/components/schemas/Problem" } } }
+        "503": { $ref: "#/components/responses/Problem" }
+  /v1/runs/{run}/holds/{hold}/checkout:
+    post:
+      summary: Start paying for a live hold.
+      description: |
+        No body: the price belongs to the run. The answer comes as soon as the
+        payment is stored as work to do. The seat is not sold yet. Read
+        statusUrl until its status is no longer pending. Repeating the command
+        with the same key returns the original checkoutId, also after a lost
+        reply. A hold can be paid for once: under another key the answer is
+        CHECKOUT_ALREADY_STARTED, and it names the original checkout.
+      security: [{ buyer: [] }]
+      parameters:
+        - $ref: "#/components/parameters/run"
+        - { name: hold, in: path, required: true, schema: { type: string, pattern: "^hold_[a-z0-9]{16}$" } }
+        - { name: Idempotency-Key, in: header, required: true, schema: { type: string, pattern: "^[A-Za-z0-9._:-]{8,128}$" } }
+      responses:
+        "202":
+          description: Payment started. Location and statusUrl name the operation.
+          content:
+            application/json:
+              example: { requestId: req_…, commandId: cmd_…, runId: run_…, seatId: C-07, seatVersion: 2, holdId: hold_…, checkoutId: chk_…, statusUrl: /v1/runs/run_…/checkouts/chk_…, state: PAYMENT_PENDING, amountMinor: 8500, currency: USD, decidedAt: "2026-01-01T00:00:10.123456Z", paymentDeadline: "2026-01-01T00:01:10.123456Z" }
+        "400": { $ref: "#/components/responses/Problem" }
+        "401": { $ref: "#/components/responses/Problem" }
+        "403":
+          description: NOT_HOLD_OWNER, UNKNOWN_SESSION or FORBIDDEN_ORIGIN
+          content: { application/json: { schema: { $ref: "#/components/schemas/Problem" } } }
+        "404":
+          description: HOLD_NOT_FOUND, or no such run
+          content: { application/json: { schema: { $ref: "#/components/schemas/Problem" } } }
+        "409":
+          description: CHECKOUT_ALREADY_STARTED, HOLD_ALREADY_CANCELLED or IDEMPOTENCY_KEY_REUSED
+          content: { application/json: { schema: { $ref: "#/components/schemas/Problem" } } }
+        "410":
+          description: HOLD_EXPIRED
+          content: { application/json: { schema: { $ref: "#/components/schemas/Problem" } } }
+        "503": { $ref: "#/components/responses/Problem" }
+  /v1/runs/{run}/checkouts/{checkout}:
+    get:
+      summary: What became of a checkout.
+      description: |
+        status is about the seat, settlement about the money. They end at
+        different times: a confirmed seat stays sold while its capture is still
+        open. unresolved means that the attempts ran out without a clear
+        answer. It is never reported as declined.
+      parameters:
+        - $ref: "#/components/parameters/run"
+        - { name: checkout, in: path, required: true, schema: { type: string, pattern: "^chk_[a-z0-9]{16}$" } }
+      responses:
+        "200":
+          description: The checkout
+          content: { application/json: { schema: { $ref: "#/components/schemas/Checkout" } } }
+        "404": { $ref: "#/components/responses/Problem" }
+  /v1/runs/{run}/orders/mine:
+    get:
+      summary: The order of the buyer this session belongs to.
+      description: Needs no earlier reply, so it answers "did I get it?" after everything was lost.
+      security: [{ buyer: [] }]
+      parameters: [{ $ref: "#/components/parameters/run" }]
+      responses:
+        "200": { description: "Order ID, seat, price and time of confirmation" }
+        "401": { $ref: "#/components/responses/Problem" }
+        "403": { $ref: "#/components/responses/Problem" }
+        "404":
+          description: NO_ORDER. A payment may still be pending.
+          content: { application/json: { schema: { $ref: "#/components/schemas/Problem" } } }
+  /v1/runs/{run}/seats/{seat}:
+    get:
+      summary: Stored state, version, holder and deadline of a seat.
+      description: |
+        expiresAt is the hold's deadline, or the payment's once checkout has
+        started. A seat may read HELD or PAYMENT_PENDING for about a second
+        after it, until the next claim or sweep records the expiry. A claim in that time succeeds.
+      parameters: [{ $ref: "#/components/parameters/run" }, { $ref: "#/components/parameters/seat" }]
+      responses:
+        "200": { description: Seat }
+        "404": { $ref: "#/components/responses/Problem" }
+        "422": { $ref: "#/components/responses/Problem" }
+  /v1/runs/{run}/seats/{seat}/history:
+    get:
+      summary: State changes and every settled request for a seat, 200 of each at most.
+      description: |
+        Events are seat.held, hold.cancelled, hold.expired, checkout.started,
+        seat.confirmed, payment.declined and payment.expired. Each names the
+        command or the payment operation that caused it. An expiry has neither
+        when the background sweeper recorded it. Receipts lists every order
+        number ever issued for the seat. Attempts name the request that was
+        decided and how often its stored answer was given out again. Holds have
+        both deadlines and how they ended. Payments are the operations at the
+        provider, how often a worker took each one up, and its final word.
+      parameters: [{ $ref: "#/components/parameters/run" }, { $ref: "#/components/parameters/seat" }]
+      responses:
+        "200": { description: Events, receipts, attempts, holds and payments, with truncated set when more exist }
+        "404": { $ref: "#/components/responses/Problem" }
+        "422": { $ref: "#/components/responses/Problem" }
+components:
+  securitySchemes:
+    control: { type: apiKey, in: cookie, name: rush_control }
+    buyer: { type: http, scheme: bearer }
+  parameters:
+    run: { name: run, in: path, required: true, schema: { type: string, pattern: "^run_[a-z0-9]{16}$" } }
+    seat: { name: seat, in: path, required: true, schema: { type: string, pattern: "^[A-Y]-(0[1-9]|[1-3][0-9]|40)$" } }
+  schemas:
+    Ticket:
+      type: object
+      required: [requestId, runId, state]
+      properties:
+        requestId: { type: string }
+        runId: { type: string }
+        state: { enum: [OPEN, WAITING, ADMITTED, LEFT, LAPSED, SERVED, SOLD_OUT] }
+        ticket: { type: integer, description: Never changes }
+        ahead: { type: integer, description: Only while waiting }
+        aheadFrom: { enum: [cache, database] }
+        enqueuedAt: { type: string, format: date-time }
+        grantedAt: { type: string, format: date-time }
+        grantExpiresAt: { type: string, format: date-time, description: At this exact time the grant is over }
+        closedAt: { type: string, format: date-time }
+    Checkout:
+      type: object
+      required: [checkoutId, runId, holdId, seatId, buyerId, status, settlement, amountMinor, currency, startedAt, paymentDeadline, paymentCalls]
+      properties:
+        checkoutId: { type: string }
+        runId: { type: string }
+        holdId: { type: string }
+        seatId: { type: string }
+        buyerId: { type: string }
+        status: { enum: [pending, confirmed, declined, expired, unresolved] }
+        settlement: { enum: [open, captured, voided, nothing_owed, unresolved] }
+        orderId: { type: string, description: Only when confirmed }
+        amountMinor: { type: integer }
+        currency: { type: string }
+        effectId: { type: string, description: The provider's reference for the capture or void }
+        startedAt: { type: string, format: date-time }
+        paymentDeadline: { type: string, format: date-time }
+        paymentCalls: { type: integer, description: Attempts by workers. Repeats are normal. }
+    Problem:
+      type: object
+      required: [code, message, requestId, retryable]
+      properties: { code: { type: string }, message: { type: string }, requestId: { type: string }, retryable: { type: boolean } }
+  responses:
+    Crowd:
+      description: What the crowd is doing right now. Counts are buyers.
+      content:
+        application/json:
+          schema:
+            type: object
+            additionalProperties: false
+            required: [service, seq, state, phase, planned, now]
+            properties:
+              service: { type: string, description: Changes when the service is restarted. Then seq starts again }
+              seq: { type: integer, description: Goes up with every change. Ignore anything lower than you have seen }
+              state: { enum: [idle, preparing, running, draining, checking, done, failed] }
+              phase: { type: string }
+              runId: { type: string }
+              planned: { type: integer }
+              message: { type: string, description: Why it failed }
+              now:
+                type: object
+                required: [atMs, arrived, waiting, shopping, booked, gone]
+                additionalProperties: { type: integer }
+    DrillState:
+      description: What the experiment is doing right now.
+      content:
+        application/json:
+          schema:
+            type: object
+            additionalProperties: false
+            required: [service, seq, state, missing]
+            properties:
+              service: { type: string, description: Changes when the service is restarted. Then seq starts again }
+              seq: { type: integer, description: Goes up with every change. Ignore anything lower than you have seen }
+              state: { enum: [idle, preparing, running, draining, checking, done, failed] }
+              name: { type: string, description: The experiment that runs or ran last }
+              runId: { type: string }
+              doing: { type: string }
+              message: { type: string, description: Why it failed }
+              missing: { type: object, additionalProperties: { type: string } }
+    Problem:
+      description: The error shape shared by every endpoint
+      content: { application/json: { schema: { $ref: "#/components/schemas/Problem" } } }

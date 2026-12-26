@@ -1,0 +1,149 @@
+{
+  "schema": 1,
+  "kind": "rush.rehearsal",
+  "source": "measured",
+  "revision": "worktree-134a95d02983",
+  "about": "Buttons and the command are real and timed. Words are counted at 150 a minute, and in the five minutes 8 seconds are assumed for changing to each next place. Nobody spoke.",
+  "minute": {
+    "limitSeconds": 60,
+    "needsSeconds": 47.2,
+    "words": 118,
+    "steps": [
+      {
+        "begins": 0,
+        "planned": 0,
+        "does": "Point at C-07",
+        "words": 6,
+        "speakingSeconds": 2.4,
+        "doingSeconds": 0
+      },
+      {
+        "begins": 2.4,
+        "planned": 3,
+        "does": "**Watch the race**, then **Skip to outcome**",
+        "words": 21,
+        "speakingSeconds": 8.4,
+        "doingSeconds": 0.1
+      },
+      {
+        "begins": 10.8,
+        "planned": 11,
+        "does": "Point at the verdict",
+        "words": 12,
+        "speakingSeconds": 4.8,
+        "doingSeconds": 0
+      },
+      {
+        "begins": 15.6,
+        "planned": 16,
+        "does": "**Run with protection**, then **Skip to outcome**",
+        "words": 23,
+        "speakingSeconds": 9.2,
+        "doingSeconds": 0.4
+      },
+      {
+        "begins": 24.8,
+        "planned": 26,
+        "does": "**Inspect the evidence**, then close it",
+        "words": 13,
+        "speakingSeconds": 5.2,
+        "doingSeconds": 0.1
+      },
+      {
+        "begins": 30,
+        "planned": 31,
+        "does": "**Break it**, choose **The payment worker is killed**, press **Run it live**, and when it is back **Skip to outcome**",
+        "words": 31,
+        "speakingSeconds": 12.4,
+        "doingSeconds": 6.7
+      },
+      {
+        "begins": 42.4,
+        "planned": 45,
+        "does": "Point at **As promised**",
+        "words": 12,
+        "speakingSeconds": 4.8,
+        "doingSeconds": 0
+      }
+    ]
+  },
+  "five": {
+    "limitSeconds": 300,
+    "needsSeconds": 275.2,
+    "words": 508,
+    "steps": [
+      {
+        "begins": 0,
+        "planned": 0,
+        "does": "[The recorded sale of C-07](../evidence/recordings/duel-baseline/receipts.json)",
+        "words": 60,
+        "speakingSeconds": 24,
+        "doingSeconds": 0
+      },
+      {
+        "begins": 32,
+        "planned": 30,
+        "does": "[`lockSeats`](../internal/booking/commands.go#L282) and [`claim`](../internal/booking/commands.go#L397)",
+        "words": 50,
+        "speakingSeconds": 20,
+        "doingSeconds": 0
+      },
+      {
+        "begins": 60,
+        "planned": 60,
+        "does": "[`one_active_reservation_per_seat`](../db/migrations/0005_checkout.sql#L37)",
+        "words": 19,
+        "speakingSeconds": 7.6,
+        "doingSeconds": 0
+      },
+      {
+        "begins": 75.6,
+        "planned": 70,
+        "does": "`mutate \"no lock on the seat row\"`",
+        "words": 55,
+        "speakingSeconds": 22,
+        "doingSeconds": 4.7
+      },
+      {
+        "begins": 105.6,
+        "planned": 105,
+        "does": "[The expiry race](../evidence/expiry-race/timeline.txt)",
+        "words": 48,
+        "speakingSeconds": 19.2,
+        "doingSeconds": 0
+      },
+      {
+        "begins": 132.8,
+        "planned": 135,
+        "does": "[`ask`](../internal/worker/worker.go#L172) and [the stories](../evidence/recovery/stories.txt)",
+        "words": 84,
+        "speakingSeconds": 33.6,
+        "doingSeconds": 0
+      },
+      {
+        "begins": 174.4,
+        "planned": 175,
+        "does": "[The benchmark](BENCHMARKS.md)",
+        "words": 88,
+        "speakingSeconds": 35.2,
+        "doingSeconds": 0
+      },
+      {
+        "begins": 217.6,
+        "planned": 220,
+        "does": "[The log that fell behind](INCIDENT.md#2-the-log-that-fell-behind)",
+        "words": 54,
+        "speakingSeconds": 21.6,
+        "doingSeconds": 0
+      },
+      {
+        "begins": 247.2,
+        "planned": 250,
+        "does": "[The limits](LIMITS.md)",
+        "words": 50,
+        "speakingSeconds": 20,
+        "doingSeconds": 0
+      }
+    ]
+  }
+}

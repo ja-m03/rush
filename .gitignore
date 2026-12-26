@@ -1,0 +1,25 @@
+# Ephemeral local state: toolchain, database clusters, logs, binaries
+/.tools/
+/.data/
+/bin/
+/dist/
+.env*
+!.env.example
+
+# Private planning brief. Remove this line only if you mean to publish it.
+/rush-brief/
+
+node_modules/
+/web/.next/
+/web/out/
+/web/next-env.d.ts
+/web/test-results/
+/web/playwright-report/
+*.tsbuildinfo
+__pycache__/
+
+# Generated from evidence/ and from the Go sources by the web build
+/web/public/recordings/
+/web/public/licenses/
+/web/public/source/
+/web/src/generated/

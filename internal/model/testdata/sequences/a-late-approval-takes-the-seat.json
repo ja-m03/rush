@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "name": "a late approval takes the seat",
+  "seed": 36,
+  "buyers": 1,
+  "seats": 1,
+  "steps": [
+    {
+      "do": "hold"
+    },
+    {
+      "do": "checkout"
+    },
+    {
+      "do": "until",
+      "ms": -1
+    },
+    {
+      "do": "take"
+    },
+    {
+      "do": "hold"
+    },
+    {
+      "do": "callback"
+    }
+  ],
+  "found": {
+    "by": "a copy of the model that is broken on purpose, not RUSH",
+    "stepsWhenFound": 41,
+    "triesToShrink": 97,
+    "difference": "step 6, callback for the authorize of hold 1 under lease 1: wanted void_queued hold 1, got order_confirmed"
+  }
+}

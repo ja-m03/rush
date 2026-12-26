@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "name": "a repeated request runs again",
+  "seed": 1,
+  "buyers": 1,
+  "seats": 1,
+  "steps": [
+    {
+      "do": "hold"
+    },
+    {
+      "do": "again"
+    }
+  ],
+  "found": {
+    "by": "a copy of the model that is broken on purpose, not RUSH",
+    "stepsWhenFound": 41,
+    "triesToShrink": 27,
+    "difference": "step 2, buyer 1 wants seat 1: wanted 201 hold 1 seat version 1 repeated, got 409 BUYER_HAS_ACTIVE_HOLD seat version 1"
+  }
+}

@@ -1,0 +1,244 @@
+{
+ "schema": 1,
+ "kind": "rush.waiting-room",
+ "source": "measured",
+ "runId": "run_275y9x43u2ce4n48",
+ "event": "Night Service · Brooklyn",
+ "venue": "Pier 09",
+ "recordedAt": "2026-12-26T06:13:32.907589Z",
+ "revision": "worktree-134a95d02983",
+ "manifest": {
+  "id": "waiting-room",
+  "sha256": "2ef7ed45130fc7ce998c1606905cc1951c3c48dc277573ed1199856de5d8403a",
+  "seed": 42
+ },
+ "environment": {
+  "os": "windows/amd64",
+  "logicalCpus": 16,
+  "go": "go1.27.5",
+  "postgresql": "18.1",
+  "topology": "clients, API, payment worker, synthetic provider and database on one machine, position cache ok"
+ },
+ "slots": 3,
+ "waitingLimit": 6,
+ "grantTtlMs": 1500,
+ "seats": [
+  "C-05",
+  "C-06",
+  "C-07",
+  "C-08",
+  "C-09"
+ ],
+ "buyers": [
+  {
+   "buyerId": "buyer-01",
+   "alias": "01",
+   "name": "Mara"
+  },
+  {
+   "buyerId": "buyer-02",
+   "alias": "02",
+   "name": "Jonah"
+  },
+  {
+   "buyerId": "buyer-03",
+   "alias": "03",
+   "name": "Priya"
+  },
+  {
+   "buyerId": "buyer-04",
+   "alias": "04",
+   "name": "Tomas"
+  },
+  {
+   "buyerId": "buyer-05",
+   "alias": "05",
+   "name": "Aiko"
+  },
+  {
+   "buyerId": "buyer-06",
+   "alias": "06",
+   "name": "Leon"
+  },
+  {
+   "buyerId": "buyer-07",
+   "alias": "07",
+   "name": "Noor"
+  },
+  {
+   "buyerId": "buyer-08",
+   "alias": "08",
+   "name": "Elif"
+  },
+  {
+   "buyerId": "buyer-09",
+   "alias": "09",
+   "name": "Ravi"
+  },
+  {
+   "buyerId": "buyer-10",
+   "alias": "10",
+   "name": "Greta"
+  },
+  {
+   "buyerId": "buyer-11",
+   "alias": "11",
+   "name": "Samir"
+  },
+  {
+   "buyerId": "buyer-12",
+   "alias": "12",
+   "name": "Bea"
+  }
+ ],
+ "tickets": [
+  {
+   "ticket": 1,
+   "buyerId": "buyer-01",
+   "state": "SERVED",
+   "joinedUs": 0,
+   "calledUs": 13460,
+   "closedUs": 762868
+  },
+  {
+   "ticket": 2,
+   "buyerId": "buyer-02",
+   "state": "LAPSED",
+   "joinedUs": 55233,
+   "calledUs": 63465,
+   "closedUs": 1613039
+  },
+  {
+   "ticket": 3,
+   "buyerId": "buyer-03",
+   "state": "SERVED",
+   "joinedUs": 114136,
+   "calledUs": 163038,
+   "closedUs": 913170
+  },
+  {
+   "ticket": 4,
+   "buyerId": "buyer-04",
+   "state": "LEFT",
+   "joinedUs": 174176,
+   "calledUs": 763570,
+   "closedUs": 877771
+  },
+  {
+   "ticket": 5,
+   "buyerId": "buyer-05",
+   "state": "SERVED",
+   "joinedUs": 234360,
+   "calledUs": 913631,
+   "closedUs": 1563432
+  },
+  {
+   "ticket": 6,
+   "buyerId": "buyer-06",
+   "state": "SERVED",
+   "joinedUs": 294359,
+   "calledUs": 1062882,
+   "closedUs": 1812550
+  },
+  {
+   "ticket": 7,
+   "buyerId": "buyer-07",
+   "state": "SERVED",
+   "joinedUs": 355042,
+   "calledUs": 1563916,
+   "closedUs": 2313288
+  },
+  {
+   "ticket": 8,
+   "buyerId": "buyer-08",
+   "state": "SOLD_OUT",
+   "joinedUs": 413864,
+   "calledUs": 1613515,
+   "closedUs": 2313318
+  },
+  {
+   "ticket": 9,
+   "buyerId": "buyer-09",
+   "state": "SOLD_OUT",
+   "joinedUs": 474041,
+   "calledUs": 1813105,
+   "closedUs": 2313344
+  },
+  {
+   "ticket": 10,
+   "buyerId": "buyer-10",
+   "state": "SOLD_OUT",
+   "joinedUs": 1535410,
+   "closedUs": 2313197
+  },
+  {
+   "ticket": 11,
+   "buyerId": "buyer-11",
+   "state": "SOLD_OUT",
+   "joinedUs": 1595483,
+   "closedUs": 2313305
+  },
+  {
+   "ticket": 12,
+   "buyerId": "buyer-12",
+   "state": "SOLD_OUT",
+   "joinedUs": 1655963,
+   "closedUs": 2313332
+  }
+ ],
+ "sales": [
+  {
+   "orderId": "ord_6neci7dz2ywxzkx9",
+   "buyerId": "buyer-01",
+   "seatId": "C-05",
+   "atUs": 714181
+  },
+  {
+   "orderId": "ord_sygzqq9bnmkgcyzu",
+   "buyerId": "buyer-03",
+   "seatId": "C-06",
+   "atUs": 878346
+  },
+  {
+   "orderId": "ord_r22gmy7d9z8j3xge",
+   "buyerId": "buyer-05",
+   "seatId": "C-07",
+   "atUs": 1541045
+  },
+  {
+   "orderId": "ord_f9h3v8k493ayf4kt",
+   "buyerId": "buyer-06",
+   "seatId": "C-08",
+   "atUs": 1807876
+  },
+  {
+   "orderId": "ord_gpjrxuimfangphjt",
+   "buyerId": "buyer-07",
+   "seatId": "C-09",
+   "atUs": 2258861
+  }
+ ],
+ "moments": [
+  {
+   "atUs": 239524,
+   "kind": "jump.refused",
+   "buyerId": "buyer-05"
+  },
+  {
+   "atUs": 533762,
+   "kind": "line.full",
+   "buyerId": "buyer-10"
+  },
+  {
+   "atUs": 593856,
+   "kind": "line.full",
+   "buyerId": "buyer-11"
+  },
+  {
+   "atUs": 654220,
+   "kind": "line.full",
+   "buyerId": "buyer-12"
+  }
+ ],
+ "endUs": 2313344
+}

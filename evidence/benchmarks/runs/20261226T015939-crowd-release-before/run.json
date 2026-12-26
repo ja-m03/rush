@@ -1,0 +1,1009 @@
+{
+ "schema": 1,
+ "kind": "rush.benchmark",
+ "source": "measured",
+ "id": "20261226T015939-crowd-release-before",
+ "set": "2026-12-26T01:59:10Z compare",
+ "order": 2,
+ "scenario": {
+  "kind": "crowd",
+  "name": "release",
+  "variant": "before"
+ },
+ "generator": "sim",
+ "revision": "worktree-304447bd5157",
+ "commit": "none, the project is not under version control here. The revision is a digest of the source",
+ "swapped": {
+  "file": "internal/admission/admission.go",
+  "was": "load/before/admission.go.txt",
+  "sha256": "334cf1fa036aa5ad6017eec3c09df038244f6238e81ca7b4dbd3bc8e644f7183"
+ },
+ "machine": {
+  "os": "win32 10.0.26100",
+  "cpu": "AMD Ryzen 7 3700X 8-Core Processor",
+  "logicalCpus": 16,
+  "memoryGiB": 32,
+  "node": "v22.14.0"
+ },
+ "versions": {
+  "go": "1.27.5",
+  "postgresql": "18.1",
+  "redis": "8.12.2",
+  "k6": "v2.4.0 (commit/dd9395906d, go1.26.11, windows/amd64)",
+  "node": "22.14.0"
+ },
+ "startedAt": "2026-12-26T01:59:39.865Z",
+ "hostBusyBefore": 0.1,
+ "warmUp": "one smoke crowd (200 buyers) on the same stack, not measured",
+ "topology": "load generator, API, payment worker, synthetic provider, PostgreSQL and Redis on one computer, over loopback",
+ "command": "node scripts/rush.mjs bench compare --heavy",
+ "clean": true,
+ "input": {
+  "preset": "release",
+  "id": "release",
+  "sha256": "05e7f8e530a9f82acbfe0990ddf8ae3a5dbf6d80ffe52a6c78c6dd0d9c71618b",
+  "seed": 42
+ },
+ "requested": {
+  "buyers": 10000,
+  "seats": 1000,
+  "arrivalsMs": 29991,
+  "maxActors": 6000,
+  "maxConnections": 64
+ },
+ "actual": {
+  "started": 10000,
+  "dropped": 0,
+  "neverStarted": 0,
+  "interrupted": 0,
+  "outcomes": {
+   "booked": 1000,
+   "browsed": 800,
+   "declined": 50,
+   "gave_up": 381,
+   "hold_ran_out": 19,
+   "seats_gone": 2937,
+   "sold_out": 4793,
+   "turned_away": 20
+  },
+  "elapsedMs": 29993,
+  "soldOutAtMs": 20278,
+  "requests": 79553,
+  "retries": 0,
+  "lostReplies": 74,
+  "called": 4086,
+  "peakInFlight": 64,
+  "peakActors": 3263,
+  "connectionsOpened": 64,
+  "requestsPerSecond": 2652.4,
+  "latestStartMs": 35.05,
+  "unanswered": 0
+ },
+ "requests": [
+  {
+   "request": "ask",
+   "answer": "ok",
+   "count": 23495,
+   "p50Ms": 9.48,
+   "p95Ms": 35.65,
+   "p99Ms": 44.02,
+   "maxMs": 166.57,
+   "queuedP95Ms": 260.01
+  },
+  {
+   "request": "cancel",
+   "answer": "ok",
+   "count": 53,
+   "p50Ms": 6.93,
+   "p95Ms": 12.78,
+   "p99Ms": 22.75,
+   "maxMs": 22.75,
+   "queuedP95Ms": 297.21
+  },
+  {
+   "request": "checkout",
+   "answer": "ok",
+   "count": 1059,
+   "p50Ms": 8.51,
+   "p95Ms": 15.6,
+   "p99Ms": 23.36,
+   "maxMs": 78.92,
+   "queuedP95Ms": 295.92
+  },
+  {
+   "request": "checkout",
+   "answer": "refused",
+   "count": 19,
+   "p50Ms": 6.12,
+   "p95Ms": 10.58,
+   "p99Ms": 10.58,
+   "maxMs": 10.58,
+   "queuedP95Ms": 396.81
+  },
+  {
+   "request": "follow",
+   "answer": "ok",
+   "count": 1799,
+   "p50Ms": 4.47,
+   "p95Ms": 8.17,
+   "p99Ms": 12.38,
+   "maxMs": 35.94,
+   "queuedP95Ms": 278.08
+  },
+  {
+   "request": "hold",
+   "answer": "ok",
+   "count": 1134,
+   "p50Ms": 8.34,
+   "p95Ms": 19.84,
+   "p99Ms": 35.21,
+   "maxMs": 105.41,
+   "queuedP95Ms": 282.91
+  },
+  {
+   "request": "hold",
+   "answer": "refused",
+   "count": 13165,
+   "p50Ms": 5,
+   "p95Ms": 8.59,
+   "p99Ms": 12.51,
+   "maxMs": 159.55,
+   "queuedP95Ms": 242.18
+  },
+  {
+   "request": "join",
+   "answer": "busy",
+   "count": 5262,
+   "p50Ms": 24.95,
+   "p95Ms": 60.49,
+   "p99Ms": 72.91,
+   "maxMs": 254.86,
+   "queuedP95Ms": 167.59
+  },
+  {
+   "request": "join",
+   "answer": "ok",
+   "count": 7122,
+   "p50Ms": 61.83,
+   "p95Ms": 132.66,
+   "p99Ms": 194.85,
+   "maxMs": 262,
+   "queuedP95Ms": 286.09
+  },
+  {
+   "request": "join",
+   "answer": "refused",
+   "count": 2058,
+   "p50Ms": 1.01,
+   "p95Ms": 1.49,
+   "p99Ms": 2.02,
+   "maxMs": 3.44,
+   "queuedP95Ms": 0
+  },
+  {
+   "request": "leave",
+   "answer": "ok",
+   "count": 3387,
+   "p50Ms": 24.64,
+   "p95Ms": 44.7,
+   "p99Ms": 62.53,
+   "maxMs": 188.07,
+   "queuedP95Ms": 139.1
+  },
+  {
+   "request": "look",
+   "answer": "ok",
+   "count": 20000,
+   "p50Ms": 0.88,
+   "p95Ms": 2.42,
+   "p99Ms": 5.06,
+   "maxMs": 82.18,
+   "queuedP95Ms": 281.7
+  },
+  {
+   "request": "receipt",
+   "answer": "ok",
+   "count": 1000,
+   "p50Ms": 1.25,
+   "p95Ms": 3.41,
+   "p99Ms": 6.46,
+   "maxMs": 16.64,
+   "queuedP95Ms": 297.13
+  }
+ ],
+ "endToEnd": {
+  "booked": {
+   "count": 1000,
+   "p50Ms": 4685,
+   "p95Ms": 8120,
+   "p99Ms": 10124,
+   "maxMs": 13349
+  },
+  "hold_ran_out": {
+   "count": 19,
+   "p50Ms": 8077,
+   "p95Ms": 12904,
+   "p99Ms": 12904,
+   "maxMs": 12904
+  },
+  "browsed": {
+   "count": 800,
+   "p50Ms": 114,
+   "p95Ms": 556,
+   "p99Ms": 667,
+   "maxMs": 692
+  },
+  "declined": {
+   "count": 50,
+   "p50Ms": 4260,
+   "p95Ms": 8827,
+   "p99Ms": 10532,
+   "maxMs": 10532
+  },
+  "seats_gone": {
+   "count": 2937,
+   "p50Ms": 9705,
+   "p95Ms": 11881,
+   "p99Ms": 13469,
+   "maxMs": 13688
+  },
+  "gave_up": {
+   "count": 381,
+   "p50Ms": 7565,
+   "p95Ms": 11284,
+   "p99Ms": 13507,
+   "maxMs": 13514
+  },
+  "sold_out": {
+   "count": 4793,
+   "p50Ms": 3466,
+   "p95Ms": 12696,
+   "p99Ms": 14876,
+   "maxMs": 15407
+  },
+  "turned_away": {
+   "count": 20,
+   "p50Ms": 5504,
+   "p95Ms": 9733,
+   "p99Ms": 9797,
+   "maxMs": 9797
+  }
+ },
+ "waitedOutside": {
+  "inLine": {
+   "count": 4248,
+   "p50Ms": 7034.63,
+   "p95Ms": 9508.74,
+   "p99Ms": 9599.46,
+   "maxMs": 9667.98
+  },
+  "untilPaymentStarted": {
+   "count": 2050,
+   "p50Ms": 14.36,
+   "p95Ms": 379.23,
+   "p99Ms": 423.02,
+   "maxMs": 452.22
+  },
+  "untilShown": {
+   "count": 3294,
+   "p50Ms": 20.03,
+   "p95Ms": 35.19,
+   "p99Ms": 51.43,
+   "maxMs": 103.72
+  }
+ },
+ "checked": {
+  "verdict": "ONE_WINNER",
+  "tookMs": 15565,
+  "invariants": {
+   "I1": "holds",
+   "I2": "holds",
+   "I3": "holds",
+   "I4": "holds",
+   "I5": "holds",
+   "I6": "holds",
+   "I7": "holds",
+   "I8": "holds"
+  }
+ },
+ "observed": {
+  "pool": {
+   "limit": 16,
+   "peakUsed": 16,
+   "waits": 12474,
+   "waitedSeconds": 7.16
+  },
+  "databaseSessions": {
+   "rush-api: running": 2.07,
+   "rush-api: idle in transaction": 1.72,
+   "rush-api: Client:ClientRead": 0.83,
+   "rush-api: Lock:tuple": 0.63,
+   "rush-api: Lock:transactionid": 0.62,
+   "rush-worker: idle in transaction": 0.36,
+   "rush-worker: running": 0.35,
+   "rush-provider: idle in transaction": 0.24,
+   "rush-provider: running": 0.18,
+   "rush-worker: LWLock:WALWrite": 0.15,
+   "rush-api: LWLock:WALWrite": 0.12,
+   "rush-provider: LWLock:WALWrite": 0.07,
+   "rush-worker: Client:ClientRead": 0.06,
+   "rush-provider: IO:WalWrite": 0.05,
+   "rush-provider: Client:ClientRead": 0.05,
+   "rush-api: IO:WalWrite": 0.05,
+   "rush-worker: Lock:transactionid": 0.02
+  },
+  "hostBusy": {
+   "average": 0.62,
+   "peak": 1
+  },
+  "cores": {
+   "api": {
+    "average": 1.67,
+    "peak": 3.34
+   },
+   "redis-server": {
+    "average": 0.25,
+    "peak": 0.63
+   },
+   "node": {
+    "average": 0.02,
+    "peak": 0.09
+   },
+   "postgres": {
+    "average": 4.64,
+    "peak": 8.58
+   },
+   "psql": {
+    "average": 0,
+    "peak": 0.02
+   },
+   "worker": {
+    "average": 0.26,
+    "peak": 1.08
+   },
+   "provider": {
+    "average": 0.21,
+    "peak": 0.81
+   },
+   "sim": {
+    "average": 0.49,
+    "peak": 0.91
+   },
+   "harness": {
+    "average": 0,
+    "peak": 0
+   }
+  },
+  "generatorCores": {
+   "average": 0.49,
+   "peak": 0.91
+  },
+  "eventsWaitingPeak": 8,
+  "oldestPaymentDueSecondsPeak": 0.2,
+  "serviceSecondsAtMost": {
+   "route=DELETE /v1/runs/{run}/admissions/me": [
+    [
+     "0.0025",
+     119
+    ],
+    [
+     "0.005",
+     568
+    ],
+    [
+     "0.01",
+     942
+    ],
+    [
+     "0.025",
+     1757
+    ],
+    [
+     "0.05",
+     3313
+    ],
+    [
+     "0.1",
+     3369
+    ],
+    [
+     "0.25",
+     3387
+    ],
+    [
+     "0.5",
+     3387
+    ],
+    [
+     "1",
+     3387
+    ],
+    [
+     "2.5",
+     3387
+    ],
+    [
+     "5",
+     3387
+    ],
+    [
+     "10",
+     3387
+    ],
+    [
+     "+Inf",
+     3387
+    ]
+   ],
+   "route=GET /v1/runs/{run}/admissions/me": [
+    [
+     "0.001",
+     4351
+    ],
+    [
+     "0.0025",
+     9148
+    ],
+    [
+     "0.005",
+     10549
+    ],
+    [
+     "0.01",
+     12080
+    ],
+    [
+     "0.025",
+     18095
+    ],
+    [
+     "0.05",
+     23357
+    ],
+    [
+     "0.1",
+     23446
+    ],
+    [
+     "0.25",
+     23495
+    ],
+    [
+     "0.5",
+     23495
+    ],
+    [
+     "1",
+     23495
+    ],
+    [
+     "2.5",
+     23495
+    ],
+    [
+     "5",
+     23495
+    ],
+    [
+     "10",
+     23495
+    ],
+    [
+     "+Inf",
+     23495
+    ]
+   ],
+   "route=GET /v1/runs/{run}/checkouts/{checkout}": [
+    [
+     "0.0025",
+     360
+    ],
+    [
+     "0.005",
+     1220
+    ],
+    [
+     "0.01",
+     1783
+    ],
+    [
+     "0.025",
+     1798
+    ],
+    [
+     "0.05",
+     1799
+    ],
+    [
+     "0.1",
+     1799
+    ],
+    [
+     "0.25",
+     1799
+    ],
+    [
+     "0.5",
+     1799
+    ],
+    [
+     "1",
+     1799
+    ],
+    [
+     "2.5",
+     1799
+    ],
+    [
+     "5",
+     1799
+    ],
+    [
+     "10",
+     1799
+    ],
+    [
+     "+Inf",
+     1799
+    ]
+   ],
+   "route=GET /v1/runs/{run}/orders/mine": [
+    [
+     "0.001",
+     462
+    ],
+    [
+     "0.0025",
+     970
+    ],
+    [
+     "0.005",
+     995
+    ],
+    [
+     "0.01",
+     1000
+    ],
+    [
+     "0.025",
+     1000
+    ],
+    [
+     "0.05",
+     1000
+    ],
+    [
+     "0.1",
+     1000
+    ],
+    [
+     "0.25",
+     1000
+    ],
+    [
+     "0.5",
+     1000
+    ],
+    [
+     "1",
+     1000
+    ],
+    [
+     "2.5",
+     1000
+    ],
+    [
+     "5",
+     1000
+    ],
+    [
+     "10",
+     1000
+    ],
+    [
+     "+Inf",
+     1000
+    ]
+   ],
+   "route=GET /v1/runs/{run}/seats/{seat}": [
+    [
+     "0.001",
+     15984
+    ],
+    [
+     "0.0025",
+     19776
+    ],
+    [
+     "0.005",
+     19935
+    ],
+    [
+     "0.01",
+     19989
+    ],
+    [
+     "0.025",
+     19995
+    ],
+    [
+     "0.05",
+     19997
+    ],
+    [
+     "0.1",
+     20000
+    ],
+    [
+     "0.25",
+     20000
+    ],
+    [
+     "0.5",
+     20000
+    ],
+    [
+     "1",
+     20000
+    ],
+    [
+     "2.5",
+     20000
+    ],
+    [
+     "5",
+     20000
+    ],
+    [
+     "10",
+     20000
+    ],
+    [
+     "+Inf",
+     20000
+    ]
+   ],
+   "route=POST /v1/runs": [
+    [
+     "1",
+     1
+    ],
+    [
+     "2.5",
+     1
+    ],
+    [
+     "5",
+     1
+    ],
+    [
+     "10",
+     1
+    ],
+    [
+     "+Inf",
+     1
+    ]
+   ],
+   "route=POST /v1/runs/{run}/admissions": [
+    [
+     "0.001",
+     1145
+    ],
+    [
+     "0.0025",
+     2526
+    ],
+    [
+     "0.005",
+     3151
+    ],
+    [
+     "0.01",
+     4427
+    ],
+    [
+     "0.025",
+     7134
+    ],
+    [
+     "0.05",
+     10000
+    ],
+    [
+     "0.1",
+     12558
+    ],
+    [
+     "0.25",
+     14434
+    ],
+    [
+     "0.5",
+     14442
+    ],
+    [
+     "1",
+     14442
+    ],
+    [
+     "2.5",
+     14442
+    ],
+    [
+     "5",
+     14442
+    ],
+    [
+     "10",
+     14442
+    ],
+    [
+     "+Inf",
+     14442
+    ]
+   ],
+   "route=POST /v1/runs/{run}/holds": [
+    [
+     "0.0025",
+     107
+    ],
+    [
+     "0.005",
+     8214
+    ],
+    [
+     "0.01",
+     13860
+    ],
+    [
+     "0.025",
+     14243
+    ],
+    [
+     "0.05",
+     14264
+    ],
+    [
+     "0.1",
+     14284
+    ],
+    [
+     "0.25",
+     14299
+    ],
+    [
+     "0.5",
+     14299
+    ],
+    [
+     "1",
+     14299
+    ],
+    [
+     "2.5",
+     14299
+    ],
+    [
+     "5",
+     14299
+    ],
+    [
+     "10",
+     14299
+    ],
+    [
+     "+Inf",
+     14299
+    ]
+   ],
+   "route=POST /v1/runs/{run}/holds/{hold}/cancel": [
+    [
+     "0.005",
+     10
+    ],
+    [
+     "0.01",
+     46
+    ],
+    [
+     "0.025",
+     53
+    ],
+    [
+     "0.05",
+     53
+    ],
+    [
+     "0.1",
+     53
+    ],
+    [
+     "0.25",
+     53
+    ],
+    [
+     "0.5",
+     53
+    ],
+    [
+     "1",
+     53
+    ],
+    [
+     "2.5",
+     53
+    ],
+    [
+     "5",
+     53
+    ],
+    [
+     "10",
+     53
+    ],
+    [
+     "+Inf",
+     53
+    ]
+   ],
+   "route=POST /v1/runs/{run}/holds/{hold}/checkout": [
+    [
+     "0.0025",
+     3
+    ],
+    [
+     "0.005",
+     38
+    ],
+    [
+     "0.01",
+     877
+    ],
+    [
+     "0.025",
+     1072
+    ],
+    [
+     "0.05",
+     1076
+    ],
+    [
+     "0.1",
+     1078
+    ],
+    [
+     "0.25",
+     1078
+    ],
+    [
+     "0.5",
+     1078
+    ],
+    [
+     "1",
+     1078
+    ],
+    [
+     "2.5",
+     1078
+    ],
+    [
+     "5",
+     1078
+    ],
+    [
+     "10",
+     1078
+    ],
+    [
+     "+Inf",
+     1078
+    ]
+   ]
+  },
+  "statements": {
+   "calls": 592748,
+   "runningMs": 79693,
+   "planningMs": 48416,
+   "plans": 471641,
+   "countingTheLine": {
+    "calls": 7114,
+    "runningMs": 6269,
+    "meanMs": 0.881
+   },
+   "top": [
+    {
+     "calls": 7354,
+     "runningMs": 21345,
+     "planningMs": 422,
+     "meanMs": 2.902,
+     "statement": "UPDATE queues SET last_ticket = last_ticket + 1, waiting = waiting + 1, revision = revision + 1 WHERE run_id = $1 AND closed_at IS NULL AND waiting < waiting_li"
+    },
+    {
+     "calls": 3387,
+     "runningMs": 12419,
+     "planningMs": 178,
+     "meanMs": 3.667,
+     "statement": "SELECT FROM queues WHERE run_id = $1 FOR UPDATE"
+    },
+    {
+     "calls": 34004,
+     "runningMs": 737,
+     "planningMs": 7273,
+     "meanMs": 0.022,
+     "statement": "SELECT e.ticket, CASE WHEN e.state = 'ADMITTED' AND g.expires_at <= clock_timestamp() THEN 'LAPSED' ELSE e.state END, e.enqueued_at, g.issued_at, g.expires_at, "
+    },
+    {
+     "calls": 7114,
+     "runningMs": 6269,
+     "planningMs": 948,
+     "meanMs": 0.881,
+     "statement": "SELECT count(*) FROM queue_entries WHERE run_id = $1 AND state = 'WAITING' AND ticket < $2"
+    },
+    {
+     "calls": 14154,
+     "runningMs": 4743,
+     "planningMs": 2120,
+     "meanMs": 0.335,
+     "statement": "SELECT seat_id FROM reservations WHERE run_id = $1 AND buyer_id = $2 AND state IN ('HELD', 'PAYMENT_PENDING', 'CONFIRMED')"
+    },
+    {
+     "calls": 1799,
+     "runningMs": 4105,
+     "planningMs": 2000,
+     "meanMs": 2.282,
+     "statement": "SELECT c.checkout_id, c.run_id, c.reservation_id, c.seat_id, c.buyer_id, CASE r.state WHEN $1 THEN $2 WHEN $3 THEN $4 WHEN $5 THEN $6 ELSE CASE WHEN j.stuck THE"
+    },
+    {
+     "calls": 20000,
+     "runningMs": 582,
+     "planningMs": 5457,
+     "meanMs": 0.029,
+     "statement": "SELECT s.seat_id, s.state, s.version, coalesce(r.reservation_id, ''), coalesce(r.buyer_id, ''), CASE WHEN s.state <> 'CONFIRMED' THEN coalesce(r.payment_deadlin"
+    },
+    {
+     "calls": 15356,
+     "runningMs": 4870,
+     "planningMs": 341,
+     "meanMs": 0.317,
+     "statement": "INSERT INTO commands (run_id, buyer_id, operation, idempotency_key, command_id, fingerprint, status, response, seat_id, reservation_id, arrived_at, decided_at, "
+    },
+    {
+     "calls": 14442,
+     "runningMs": 448,
+     "planningMs": 4471,
+     "meanMs": 0.031,
+     "statement": "SELECT closed_at IS NOT NULL, waiting >= waiting_limit, EXISTS (SELECT FROM orders o WHERE o.run_id = q.run_id AND o.buyer_id = $2), coalesce((SELECT ticket FRO"
+    },
+    {
+     "calls": 57754,
+     "runningMs": 866,
+     "planningMs": 3292,
+     "meanMs": 0.015,
+     "statement": "SELECT buyer_id FROM buyers WHERE run_id = $1 AND session_sha256 = $2"
+    },
+    {
+     "calls": 38497,
+     "runningMs": 561,
+     "planningMs": 2161,
+     "meanMs": 0.015,
+     "statement": "SELECT 1 FROM ONLY \"public\".\"buyers\" x WHERE \"run_id\" OPERATOR(pg_catalog.=) $1 AND \"buyer_id\" OPERATOR(pg_catalog.=) $2 FOR KEY SHARE OF x"
+    },
+    {
+     "calls": 7122,
+     "runningMs": 2115,
+     "planningMs": 474,
+     "meanMs": 0.297,
+     "statement": "INSERT INTO queue_entries (run_id, ticket, buyer_id, join_key, enqueued_at, revision) SELECT run_id, $2, $3, $4, clock_timestamp(), revision FROM queues WHERE r"
+    }
+   ]
+  }
+ },
+ "finishedAt": "2026-12-26T02:00:48.663Z",
+ "files": {
+  "journal.json": "b58e127c41ca95a0d38ff9c0eee48b8353856aca9f158cb97c0a0e41f101a286",
+  "verification.json": "5cd58eb76c555b544ae2683013787cc7be229994f7163ea375fc04cda21a4353",
+  "samples.json": "5024b1a4144720243b2b26554d7afa6e26e705da40dd9b89ba2115c1b87047fe"
+ }
+}

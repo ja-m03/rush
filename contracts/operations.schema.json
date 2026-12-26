@@ -1,0 +1,440 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "title": "RUSH operations view, recorded",
+ "description": "What GET /local/operations answered during a real run, with the traces and seat histories of its late payments. Written by `rush gate p14`. null means that it could not be measured, which is not zero.",
+ "type": "object",
+ "required": [
+  "schema",
+  "kind",
+  "source",
+  "recordedAt",
+  "revision",
+  "environment",
+  "happened",
+  "view",
+  "traces",
+  "seats"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "schema": {
+   "const": 1
+  },
+  "kind": {
+   "const": "rush.operations"
+  },
+  "source": {
+   "const": "measured"
+  },
+  "recordedAt": {
+   "type": "string",
+   "format": "date-time"
+  },
+  "revision": {
+   "type": "string"
+  },
+  "environment": {
+   "type": "object"
+  },
+  "happened": {
+   "type": "string"
+  },
+  "view": {
+   "$ref": "#/definitions/view"
+  },
+  "traces": {
+   "type": "object",
+   "propertyNames": {
+    "type": "string",
+    "pattern": "^req_[a-z0-9]{16}$"
+   },
+   "additionalProperties": {
+    "$ref": "#/definitions/trace"
+   }
+  },
+  "seats": {
+   "description": "By run and seat, as GET /v1/runs/{run}/seats/{seat}/history gives them.",
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "required": [
+     "seatId",
+     "events"
+    ]
+   }
+  }
+ },
+ "definitions": {
+  "view": {
+   "type": "object",
+   "required": [
+    "service",
+    "at",
+    "everyMs",
+    "windowMs",
+    "lateMs",
+    "readAt",
+    "samples",
+    "payments",
+    "paymentsTotal"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "service": {
+     "type": "string"
+    },
+    "at": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "everyMs": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "windowMs": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "lateMs": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "Longer than this is late: the time the worker waits for one reply of the provider."
+    },
+    "readAt": {
+     "anyOf": [
+      {
+       "type": "string",
+       "format": "date-time"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "samples": {
+     "type": "array",
+     "maxItems": 300,
+     "items": {
+      "type": "object",
+      "required": [
+       "seq",
+       "at",
+       "overMs",
+       "requests",
+       "errors",
+       "p95Ms",
+       "poolWaits",
+       "changes",
+       "database"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "seq": {
+        "type": "integer",
+        "minimum": 1
+       },
+       "at": {
+        "type": "string",
+        "format": "date-time"
+       },
+       "overMs": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "requests": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "errors": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "p95Ms": {
+        "type": [
+         "number",
+         "null"
+        ],
+        "minimum": 0
+       },
+       "poolWaits": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "changes": {
+        "type": [
+         "integer",
+         "null"
+        ],
+        "minimum": 0
+       },
+       "database": {
+        "anyOf": [
+         {
+          "type": "object",
+          "required": [
+           "jobsDue",
+           "jobsWorking",
+           "jobsLater",
+           "oldestOpenMs",
+           "oldestDueMs",
+           "exhausted",
+           "refused",
+           "unshown",
+           "oldestUnshownMs",
+           "waiting",
+           "shopping"
+          ],
+          "additionalProperties": false,
+          "properties": {
+           "jobsDue": {
+            "type": "integer",
+            "minimum": 0
+           },
+           "jobsWorking": {
+            "type": "integer",
+            "minimum": 0
+           },
+           "jobsLater": {
+            "type": "integer",
+            "minimum": 0
+           },
+           "oldestOpenMs": {
+            "type": "integer",
+            "minimum": 0
+           },
+           "oldestDueMs": {
+            "type": "integer",
+            "minimum": 0
+           },
+           "exhausted": {
+            "type": "integer",
+            "minimum": 0
+           },
+           "refused": {
+            "type": "integer",
+            "minimum": 0
+           },
+           "unshown": {
+            "type": "integer",
+            "minimum": 0
+           },
+           "oldestUnshownMs": {
+            "type": "integer",
+            "minimum": 0
+           },
+           "waiting": {
+            "type": "integer",
+            "minimum": 0
+           },
+           "shopping": {
+            "type": "integer",
+            "minimum": 0
+           }
+          }
+         },
+         {
+          "type": "null"
+         }
+        ]
+       }
+      }
+     }
+    },
+    "payments": {
+     "anyOf": [
+      {
+       "type": "array",
+       "maxItems": 250,
+       "items": {
+        "type": "object",
+        "required": [
+         "trace",
+         "runId",
+         "seatId",
+         "operation",
+         "kind",
+         "state",
+         "attempts",
+         "startedAt",
+         "tookMs"
+        ],
+        "additionalProperties": false,
+        "properties": {
+         "trace": {
+          "type": "string"
+         },
+         "runId": {
+          "type": "string",
+          "pattern": "^run_[a-z0-9]{16}$"
+         },
+         "seatId": {
+          "type": "string"
+         },
+         "operation": {
+          "type": "string"
+         },
+         "kind": {
+          "enum": [
+           "authorize",
+           "capture",
+           "void"
+          ]
+         },
+         "state": {
+          "enum": [
+           "open",
+           "done",
+           "unresolved"
+          ]
+         },
+         "attempts": {
+          "type": "integer",
+          "minimum": 0
+         },
+         "startedAt": {
+          "type": "string",
+          "format": "date-time"
+         },
+         "tookMs": {
+          "type": "integer",
+          "minimum": 0
+         }
+        }
+       }
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "paymentsTotal": {
+     "type": "integer",
+     "minimum": 0
+    }
+   }
+  },
+  "trace": {
+   "type": "object",
+   "required": [
+    "trace",
+    "runId",
+    "seatId",
+    "buyerId",
+    "holdId",
+    "checkoutId",
+    "state",
+    "startedAt",
+    "readAt",
+    "steps",
+    "truncated"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "trace": {
+     "type": "string",
+     "pattern": "^req_[a-z0-9]{16}$"
+    },
+    "runId": {
+     "type": "string",
+     "pattern": "^run_[a-z0-9]{16}$"
+    },
+    "seatId": {
+     "type": "string"
+    },
+    "buyerId": {
+     "type": "string"
+    },
+    "holdId": {
+     "type": "string",
+     "pattern": "^hold_[a-z0-9]{16}$"
+    },
+    "checkoutId": {
+     "type": "string",
+     "pattern": "^chk_[a-z0-9]{16}$"
+    },
+    "state": {
+     "enum": [
+      "PAYMENT_PENDING",
+      "CONFIRMED",
+      "DECLINED",
+      "EXPIRED"
+     ]
+    },
+    "startedAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "readAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "truncated": {
+     "type": "boolean"
+    },
+    "steps": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "object",
+      "required": [
+       "what",
+       "by",
+       "at"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "what": {
+        "enum": [
+         "request",
+         "operation",
+         "attempt",
+         "answer",
+         "seat"
+        ]
+       },
+       "by": {
+        "enum": [
+         "api",
+         "database",
+         "worker",
+         "provider"
+        ]
+       },
+       "at": {
+        "type": "string",
+        "format": "date-time"
+       },
+       "endedAt": {
+        "type": "string",
+        "format": "date-time"
+       },
+       "operation": {
+        "type": "string"
+       },
+       "kind": {
+        "type": "string"
+       },
+       "attempt": {
+        "type": "integer",
+        "minimum": 1
+       },
+       "worker": {
+        "type": "string"
+       },
+       "result": {
+        "type": "string"
+       },
+       "source": {
+        "type": "string"
+       },
+       "leaseEndsAt": {
+        "type": "string",
+        "format": "date-time"
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

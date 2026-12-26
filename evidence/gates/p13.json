@@ -1,0 +1,335 @@
+{
+  "gate": "P13 recordings anybody can inspect",
+  "source": "measured",
+  "verdict": "passed",
+  "startedAt": "2026-12-26T06:40:44.168Z",
+  "elapsedMs": 333831,
+  "revision": "worktree-134a95d02983",
+  "machine": {
+    "os": "win32 10.0.26100",
+    "cpu": "AMD Ryzen 7 3700X 8-Core Processor",
+    "logicalCpus": 16,
+    "memoryGiB": 32,
+    "node": "v22.14.0"
+  },
+  "steps": [
+    {
+      "label": "build, and start an empty stack",
+      "ok": true,
+      "ms": 7577
+    },
+    {
+      "label": "every recording on the page is valid, without a database, and from this source",
+      "ok": true,
+      "ms": 233,
+      "detail": [
+        {
+          "name": "audience-show",
+          "run": "run_jvz5s2xxduni9ruu",
+          "shows": "ONE_WINNER",
+          "files": 34,
+          "bytes": 4723442,
+          "changes": 2898,
+          "parts": 6
+        },
+        {
+          "name": "audience-smoke",
+          "run": "run_8uhpz3wjhd8kn67w",
+          "shows": "ONE_WINNER",
+          "files": 6,
+          "bytes": 464190,
+          "changes": 269,
+          "parts": 1
+        },
+        {
+          "name": "audience-stopped",
+          "run": "run_agziyymfzn4rju4y",
+          "shows": "INCOMPLETE",
+          "files": 6,
+          "bytes": 227813,
+          "changes": 152,
+          "parts": 1
+        },
+        {
+          "name": "drills/double-click",
+          "run": "run_nng5vf775peuy4ic",
+          "shows": "ONE_WINNER",
+          "files": 3,
+          "bytes": 13071,
+          "changes": 0,
+          "parts": 0
+        },
+        {
+          "name": "drills/late-approval",
+          "run": "run_xy8mnzcqajih79bm",
+          "shows": "ONE_WINNER",
+          "files": 3,
+          "bytes": 18513,
+          "changes": 0,
+          "parts": 0
+        },
+        {
+          "name": "drills/lost-reply",
+          "run": "run_5g6et8fje7dve2s8",
+          "shows": "ONE_WINNER",
+          "files": 3,
+          "bytes": 12041,
+          "changes": 0,
+          "parts": 0
+        },
+        {
+          "name": "drills/rivals",
+          "run": "run_k8zuzfh2rbukdk9s",
+          "shows": "ONE_WINNER",
+          "files": 3,
+          "bytes": 61666,
+          "changes": 0,
+          "parts": 0
+        },
+        {
+          "name": "drills/spectator",
+          "run": "run_hi5azyhfwkpjbad5",
+          "shows": "ONE_WINNER",
+          "files": 3,
+          "bytes": 16315,
+          "changes": 0,
+          "parts": 0
+        },
+        {
+          "name": "drills/worker-restart",
+          "run": "run_gbc8d9t8tfge8pkd",
+          "shows": "ONE_WINNER",
+          "files": 3,
+          "bytes": 13958,
+          "changes": 0,
+          "parts": 0
+        },
+        {
+          "name": "duel-baseline",
+          "run": "run_jifc46qxj7v7dcyi",
+          "shows": "OVERSOLD",
+          "files": 4,
+          "bytes": 6779,
+          "changes": 0,
+          "parts": 0
+        },
+        {
+          "name": "duel-protected",
+          "run": "run_wvyjhx5gxzwcpt2y",
+          "shows": "ONE_WINNER",
+          "files": 4,
+          "bytes": 9680,
+          "changes": 0,
+          "parts": 0
+        },
+        {
+          "name": "waiting-room",
+          "run": "run_275y9x43u2ce4n48",
+          "shows": "ONE_WINNER",
+          "files": 3,
+          "bytes": 7814,
+          "changes": 0,
+          "parts": 0
+        }
+      ]
+    },
+    {
+      "label": "a crowd, a race and an experiment are exported from a new sale",
+      "ok": true,
+      "ms": 12871,
+      "detail": {
+        "crowd": "run_jyg2qdwi4xfvzupa",
+        "stream": {
+          "changes": 266,
+          "parts": 1,
+          "files": 6,
+          "bytes": 472893,
+          "digest": "b8a158ec18b2adda1c1e3f812400169cb7c328d59f908864826e428d8b342890",
+          "seats": {
+            "rows": 2,
+            "attempts": 629,
+            "repeated": 13,
+            "receipts": 78,
+            "payments": 160
+          }
+        },
+        "duel": "run_5z6cdmdq4zdq5aff",
+        "liveDuel": "run_9v5gcqyrckj76yf9",
+        "drill": "run_phkcqxbszhdm3bvs"
+      }
+    },
+    {
+      "label": "refused: an older one in its place, another verdict, a stopped crowd as complete, a run that never was",
+      "ok": true,
+      "ms": 2313,
+      "detail": [
+        "export: .data\\disposable\\p13-63d004b7\\recordings\\crowd exists already, and a recording is never changed",
+        "export: the separate check says ONE_WINNER and not OVERSOLD: no single check failed",
+        "export: the separate check says INCOMPLETE and not ONE_WINNER: Every buyer is accounted for (200 planned, 29 finished, 73 interrupted, 98 never started, 0 dropped by the generator, 0 failed, totals add up)",
+        "export: nobody wrote down what the clients of this run saw. If it was a crowd, name its journal"
+      ]
+    },
+    {
+      "label": "the page's own playback of the new sale ends with what its database has",
+      "ok": true,
+      "ms": 4177,
+      "detail": {
+        "run": "run_jyg2qdwi4xfvzupa",
+        "seats": 80,
+        "sold": 78,
+        "changes": 266,
+        "digest": "b8a158ec18b2adda1c1e3f812400169cb7c328d59f908864826e428d8b342890"
+      }
+    },
+    {
+      "label": "F20: files cut off, or with another order number, are refused in every kind of recording",
+      "ok": true,
+      "ms": 1627,
+      "detail": {
+        "audience-smoke, stream/000.json cut off": "FILES",
+        "audience-smoke, stream/000.json cut off, with new digests": "CHANGES,ENDING,EVIDENCE,ACCOUNT",
+        "audience-smoke, trace.json cut off": "FILES",
+        "audience-smoke, trace.json cut off, with new digests": "READABLE",
+        "audience-smoke, trace.json another order number": "FILES",
+        "audience-smoke, trace.json another order number, with new digests": "ACCOUNT",
+        "audience-smoke, seats/C.json cut off": "FILES",
+        "audience-smoke, seats/C.json cut off, with new digests": "CHANGES,ENDING,EVIDENCE,ACCOUNT",
+        "audience-smoke, seats/C.json another order number": "FILES",
+        "audience-smoke, seats/C.json another order number, with new digests": "EVIDENCE,ACCOUNT",
+        "duel-baseline, trace.json cut off": "FILES",
+        "duel-baseline, trace.json cut off, with new digests": "READABLE",
+        "duel-baseline, trace.json another order number": "FILES",
+        "duel-baseline, trace.json another order number, with new digests": "ORDERS",
+        "duel-protected, trace.json cut off": "FILES",
+        "duel-protected, trace.json cut off, with new digests": "READABLE",
+        "duel-protected, trace.json another order number": "FILES",
+        "duel-protected, trace.json another order number, with new digests": "ORDERS",
+        "waiting-room, trace.json cut off": "FILES",
+        "waiting-room, trace.json cut off, with new digests": "READABLE",
+        "waiting-room, trace.json another order number": "FILES",
+        "waiting-room, trace.json another order number, with new digests": "ORDERS",
+        "drills/lost-reply, trace.json cut off": "FILES",
+        "drills/lost-reply, trace.json cut off, with new digests": "READABLE",
+        "drills/lost-reply, trace.json another order number": "FILES",
+        "drills/lost-reply, trace.json another order number, with new digests": "ORDERS"
+      }
+    },
+    {
+      "label": "unit tests: random moments, every step of the race, damaged files, addresses",
+      "ok": true,
+      "ms": 2147,
+      "detail": "Tests 162 passed | 1 skipped (163)"
+    },
+    {
+      "label": "browser: below a subpath, no service and no other host. Links, reloads, speeds, pause, tour, damage, 1440 to 320 pixels",
+      "ok": true,
+      "ms": 58185,
+      "detail": {
+        "result": [
+          "25 passed (53.0s)"
+        ],
+        "files": 153
+      }
+    },
+    {
+      "label": "browser: the tour of a page built without the largest recording",
+      "ok": true,
+      "ms": 33870,
+      "detail": {
+        "result": [
+          "7 passed (28.6s)"
+        ],
+        "files": 115
+      }
+    },
+    {
+      "label": "browser: the usual page, built last, still works",
+      "ok": true,
+      "ms": 8674,
+      "detail": [
+        "6 passed (4.8s)"
+      ]
+    },
+    {
+      "label": "Go tests on real PostgreSQL with the race detector",
+      "ok": true,
+      "ms": 160648,
+      "detail": {
+        "raceDetector": true,
+        "tests": [
+          "TestF20RecordingIsCheckedWithoutADatabase"
+        ]
+      }
+    },
+    {
+      "label": "seven sabotaged versions are each caught",
+      "ok": true,
+      "ms": 39539,
+      "detail": [
+        {
+          "sabotage": "a changed file is accepted if its length is right",
+          "caught": true,
+          "seconds": 18.6,
+          "failed": [
+            "TestF20RecordingIsCheckedWithoutADatabase"
+          ],
+          "reason": "another order in a buyer's account, new digests false: DAMAGED [{ID:INDEX Label:There is an index OK:true Detail:test, crowd, source unknown} {ID:FILES Label:Ev"
+        },
+        {
+          "sabotage": "a missing ending is not noticed",
+          "caught": true,
+          "seconds": 17.4,
+          "failed": [
+            "TestF20RecordingIsCheckedWithoutADatabase"
+          ],
+          "reason": "the last change cut off, new digests true: DAMAGED [{ID:INDEX Label:There is an index OK:true Detail:test, crowd, source unknown} {ID:FILES Label:Every file is "
+        },
+        {
+          "sabotage": "the seats at the start of a part are trusted",
+          "caught": true,
+          "seconds": 17.6,
+          "failed": [
+            "TestF20RecordingIsCheckedWithoutADatabase"
+          ],
+          "reason": "other seats at the start of a part, new digests true: VALID [{ID:INDEX Label:There is an index OK:true Detail:test, crowd, source unknown} {ID:FILES Label:Every"
+        },
+        {
+          "sabotage": "a buyer's order number is not compared with the seat",
+          "caught": true,
+          "seconds": 18.1,
+          "failed": [
+            "TestF20RecordingIsCheckedWithoutADatabase"
+          ],
+          "reason": "another order in a buyer's account, new digests true: VALID [{ID:INDEX Label:There is an index OK:true Detail:test, crowd, source unknown} {ID:FILES Label:Every"
+        },
+        {
+          "sabotage": "an order without a receipt goes unnoticed",
+          "caught": true,
+          "seconds": 15.4,
+          "failed": [
+            "TestF20RecordingIsCheckedWithoutADatabase"
+          ],
+          "reason": "an order that nobody received, new digests true: VALID [{ID:INDEX Label:There is an index OK:true Detail:test, crowd, source unknown} {ID:FILES Label:Every file"
+        },
+        {
+          "sabotage": "a run is exported while seats are still held",
+          "caught": true,
+          "seconds": 15.8,
+          "failed": [
+            "TestF20RecordingIsCheckedWithoutADatabase"
+          ],
+          "reason": "a run that is still going on: the recording does not pass its own check: There is an index (test, line, source )"
+        },
+        {
+          "sabotage": "a run is exported whatever its check found",
+          "caught": true,
+          "seconds": 15.9,
+          "failed": [
+            "TestF20RecordingIsCheckedWithoutADatabase"
+          ],
+          "reason": "a verdict it does not have: the recording does not pass its own check: The check found what it was meant to find (expected OVERSOLD, found ONE_WINNER, 0 of 10 r"
+        }
+      ]
+    }
+  ]
+}

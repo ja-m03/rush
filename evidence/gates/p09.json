@@ -1,0 +1,403 @@
+{
+  "gate": "P09 the audience simulator",
+  "source": "measured",
+  "verdict": "passed",
+  "startedAt": "2026-12-26T06:17:53.459Z",
+  "elapsedMs": 354580,
+  "revision": "worktree-134a95d02983",
+  "machine": {
+    "os": "win32 10.0.26100",
+    "cpu": "AMD Ryzen 7 3700X 8-Core Processor",
+    "logicalCpus": 16,
+    "memoryGiB": 32,
+    "node": "v22.14.0"
+  },
+  "steps": [
+    {
+      "label": "build, and start an empty stack",
+      "ok": true,
+      "ms": 7826
+    },
+    {
+      "label": "the same inputs give the same bytes, for all eight presets",
+      "ok": true,
+      "ms": 180,
+      "detail": {
+        "duel": "a08dd8e028297810cc21b28bd9bebf7a67959b0a0567cb6ef15eb954eff61e02",
+        "collision": "0fce37935f99614f818d9fe94a2d67e0e0a3cb39821d8a31bee330fca155a5e2",
+        "smoke": "4d44993717f5297f1b2f78fbe47be216e82db075b395d4805893139156292e9b",
+        "soak": "0cb348b021c4663c57180c3e893d4dc5177636158efa07d4ec98a33461c9a9d6",
+        "show": "626b0371b09c09c803ad98dddb6b1d98628683efa7b7635dc251ec38a962ee09",
+        "rung-2500": "e49645259b8d15c2184cdf689e6fe2514f8ea9b66704b63de4a82d54a5b6e1cd",
+        "rung-5000": "16ce825feb8eb7445943a8c3f60040c7cac8028ccf409bd3d33db4af33b8a392",
+        "release": "05e7f8e530a9f82acbfe0990ddf8ae3a5dbf6d80ffe52a6c78c6dd0d9c71618b"
+      }
+    },
+    {
+      "label": "a crowd that is stopped says what is missing, and leaves nothing open",
+      "ok": true,
+      "ms": 7728,
+      "detail": {
+        "run": "run_agziyymfzn4rju4y",
+        "stream": {
+          "changes": 152,
+          "parts": 1,
+          "files": 6,
+          "bytes": 227813,
+          "digest": "7ef78ff897f68553c5441a380249322a95d0cedc1e38fdfde03ac6bc33e96a01",
+          "seats": {
+            "rows": 2,
+            "attempts": 156,
+            "repeated": 3,
+            "receipts": 42,
+            "payments": 86
+          }
+        },
+        "stopped": {
+          "reason": "stopped",
+          "atMs": 2443,
+          "neverStarted": 71,
+          "interrupted": 76,
+          "waiting": 25,
+          "shopping": 20,
+          "held": 7,
+          "paying": 2,
+          "givenBack": 54
+        },
+        "totals": {
+          "planned": 200,
+          "started": 129,
+          "dropped": 0,
+          "neverStarted": 71,
+          "finished": 53,
+          "interrupted": 76,
+          "outcomes": {
+            "booked": 38,
+            "browsed": 9,
+            "declined": 2,
+            "interrupted": 76,
+            "never_started": 71,
+            "seats_gone": 4
+          }
+        },
+        "first": [
+          "I8",
+          "DRAINED",
+          "I4"
+        ],
+        "afterTheDrain": [
+          "I8"
+        ]
+      }
+    },
+    {
+      "label": "smoke: 200 buyers for 80 seats, every one of them reconciled",
+      "ok": true,
+      "ms": 8987,
+      "detail": {
+        "run": "run_8uhpz3wjhd8kn67w",
+        "stream": {
+          "changes": 269,
+          "parts": 1,
+          "files": 6,
+          "bytes": 464190,
+          "digest": "19e411e515a603ff9a0c6485c63254d5cf6d74c6e4a0e17ef42075b4d4d4b9c4",
+          "seats": {
+            "rows": 2,
+            "attempts": 605,
+            "repeated": 12,
+            "receipts": 72,
+            "payments": 149
+          }
+        },
+        "totals": {
+          "planned": 200,
+          "started": 200,
+          "dropped": 0,
+          "neverStarted": 0,
+          "finished": 200,
+          "interrupted": 0,
+          "outcomes": {
+            "booked": 72,
+            "browsed": 14,
+            "declined": 5,
+            "gave_up": 6,
+            "hold_ran_out": 8,
+            "seats_gone": 88,
+            "turned_away": 7
+          }
+        },
+        "traffic": {
+          "requests": 2331,
+          "retries": 0,
+          "lostReplies": 12,
+          "called": 173,
+          "peakInFlight": 5,
+          "peakActors": 80,
+          "connectionsOpened": 5,
+          "requestsPerSecond": 288.3,
+          "latestStartMs": 1.11
+        }
+      }
+    },
+    {
+      "label": "soak: small mixed runs in a row, every buyer reconciled",
+      "ok": true,
+      "ms": 21101,
+      "detail": [
+        {
+          "run": "run_ihs7rr8vuum5ypxs",
+          "outcomes": {
+            "booked": 39,
+            "browsed": 7,
+            "declined": 3,
+            "gave_up": 8,
+            "hold_ran_out": 2,
+            "seats_gone": 30,
+            "turned_away": 11
+          },
+          "peakInFlight": 5
+        },
+        {
+          "run": "run_a9bfujwi7r5smemc",
+          "outcomes": {
+            "booked": 37,
+            "browsed": 7,
+            "declined": 3,
+            "gave_up": 8,
+            "hold_ran_out": 3,
+            "seats_gone": 28,
+            "turned_away": 14
+          },
+          "peakInFlight": 5
+        },
+        {
+          "run": "run_ek3dt9ny5ekv5qub",
+          "outcomes": {
+            "booked": 37,
+            "browsed": 7,
+            "declined": 4,
+            "gave_up": 8,
+            "hold_ran_out": 3,
+            "seats_gone": 30,
+            "turned_away": 11
+          },
+          "peakInFlight": 4
+        }
+      ]
+    },
+    {
+      "label": "a budget ends a series between two rounds",
+      "ok": true,
+      "ms": 0,
+      "detail": "budget of 1ms used up after 1 of 9 rounds"
+    },
+    {
+      "label": "a large crowd is refused unless asked for",
+      "ok": true,
+      "ms": 95,
+      "detail": {
+        "show": "sim: 1500 buyers can slow this computer down for minutes. Ask for it explicitly with -heavy, or use smoke",
+        "release": "sim: 10000 buyers can slow this computer down for minutes. Ask for it explicitly with -heavy, or use smoke"
+      }
+    },
+    {
+      "label": "no way to send it to another computer",
+      "ok": true,
+      "ms": 0,
+      "detail": {
+        "refused": {
+          "-url http://example.com": "sim: the target must be loopback",
+          "-url http://192.0.2.10:8090": "sim: the target must be loopback",
+          "-url http://10.0.0.1": "sim: the target must be loopback",
+          "-url http://0.0.0.0:8090": "sim: the target must be loopback",
+          "-url https://127.0.0.1:8090": "sim: the target must look like http://127.0.0.1:8090",
+          "-url http://127.0.0.1.example.com": "sim: the target must be loopback",
+          "-url http://user@127.0.0.1:8090": "sim: the target must look like http://127.0.0.1:8090",
+          "-url http://127.0.0.1:8090/path": "sim: the target must look like http://127.0.0.1:8090",
+          "-url file:///etc/hosts": "sim: the target must look like http://127.0.0.1:8090",
+          "-provider http://example.com": "sim: payment provider: the target must be loopback",
+          "-provider http://192.0.2.10:8090": "sim: payment provider: the target must be loopback",
+          "-provider http://10.0.0.1": "sim: payment provider: the target must be loopback",
+          "-provider http://0.0.0.0:8090": "sim: payment provider: the target must be loopback",
+          "-provider https://127.0.0.1:8090": "sim: payment provider: the target must look like http://127.0.0.1:8090",
+          "-provider http://127.0.0.1.example.com": "sim: payment provider: the target must be loopback",
+          "-provider http://user@127.0.0.1:8090": "sim: payment provider: the target must look like http://127.0.0.1:8090",
+          "-provider http://127.0.0.1:8090/path": "sim: payment provider: the target must look like http://127.0.0.1:8090",
+          "-provider file:///etc/hosts": "sim: payment provider: the target must look like http://127.0.0.1:8090",
+          "RUSH_PAYMENT_CONTROL_URL": "the API does not start"
+        },
+        "requestsThroughAProxy": 0
+      }
+    },
+    {
+      "label": "browser: both recordings, then the button, the stop and the next crowd live",
+      "ok": true,
+      "ms": 98525,
+      "detail": [
+        "8 passed (19.3s)",
+        "8 passed (1.2m)"
+      ]
+    },
+    {
+      "label": "Go tests on real PostgreSQL with the race detector",
+      "ok": true,
+      "ms": 167085,
+      "detail": {
+        "raceDetector": true,
+        "tests": {
+          "frozen inputs": [
+            "TestSameInputsSameBytes",
+            "TestDiceAreTheKnownGenerator",
+            "TestCrowdsAreWhatTheySay"
+          ],
+          "local only": [
+            "TestGeneratorCannotLeaveThisMachine"
+          ],
+          "limits": [
+            "TestRequestsShareABoundedNumberOfConnections",
+            "TestPreflightRefusesSurprises",
+            "TestCrowdHasADeadlineAndALimit"
+          ],
+          "kill switch and drain": [
+            "TestStoppedCrowdSaysWhatIsMissing"
+          ],
+          "accounting": [
+            "TestCrowdIsReconciledBuyerByBuyer",
+            "TestTotalsCoverEverybody",
+            "TestPercentiles"
+          ],
+          "button": [
+            "TestAudienceButton"
+          ]
+        }
+      }
+    },
+    {
+      "label": "thirteen sabotaged versions are each caught",
+      "ok": true,
+      "ms": 43018,
+      "detail": [
+        {
+          "sabotage": "another algorithm behind the same generator name",
+          "caught": true,
+          "seconds": 1.8,
+          "failed": [
+            "TestSameInputsSameBytes",
+            "TestDiceAreTheKnownGenerator"
+          ],
+          "reason": "smoke: generated twice equal: true, equal to the committed file: false"
+        },
+        {
+          "sabotage": "the generator may connect to any computer",
+          "caught": true,
+          "seconds": 11.4,
+          "failed": [
+            "TestGeneratorCannotLeaveThisMachine"
+          ],
+          "reason": "http://192.0.2.1:80: Get \"http://192.0.2.1:80/\": dial tcp 192.0.2.1:80: i/o timeout"
+        },
+        {
+          "sabotage": "the generator uses the proxy of the environment",
+          "caught": true,
+          "seconds": 1.4,
+          "failed": [
+            "TestGeneratorCannotLeaveThisMachine"
+          ],
+          "reason": "http://192.0.2.1:80: <nil>"
+        },
+        {
+          "sabotage": "a large crowd needs no explicit yes",
+          "caught": true,
+          "seconds": 1.3,
+          "failed": [
+            "TestPreflightRefusesSurprises"
+          ],
+          "reason": "{buyers:1500 heavy:false cpus:16 free:9000 ok:false}: <nil>"
+        },
+        {
+          "sabotage": "dropped buyers are not mentioned",
+          "caught": true,
+          "seconds": 1.4,
+          "failed": [
+            "TestTotalsCoverEverybody"
+          ],
+          "reason": "{Planned:6 Started:4 Dropped:0 NeverStarted:1 Finished:3 Interrupted:1 Outcomes:map[booked:1 browsed:1 dropped:1 failed:1 interrupted:1 never_started:1]}"
+        },
+        {
+          "sabotage": "the kill switch only stops people who are pausing",
+          "caught": true,
+          "seconds": 8.9,
+          "failed": [
+            "TestStoppedCrowdSaysWhatIsMissing"
+          ],
+          "reason": "{Planned:100 Started:100 Dropped:0 NeverStarted:0 Finished:4 Interrupted:96 Outcomes:map[browsed:4 interrupted:96]} &{Reason:stopped AtMs:705 NeverStarted:0 Int"
+        },
+        {
+          "sabotage": "the time limit is not enforced",
+          "caught": true,
+          "seconds": 16.7,
+          "failed": [
+            "TestCrowdHasADeadlineAndALimit"
+          ],
+          "reason": "deadline: <nil>"
+        },
+        {
+          "sabotage": "people who were cut off count as gone",
+          "caught": true,
+          "seconds": 7,
+          "failed": [
+            "TestStoppedCrowdSaysWhatIsMissing"
+          ],
+          "reason": "the last count {AtMs:807 Arrived:52 Waiting:0 Shopping:0 Booked:0 Gone:52} calls somebody finished who was interrupted: {Planned:100 Started:52 Dropped:0 NeverS"
+        },
+        {
+          "sabotage": "a stopped crowd keeps its seats and places",
+          "caught": true,
+          "seconds": 27.5,
+          "failed": [
+            "TestStoppedCrowdSaysWhatIsMissing"
+          ],
+          "reason": "nothing was open or nothing was given back: &{Reason:stopped AtMs:714 NeverStarted:51 Interrupted:45 Waiting:15 Shopping:12 Held:3 Paying:0 GivenBack:0}"
+        },
+        {
+          "sabotage": "a retry uses a new key",
+          "caught": true,
+          "seconds": 14.6,
+          "failed": [
+            "TestCrowdIsReconciledBuyerByBuyer"
+          ],
+          "reason": "INCOMPLETE [{ID:LINE Label:Nobody jumped the line OK:true Detail:tickets: 74, called: 63, numbers out of order: 0, called before somebody in front: 0, times ove"
+        },
+        {
+          "sabotage": "the verifier believes every buyer",
+          "caught": true,
+          "seconds": 14.8,
+          "failed": [
+            "TestCrowdIsReconciledBuyerByBuyer"
+          ],
+          "reason": "another order number: ONE_WINNER, failing []"
+        },
+        {
+          "sabotage": "the verifier overlooks who never came",
+          "caught": true,
+          "seconds": 17.9,
+          "failed": [
+            "TestCrowdIsReconciledBuyerByBuyer",
+            "TestStoppedCrowdSaysWhatIsMissing"
+          ],
+          "reason": "a dropped buyer: ONE_WINNER, failing []"
+        },
+        {
+          "sabotage": "the page can send any crowd",
+          "caught": true,
+          "seconds": 6.1,
+          "failed": [
+            "TestAudienceButton"
+          ],
+          "reason": "{\"preset\":\"release\"}: 202 map[now:map[arrived:0 atMs:0 booked:0 gone:0 shopping:0 waiting:0] phase: planned:10000 seq:1 service:svc_fi9rxgmqu2ypd5tf state:prepa"
+        }
+      ]
+    }
+  ]
+}

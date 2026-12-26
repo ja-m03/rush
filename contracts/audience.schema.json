@@ -1,0 +1,512 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "RUSH journal of a simulated crowd",
+  "description": "What the simulated buyers saw, written by the generator alone. The verifier compares it with both databases. Times are milliseconds since the first planned arrival.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "kind",
+    "source",
+    "runId",
+    "event",
+    "venue",
+    "recordedAt",
+    "revision",
+    "manifest",
+    "environment",
+    "capacity",
+    "limits",
+    "elapsedMs",
+    "totals",
+    "traffic",
+    "latency",
+    "timeline",
+    "actors"
+  ],
+  "properties": {
+    "schema": {
+      "const": 1
+    },
+    "kind": {
+      "const": "rush.audience"
+    },
+    "source": {
+      "enum": [
+        "measured",
+        "fixture"
+      ]
+    },
+    "runId": {
+      "type": "string",
+      "pattern": "^run_[a-z0-9]{16}$"
+    },
+    "event": {
+      "type": "string"
+    },
+    "venue": {
+      "type": "string"
+    },
+    "recordedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "manifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "sha256",
+        "seed"
+      ],
+      "properties": {
+        "id": {
+          "enum": [
+            "smoke",
+            "soak",
+            "show",
+            "rung-2500",
+            "rung-5000",
+            "release"
+          ]
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "seed": {
+          "type": "integer"
+        }
+      }
+    },
+    "environment": {
+      "type": "object",
+      "required": [
+        "os",
+        "logicalCpus",
+        "go",
+        "postgresql",
+        "topology"
+      ]
+    },
+    "capacity": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "shopping",
+        "waiting",
+        "actors",
+        "connections",
+        "arrivalsMs",
+        "deadlineMs"
+      ],
+      "properties": {
+        "shopping": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "waiting": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "actors": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "connections": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "arrivalsMs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "deadlineMs": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "elapsedMs": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "stopped": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reason",
+        "atMs",
+        "neverStarted",
+        "interrupted",
+        "waiting",
+        "shopping",
+        "held",
+        "paying",
+        "givenBack"
+      ],
+      "properties": {
+        "reason": {
+          "enum": [
+            "stopped",
+            "deadline"
+          ]
+        },
+        "atMs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "neverStarted": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "interrupted": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "waiting": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "shopping": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "held": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "paying": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "givenBack": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "description": "Only when the run ended early: why, and what was open at that moment"
+    },
+    "totals": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "planned",
+        "started",
+        "dropped",
+        "neverStarted",
+        "finished",
+        "interrupted",
+        "outcomes"
+      ],
+      "properties": {
+        "planned": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "started": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "dropped": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "neverStarted": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "finished": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "interrupted": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "outcomes": {
+          "type": "object",
+          "propertyNames": {
+            "enum": [
+              "booked",
+              "sold_out",
+              "seats_gone",
+              "gave_up",
+              "turned_away",
+              "browsed",
+              "hold_ran_out",
+              "declined",
+              "payment_ran_out",
+              "turn_ran_out",
+              "failed",
+              "interrupted",
+              "dropped",
+              "never_started"
+            ]
+          },
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      },
+      "description": "planned = started + dropped + neverStarted, started = finished + interrupted"
+    },
+    "traffic": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "requests",
+        "retries",
+        "lostReplies",
+        "called",
+        "peakInFlight",
+        "peakActors",
+        "connectionsOpened",
+        "requestsPerSecond",
+        "latestStartMs"
+      ],
+      "properties": {
+        "requests": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "retries": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "lostReplies": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "called": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "peakInFlight": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "peakActors": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "connectionsOpened": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "requestsPerSecond": {
+          "type": "number",
+          "minimum": 0
+        },
+        "latestStartMs": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "description": "peakInFlight is requests open at once, peakActors is buyers under way at once. Neither is the number of planned buyers."
+    },
+    "latency": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "request",
+          "answer",
+          "count",
+          "p50Ms",
+          "p95Ms",
+          "p99Ms",
+          "maxMs",
+          "queuedP95Ms"
+        ],
+        "properties": {
+          "request": {
+            "type": "string"
+          },
+          "answer": {
+            "enum": [
+              "ok",
+              "refused",
+              "busy",
+              "unavailable",
+              "none"
+            ]
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "p50Ms": {
+            "type": "number",
+            "minimum": 0
+          },
+          "p95Ms": {
+            "type": "number",
+            "minimum": 0
+          },
+          "p99Ms": {
+            "type": "number",
+            "minimum": 0
+          },
+          "maxMs": {
+            "type": "number",
+            "minimum": 0
+          },
+          "queuedP95Ms": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Time spent waiting for one of the generator's own connections, not part of the others"
+          }
+        }
+      }
+    },
+    "timeline": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "atMs",
+          "arrived",
+          "waiting",
+          "shopping",
+          "booked",
+          "gone"
+        ],
+        "properties": {
+          "atMs": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "arrived": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "waiting": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "shopping": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "booked": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "gone": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "actors": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "buyerId",
+          "name",
+          "plan",
+          "outcome",
+          "plannedMs"
+        ],
+        "properties": {
+          "buyerId": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "plan": {
+            "enum": [
+              "buy",
+              "browse",
+              "reconsider",
+              "forget"
+            ]
+          },
+          "outcome": {
+            "enum": [
+              "booked",
+              "sold_out",
+              "seats_gone",
+              "gave_up",
+              "turned_away",
+              "browsed",
+              "hold_ran_out",
+              "declined",
+              "payment_ran_out",
+              "turn_ran_out",
+              "failed",
+              "interrupted",
+              "dropped",
+              "never_started"
+            ]
+          },
+          "detail": {
+            "type": "string"
+          },
+          "plannedMs": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "startedMs": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "endedMs": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "ticket": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "seatId": {
+            "type": "string"
+          },
+          "orderId": {
+            "type": "string"
+          },
+          "holds": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "givenBack": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "refused": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "retries": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "lost": {
+            "enum": [
+              "hold",
+              "checkout"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

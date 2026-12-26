@@ -1,0 +1,263 @@
+{
+  "gate": "P02 protected claim",
+  "source": "measured",
+  "verdict": "passed",
+  "startedAt": "2026-12-26T05:55:31.737Z",
+  "elapsedMs": 220806,
+  "revision": "worktree-134a95d02983",
+  "machine": {
+    "os": "win32 10.0.26100",
+    "cpu": "AMD Ryzen 7 3700X 8-Core Processor",
+    "logicalCpus": 16,
+    "memoryGiB": 32,
+    "node": "v22.14.0"
+  },
+  "steps": [
+    {
+      "label": "build and start both databases",
+      "ok": true,
+      "ms": 432,
+      "detail": "worktree-134a95d02983"
+    },
+    {
+      "label": "migrate and start API, worker and provider",
+      "ok": true,
+      "ms": 887,
+      "detail": {
+        "redis": "already running",
+        "provider": "ready",
+        "worker": "ready",
+        "harness": "ready",
+        "api": "ready"
+      }
+    },
+    {
+      "label": "record a protected duel, verified by a separate process",
+      "ok": true,
+      "ms": 518,
+      "detail": {
+        "runId": "run_wvyjhx5gxzwcpt2y",
+        "orders": [
+          "ord_tvrgyk8zebda4uhk"
+        ],
+        "captures": 1
+      }
+    },
+    {
+      "label": "ten 100-buyer races on the running service: 1 paid order, 99 conflicts each",
+      "ok": true,
+      "ms": 4484,
+      "detail": [
+        {
+          "run": "run_wptqivj5cjdjnyjp",
+          "sold": 1,
+          "conflicts": 99,
+          "other": 0,
+          "databaseSessions": 16,
+          "verdict": "ONE_WINNER",
+          "payments": {
+            "requests": 2,
+            "authorizations": 1,
+            "captures": 1,
+            "voids": 0,
+            "declines": 0
+          }
+        },
+        {
+          "run": "run_zz9ksxd84a47m85i",
+          "sold": 1,
+          "conflicts": 99,
+          "other": 0,
+          "databaseSessions": 16,
+          "verdict": "ONE_WINNER",
+          "payments": {
+            "requests": 2,
+            "authorizations": 1,
+            "captures": 1,
+            "voids": 0,
+            "declines": 0
+          }
+        },
+        {
+          "run": "run_pr4h4e99673mqcdv",
+          "sold": 1,
+          "conflicts": 99,
+          "other": 0,
+          "databaseSessions": 16,
+          "verdict": "ONE_WINNER",
+          "payments": {
+            "requests": 2,
+            "authorizations": 1,
+            "captures": 1,
+            "voids": 0,
+            "declines": 0
+          }
+        },
+        {
+          "run": "run_5g4evhhz5xi4adiq",
+          "sold": 1,
+          "conflicts": 99,
+          "other": 0,
+          "databaseSessions": 16,
+          "verdict": "ONE_WINNER",
+          "payments": {
+            "requests": 2,
+            "authorizations": 1,
+            "captures": 1,
+            "voids": 0,
+            "declines": 0
+          }
+        },
+        {
+          "run": "run_imechnemp97tn2z8",
+          "sold": 1,
+          "conflicts": 99,
+          "other": 0,
+          "databaseSessions": 16,
+          "verdict": "ONE_WINNER",
+          "payments": {
+            "requests": 2,
+            "authorizations": 1,
+            "captures": 1,
+            "voids": 0,
+            "declines": 0
+          }
+        },
+        {
+          "run": "run_d4uq5ubxvw9g3b9r",
+          "sold": 1,
+          "conflicts": 99,
+          "other": 0,
+          "databaseSessions": 16,
+          "verdict": "ONE_WINNER",
+          "payments": {
+            "requests": 2,
+            "authorizations": 1,
+            "captures": 1,
+            "voids": 0,
+            "declines": 0
+          }
+        },
+        {
+          "run": "run_qw787khpvjjsc3eg",
+          "sold": 1,
+          "conflicts": 99,
+          "other": 0,
+          "databaseSessions": 16,
+          "verdict": "ONE_WINNER",
+          "payments": {
+            "requests": 2,
+            "authorizations": 1,
+            "captures": 1,
+            "voids": 0,
+            "declines": 0
+          }
+        },
+        {
+          "run": "run_tfwgtaejy55b6af4",
+          "sold": 1,
+          "conflicts": 99,
+          "other": 0,
+          "databaseSessions": 16,
+          "verdict": "ONE_WINNER",
+          "payments": {
+            "requests": 2,
+            "authorizations": 1,
+            "captures": 1,
+            "voids": 0,
+            "declines": 0
+          }
+        },
+        {
+          "run": "run_q7bf62hs8wht6284",
+          "sold": 1,
+          "conflicts": 99,
+          "other": 0,
+          "databaseSessions": 16,
+          "verdict": "ONE_WINNER",
+          "payments": {
+            "requests": 2,
+            "authorizations": 1,
+            "captures": 1,
+            "voids": 0,
+            "declines": 0
+          }
+        },
+        {
+          "run": "run_52fza5jnpw6rfikn",
+          "sold": 1,
+          "conflicts": 99,
+          "other": 0,
+          "databaseSessions": 16,
+          "verdict": "ONE_WINNER",
+          "payments": {
+            "requests": 2,
+            "authorizations": 1,
+            "captures": 1,
+            "voids": 0,
+            "declines": 0
+          }
+        }
+      ]
+    },
+    {
+      "label": "Go tests on real PostgreSQL with the race detector",
+      "ok": true,
+      "ms": 149946,
+      "detail": {
+        "raceDetector": true,
+        "passed": 217,
+        "notes": [
+          "duel: 2 claims blocked on the same row at once, then one winner",
+          "collision: 5 races, one winner each, 5 used several database sessions, wins by buyer map[buyer-050:1 buyer-076:1 buyer-086:1 buyer-091:1 buyer-092:1]",
+          "collision: 16 claims blocked on the same row at once, then one winner",
+          "duel: 20 races, one winner each, 20 used several database sessions, wins by buyer map[buyer-a:12 buyer-b:8]"
+        ]
+      }
+    },
+    {
+      "label": "four sabotaged versions are each caught",
+      "ok": true,
+      "ms": 39485,
+      "detail": [
+        {
+          "sabotage": "one database connection for everybody",
+          "caught": true,
+          "seconds": 36.9,
+          "failed": [
+            "TestRivalsQueueInsideTheDatabase"
+          ],
+          "reason": "duel: 1 claims were waiting in the database at once, want 2"
+        },
+        {
+          "sabotage": "a global mutex around the claim",
+          "caught": true,
+          "seconds": 38.5,
+          "failed": [
+            "TestRivalsQueueInsideTheDatabase"
+          ],
+          "reason": "duel: 1 claims were waiting in the database at once, want 2"
+        },
+        {
+          "sabotage": "no lock on the seat row",
+          "caught": true,
+          "seconds": 34.6,
+          "failed": [
+            "TestRivalsQueueInsideTheDatabase",
+            "TestF02OneWinnerPerRace"
+          ],
+          "reason": "duel: statuses map[201:1 500:1]"
+        },
+        {
+          "sabotage": "stored answers are ignored",
+          "caught": true,
+          "seconds": 35.1,
+          "failed": [
+            "TestF04IdenticalCommandsShareOneAnswer"
+          ],
+          "reason": "answers differ: {status:500 replayed:false after: body:map[code:INTERNAL message:The outcome is unknown. Retry with the same key. requestId:req_hgvavw3v9vvy4q6d"
+        }
+      ]
+    }
+  ]
+}

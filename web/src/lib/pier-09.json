@@ -1,0 +1,11 @@
+{
+  "id": "pier-09",
+  "name": "Pier 09",
+  "note": "A fictional room. Lengths are drawing units, angles are degrees seen from the centre of the arcs, which lies behind the stage.",
+  "view": { "width": 1000, "height": 660 },
+  "centre": { "x": 500, "y": -600 },
+  "stage": { "radius": 704, "halfAngle": 13 },
+  "rows": { "names": "ABCDEFGHIJKLMNOPQRSTUVWXY", "firstRadius": 752, "gap": 20 },
+  "blocks": { "count": 4, "seats": 10, "aisle": 1.7 },
+  "seat": { "angle": 1.02, "radius": 5.4, "growth": 0.1 }
+}

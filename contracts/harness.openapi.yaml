@@ -1,0 +1,41 @@
+openapi: 3.1.0
+info:
+  title: RUSH harness
+  version: 0.1.0
+  description: |
+    Loopback only, without exception. Ends a payment worker for real, for one
+    experiment on the page. It controls one process, the worker it has started
+    itself from the file next to it. Nobody can tell it a command, a path, an
+    address or a process number. The booking service cannot start or end
+    programs, so it asks here.
+servers:
+  - url: http://127.0.0.1:8096
+paths:
+  /health/live:
+    get:
+      summary: The process answers.
+      responses: { "200": { description: Live } }
+  /health/ready:
+    get:
+      summary: The same. It depends on nothing else.
+      responses: { "200": { description: Ready } }
+  /worker:
+    post:
+      summary: Start the worker that only works on this experiment's payments.
+      description: One at a time. It is ended after a minute if nobody does it sooner, and when the harness ends.
+      security: [{ bookingService: [] }]
+      responses: { "200": { description: Its process number }, "401": { description: Wrong secret }, "409": { description: There already is one } }
+  /worker/kill:
+    post:
+      summary: End its process without warning.
+      description: Answers once the process is gone.
+      security: [{ bookingService: [] }]
+      responses: { "200": { description: The process number it had }, "401": { description: Wrong secret }, "409": { description: There is none } }
+  /worker/release:
+    post:
+      summary: Let it finish what it is doing and end.
+      security: [{ bookingService: [] }]
+      responses: { "200": { description: The process number it had }, "401": { description: Wrong secret }, "409": { description: There is none } }
+components:
+  securitySchemes:
+    bookingService: { type: apiKey, in: header, name: X-Rush-Harness }

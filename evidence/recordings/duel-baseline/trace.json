@@ -1,0 +1,171 @@
+{
+  "schema": 1,
+  "kind": "rush.duel",
+  "source": "measured",
+  "strategy": "baseline",
+  "stage": "receipt",
+  "runId": "run_jifc46qxj7v7dcyi",
+  "seatId": "C-07",
+  "event": "Night Service · Brooklyn",
+  "venue": "Pier 09",
+  "recordedAt": "2026-12-26T05:55:30.081066Z",
+  "revision": "worktree-134a95d02983",
+  "manifest": {
+    "id": "duel",
+    "sha256": "a08dd8e028297810cc21b28bd9bebf7a67959b0a0567cb6ef15eb954eff61e02",
+    "seed": 42
+  },
+  "timing": {
+    "forced": true,
+    "description": "A barrier held both buyers after their read, so neither could write until both had seen the seat available.",
+    "clockErrorUs": 0
+  },
+  "environment": {
+    "os": "windows/amd64",
+    "logicalCpus": 16,
+    "go": "go1.27.5",
+    "postgresql": "18.1",
+    "topology": "clients and database on one machine"
+  },
+  "buyers": [
+    {
+      "buyerId": "buyer-a",
+      "alias": "A",
+      "name": "Mara"
+    },
+    {
+      "buyerId": "buyer-b",
+      "alias": "B",
+      "name": "Jonah"
+    }
+  ],
+  "steps": [
+    {
+      "seq": 1,
+      "atUs": 56,
+      "clock": "client",
+      "kind": "read.sent",
+      "buyerId": "buyer-a"
+    },
+    {
+      "seq": 2,
+      "atUs": 76,
+      "clock": "client",
+      "kind": "read.sent",
+      "buyerId": "buyer-b"
+    },
+    {
+      "seq": 3,
+      "atUs": 1321,
+      "clock": "client",
+      "kind": "read.returned",
+      "buyerId": "buyer-a",
+      "seatState": "AVAILABLE"
+    },
+    {
+      "seq": 4,
+      "atUs": 1326,
+      "clock": "client",
+      "kind": "read.returned",
+      "buyerId": "buyer-b",
+      "seatState": "AVAILABLE"
+    },
+    {
+      "seq": 5,
+      "atUs": 1330,
+      "clock": "client",
+      "kind": "barrier.released",
+      "buyerId": "buyer-b"
+    },
+    {
+      "seq": 6,
+      "atUs": 1336,
+      "clock": "client",
+      "kind": "write.sent",
+      "buyerId": "buyer-b",
+      "ref": "ord_k9jqwau99vmv4vbj"
+    },
+    {
+      "seq": 7,
+      "atUs": 1341,
+      "clock": "client",
+      "kind": "barrier.released",
+      "buyerId": "buyer-a"
+    },
+    {
+      "seq": 8,
+      "atUs": 1355,
+      "clock": "client",
+      "kind": "write.sent",
+      "buyerId": "buyer-a",
+      "ref": "ord_kqqimf3j9hj5jvk5"
+    },
+    {
+      "seq": 9,
+      "atUs": 3205,
+      "clock": "client",
+      "kind": "reply.received",
+      "buyerId": "buyer-a",
+      "outcome": "confirmed",
+      "ref": "ord_kqqimf3j9hj5jvk5"
+    },
+    {
+      "seq": 10,
+      "atUs": 3804,
+      "clock": "client",
+      "kind": "reply.received",
+      "buyerId": "buyer-b",
+      "outcome": "confirmed",
+      "ref": "ord_k9jqwau99vmv4vbj"
+    },
+    {
+      "seq": 11,
+      "atUs": 7267,
+      "clock": "client",
+      "kind": "seat.final",
+      "seatState": "CONFIRMED",
+      "seatVersion": 2,
+      "ref": "ord_k9jqwau99vmv4vbj"
+    }
+  ],
+  "replies": [
+    {
+      "buyerId": "buyer-a",
+      "status": "confirmed",
+      "ref": "ord_kqqimf3j9hj5jvk5",
+      "backendPid": 40416,
+      "sentUs": 56,
+      "receivedUs": 3205
+    },
+    {
+      "buyerId": "buyer-b",
+      "status": "confirmed",
+      "ref": "ord_k9jqwau99vmv4vbj",
+      "backendPid": 24564,
+      "sentUs": 76,
+      "receivedUs": 3804
+    }
+  ],
+  "issued": [
+    {
+      "ref": "ord_kqqimf3j9hj5jvk5",
+      "buyerId": "buyer-a",
+      "seatId": "C-07",
+      "issuedAt": "2026-12-26T05:55:30.084636Z"
+    },
+    {
+      "ref": "ord_k9jqwau99vmv4vbj",
+      "buyerId": "buyer-b",
+      "seatId": "C-07",
+      "issuedAt": "2026-12-26T05:55:30.084669Z"
+    }
+  ],
+  "final": {
+    "seatState": "CONFIRMED",
+    "holderBuyerId": "buyer-b",
+    "ref": "ord_k9jqwau99vmv4vbj",
+    "seatVersion": 2,
+    "occupiedSeats": 1,
+    "capacity": 1
+  }
+}

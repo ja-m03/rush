@@ -1,0 +1,10 @@
+Night Service · Brooklyn, seat C-07, baseline strategy, run run_jifc46qxj7v7dcyi
+A barrier held both buyers after their read, so neither could write until both had seen the seat available.
+    1.321 ms  Mara sees C-07 available
+    1.326 ms  Jonah sees C-07 available
+    1.336 ms  Jonah writes order ord_k9jqwau99vmv4vbj without checking again
+    1.355 ms  Mara writes order ord_kqqimf3j9hj5jvk5 without checking again
+    3.205 ms  Mara is told confirmed ord_kqqimf3j9hj5jvk5
+    3.804 ms  Jonah is told confirmed ord_k9jqwau99vmv4vbj
+    7.267 ms  The seat row says CONFIRMED for Jonah, version 2
+Orders issued for one seat: 2.

@@ -1,0 +1,82 @@
+{
+  "comment": "Pinned portable Windows x64 toolchain. Everything unpacks into the git-ignored .tools directory.",
+  "tools": [
+    {
+      "name": "go",
+      "version": "1.27.5",
+      "file": "go1.27.5.windows-amd64.zip",
+      "url": "https://go.dev/dl/go1.27.5.windows-amd64.zip",
+      "sha256": "d32fac0b088b92c35df5c230fd5e8a71f3b68c5196c5c53dd349cbcb989e1847",
+      "sha256Source": "published by go.dev",
+      "probe": "go/bin/go.exe",
+      "extract": ["go"]
+    },
+    {
+      "name": "postgresql",
+      "version": "18.1",
+      "file": "postgresql-18.1-1-windows-x64-binaries.zip",
+      "url": "https://get.enterprisedb.com/postgresql/postgresql-18.1-1-windows-x64-binaries.zip",
+      "sha256": "b2a7302ecb78088209edd96a936ec360fc12c58ec27dc8cc4e8ce5aefb9f8d3b",
+      "sha256Source": "publisher offers no checksum, pinned from the first HTTPS download",
+      "probe": "pgsql/bin/postgres.exe",
+      "extract": ["pgsql/bin", "pgsql/lib", "pgsql/share"]
+    },
+    {
+      "name": "w64devkit",
+      "version": "2.12.1",
+      "file": "w64devkit-x64-2.12.1.7z.exe",
+      "url": "https://github.com/skeeto/w64devkit/releases/download/v2.12.1/w64devkit-x64-2.12.1.7z.exe",
+      "sha256": "4b83a2d99084cd47a63d7845cfcf6cb21423a2b941ef59f7b17d152d82e3333a",
+      "sha256Source": "digest reported by the GitHub release API",
+      "probe": "w64devkit/bin/gcc.exe",
+      "selfExtracting": true
+    },
+    {
+      "name": "redis",
+      "version": "8.12.2",
+      "comment": "Community build for Windows, Redis publishes none. Optional: everything but the P08 gate works without it.",
+      "file": "Redis-8.12.2-Windows-x64-msys2.zip",
+      "url": "https://github.com/redis-windows/redis-windows/releases/download/8.12.2/Redis-8.12.2-Windows-x64-msys2.zip",
+      "sha256": "885bbe7c561448d65b7330a74b173a215a9003ef6299eaf765d6e0f9f775c16a",
+      "sha256Source": "digest reported by the GitHub release API",
+      "probe": "Redis-8.12.2-Windows-x64-msys2/redis-server.exe",
+      "extract": ["Redis-8.12.2-Windows-x64-msys2"]
+    },
+    {
+      "name": "prometheus",
+      "version": "3.16.0",
+      "comment": "Only for rush up --observe and the P14 gate. The same version as the image in compose.yaml.",
+      "onlyWith": "--observe",
+      "file": "prometheus-3.16.0.windows-amd64.zip",
+      "url": "https://github.com/prometheus/prometheus/releases/download/v3.16.0/prometheus-3.16.0.windows-amd64.zip",
+      "sha256": "89c03c2f24400fb58668440b6d7226f68564acda27d657e77acfbda42be32cb3",
+      "sha256Source": "published by prometheus.io",
+      "probe": "prometheus-3.16.0.windows-amd64/prometheus.exe",
+      "extract": ["prometheus-3.16.0.windows-amd64"]
+    },
+    {
+      "name": "grafana",
+      "version": "13.4.1",
+      "comment": "Only for rush up --observe and the P14 gate. The same version as the image in compose.yaml. 1.5 GB unpacked.",
+      "onlyWith": "--observe",
+      "file": "grafana_13.4.1_50820429376_windows_amd64.tar.gz",
+      "url": "https://dl.grafana.com/grafana/release/13.4.1/grafana_13.4.1_50820429376_windows_amd64.tar.gz",
+      "sha256": "01e7d5df278d1da4d50d26c22dc32d384723cdde177685500e3e2d8fe56a5dbc",
+      "sha256Source": "published by grafana.com",
+      "probe": "grafana-13.4.1/bin/grafana.exe",
+      "extract": ["grafana-13.4.1"]
+    },
+    {
+      "name": "k6",
+      "version": "2.4.0",
+      "comment": "Only for rush bench and the P16 gate. Sends requests at a fixed rate, to this computer only.",
+      "onlyWith": "--bench",
+      "file": "k6-v2.4.0-windows-amd64.zip",
+      "url": "https://github.com/grafana/k6/releases/download/v2.4.0/k6-v2.4.0-windows-amd64.zip",
+      "sha256": "aaa90b3afc336faf90172c7addf45c4f41305f6f188e3d564f79466e80ac68e3",
+      "sha256Source": "published with the release on GitHub",
+      "probe": "k6-v2.4.0-windows-amd64/k6.exe",
+      "extract": ["k6-v2.4.0-windows-amd64"]
+    }
+  ]
+}

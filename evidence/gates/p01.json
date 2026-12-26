@@ -1,0 +1,59 @@
+{
+  "gate": "P01 undeniable bug",
+  "source": "measured",
+  "verdict": "passed",
+  "startedAt": "2026-12-26T05:55:29.189Z",
+  "elapsedMs": 2348,
+  "revision": "worktree-134a95d02983",
+  "machine": {
+    "os": "win32 10.0.26100",
+    "cpu": "AMD Ryzen 7 3700X 8-Core Processor",
+    "logicalCpus": 16,
+    "memoryGiB": 32,
+    "node": "v22.14.0"
+  },
+  "steps": [
+    {
+      "label": "build and start PostgreSQL",
+      "ok": true,
+      "ms": 470,
+      "detail": "worktree-134a95d02983"
+    },
+    {
+      "label": "create the separate experiment database",
+      "ok": true,
+      "ms": 312
+    },
+    {
+      "label": "three separate checkers exit 1 and name both receipts",
+      "ok": true,
+      "ms": 473,
+      "detail": {
+        "runId": "run_jifc46qxj7v7dcyi",
+        "orders": [
+          "ord_k9jqwau99vmv4vbj",
+          "ord_kqqimf3j9hj5jvk5"
+        ],
+        "seatCountAlone": "1 of 1 seats occupied, looks fine"
+      }
+    },
+    {
+      "label": "a recording with one reply removed exits 2, not 1",
+      "ok": true,
+      "ms": 33,
+      "detail": [
+        "no reply recorded for buyer-b"
+      ]
+    },
+    {
+      "label": "300 races without a barrier, counted as they fell",
+      "ok": true,
+      "ms": 1058,
+      "detail": {
+        "INCOMPLETE": 0,
+        "ONE_WINNER": 0,
+        "OVERSOLD": 300
+      }
+    }
+  ]
+}

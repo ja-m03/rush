@@ -1,0 +1,255 @@
+{
+ "schema": 1,
+ "id": "F15",
+ "name": "Redis lost",
+ "command": "rush scenario F15",
+ "source": "measured",
+ "revision": "worktree-134a95d02983",
+ "startedAt": "2026-12-26T06:54:04.431Z",
+ "trigger": "Redis disappears and comes back empty",
+ "passCondition": "The line goes on in the same order, nobody is called twice, and the service says what is missing",
+ "cleanup": "every test has databases of its own, dropped when the test cluster stops",
+ "passed": true,
+ "problems": [],
+ "tests": [
+  {
+   "name": "TestF15PositionsSurviveLosingTheCache",
+   "result": "PASS",
+   "seconds": 5.9
+  },
+  {
+   "name": "TestF15UnreachableCacheIsReportedAndIgnored",
+   "result": "PASS",
+   "seconds": 4.18
+  }
+ ],
+ "runs": [
+  {
+   "runId": "run_ead9bj7q988jnjzf",
+   "verdict": "INCOMPLETE",
+   "notHolding": [
+    "I8, Every buyer is accounted for: 50 planned, 16 settled"
+   ],
+   "unresolved": [],
+   "requests": 0,
+   "changes": 0,
+   "payments": 0
+  },
+  {
+   "runId": "run_ivhc4v4tmv6t7apx",
+   "verdict": "INCOMPLETE",
+   "notHolding": [
+    "I8, Every buyer is accounted for: 5 planned, 0 settled"
+   ],
+   "unresolved": [],
+   "requests": 0,
+   "changes": 0,
+   "payments": 0
+  },
+  {
+   "runId": "run_xpxhh3q86387tp32",
+   "verdict": "INCOMPLETE",
+   "notHolding": [
+    "I8, Every buyer is accounted for: 2 planned, 0 settled"
+   ],
+   "unresolved": [],
+   "requests": 0,
+   "changes": 0,
+   "payments": 0
+  }
+ ],
+ "runsInAll": 3,
+ "observed": {
+  "changes": {
+   "first": [],
+   "total": 0
+  },
+  "check": {
+   "schema": 1,
+   "runId": "run_ead9bj7q988jnjzf",
+   "verdict": "INCOMPLETE",
+   "verifiedAt": "2026-12-26T06:54:26.0362971Z",
+   "invariants": [
+    {
+     "id": "I1",
+     "name": "Every seat is in one place",
+     "status": "holds",
+     "checks": [
+      {
+       "id": "I1",
+       "label": "State matches history",
+       "ok": true,
+       "detail": "seats: 1, disagreements with the event history: 0"
+      },
+      {
+       "id": "STEPS",
+       "label": "After every single change the seats add up",
+       "ok": true,
+       "detail": "0 changes replayed, 1 seats after each"
+      }
+     ]
+    },
+    {
+     "id": "I2",
+     "name": "One owner per seat and buyer",
+     "status": "holds",
+     "checks": [
+      {
+       "id": "I2",
+       "label": "One owner per seat",
+       "ok": true,
+       "detail": "orders: 0, holds granted: 0, seats: 1, buyers with two at once: 0, reservations not on their seat: 0, sold twice: 0"
+      }
+     ]
+    },
+    {
+     "id": "I3",
+     "name": "Every answer matches a record",
+     "status": "holds",
+     "checks": [
+      {
+       "id": "I3",
+       "label": "Replies match the ledger",
+       "ok": true,
+       "detail": "successful replies without a matching change: 0, orders, receipts and sold seats that do not match: 0"
+      }
+     ]
+    },
+    {
+     "id": "I4",
+     "name": "Every payment has one ending",
+     "status": "holds",
+     "checks": [
+      {
+       "id": "I4",
+       "label": "Every payment is accounted for",
+       "ok": true,
+       "detail": "requests at the provider: 0, approved: 0, declined: 0, captured: 0, voided: 0"
+      }
+     ]
+    },
+    {
+     "id": "I5",
+     "name": "Every decision fits the clock",
+     "status": "holds",
+     "checks": [
+      {
+       "id": "LINE",
+       "label": "Nobody jumped the line",
+       "ok": true,
+       "detail": "tickets: 78, called: 11, numbers out of order: 0, called before somebody in front: 0, times over the limit of shoppers: 0, or of calls per second: 0, seats claimed without a valid turn: 0, counts that differ from the tickets: 0"
+      },
+      {
+       "id": "I5",
+       "label": "Every decision fits the clock",
+       "ok": true,
+       "detail": "reservations ended on the wrong side of their deadline: 0, refusals that were not true when decided: 0"
+      }
+     ]
+    },
+    {
+     "id": "I6",
+     "name": "Nothing is lost by a restart",
+     "status": "holds",
+     "note": "not compared with an earlier state, because none was given",
+     "checks": [
+      {
+       "id": "I6",
+       "label": "Every payment attempt is on record",
+       "ok": true,
+       "detail": "attempts: 0, of those repeats: 0, jobs with a gap in the log: 0, answers stored by a worker that no longer had the job: 0"
+      }
+     ]
+    },
+    {
+     "id": "I7",
+     "name": "The replay is the sale",
+     "status": "holds",
+     "checks": [
+      {
+       "id": "DENSE",
+       "label": "The log has no gaps",
+       "ok": true,
+       "detail": "0 entries, numbered 1 to 0, the view stands at 0"
+      },
+      {
+       "id": "ONCE",
+       "label": "Every change was shown exactly once",
+       "ok": true,
+       "detail": "not shown: 0, shown but never happened: 0, about another seat or version: 0, still waiting: 0"
+      },
+      {
+       "id": "ORDER",
+       "label": "Each seat's changes are in order",
+       "ok": true,
+       "detail": "versions out of order: 0, playback time running backwards: 0, shown before they were decided: 0"
+      },
+      {
+       "id": "SEATS",
+       "label": "The view is what was booked",
+       "ok": true,
+       "detail": "booked ff68f9033b5b, view ff68f9033b5b, rebuilt from the log ff68f9033b5b"
+      },
+      {
+       "id": "COUNTS",
+       "label": "Nothing was counted twice",
+       "ok": true,
+       "detail": "held, paying, sold and claims: kept along the way 0 0 0 0, counted now 0 0 0 0"
+      },
+      {
+       "id": "REPLAY",
+       "label": "Played from the beginning it ends at the booked seats",
+       "ok": true,
+       "detail": "0 changes, booked ff68f9033b5b, replayed ff68f9033b5b"
+      },
+      {
+       "id": "SEEKS",
+       "label": "Jumping to any place gives the same room",
+       "ok": true,
+       "detail": "1 places, each reached in three ways"
+      }
+     ]
+    },
+    {
+     "id": "I8",
+     "name": "Everybody is accounted for",
+     "status": "broken",
+     "note": "from the database alone, without the crowd's own account",
+     "checks": [
+      {
+       "id": "I8",
+       "label": "Every buyer is accounted for",
+       "ok": false,
+       "detail": "50 planned, 16 settled"
+      }
+     ]
+    }
+   ],
+   "unresolved": [],
+   "conflictingRefs": [],
+   "seatsDigest": "ff68f9033b5b2eeb5fb6dd1838e8d130c250fac7f320fdad68a98c305aae546b",
+   "holds": 0,
+   "orders": 0,
+   "payments": {
+    "requests": 0,
+    "authorizations": 0,
+    "captures": 0,
+    "voids": 0,
+    "declines": 0
+   }
+  },
+  "passed": true,
+  "payments": {
+   "first": [],
+   "total": 0
+  },
+  "requests": {
+   "first": [],
+   "total": 0
+  },
+  "runId": "run_ead9bj7q988jnjzf",
+  "schema": 1,
+  "source": "measured",
+  "test": "TestF15PositionsSurviveLosingTheCache"
+ }
+}

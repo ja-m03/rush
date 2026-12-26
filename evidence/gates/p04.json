@@ -1,0 +1,178 @@
+{
+  "gate": "P04 expiry, retry and ownership",
+  "source": "measured",
+  "verdict": "passed",
+  "startedAt": "2026-12-26T06:02:22.116Z",
+  "elapsedMs": 172589,
+  "revision": "worktree-134a95d02983",
+  "machine": {
+    "os": "win32 10.0.26100",
+    "cpu": "AMD Ryzen 7 3700X 8-Core Processor",
+    "logicalCpus": 16,
+    "memoryGiB": 32,
+    "node": "v22.14.0"
+  },
+  "steps": [
+    {
+      "label": "build and start both databases",
+      "ok": true,
+      "ms": 536,
+      "detail": "worktree-134a95d02983"
+    },
+    {
+      "label": "migrate and start the API with its sweeper",
+      "ok": true,
+      "ms": 421,
+      "detail": {
+        "checkMs": 0,
+        "expectedSchemaVersion": 13,
+        "schemaVersion": 13,
+        "status": "ok"
+      }
+    },
+    {
+      "label": "the running sweeper leaves no overdue hold behind",
+      "ok": true,
+      "ms": 170,
+      "detail": {
+        "overdue": 0,
+        "expiredSoFar": 1173
+      }
+    },
+    {
+      "label": "on the running service: only the owner cancels, and old keys take nothing",
+      "ok": true,
+      "ms": 229,
+      "detail": {
+        "run": "run_7j3kn3srjbx57ync",
+        "story": [
+          "A claims: 201",
+          "B cancels A's hold: 403 NOT_HOLD_OWNER",
+          "A cancels: 200",
+          "B claims: 201",
+          "A repeats the first claim: 201, stored answer"
+        ],
+        "verdict": "ONE_WINNER"
+      }
+    },
+    {
+      "label": "scenarios on real PostgreSQL with the race detector",
+      "ok": true,
+      "ms": 130324,
+      "detail": {
+        "raceDetector": true,
+        "scenarios": {
+          "F04": [
+            "TestF04IdenticalCommandsShareOneAnswer",
+            "TestCancellationIsIdempotent"
+          ],
+          "F05": [
+            "TestF05KeyReuseWithAnotherSeatIsRefused",
+            "TestCancellationIsIdempotent"
+          ],
+          "F07": [
+            "TestF07BlockedRequestsJudgeTheDeadlineWhenTheyGetTheRow"
+          ],
+          "F08": [
+            "TestF08SweepersAndNewBuyerRaceForAnExpiredHold"
+          ],
+          "F21": [
+            "TestF21OneBuyerCannotHoldTwoSeats",
+            "TestF21ExpiredHoldFreesItsBuyerForExactlyOneSeat"
+          ],
+          "exact deadline": [
+            "TestExpiryWinsAtTheExactDeadline",
+            "TestDeadlineIsExactOnEveryPath"
+          ],
+          "another buyer cancels": [
+            "TestOnlyTheOwnerCancels"
+          ],
+          "old key after expiry": [
+            "TestOldKeyAfterExpiryReplaysAndTakesNothing"
+          ],
+          "lock order": [
+            "TestSwappingExpiredSeatsDoesNotDeadlock"
+          ],
+          "database rules": [
+            "TestDatabaseRefusesWhatTheApplicationShouldNeverTry",
+            "TestVerifierRejectsDamagedTables"
+          ]
+        },
+        "notes": [
+          "claims that found the seat free: 10, still held: 5",
+          "6 expired holds, each closed once: 1 by a sweeper, 5 by a buyer's request that got there first"
+        ]
+      }
+    },
+    {
+      "label": "record the measured expiry race",
+      "ok": true,
+      "ms": 2,
+      "detail": {
+        "run": "run_pfqmywabnxm4fgak",
+        "moments": 11
+      }
+    },
+    {
+      "label": "six sabotaged versions are each caught",
+      "ok": true,
+      "ms": 22662,
+      "detail": [
+        {
+          "sabotage": "expiry judged by when the transaction began",
+          "caught": true,
+          "seconds": 15.4,
+          "failed": [
+            "TestF07BlockedRequestsJudgeTheDeadlineWhenTheyGetTheRow"
+          ],
+          "reason": "late cancellation: {status:200 replayed:false after: body:map[commandId:cmd_cabvvzeewxep3sca decidedAt:2026-12-26T06:04:46.11616Z holdId:hold_jpthsj96awm4ntsg r"
+        },
+        {
+          "sabotage": "a hold still counts at its exact deadline",
+          "caught": true,
+          "seconds": 4.5,
+          "failed": [
+            "TestDeadlineIsExactOnEveryPath"
+          ],
+          "reason": "owner claims again, 0s from the deadline: got {status:409 code:BUYER_HAS_ACTIVE_HOLD version:1} <nil>, want {status:201 code: version:3}"
+        },
+        {
+          "sabotage": "the sweeper trusts its earlier look",
+          "caught": true,
+          "seconds": 13.9,
+          "failed": [
+            "TestF08SweepersAndNewBuyerRaceForAnExpiredHold"
+          ],
+          "reason": "ERROR: new row for relation \"reservations\" violates check constraint \"expired_after_deadline\" (SQLSTATE 23514)"
+        },
+        {
+          "sabotage": "anybody may cancel a hold",
+          "caught": true,
+          "seconds": 12,
+          "failed": [
+            "TestOnlyTheOwnerCancels"
+          ],
+          "reason": "another buyer: {status:200 replayed:false after: body:map[commandId:cmd_c937paje25m3t72j decidedAt:2026-12-26T06:04:47.065678Z holdId:hold_2r3n9s68fk4cg3y2 requ"
+        },
+        {
+          "sabotage": "two seats locked in the order asked for",
+          "caught": true,
+          "seconds": 12.9,
+          "failed": [
+            "TestSwappingExpiredSeatsDoesNotDeadlock"
+          ],
+          "reason": "request 0: {status:500 replayed:false after: body:map[code:INTERNAL message:The outcome is unknown. Retry with the same key. requestId:req_qd6fdenkgbncfzze retr"
+        },
+        {
+          "sabotage": "an overdue hold elsewhere still blocks its buyer",
+          "caught": true,
+          "seconds": 8.4,
+          "failed": [
+            "TestSwappingExpiredSeatsDoesNotDeadlock"
+          ],
+          "reason": "request 0: {status:409 replayed:false after: body:map[code:BUYER_HAS_ACTIVE_HOLD commandId:cmd_gz6t4snw77qjzj8e decidedAt:2026-12-26T06:04:55.514071Z message:Th"
+        }
+      ]
+    }
+  ]
+}

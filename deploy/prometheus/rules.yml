@@ -1,0 +1,34 @@
+# Five things worth waking somebody for. Each says where to read on. Nothing is
+# sent anywhere: Prometheus only lists them under /alerts.
+groups:
+  - name: rush
+    rules:
+      - alert: ProjectionLag
+        expr: rush_projection_oldest_waiting_seconds > 5
+        for: 10s
+        annotations:
+          summary: Spectators see a map that is at least 5 seconds old. Sales are not affected.
+          runbook: docs/runbooks/projection-lag.md
+      - alert: DelayedSettlement
+        expr: rush_payment_oldest_open_seconds > 10
+        for: 10s
+        annotations:
+          summary: A payment has been open for more than 10 seconds.
+          runbook: docs/runbooks/delayed-settlement.md
+      - alert: UnresolvedPayments
+        expr: sum(rush_payment_unresolved) > 0
+        annotations:
+          summary: Nobody works on these payments any more. Somebody has to.
+          runbook: docs/runbooks/delayed-settlement.md
+      - alert: ReadingMissing
+        expr: rush_reading_ok == 0
+        for: 10s
+        annotations:
+          summary: The booking database does not answer, so queue numbers are missing. Missing is not zero.
+          runbook: docs/runbooks/delayed-settlement.md
+      - alert: ProgramDown
+        expr: up{job="rush"} == 0
+        for: 10s
+        annotations:
+          summary: One of the programs does not answer.
+          runbook: docs/runbooks/delayed-settlement.md

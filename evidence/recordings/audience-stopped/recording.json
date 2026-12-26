@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "kind": "rush.recording",
+  "name": "audience-stopped",
+  "scene": "crowd",
+  "source": "measured",
+  "runId": "run_agziyymfzn4rju4y",
+  "event": "Night Service · Brooklyn",
+  "venue": "Pier 09",
+  "revision": "worktree-134a95d02983",
+  "recordedAt": "2026-12-26T06:18:01.5717184Z",
+  "manifest": {
+    "id": "smoke",
+    "sha256": "4d44993717f5297f1b2f78fbe47be216e82db075b395d4805893139156292e9b",
+    "seed": 42
+  },
+  "expected": "INCOMPLETE",
+  "verdict": "INCOMPLETE",
+  "verifiedAt": "2026-12-26T06:18:08.9401476Z",
+  "stream": {
+    "startedAt": "2026-12-26T06:18:01.525282Z",
+    "elapsedMs": 4673,
+    "cursor": "152",
+    "seats": 80,
+    "counts": {
+      "available": 38,
+      "held": 0,
+      "paying": 0,
+      "sold": 42,
+      "claims": 54
+    },
+    "digest": "7ef78ff897f68553c5441a380249322a95d0cedc1e38fdfde03ac6bc33e96a01",
+    "chunks": [
+      {
+        "path": "stream/000.json",
+        "after": "0",
+        "through": "152",
+        "fromMs": 406,
+        "digest": "7ef78ff897f68553c5441a380249322a95d0cedc1e38fdfde03ac6bc33e96a01"
+      }
+    ]
+  },
+  "files": [
+    {
+      "path": "explanation.txt",
+      "bytes": 1922,
+      "sha256": "6a73c5262a627fff09ed157eee99837a8728da6d2cde2989e5226cc3d2498bd8"
+    },
+    {
+      "path": "report.json",
+      "bytes": 2804,
+      "sha256": "b3c33c50f19b51cb8b355f958dac2751768d8f9088c74948e45454b55f067d60"
+    },
+    {
+      "path": "seats/C.json",
+      "bytes": 99870,
+      "sha256": "ae3e9659f422fa36e3b691a792d84463f4bbe9a036b6ec67f30503e7b42d072a"
+    },
+    {
+      "path": "seats/D.json",
+      "bytes": 38355,
+      "sha256": "71337cd3f4f39ba65938cb9422cc210e10ea3195fbdc5b23beb7236c4146a79a"
+    },
+    {
+      "path": "stream/000.json",
+      "bytes": 52897,
+      "sha256": "4358bc446927c41b88edb52409723206a864cfadd79d9ceaeaf681baf21eed08"
+    },
+    {
+      "path": "trace.json",
+      "bytes": 31965,
+      "sha256": "7650acda0496e150f9a6efb899c71e487789507d12b81f424eab13ab3a84da91"
+    }
+  ]
+}

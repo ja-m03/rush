@@ -1,0 +1,20 @@
+12 people, 5 seats, 3 may shop at a time, run run_275y9x43u2ce4n48
+One character is 50 ms. "." is waiting, "#" is shopping. Measured, with synthetic buyers and payments.
+
+  1 Mara   |###############                                | got C-05, ord_6neci7dz2ywxzkx9
+  2 Jonah  | ###############################               | ran out of time
+  3 Priya  |  .###############                             | got C-06, ord_sygzqq9bnmkgcyzu
+  4 Tomas  |   ............###                             | left
+  5 Aiko   |     .............#############                | got C-07, ord_r22gmy7d9z8j3xge
+  6 Leon   |      ...............###############           | got C-08, ord_f9h3v8k493ayf4kt
+  7 Noor   |       ........................############### | got C-09, ord_gpjrxuimfangphjt
+  8 Elif   |        ........................############## | sold out
+  9 Ravi   |         ...........................########## | sold out
+ 10 Greta  |                               ............... | sold out
+ 11 Samir  |                                .............. | sold out
+ 12 Bea    |                                 ............. | sold out
+
+   240 ms  Aiko went straight for a seat and was refused
+   534 ms  Greta was told the line is full
+   594 ms  Samir was told the line is full
+   654 ms  Bea was told the line is full
