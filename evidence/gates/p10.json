@@ -2,11 +2,11 @@
   "gate": "P10 the event stream",
   "source": "measured",
   "verdict": "passed",
-  "startedAt": "2026-12-26T08:15:31.577Z",
-  "elapsedMs": 324343,
-  "revision": "worktree-4c5fbba4f0fd",
+  "startedAt": "2026-12-26T19:48:59.244Z",
+  "elapsedMs": 286196,
+  "revision": "worktree-76658eb15be7",
   "commit": {
-    "id": "112f565009186bc4996096fb0de601cbefe3a627",
+    "id": "23b4a5bed5fc63a3549a51f943065996c9a94fde",
     "changed": true
   },
   "machine": {
@@ -20,58 +20,58 @@
     {
       "label": "build, and start an empty stack",
       "ok": true,
-      "ms": 7323
+      "ms": 7010
     },
     {
       "label": "102 spectators of one sale: some leave, the projector is killed, all end with the booked seats",
       "ok": true,
-      "ms": 10530,
+      "ms": 12646,
       "detail": {
-        "runId": "run_hbp983i4agpmbpup",
-        "events": 257,
-        "digest": "eb9a51ee56f6e7f42022066ad7feabae9a446ae4b2b76ae637f815be598ce1f5",
+        "runId": "run_uushg99qdzz9cbrg",
+        "events": 262,
+        "digest": "032e212e962359e706a4f20b9fec0d405e10bf80ac424d826ba3ab9bb41e7645",
         "spectators": 102,
         "leaver": {
           "leftAfter": 30,
-          "missedWhileAway": 110
+          "missedWhileAway": 106
         },
         "connectionsOfTheNervousOne": 17,
         "projectorKilledAt": 103,
-        "changesThatWaitedForTheNextOne": 8,
+        "changesThatWaitedForTheNextOne": 7,
         "bookedReadableMs": {
-          "p50Ms": 18.198,
-          "p95Ms": 51.668,
-          "maxMs": 103.304
+          "p50Ms": 16.628,
+          "p95Ms": 85.625,
+          "maxMs": 220.356
         },
-        "overtaken": 11,
+        "overtaken": 9,
         "lagOfTheFirstSpectator": {
-          "events": 257,
+          "events": 262,
           "decidedToReadableMs": {
-            "p50": 18,
-            "p95": 51
+            "p50": 17,
+            "p95": 86
           },
           "readableToHereMs": {
-            "p50": 23,
-            "p95": 30
+            "p50": 10,
+            "p95": 28
           },
           "decidedToHereMs": {
-            "p50": 41,
-            "p95": 85,
-            "max": 129
+            "p50": 29,
+            "p95": 110,
+            "max": 240
           }
         },
         "service": {
           "watching": 0,
           "limit": 200,
-          "messages": 13119,
+          "messages": 13329,
           "resyncs": {},
           "overflows": 0,
           "brokenOff": 0,
           "sending": {
             "count": 1024,
-            "p50Ms": 21.133,
-            "p95Ms": 22.164,
-            "maxMs": 22.164
+            "p50Ms": 8.318,
+            "p95Ms": 8.793,
+            "maxMs": 9.09
           },
           "waiting": 0,
           "oldestWaitingMs": 0
@@ -81,53 +81,53 @@
     {
       "label": "events that come again change nothing",
       "ok": true,
-      "ms": 302,
+      "ms": 232,
       "detail": {
-        "eventsRepeated": 514,
+        "eventsRepeated": 524,
         "unchanged": {
-          "cursor": "257",
+          "cursor": "262",
           "counts": {
-            "available": 3,
+            "available": 6,
             "held": 0,
             "paying": 0,
-            "sold": 77,
-            "claims": 89
+            "sold": 74,
+            "claims": 92
           },
-          "digest": "eb9a51ee56f6e7f42022066ad7feabae9a446ae4b2b76ae637f815be598ce1f5"
+          "digest": "032e212e962359e706a4f20b9fec0d405e10bf80ac424d826ba3ab9bb41e7645"
         }
       }
     },
     {
       "label": "the service stops, and is killed in mid-show: spectators resume",
       "ok": true,
-      "ms": 6672,
+      "ms": 6520,
       "detail": {
         "stopped": 1012,
         "killed": 1006,
-        "resumedAt": 188,
-        "endedAt": 200,
-        "digest": "ab554394b5622178ffc8e4094342a94de7b5bfd3c91b1ef0d3b76e46b3dedf87"
+        "resumedAt": 184,
+        "endedAt": 193,
+        "digest": "37d4fc6103d5633b28e521d2f12a3ef14cf726d3c2ea41b6c5644ccd9e3ff552"
       }
     },
     {
       "label": "unit tests of the page's reducer and connection",
       "ok": true,
-      "ms": 875,
+      "ms": 902,
       "detail": "Tests 42 passed (42)"
     },
     {
       "label": "browser: recorded, then live with a lost message, an old one and a broken line",
       "ok": true,
-      "ms": 106511,
+      "ms": 104140,
       "detail": [
-        "8 passed (15.5s)",
+        "8 passed (15.7s)",
         "8 passed (1.4m)"
       ]
     },
     {
       "label": "Go tests on real PostgreSQL with the race detector",
       "ok": true,
-      "ms": 154432,
+      "ms": 113875,
       "detail": {
         "raceDetector": true,
         "tests": {
@@ -161,12 +161,12 @@
     {
       "label": "twelve sabotaged versions are each caught",
       "ok": true,
-      "ms": 37680,
+      "ms": 40851,
       "detail": [
         {
           "sabotage": "the projector remembers how far it got instead of taking what is there",
           "caught": true,
-          "seconds": 7.7,
+          "seconds": 8,
           "failed": [
             "TestF22LowerEventCommitsAfterAHigherOne"
           ],
@@ -175,25 +175,25 @@
         {
           "sabotage": "an event that comes again is shown again",
           "caught": true,
-          "seconds": 7.3,
+          "seconds": 8.1,
           "failed": [
             "TestRepeatedEventsAreCountedOnce"
           ],
-          "reason": "event evt_27eujxkr9hdhba5z takes seat C-01 from AVAILABLE to version 1, but it is AVAILABLE at version 4"
+          "reason": "event evt_aeita6bf9y92f6n3 takes seat C-01 from AVAILABLE to version 1, but it is AVAILABLE at version 4"
         },
         {
           "sabotage": "a change is shown before the one it follows",
           "caught": true,
-          "seconds": 6.8,
+          "seconds": 7.6,
           "failed": [
             "TestLaterChangeOfASeatWaitsForTheEarlierOne"
           ],
-          "reason": "event evt_232fs9ctbwjtxgwe takes seat C-01 from HELD to version 2, but it is AVAILABLE at version 0"
+          "reason": "event evt_bxc677p5hg7qf4gr takes seat C-01 from HELD to version 2, but it is AVAILABLE at version 0"
         },
         {
           "sabotage": "everybody waits for the slowest spectator",
           "caught": true,
-          "seconds": 21.6,
+          "seconds": 22.2,
           "failed": [
             "TestQueuesAreShortAndLateArrivalsMissNothing"
           ],
@@ -202,7 +202,7 @@
         {
           "sabotage": "a slow spectator's queue has no end",
           "caught": true,
-          "seconds": 20.4,
+          "seconds": 20.7,
           "failed": [
             "TestQueuesAreShortAndLateArrivalsMissNothing"
           ],
@@ -211,7 +211,7 @@
         {
           "sabotage": "what happens while somebody joins is lost",
           "caught": true,
-          "seconds": 20.5,
+          "seconds": 20.9,
           "failed": [
             "TestQueuesAreShortAndLateArrivalsMissNothing"
           ],
@@ -220,7 +220,7 @@
         {
           "sabotage": "any page may listen in",
           "caught": true,
-          "seconds": 5.4,
+          "seconds": 5.6,
           "failed": [
             "TestStreamRefusals"
           ],
@@ -229,7 +229,7 @@
         {
           "sabotage": "the service leaves without a word",
           "caught": true,
-          "seconds": 4.3,
+          "seconds": 4.6,
           "failed": [
             "TestSpectatorsAreToldWhenTheServiceStops"
           ],
@@ -238,25 +238,25 @@
         {
           "sabotage": "a message on its way is cut off when the service stops",
           "caught": true,
-          "seconds": 5,
+          "seconds": 5.4,
           "failed": [
             "TestStoppingDoesNotCutAMessageShort"
           ],
-          "reason": "/v1/runs/run_n4d46ex6v6nefgr3/stream: failed to get reader: failed to read frame header: EOF"
+          "reason": "/v1/runs/run_ctmvhivtyn52wtvi/stream: failed to get reader: failed to read frame header: EOF"
         },
         {
           "sabotage": "plans made for empty tables are kept for the whole sale",
           "caught": true,
-          "seconds": 9,
+          "seconds": 8.9,
           "failed": [
             "TestLongSaleCostsNoMoreThanAShortOne"
           ],
-          "reason": "showing 100 events of 2740, and sending them once, read 146010"
+          "reason": "showing 100 events of 2740, and sending them once, read 109642"
         },
         {
           "sabotage": "the view locks the seats that buyers need",
           "caught": true,
-          "seconds": 10.3,
+          "seconds": 11,
           "failed": [
             "TestStuckProjectorDoesNotHoldUpTheSale"
           ],
@@ -265,11 +265,11 @@
         {
           "sabotage": "the verifier does not look at the seats",
           "caught": true,
-          "seconds": 5.1,
+          "seconds": 5.3,
           "failed": [
             "TestVerifierNoticesDamagedLogs"
           ],
-          "reason": "another owner: MATCHES, failing [], <nil>"
+          "reason": "a free seat shown as sold: MATCHES, failing [], <nil>"
         }
       ]
     }

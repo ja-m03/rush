@@ -2,11 +2,11 @@
   "gate": "P12 breaking it on purpose",
   "source": "measured",
   "verdict": "passed",
-  "startedAt": "2026-12-26T08:26:59.120Z",
-  "elapsedMs": 236403,
-  "revision": "worktree-4c5fbba4f0fd",
+  "startedAt": "2026-12-26T19:59:51.469Z",
+  "elapsedMs": 243461,
+  "revision": "worktree-76658eb15be7",
   "commit": {
-    "id": "112f565009186bc4996096fb0de601cbefe3a627",
+    "id": "23b4a5bed5fc63a3549a51f943065996c9a94fde",
     "changed": true
   },
   "machine": {
@@ -20,21 +20,21 @@
     {
       "label": "build, and start an empty stack",
       "ok": true,
-      "ms": 7783
+      "ms": 7464
     },
     {
       "label": "all six controls to the end, each checked by a separate program and recorded",
       "ok": true,
-      "ms": 15417,
+      "ms": 15458,
       "detail": {
         "rivals": {
-          "run": "run_h9i5ve2gtbjiamaf",
-          "tookMs": 293,
+          "run": "run_p9fsfxwjbvw4ru7z",
+          "tookMs": 320,
           "promises": [
             "They really asked at the same time: 100 requests were on their way before the first answer",
             "Everybody else is told that it is taken: 99 of 99, 0 unclear answers",
-            "One order for C-07: 1 order ord_tf2tw7c3sy3qmn9n",
-            "The money is collected once: 1 collection eff_7y9zf3zkhsmsi6z2"
+            "One order for C-07: 1 order ord_dhcarim86gig6qr7",
+            "The money is collected once: 1 collection eff_nsfpjfaiy8ffx4h6"
           ],
           "tookPart": [
             "buyers",
@@ -45,13 +45,13 @@
           ]
         },
         "double-click": {
-          "run": "run_iuw67jf36wegkp4n",
-          "tookMs": 118,
+          "run": "run_dkx4ch4shyapww2k",
+          "tookMs": 154,
           "promises": [
             "The clicks really overlapped: 8 of 8 were on their way before the first answer",
             "Every click gets the same answer: 8 answers, 1 checkout, 7 of them repeated",
-            "One order for C-07: 1 order ord_ap6ztxd465t4cimz",
-            "The money is collected once: 1 collection eff_zid5ncw462b86ar2"
+            "One order for C-07: 1 order ord_5y5uw8t565in6dph",
+            "The money is collected once: 1 collection eff_arktrwwbc2gz5nyq"
           ],
           "tookPart": [
             "buyers",
@@ -62,14 +62,14 @@
           ]
         },
         "late-approval": {
-          "run": "run_r7pqf3yn6jqp8vwu",
-          "tookMs": 1635,
+          "run": "run_tb4hipgevi3tcqwm",
+          "tookMs": 1626,
           "promises": [
-            "The approval really came after Jonah had the seat: 549 ms after",
+            "The approval really came after Jonah had the seat: 560 ms after",
             "Jonah keeps the seat: the order belongs to Jonah",
-            "Mara's approval is cancelled and Mara pays nothing: 1 cancellation eff_vpfz7cpexx44vekp, 0 collections from Mara",
-            "One order for C-07: 1 order ord_s972tep2f29suf87",
-            "The money is collected once: 1 collection eff_dmbbrui8be4fpaqw"
+            "Mara's approval is cancelled and Mara pays nothing: 1 cancellation eff_dsswgm48gfz36exn, 0 collections from Mara",
+            "One order for C-07: 1 order ord_turbrv622ffsa6vf",
+            "The money is collected once: 1 collection eff_f68kk43hiwwx6yu8"
           ],
           "tookPart": [
             "buyers",
@@ -80,13 +80,13 @@
           ]
         },
         "lost-reply": {
-          "run": "run_xeyq34su57dta5te",
-          "tookMs": 116,
+          "run": "run_z4wnqj9cjqzww2sk",
+          "tookMs": 113,
           "promises": [
             "The first answer was really lost: 1 request without an answer, stored all the same",
             "The second try finds the first one: 1 checkout, the answer was a repeat",
-            "One order for C-07: 1 order ord_qew3pm4x4tx34nx7",
-            "The money is collected once: 1 collection eff_n6wysm4rraxedycx"
+            "One order for C-07: 1 order ord_9a8mjcaxfju4kxxh",
+            "The money is collected once: 1 collection eff_ahsc22vgxfs6m7eb"
           ],
           "tookPart": [
             "buyers",
@@ -97,14 +97,14 @@
           ]
         },
         "worker-restart": {
-          "run": "run_iixzyvmwt3jfn5eb",
-          "tookMs": 6124,
+          "run": "run_7xc8fgvwmdxququ8",
+          "tookMs": 6121,
           "promises": [
-            "The worker really died with the payment in its hands: process 12952 had taken it and never reported back",
+            "The worker really died with the payment in its hands: process 26844 had taken it and never reported back",
             "The seat stays reserved for Mara: Jonah was refused, the order belongs to Mara",
-            "Another worker finishes it: process 62416 took it over 3.0 s later, once the dead one's claim on it had run out",
-            "One order for C-07: 1 order ord_426xib9czwibueav",
-            "The money is collected once: 1 collection eff_pvejhk4kn7nb34np"
+            "Another worker finishes it: process 51364 took it over 3.0 s later, once the dead one's claim on it had run out",
+            "One order for C-07: 1 order ord_pau33cezjcs8hkku",
+            "The money is collected once: 1 collection eff_nmnhc746qmszkapp"
           ],
           "tookPart": [
             "buyers",
@@ -116,15 +116,15 @@
           ]
         },
         "spectator": {
-          "run": "run_eu66a3eu5ip5yq24",
-          "tookMs": 218,
+          "run": "run_xndnmmxty4prvpds",
+          "tookMs": 241,
           "promises": [
             "The spectator really missed something: 5 changes while nobody was connected",
             "The sale does not wait for spectators: Jonah bought the seat in the meantime",
             "Every missed change arrives once: 5 of 5 arrived, 0 twice",
-            "The spectator ends with the right picture: both have fingerprint 4df2ffc305b0",
-            "One order for C-07: 1 order ord_k2vspztysmhga4wf",
-            "The money is collected once: 1 collection eff_i852y9z8rharph7y"
+            "The spectator ends with the right picture: both have fingerprint 6fec973e6995",
+            "One order for C-07: 1 order ord_ccwmv5hygmim3yjb",
+            "The money is collected once: 1 collection eff_wczaat9tnpxvxime"
           ],
           "tookPart": [
             "buyers",
@@ -140,7 +140,7 @@
     {
       "label": "twenty clicks at once start one",
       "ok": true,
-      "ms": 16110,
+      "ms": 15989,
       "detail": {
         "rivals": {
           "clicks": 20,
@@ -183,7 +183,7 @@
     {
       "label": "stopped halfway: no open seat, no open payment, no worker left",
       "ok": true,
-      "ms": 13821,
+      "ms": 15528,
       "detail": {
         "rivals": {
           "openSeats": 0,
@@ -191,7 +191,7 @@
           "orders": 0,
           "workers": 0,
           "workersStillRunning": 0,
-          "tookMs": 117
+          "tookMs": 108
         },
         "double-click": {
           "openSeats": 0,
@@ -199,7 +199,7 @@
           "orders": 1,
           "workers": 0,
           "workersStillRunning": 0,
-          "tookMs": 58
+          "tookMs": 89
         },
         "late-approval": {
           "openSeats": 0,
@@ -207,7 +207,7 @@
           "orders": 0,
           "workers": 0,
           "workersStillRunning": 0,
-          "tookMs": 16
+          "tookMs": 1570
         },
         "lost-reply": {
           "openSeats": 0,
@@ -215,7 +215,7 @@
           "orders": 1,
           "workers": 0,
           "workersStillRunning": 0,
-          "tookMs": 110
+          "tookMs": 47
         },
         "worker-restart": {
           "openSeats": 0,
@@ -223,7 +223,7 @@
           "orders": 1,
           "workers": 2,
           "workersStillRunning": 0,
-          "tookMs": 6112
+          "tookMs": 6113
         },
         "spectator": {
           "openSeats": 0,
@@ -231,7 +231,7 @@
           "orders": 0,
           "workers": 0,
           "workersStillRunning": 0,
-          "tookMs": 33
+          "tookMs": 24
         }
       }
     },
@@ -257,29 +257,29 @@
     {
       "label": "browser: every control from its recording, the lab, the map, 1440 to 320 pixels",
       "ok": true,
-      "ms": 11369,
+      "ms": 11108,
       "detail": [
-        "10 passed (7.7s)"
+        "10 passed (7.5s)"
       ]
     },
     {
       "label": "unit tests: every order of events in the lab, damaged records, words for every state",
       "ok": true,
-      "ms": 824,
+      "ms": 827,
       "detail": "Tests 70 passed (70)"
     },
     {
       "label": "browser: every control live, repeated clicks, reload and stop",
       "ok": true,
-      "ms": 34313,
+      "ms": 33900,
       "detail": [
-        "5 passed (33.6s)"
+        "5 passed (33.1s)"
       ]
     },
     {
       "label": "Go tests on real PostgreSQL with the race detector",
       "ok": true,
-      "ms": 115137,
+      "ms": 119374,
       "detail": {
         "raceDetector": true,
         "tests": {
@@ -310,21 +310,21 @@
     {
       "label": "five sabotaged versions are each caught",
       "ok": true,
-      "ms": 21388,
+      "ms": 23573,
       "detail": [
         {
           "sabotage": "the worker that may be killed takes everybody's payments",
           "caught": true,
-          "seconds": 10.3,
+          "seconds": 11.6,
           "failed": [
             "TestCrewsDoNotShareJobs"
           ],
-          "reason": "crew \"spare\" got [{RunID:run_76wji5kt7dgwjvzc OperationKey:chk_4a6eh8gg3m2qv8tp:authorize Kind:authorize Attempt:1 Allowed:12 Token:1 CheckoutID:chk_4a6eh8gg3m2"
+          "reason": "crew \"\" got [{RunID:run_s5tfvpgkhfa63r8x OperationKey:chk_bgr7xk2twbbrfajr:authorize Kind:authorize Attempt:1 Allowed:12 Token:1 CheckoutID:chk_bgr7xk2twbbrfajr"
         },
         {
           "sabotage": "a stopped experiment keeps its seat",
           "caught": true,
-          "seconds": 19.5,
+          "seconds": 17.1,
           "failed": [
             "TestStoppedDrillsLeaveNothingBehind",
             "TestStoppedDrillsLeaveNothingBehind",
@@ -345,7 +345,7 @@
         {
           "sabotage": "it does not matter whether the fault happened",
           "caught": true,
-          "seconds": 19.1,
+          "seconds": 16.3,
           "failed": [
             "TestDrillsKeepTheirPromises",
             "TestDrillsKeepTheirPromises"
@@ -355,20 +355,20 @@
         {
           "sabotage": "the next experiment may start at once",
           "caught": true,
-          "seconds": 14.5,
+          "seconds": 12.1,
           "failed": [
             "TestDrillButtons"
           ],
-          "reason": "right after the last one: {status:202 replayed:false after: body:map[missing:map[] name:rivals seq:9 service:svc_uzgee6qvi75xaeig state:preparing]}"
+          "reason": "right after the last one: {status:202 replayed:false after: body:map[missing:map[] name:rivals seq:9 service:svc_2tagyrmhzbw6knpk state:preparing]}"
         },
         {
           "sabotage": "the harness obeys anybody",
           "caught": true,
-          "seconds": 3.7,
+          "seconds": 3.8,
           "failed": [
             "TestHarnessControlsOneProcessOfItsOwn"
           ],
-          "reason": "/worker with secret \"\": 200 {\"pid\":45384}"
+          "reason": "/worker with secret \"\": 200 {\"pid\":5364}"
         }
       ]
     }

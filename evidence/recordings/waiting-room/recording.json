@@ -4,11 +4,11 @@
   "name": "waiting-room",
   "scene": "line",
   "source": "measured",
-  "runId": "run_sa7sfpjd6eaxme3v",
+  "runId": "run_t2iej27pdf46mtnr",
   "event": "Night Service · Brooklyn",
   "venue": "Pier 09",
-  "revision": "worktree-4c5fbba4f0fd",
-  "recordedAt": "2026-12-26T08:06:27.562686Z",
+  "revision": "worktree-76658eb15be7",
+  "recordedAt": "2026-12-26T19:40:44.104614Z",
   "manifest": {
     "id": "waiting-room",
     "sha256": "2ef7ed45130fc7ce998c1606905cc1951c3c48dc277573ed1199856de5d8403a",
@@ -16,22 +16,22 @@
   },
   "expected": "ONE_WINNER",
   "verdict": "ONE_WINNER",
-  "verifiedAt": "2026-12-26T08:06:30.3786286Z",
+  "verifiedAt": "2026-12-26T19:40:46.7791748Z",
   "files": [
     {
       "path": "explanation.txt",
-      "bytes": 1309,
-      "sha256": "30c0a72189049c4dcc36739609de7d5814322648abb89b69cf731184ebd1f70c"
+      "bytes": 1297,
+      "sha256": "1447eba7396a357609de942d2b866cc0c199c53f93e7be5f8ebe7412a534f8a2"
     },
     {
       "path": "report.json",
       "bytes": 2322,
-      "sha256": "68852255f28bebb79e68f9a9e511dc323253815a4668668be92394aa0cb8af88"
+      "sha256": "e539581023bea40dfb2041be14f8662896230c454fb7dc3e3af9b71e350f4cb6"
     },
     {
       "path": "trace.json",
-      "bytes": 4184,
-      "sha256": "9b0a7ddcb22a0938999edda8ccfdf1b507060f57f1bae1c336f760185585434e"
+      "bytes": 4183,
+      "sha256": "9c3f7c3d9f053b40e628d6650d6aebb16736ca11535d334305879321c87c1936"
     }
   ]
 }

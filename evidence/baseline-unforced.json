@@ -1,10 +1,10 @@
 {
-  "elapsedMs": 732,
+  "elapsedMs": 675,
   "experiment": "baseline without a barrier",
   "limitation": "One machine, two sessions, a shared in-process start signal. The rate depends on this hardware and says nothing about real traffic.",
   "manifestSha256": "a08dd8e028297810cc21b28bd9bebf7a67959b0a0567cb6ef15eb954eff61e02",
-  "recordedAt": "2026-12-26T07:47:55.8773113Z",
-  "revision": "worktree-4c5fbba4f0fd",
+  "recordedAt": "2026-12-26T19:23:02.2700848Z",
+  "revision": "worktree-76658eb15be7",
   "schema": 1,
   "source": "measured",
   "trials": 300,

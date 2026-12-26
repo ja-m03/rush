@@ -1,20 +1,20 @@
-12 people, 5 seats, 3 may shop at a time, run run_sa7sfpjd6eaxme3v
+12 people, 5 seats, 3 may shop at a time, run run_t2iej27pdf46mtnr
 One character is 50 ms. "." is waiting, "#" is shopping. Measured, with synthetic buyers and payments.
 
-  1 Mara   |.##############                                | got C-05, ord_tmz9qkjniuzky93u
-  2 Jonah  | .###############################              | ran out of time
-  3 Priya  |  .##############                              | got C-06, ord_jjhj3sqzs8ytw7ud
-  4 Tomas  |   ............###                             | left
-  5 Aiko   |     ............###############               | got C-07, ord_3ekrry8q2fm3w3ya
-  6 Leon   |      ................###############          | got C-08, ord_jcv8q7dtjcpr6wn4
-  7 Noor   |       .........................############## | got C-09, ord_f3fp6qetsfr7wk9y
-  8 Elif   |        .........................############# | sold out
-  9 Ravi   |         ............................######### | sold out
- 10 Greta  |                               ............... | sold out
- 11 Samir  |                                .............. | sold out
- 12 Bea    |                                 ............. | sold out
+  1 Mara   |.##############                               | got C-05, ord_cm3mmfzznhwx78ft
+  2 Jonah  | .###############################             | ran out of time
+  3 Priya  |  .##############                             | got C-06, ord_zvw3qc4z9jczbwiq
+  4 Tomas  |   ............###                            | left
+  5 Aiko   |     ............###############              | got C-07, ord_58jcd7rumjgtw9en
+  6 Leon   |      ................###############         | got C-08, ord_43vqjcc98gnfa2sy
+  7 Noor   |       .........................##############| got C-09, ord_d5guirhsj2gi48mp
+  8 Elif   |        .........................#############| sold out
+  9 Ravi   |          ...........................#########| sold out
+ 10 Greta  |                               ...............| sold out
+ 11 Samir  |                                ..............| sold out
+ 12 Bea    |                                 .............| sold out
 
-   240 ms  Aiko went straight for a seat and was refused
-   533 ms  Greta was told the line is full
-   594 ms  Samir was told the line is full
-   654 ms  Bea was told the line is full
+   248 ms  Aiko went straight for a seat and was refused
+   535 ms  Greta was told the line is full
+   595 ms  Samir was told the line is full
+   655 ms  Bea was told the line is full

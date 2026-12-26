@@ -1,17 +1,17 @@
-Night Service · Brooklyn, seat C-07, protected strategy, run run_nre6hnr4knb4ipqt
+Night Service · Brooklyn, seat C-07, protected strategy, run run_q3t8qfrn5hsegcp2
 Every buyer reads the seat, then all of them send their request on one start signal. Nothing waits inside the claim. The winner then checks out and waits for the receipt.
-    9.539 ms  Jonah sees C-07 available
-    9.599 ms  Mara sees C-07 available
-   30.060 ms  Mara asks to hold C-07
-   30.068 ms  Jonah asks to hold C-07
-   39.863 ms  PostgreSQL decides for Jonah: held, seat version 1, waited 5350 us for the row
-  149.929 ms  PostgreSQL decides for Mara: unavailable, seat version 1, waited 115363 us for the row
-  155.610 ms  Jonah is told held hold_ug5bmrfnpvgnpuh8
-  159.723 ms  Mara is told unavailable 
-  159.734 ms  Jonah checks out
-  206.749 ms  Jonah is told that payment chk_mz52jsex83sys5y6 has started
-  400.777 ms  Payment approved. PostgreSQL stores order ord_ts56q9gnu7s87y3n for Jonah
-  452.830 ms  Jonah is told confirmed ord_ts56q9gnu7s87y3n
-  476.870 ms  The payment is captured once, as eff_nd9p6y4pr7xdamqp
-  496.736 ms  The seat row says CONFIRMED for Jonah, version 3
+    8.522 ms  Mara sees C-07 available
+    8.563 ms  Jonah sees C-07 available
+   28.644 ms  Mara asks to hold C-07
+   28.655 ms  Jonah asks to hold C-07
+   34.163 ms  PostgreSQL decides for Mara: held, seat version 1, waited 1213 us for the row
+  122.016 ms  PostgreSQL decides for Jonah: unavailable, seat version 1, waited 89105 us for the row
+  124.790 ms  Mara is told held hold_dfhqu466nvv2kz5y
+  127.534 ms  Jonah is told unavailable 
+  127.555 ms  Mara checks out
+  182.228 ms  Mara is told that payment chk_97266bd88w7hfew4 has started
+  292.516 ms  Payment approved. PostgreSQL stores order ord_agimu72gtbztqtwm for Mara
+  348.004 ms  Mara is told confirmed ord_agimu72gtbztqtwm
+  367.574 ms  The payment is captured once, as eff_pxfnt4exmb2ctsn3
+  386.152 ms  The seat row says CONFIRMED for Mara, version 3
 Orders issued for one seat: 1.

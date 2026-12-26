@@ -4,8 +4,8 @@
  "name": "API restarted after a sale",
  "command": "rush scenario F14",
  "source": "measured",
- "revision": "worktree-4c5fbba4f0fd",
- "startedAt": "2026-12-26T08:41:56.004Z",
+ "revision": "worktree-76658eb15be7",
+ "startedAt": "2026-12-26T20:26:34.718Z",
  "trigger": "The API is restarted, then killed together with its database",
  "passCondition": "Every stored row is the same, and the buyer gets the same order",
  "cleanup": "a disposable stack with its own ports and storage, deleted at the end",
@@ -16,11 +16,11 @@
   "ok": true,
   "how": "restart",
   "runs": [
-   "run_8jp9zmgqc26rnb37"
+   "run_uacux4wf9wa52dxe"
   ],
   "completeCheck": [
    {
-    "run": "run_8jp9zmgqc26rnb37",
+    "run": "run_uacux4wf9wa52dxe",
     "verdict": "ONE_WINNER"
    }
   ],
@@ -30,73 +30,73 @@
     "text": "Mara holds the seat"
    },
    {
-    "atMs": 14,
+    "atMs": 33,
     "text": "Mara checks out, and the payment becomes a stored job"
    },
    {
-    "atMs": 108,
+    "atMs": 127,
     "text": "Worker takes the job: ask for approval",
-    "operation": "chk_4ww7hnrg4fyet4e2:authorize",
+    "operation": "chk_bdzydzr5fscbieac:authorize",
     "attempt": 1,
-    "worker": "wrk_reu4her9nj9zvswd",
-    "pid": 16648
+    "worker": "wrk_b4j2xd3f8z6fdwmx",
+    "pid": 55632
    },
    {
-    "atMs": 113,
+    "atMs": 153,
     "text": "The payment service approves",
-    "operation": "chk_4ww7hnrg4fyet4e2:authorize",
-    "ref": "auth_hjdxzdnyfgwchidx"
+    "operation": "chk_bdzydzr5fscbieac:authorize",
+    "ref": "auth_wgxc92nqsgefw8b9"
    },
    {
-    "atMs": 125,
+    "atMs": 243,
     "text": "Order, receipt and sold seat are saved (Mara)",
-    "ref": "ord_2ifeff79976ntnhc"
+    "ref": "ord_nt4af6fn9c6yxnta"
    },
    {
-    "atMs": 150,
+    "atMs": 273,
     "text": "Worker takes the job: collect the money",
-    "operation": "chk_4ww7hnrg4fyet4e2:capture",
+    "operation": "chk_bdzydzr5fscbieac:capture",
     "attempt": 1,
-    "worker": "wrk_reu4her9nj9zvswd",
-    "pid": 16648
+    "worker": "wrk_b4j2xd3f8z6fdwmx",
+    "pid": 55632
    },
    {
-    "atMs": 161,
+    "atMs": 278,
     "text": "The payment service collects the money",
-    "operation": "chk_4ww7hnrg4fyet4e2:capture",
-    "ref": "eff_advhne68p7zxiuwf"
+    "operation": "chk_bdzydzr5fscbieac:capture",
+    "ref": "eff_pi69qrtyimhym6ya"
    },
    {
-    "atMs": 192,
+    "atMs": 287,
     "text": "Booking notes the result from the reply",
-    "operation": "chk_4ww7hnrg4fyet4e2:capture"
+    "operation": "chk_bdzydzr5fscbieac:capture"
    },
    {
-    "atMs": 1524,
+    "atMs": 1918,
     "text": "The booking service is killed",
-    "pid": 55612,
+    "pid": 1088,
     "mark": "process_killed"
    },
    {
-    "atMs": 1769,
+    "atMs": 2137,
     "text": "Its database is stopped without a clean shutdown",
     "mark": "process_killed"
    },
    {
-    "atMs": 6782,
+    "atMs": 7482,
     "text": "The database is back and has repaired itself from its log",
     "mark": "start"
    },
    {
-    "atMs": 6875,
+    "atMs": 7590,
     "text": "A new booking service starts",
-    "pid": 61412,
+    "pid": 39908,
     "mark": "start"
    },
    {
-    "atMs": 7094,
+    "atMs": 7843,
     "text": "Mara asks for her order and gets the same one",
-    "ref": "ord_2ifeff79976ntnhc"
+    "ref": "ord_nt4af6fn9c6yxnta"
    }
   ]
  },

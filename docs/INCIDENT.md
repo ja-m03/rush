@@ -17,15 +17,15 @@ Two things went wrong with seats in this project. The first was built to go wron
 
 | ms | Mara | Jonah |
 | --- | --- | --- |
-| 0.0 |  | asks for C-07 |
-| 0.0 | asks for C-07 |  |
-| 5.9 | is told: free |  |
-| 5.9 |  | is told: free |
-| 6.0 | books it, without looking again |  |
-| 6.0 |  | books it, without looking again |
-| 21.2 |  | is told: confirmed, `ord_s89smczxdiu4s56u` |
-| 21.9 | is told: confirmed, `ord_fwey4kejd8drgn6b` |  |
-| 55.5 | The seat has one row, one owner, and is counted once | |
+| 0.1 | asks for C-07 |  |
+| 0.1 |  | asks for C-07 |
+| 6.4 |  | is told: free |
+| 6.4 | is told: free |  |
+| 6.4 | books it, without looking again |  |
+| 6.4 |  | books it, without looking again |
+| 21.8 |  | is told: confirmed, `ord_saungi8qe8t69yzq` |
+| 22.4 | is told: confirmed, `ord_wam5dgd2mjzqz43g` |  |
+| 51.0 | The seat has one row, one owner, and is counted once | |
 
 A barrier holds both until both have looked, so that it happens each time somebody watches. It does not create the fault: without the barrier it happened in 300 of 300 races on this computer ([counts](../evidence/baseline-unforced.json)).
 

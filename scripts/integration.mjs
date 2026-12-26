@@ -23,9 +23,26 @@ export function whatFailed(output) {
   return out.slice(0, 200).join("\n");
 }
 
+/** The failed tests, if each of them says that it ran out of time and none says
+ *  anything worse. Otherwise nothing: a data race, a crash, a wrong verdict or a
+ *  failure without a reason is never put down to a slow computer. */
+export function onlyOutOfTime(output) {
+  if (/^WARNING: DATA RACE|^panic: |^fatal error: /m.test(output)) return [];
+  const said = new Map(), failed = new Set();
+  let of = "";
+  for (const l of output.split(/\r?\n/)) {
+    const ended = /^\s*--- (\w+): ([^\s/]+)/.exec(l);
+    of = /^=== (?:RUN|CONT|NAME|PAUSE)\s+([^\s/]+)/.exec(l)?.[1] ?? ended?.[2] ?? of;
+    if (ended?.[1] === "FAIL") failed.add(of);
+    if (/^\s+\S+\.go:\d+: /.test(l)) said.set(of, `${said.get(of) ?? ""}${l}\n`);
+  }
+  const slow = [...failed].filter((t) => /\b503\b|deadline exceeded|i\/o timeout/.test(said.get(t) ?? "") && !/verdict|OVERSOLD|\bsold\b/i.test(said.get(t)));
+  return slow.length === failed.size && slow.length <= 3 ? slow : [];
+}
+
 /** Real PostgreSQL on a separate, reusable test cluster. Tests create and drop their own databases. */
-export async function integration({ race = true, verbose = false, capture = false, packages = ["./..."], only, env = {} } = {}) {
-  const cluster = Instance.test();
+export async function integration({ race = true, verbose = false, capture = false, packages = ["./..."], only, env = {}, postgresSettings = {} } = {}) {
+  const cluster = Object.assign(Instance.test(), { postgresSettings });
   const [pg, cache] = await Promise.all([cluster.startPostgres(), cluster.startCache()]);
   const compiler = existsSync(join(gccDir, exe("gcc"))) || process.platform !== "win32";
   const detector = race && compiler;

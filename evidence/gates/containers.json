@@ -2,11 +2,11 @@
   "gate": "RUSH in containers",
   "source": "measured",
   "verdict": "passed",
-  "startedAt": "2026-12-26T08:53:02.921Z",
-  "elapsedMs": 182831,
-  "revision": "worktree-4c5fbba4f0fd",
+  "startedAt": "2026-12-26T20:38:24.837Z",
+  "elapsedMs": 192285,
+  "revision": "worktree-76658eb15be7",
   "commit": {
-    "id": "112f565009186bc4996096fb0de601cbefe3a627",
+    "id": "ffd163eb197b8f0a9b914db99d9cc3384f5f2178",
     "changed": true
   },
   "machine": {
@@ -22,9 +22,9 @@
     {
       "label": "build the image and start everything on empty storage",
       "ok": true,
-      "ms": 41678,
+      "ms": 43384,
       "detail": {
-        "revision": "worktree-4c5fbba4f0fd",
+        "revision": "worktree-76658eb15be7",
         "running": [
           "api",
           "grafana",
@@ -39,7 +39,7 @@
     {
       "label": "only three ports are published, all on this computer, and the fault controls are not among them",
       "ok": true,
-      "ms": 209,
+      "ms": 168,
       "detail": [
         "api",
         "grafana",
@@ -49,7 +49,7 @@
     {
       "label": "five faults from the page, and the sixth says why it cannot run here",
       "ok": true,
-      "ms": 7139,
+      "ms": 6778,
       "detail": {
         "rivals": "ONE_WINNER",
         "double-click": "ONE_WINNER",
@@ -64,29 +64,35 @@
     {
       "label": "a crowd of 200, checked from outside and from inside the image",
       "ok": true,
-      "ms": 9225,
+      "ms": 8584,
       "detail": {
-        "run": "run_gqd8fngwezsy6qc5",
+        "run": "run_745w3s4tb7ypiz8s",
         "verdict": "ONE_WINNER",
-        "orders": 74
+        "orders": 75
       }
     },
     {
       "label": "the worker's container is killed in the middle of a crowd, and the next one finishes what it had begun",
       "ok": true,
-      "ms": 9393,
+      "ms": 9800,
       "detail": {
-        "run": "run_x73zjhjizqn6vcmh",
+        "run": "run_zir8yzwmnir9a2vh",
         "verdict": "ONE_WINNER",
-        "orders": 73,
-        "kills": 4,
+        "orders": 76,
+        "kills": 2,
         "exitCode": 137,
         "begunByTheKilledWorker": [
           {
+            "kind": "authorize",
+            "state": "DONE",
+            "by": "callback",
+            "attempts": 1
+          },
+          {
             "kind": "capture",
             "state": "DONE",
-            "by": "lookup",
-            "attempts": 2
+            "by": "callback",
+            "attempts": 1
           }
         ]
       }
@@ -94,12 +100,12 @@
     {
       "label": "the API restarts, and whoever shares its network comes back with it",
       "ok": true,
-      "ms": 3747
+      "ms": 3772
     },
     {
       "label": "PostgreSQL restarts: the service says so, recovers by itself, and the order is still there",
       "ok": true,
-      "ms": 2388,
+      "ms": 2438,
       "detail": {
         "liveWithoutDatabase": 200
       }
@@ -107,16 +113,16 @@
     {
       "label": "everything is removed except the storage, started again, and the order is still there",
       "ok": true,
-      "ms": 11484,
+      "ms": 11736,
       "detail": {
-        "order": "ord_284vgpmdiu83kgpv",
+        "order": "ord_a4duzahs728ns893",
         "report": "ONE_WINNER"
       }
     },
     {
       "label": "the real Prometheus reads three programs, and every panel of the real Grafana answers",
       "ok": true,
-      "ms": 16707,
+      "ms": 17964,
       "detail": {
         "targets": [
           "api",
@@ -124,7 +130,7 @@
           "worker"
         ],
         "queries": 21,
-        "withNumbers": 20,
+        "withNumbers": 16,
         "alerts": {
           "ProjectionLag": "inactive",
           "DelayedSettlement": "inactive",
@@ -137,9 +143,9 @@
     {
       "label": "both are killed in the middle of a crowd, and it sells on",
       "ok": true,
-      "ms": 8619,
+      "ms": 8163,
       "detail": {
-        "run": "run_jnd8xbewa9g86qra",
+        "run": "run_jsib3xt9vm4gzcjn",
         "verdict": "ONE_WINNER",
         "orders": 75
       }
@@ -147,9 +153,9 @@
     {
       "label": "browser: the page out of the container, live",
       "ok": true,
-      "ms": 71349,
+      "ms": 78745,
       "detail": [
-        "8 passed (1.2m)"
+        "8 passed (1.3m)"
       ]
     }
   ]

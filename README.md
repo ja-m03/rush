@@ -46,10 +46,10 @@ The first version checks the seat, then writes. Mara and Jonah are both sent off
 
 | Time | What happened |
 | --- | --- |
-| 5.9 ms | Both ask for C-07. Both are told that it is free |
-| 6.0 ms | Both write their order. Neither looks again |
-| 21.2 ms | Jonah is told: confirmed |
-| 21.9 ms | Mara is told: confirmed |
+| 6.4 ms | Both ask for C-07. Both are told that it is free |
+| 6.4 ms | Both write their order. Neither looks again |
+| 21.8 ms | Jonah is told: confirmed |
+| 22.4 ms | Mara is told: confirmed |
 | afterwards | The table has one row for the seat, with one owner. 1 of 1 seats occupied |
 
 The second write replaced the first owner, so the table shows one sale. Only the receipts show two. That is why RUSH counts orders and payments, not seats, and why the program that does so shares no code with the booking. The whole story, and one about a mistake nobody had planned, is in the [incident report](docs/INCIDENT.md).

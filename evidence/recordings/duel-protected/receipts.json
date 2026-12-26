@@ -6,20 +6,20 @@
   "observations": [
     {
       "buyerId": "buyer-a",
-      "orderId": null,
-      "runId": "run_nre6hnr4knb4ipqt",
+      "orderId": "ord_agimu72gtbztqtwm",
+      "runId": "run_q3t8qfrn5hsegcp2",
       "seatId": "C-07",
-      "status": "unavailable"
+      "status": "confirmed"
     },
     {
       "buyerId": "buyer-b",
-      "orderId": "ord_ts56q9gnu7s87y3n",
-      "runId": "run_nre6hnr4knb4ipqt",
+      "orderId": null,
+      "runId": "run_q3t8qfrn5hsegcp2",
       "seatId": "C-07",
-      "status": "confirmed"
+      "status": "unavailable"
     }
   ],
-  "runId": "run_nre6hnr4knb4ipqt",
+  "runId": "run_q3t8qfrn5hsegcp2",
   "schema": 1,
   "seatId": "C-07",
   "source": "measured"

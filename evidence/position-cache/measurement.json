@@ -2,8 +2,8 @@
  "schema": 1,
  "kind": "rush.measurement",
  "source": "measured",
- "measuredAt": "2026-12-26T08:06:30.510Z",
- "revision": "worktree-4c5fbba4f0fd",
+ "measuredAt": "2026-12-26T19:40:46.893Z",
+ "revision": "worktree-76658eb15be7",
  "machine": {
   "os": "win32 10.0.26100",
   "cpu": "AMD Ryzen 7 3700X 8-Core Processor",
@@ -20,43 +20,43 @@
   "postgres",
   "redis"
  ],
- "generatorCeilingPerSecond": 8426,
+ "generatorCeilingPerSecond": 9613,
  "results": [
   {
    "waiting": 100,
    "redis": {
-    "requestsPerSecond": 4965.5,
-    "p50Ms": 3.1,
-    "p95Ms": 3.86
+    "requestsPerSecond": 5098,
+    "p50Ms": 3,
+    "p95Ms": 3.75
    },
    "postgres": {
-    "requestsPerSecond": 4525,
-    "p50Ms": 3.44,
-    "p95Ms": 4.29
+    "requestsPerSecond": 4960,
+    "p50Ms": 3.09,
+    "p95Ms": 3.83
    },
    "rounds": {
     "redis": [
      {
-      "requestsPerSecond": 5128,
+      "requestsPerSecond": 5121,
       "p50Ms": 3,
       "p95Ms": 3.76
      },
      {
-      "requestsPerSecond": 4803,
-      "p50Ms": 3.2,
-      "p95Ms": 3.96
+      "requestsPerSecond": 5075,
+      "p50Ms": 3.01,
+      "p95Ms": 3.74
      }
     ],
     "postgres": [
      {
-      "requestsPerSecond": 4220,
-      "p50Ms": 3.68,
-      "p95Ms": 4.62
+      "requestsPerSecond": 4964,
+      "p50Ms": 3.1,
+      "p95Ms": 3.84
      },
      {
-      "requestsPerSecond": 4830,
-      "p50Ms": 3.19,
-      "p95Ms": 3.96
+      "requestsPerSecond": 4956,
+      "p50Ms": 3.09,
+      "p95Ms": 3.81
      }
     ]
    }
@@ -64,38 +64,38 @@
   {
    "waiting": 1000,
    "redis": {
-    "requestsPerSecond": 5019.5,
-    "p50Ms": 3.1,
-    "p95Ms": 3.74
+    "requestsPerSecond": 5225,
+    "p50Ms": 2.99,
+    "p95Ms": 3.51
    },
    "postgres": {
-    "requestsPerSecond": 4212.5,
-    "p50Ms": 3.76,
-    "p95Ms": 4.39
+    "requestsPerSecond": 4745.5,
+    "p50Ms": 3.31,
+    "p95Ms": 3.83
    },
    "rounds": {
     "redis": [
      {
-      "requestsPerSecond": 5295,
-      "p50Ms": 2.93,
+      "requestsPerSecond": 5237,
+      "p50Ms": 2.98,
       "p95Ms": 3.5
      },
      {
-      "requestsPerSecond": 4744,
-      "p50Ms": 3.27,
-      "p95Ms": 3.98
+      "requestsPerSecond": 5213,
+      "p50Ms": 3,
+      "p95Ms": 3.53
      }
     ],
     "postgres": [
      {
-      "requestsPerSecond": 4222,
-      "p50Ms": 3.75,
-      "p95Ms": 4.42
+      "requestsPerSecond": 4720,
+      "p50Ms": 3.33,
+      "p95Ms": 3.86
      },
      {
-      "requestsPerSecond": 4203,
-      "p50Ms": 3.78,
-      "p95Ms": 4.36
+      "requestsPerSecond": 4771,
+      "p50Ms": 3.29,
+      "p95Ms": 3.81
      }
     ]
    }
@@ -103,38 +103,38 @@
   {
    "waiting": 10000,
    "redis": {
-    "requestsPerSecond": 4873,
-    "p50Ms": 3.21,
-    "p95Ms": 3.83
+    "requestsPerSecond": 5245.5,
+    "p50Ms": 2.98,
+    "p95Ms": 3.53
    },
    "postgres": {
-    "requestsPerSecond": 1647,
-    "p50Ms": 9.71,
-    "p95Ms": 11.78
+    "requestsPerSecond": 1933.5,
+    "p50Ms": 8.28,
+    "p95Ms": 9.71
    },
    "rounds": {
     "redis": [
      {
-      "requestsPerSecond": 5032,
-      "p50Ms": 3.12,
-      "p95Ms": 3.75
+      "requestsPerSecond": 5206,
+      "p50Ms": 3,
+      "p95Ms": 3.56
      },
      {
-      "requestsPerSecond": 4714,
-      "p50Ms": 3.31,
-      "p95Ms": 3.91
+      "requestsPerSecond": 5285,
+      "p50Ms": 2.95,
+      "p95Ms": 3.49
      }
     ],
     "postgres": [
      {
-      "requestsPerSecond": 1646,
-      "p50Ms": 9.73,
-      "p95Ms": 11.81
+      "requestsPerSecond": 1939,
+      "p50Ms": 8.26,
+      "p95Ms": 9.65
      },
      {
-      "requestsPerSecond": 1648,
-      "p50Ms": 9.7,
-      "p95Ms": 11.74
+      "requestsPerSecond": 1928,
+      "p50Ms": 8.3,
+      "p95Ms": 9.76
      }
     ]
    }

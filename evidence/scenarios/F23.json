@@ -4,8 +4,8 @@
  "name": "an old worker comes back",
  "command": "rush scenario F23",
  "source": "measured",
- "revision": "worktree-4c5fbba4f0fd",
- "startedAt": "2026-12-26T08:41:56.004Z",
+ "revision": "worktree-76658eb15be7",
+ "startedAt": "2026-12-26T20:26:34.718Z",
  "trigger": "A worker wakes up after another one has finished its job",
  "passCondition": "Its answer is refused and nothing changes",
  "cleanup": "every test has databases of its own, dropped when the test cluster stops; a disposable stack with its own ports and storage, deleted at the end",
@@ -15,18 +15,18 @@
   {
    "name": "TestF23ReturningWorkerChangesNothing",
    "result": "PASS",
-   "seconds": 5.15
+   "seconds": 5.71
   }
  ],
  "processes": {
   "ok": true,
   "how": "sleeper",
   "runs": [
-   "run_prnbryvq23cefdjz"
+   "run_qbtw7cjci8kz5rnz"
   ],
   "completeCheck": [
    {
-    "run": "run_prnbryvq23cefdjz",
+    "run": "run_qbtw7cjci8kz5rnz",
     "verdict": "ONE_WINNER"
    }
   ],
@@ -36,78 +36,78 @@
     "text": "Mara holds the seat"
    },
    {
-    "atMs": 16,
+    "atMs": 14,
     "text": "Mara checks out, and the payment becomes a stored job"
    },
    {
-    "atMs": 85,
+    "atMs": 78,
     "text": "Worker takes the job: ask for approval",
-    "operation": "chk_xr55bbtqhbt794r6:authorize",
+    "operation": "chk_g9mh8s38hxae9dz4:authorize",
     "attempt": 1,
-    "worker": "wrk_43qhipmptpezzd58",
-    "pid": 47980
+    "worker": "wrk_fvmuugv78arjpbcr",
+    "pid": 2556
    },
    {
-    "atMs": 241,
+    "atMs": 132,
     "text": "The payment service approves",
-    "operation": "chk_xr55bbtqhbt794r6:authorize",
-    "ref": "auth_mkazz825gyb26xpj"
+    "operation": "chk_g9mh8s38hxae9dz4:authorize",
+    "ref": "auth_h89jujftinaetyg7"
    },
    {
-    "atMs": 346,
+    "atMs": 236,
     "text": "The first worker freezes with the answer in its hands",
-    "pid": 47980,
+    "pid": 2556,
     "mark": "process_frozen"
    },
    {
-    "atMs": 3150,
+    "atMs": 3154,
     "text": "Worker takes the job: ask for approval",
-    "operation": "chk_xr55bbtqhbt794r6:authorize",
+    "operation": "chk_g9mh8s38hxae9dz4:authorize",
     "attempt": 2,
-    "worker": "wrk_9nn6snpcuj9fcw9v",
-    "pid": 3116
+    "worker": "wrk_kjnuxm9pk646sf7p",
+    "pid": 53704
    },
    {
-    "atMs": 3161,
+    "atMs": 3162,
     "text": "Order, receipt and sold seat are saved (Mara)",
-    "ref": "ord_nimuftpzf3zq2k42"
+    "ref": "ord_5czqft6dewdxvt8t"
    },
    {
     "atMs": 3173,
     "text": "Worker takes the job: collect the money",
-    "operation": "chk_xr55bbtqhbt794r6:capture",
+    "operation": "chk_g9mh8s38hxae9dz4:capture",
     "attempt": 1,
-    "worker": "wrk_9nn6snpcuj9fcw9v",
-    "pid": 3116
+    "worker": "wrk_kjnuxm9pk646sf7p",
+    "pid": 53704
    },
    {
     "atMs": 3176,
     "text": "The payment service collects the money",
-    "operation": "chk_xr55bbtqhbt794r6:capture",
-    "ref": "eff_c4hbsr6pmxnt4rd2"
+    "operation": "chk_g9mh8s38hxae9dz4:capture",
+    "ref": "eff_5kxttm42h47jz3tf"
    },
    {
     "atMs": 3179,
     "text": "Booking notes the result from the reply",
-    "operation": "chk_xr55bbtqhbt794r6:capture"
+    "operation": "chk_g9mh8s38hxae9dz4:capture"
    },
    {
-    "atMs": 3292,
+    "atMs": 3388,
     "text": "The first worker wakes up and reports its answer",
-    "pid": 47980,
+    "pid": 2556,
     "mark": "start"
    },
    {
-    "atMs": 3310,
+    "atMs": 3403,
     "text": "Its answer is ignored, because the job has a new owner",
-    "pid": 47980,
+    "pid": 2556,
     "mark": "refused"
    }
   ]
  },
  "runs": [
   {
-   "runId": "run_yarrvipjpgszqezx",
+   "runId": "run_dvrwz83w54pqg5b8",
    "verdict": "ONE_WINNER",
    "notHolding": [],
    "unresolved": [],
@@ -126,8 +126,8 @@
      "version": 1,
      "kind": "seat.held",
      "buyer": "buyer-a",
-     "hold": "hold_z3qs3i4gfcuierf4",
-     "at": "2026-12-26T03:42:17.130944-05:00"
+     "hold": "hold_4cbzkn4uzdds5nwj",
+     "at": "2026-12-26T15:27:10.301492-05:00"
     },
     {
      "n": 2,
@@ -135,8 +135,8 @@
      "version": 2,
      "kind": "checkout.started",
      "buyer": "buyer-a",
-     "hold": "hold_z3qs3i4gfcuierf4",
-     "at": "2026-12-26T03:42:17.173267-05:00"
+     "hold": "hold_4cbzkn4uzdds5nwj",
+     "at": "2026-12-26T15:27:10.350648-05:00"
     },
     {
      "n": 3,
@@ -144,17 +144,17 @@
      "version": 3,
      "kind": "seat.confirmed",
      "buyer": "buyer-a",
-     "hold": "hold_z3qs3i4gfcuierf4",
-     "at": "2026-12-26T03:42:17.53805-05:00"
+     "hold": "hold_4cbzkn4uzdds5nwj",
+     "at": "2026-12-26T15:27:10.711391-05:00"
     }
    ],
    "total": 3
   },
   "check": {
    "schema": 1,
-   "runId": "run_yarrvipjpgszqezx",
+   "runId": "run_dvrwz83w54pqg5b8",
    "verdict": "ONE_WINNER",
-   "verifiedAt": "2026-12-26T08:42:18.2696878Z",
+   "verifiedAt": "2026-12-26T20:27:11.4990896Z",
    "invariants": [
     {
      "id": "I1",
@@ -268,7 +268,7 @@
        "id": "SEATS",
        "label": "The view is what was booked",
        "ok": true,
-       "detail": "booked 1223315e95f7, view 1223315e95f7, rebuilt from the log 1223315e95f7"
+       "detail": "booked 1fb57a94157d, view 1fb57a94157d, rebuilt from the log 1fb57a94157d"
       },
       {
        "id": "COUNTS",
@@ -280,7 +280,7 @@
        "id": "REPLAY",
        "label": "Played from the beginning it ends at the booked seats",
        "ok": true,
-       "detail": "3 changes, booked 1223315e95f7, replayed 1223315e95f7"
+       "detail": "3 changes, booked 1fb57a94157d, replayed 1fb57a94157d"
       },
       {
        "id": "SEEKS",
@@ -307,7 +307,7 @@
    ],
    "unresolved": [],
    "conflictingRefs": [],
-   "seatsDigest": "1223315e95f7060fa45065fe2b1f76d42b7516b64f2e1885bcbd834bed0dd19b",
+   "seatsDigest": "1fb57a94157d8183897c56bf7ffae93cf4b7875104b06fcb9f30ca03f689a9f8",
    "holds": 1,
    "orders": 1,
    "payments": {
@@ -323,25 +323,25 @@
    "first": [
     {
      "n": 1,
-     "operation": "chk_g6uf8xyi7ejprz4t:authorize",
+     "operation": "chk_8c7s3925t62pgtat:authorize",
      "state": "DONE",
      "attempts": 2,
      "status": "approved",
      "source": "reply",
      "effect": "order_confirmed",
-     "id": "auth_mt297ndhtd8gvrv9",
-     "at": "2026-12-26T03:42:17.53805-05:00"
+     "id": "auth_krpdik5jqifhdgjn",
+     "at": "2026-12-26T15:27:10.711391-05:00"
     },
     {
      "n": 2,
-     "operation": "chk_g6uf8xyi7ejprz4t:capture",
+     "operation": "chk_8c7s3925t62pgtat:capture",
      "state": "DONE",
      "attempts": 1,
      "status": "captured",
      "source": "reply",
      "effect": "settled",
-     "id": "eff_kxukqe7xwrsghcnm",
-     "at": "2026-12-26T03:42:17.642874-05:00"
+     "id": "eff_s5vz89d7ngcbvxxp",
+     "at": "2026-12-26T15:27:10.889493-05:00"
     }
    ],
    "total": 2
@@ -356,7 +356,7 @@
      "seat": "C-07",
      "status": 201,
      "code": null,
-     "at": "2026-12-26T03:42:17.130944-05:00",
+     "at": "2026-12-26T15:27:10.301492-05:00",
      "repeated": 0
     },
     {
@@ -367,7 +367,7 @@
      "seat": "C-07",
      "status": 202,
      "code": null,
-     "at": "2026-12-26T03:42:17.173267-05:00",
+     "at": "2026-12-26T15:27:10.350648-05:00",
      "repeated": 0
     },
     {
@@ -378,13 +378,13 @@
      "seat": "C-07",
      "status": 409,
      "code": "SEAT_UNAVAILABLE",
-     "at": "2026-12-26T03:42:17.198066-05:00",
+     "at": "2026-12-26T15:27:10.374045-05:00",
      "repeated": 0
     }
    ],
    "total": 3
   },
-  "runId": "run_yarrvipjpgszqezx",
+  "runId": "run_dvrwz83w54pqg5b8",
   "schema": 1,
   "source": "measured",
   "test": "TestF23ReturningWorkerChangesNothing"

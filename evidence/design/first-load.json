@@ -1,6 +1,6 @@
 {
  "browser": "Chromium 156.0.8078.4",
- "measuredAt": "2026-12-26T08:51:54.547Z",
+ "measuredAt": "2026-12-26T20:37:16.931Z",
  "conditions": {
   "phone": {
    "viewport": {
@@ -30,57 +30,57 @@
    "says": "390 by 844, 1.6 Mbit/s, 150 ms delay, processor slowed down four times",
    "runs": 5,
    "paintMs": [
-    1024,
-    1012,
-    1004,
-    1032,
-    980
+    1092,
+    1084,
+    1076,
+    1052,
+    1036
    ],
    "usefulMs": [
-    2471,
-    2479,
-    2484,
-    2464,
-    2460
+    2539,
+    2563,
+    2542,
+    2582,
+    2549
    ],
-   "medianUsefulMs": 2471,
-   "medianPaintMs": 1012,
+   "medianUsefulMs": 2549,
+   "medianPaintMs": 1076,
    "bytes": {
     "page": 32907,
     "styles": 10851,
     "fonts": 75788,
-    "programs": 194842,
-    "recording": 3054
+    "programs": 194855,
+    "recording": 3065
    },
-   "total": 317442
+   "total": 317466
   },
   "laptop": {
    "says": "1440 by 900, 10 Mbit/s, 40 ms delay",
    "runs": 5,
    "paintMs": [
+    268,
     280,
-    276,
-    276,
-    276,
-    280
+    280,
+    268,
+    272
    ],
    "usefulMs": [
-    623,
-    638,
-    638,
-    638,
-    640
+    612,
+    626,
+    624,
+    630,
+    628
    ],
-   "medianUsefulMs": 638,
-   "medianPaintMs": 276,
+   "medianUsefulMs": 626,
+   "medianPaintMs": 272,
    "bytes": {
     "page": 32907,
     "fonts": 75788,
     "styles": 10851,
-    "programs": 194842,
-    "recording": 3054
+    "programs": 194855,
+    "recording": 3065
    },
-   "total": 317442
+   "total": 317466
   }
  }
 }

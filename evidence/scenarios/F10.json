@@ -4,8 +4,8 @@
  "name": "a late approval",
  "command": "rush scenario F10",
  "source": "measured",
- "revision": "worktree-4c5fbba4f0fd",
- "startedAt": "2026-12-26T08:41:56.004Z",
+ "revision": "worktree-76658eb15be7",
+ "startedAt": "2026-12-26T20:26:34.718Z",
  "trigger": "A's approval arrives when B already has the seat",
  "passCondition": "A's approval is voided, B is untouched",
  "cleanup": "every test has databases of its own, dropped when the test cluster stops",
@@ -15,17 +15,44 @@
   {
    "name": "TestF10LateApprovalIsVoidedAndLeavesTheNewOwnerAlone",
    "result": "PASS",
-   "seconds": 8.06
+   "seconds": 9.36
   },
   {
    "name": "TestF10LateApprovalAtEveryStageOfTheNextSale",
    "result": "PASS",
-   "seconds": 16.72
+   "seconds": 19.1
   }
  ],
  "runs": [
   {
-   "runId": "run_8u73sgnhcdg3vu2x",
+   "runId": "run_8p4s58ryh4q7wsuv",
+   "verdict": "ONE_WINNER",
+   "notHolding": [],
+   "unresolved": [],
+   "requests": 4,
+   "changes": 6,
+   "payments": 4
+  },
+  {
+   "runId": "run_ehujheu4djbgzbs3",
+   "verdict": "ONE_WINNER",
+   "notHolding": [],
+   "unresolved": [],
+   "requests": 4,
+   "changes": 6,
+   "payments": 4
+  },
+  {
+   "runId": "run_nh7sc7i69mjqhj9g",
+   "verdict": "ONE_WINNER",
+   "notHolding": [],
+   "unresolved": [],
+   "requests": 3,
+   "changes": 4,
+   "payments": 2
+  },
+  {
+   "runId": "run_zc8j6qfqwfkhv3v6",
    "verdict": "INCOMPLETE",
    "notHolding": [
     "I8, Every buyer is accounted for: 2 planned, 1 settled"
@@ -36,40 +63,13 @@
    "payments": 2
   },
   {
-   "runId": "run_e8g6bpu6kia4d6ug",
+   "runId": "run_zkgm5jzirfdywqr8",
    "verdict": "ONE_WINNER",
    "notHolding": [],
    "unresolved": [],
    "requests": 5,
    "changes": 6,
    "payments": 5
-  },
-  {
-   "runId": "run_kd9rcj6x63c2tknw",
-   "verdict": "ONE_WINNER",
-   "notHolding": [],
-   "unresolved": [],
-   "requests": 3,
-   "changes": 4,
-   "payments": 2
-  },
-  {
-   "runId": "run_pg3hpu6gwi5iabnk",
-   "verdict": "ONE_WINNER",
-   "notHolding": [],
-   "unresolved": [],
-   "requests": 4,
-   "changes": 6,
-   "payments": 4
-  },
-  {
-   "runId": "run_yjd2vjjq37vw7tws",
-   "verdict": "ONE_WINNER",
-   "notHolding": [],
-   "unresolved": [],
-   "requests": 4,
-   "changes": 6,
-   "payments": 4
   }
  ],
  "runsInAll": 5,
@@ -82,8 +82,8 @@
      "version": 1,
      "kind": "seat.held",
      "buyer": "buyer-a",
-     "hold": "hold_seijsyrruk9tsadx",
-     "at": "2026-12-26T03:42:26.157825-05:00"
+     "hold": "hold_tismeekrxf3jk7dt",
+     "at": "2026-12-26T15:27:10.52773-05:00"
     },
     {
      "n": 2,
@@ -91,8 +91,8 @@
      "version": 2,
      "kind": "checkout.started",
      "buyer": "buyer-a",
-     "hold": "hold_seijsyrruk9tsadx",
-     "at": "2026-12-26T03:42:26.197046-05:00"
+     "hold": "hold_tismeekrxf3jk7dt",
+     "at": "2026-12-26T15:27:10.678611-05:00"
     },
     {
      "n": 3,
@@ -100,8 +100,8 @@
      "version": 3,
      "kind": "payment.expired",
      "buyer": "buyer-a",
-     "hold": "hold_seijsyrruk9tsadx",
-     "at": "2026-12-26T03:42:29.201536-05:00"
+     "hold": "hold_tismeekrxf3jk7dt",
+     "at": "2026-12-26T15:27:13.682279-05:00"
     },
     {
      "n": 4,
@@ -109,8 +109,8 @@
      "version": 4,
      "kind": "seat.held",
      "buyer": "buyer-b",
-     "hold": "hold_iyyr9qm62a8vcd3v",
-     "at": "2026-12-26T03:42:29.201536-05:00"
+     "hold": "hold_zk3ixu9633n2wdkn",
+     "at": "2026-12-26T15:27:13.682279-05:00"
     },
     {
      "n": 5,
@@ -118,8 +118,8 @@
      "version": 5,
      "kind": "checkout.started",
      "buyer": "buyer-b",
-     "hold": "hold_iyyr9qm62a8vcd3v",
-     "at": "2026-12-26T03:42:29.209813-05:00"
+     "hold": "hold_zk3ixu9633n2wdkn",
+     "at": "2026-12-26T15:27:13.689599-05:00"
     },
     {
      "n": 6,
@@ -127,17 +127,17 @@
      "version": 6,
      "kind": "seat.confirmed",
      "buyer": "buyer-b",
-     "hold": "hold_iyyr9qm62a8vcd3v",
-     "at": "2026-12-26T03:42:29.245894-05:00"
+     "hold": "hold_zk3ixu9633n2wdkn",
+     "at": "2026-12-26T15:27:13.785448-05:00"
     }
    ],
    "total": 6
   },
   "check": {
    "schema": 1,
-   "runId": "run_e8g6bpu6kia4d6ug",
+   "runId": "run_zkgm5jzirfdywqr8",
    "verdict": "ONE_WINNER",
-   "verifiedAt": "2026-12-26T08:42:30.9833073Z",
+   "verifiedAt": "2026-12-26T20:27:15.6544024Z",
    "invariants": [
     {
      "id": "I1",
@@ -251,7 +251,7 @@
        "id": "SEATS",
        "label": "The view is what was booked",
        "ok": true,
-       "detail": "booked a732383b657d, view a732383b657d, rebuilt from the log a732383b657d"
+       "detail": "booked 2e78df6d6caa, view 2e78df6d6caa, rebuilt from the log 2e78df6d6caa"
       },
       {
        "id": "COUNTS",
@@ -263,7 +263,7 @@
        "id": "REPLAY",
        "label": "Played from the beginning it ends at the booked seats",
        "ok": true,
-       "detail": "6 changes, booked a732383b657d, replayed a732383b657d"
+       "detail": "6 changes, booked 2e78df6d6caa, replayed 2e78df6d6caa"
       },
       {
        "id": "SEEKS",
@@ -290,7 +290,7 @@
    ],
    "unresolved": [],
    "conflictingRefs": [],
-   "seatsDigest": "a732383b657dbd4bd0da966d0196a69d8fbbeecf94ae300960bb085d02e432c7",
+   "seatsDigest": "2e78df6d6caaa6700ce7655fa827629b0490ed2285581ad91cf1e512009716c5",
    "holds": 2,
    "orders": 1,
    "payments": {
@@ -306,58 +306,58 @@
    "first": [
     {
      "n": 1,
-     "operation": "chk_y9fqa39tuh5afrqa:authorize",
+     "operation": "chk_wbkdjjm524qew46d:authorize",
      "state": "DONE",
      "attempts": 5,
      "status": "pending",
      "source": "reply",
      "effect": "none",
      "id": null,
-     "at": "2026-12-26T03:42:26.283083-05:00"
+     "at": "2026-12-26T15:27:10.89913-05:00"
     },
     {
      "n": 2,
-     "operation": "chk_y9fqa39tuh5afrqa:authorize",
+     "operation": "chk_wbkdjjm524qew46d:authorize",
      "state": "DONE",
      "attempts": 5,
      "status": "approved",
      "source": "callback",
      "effect": "void_queued",
-     "id": "auth_bs8gur24yae94j63",
-     "at": "2026-12-26T03:42:30.792687-05:00"
+     "id": "auth_9radaap5t4qn5cut",
+     "at": "2026-12-26T15:27:15.341638-05:00"
     },
     {
      "n": 3,
-     "operation": "chk_7q8rrf287yajab73:authorize",
+     "operation": "chk_c4rfbv3esjjrz85n:authorize",
      "state": "DONE",
      "attempts": 1,
      "status": "approved",
      "source": "reply",
      "effect": "order_confirmed",
-     "id": "auth_6pdwev9gxk9jdshx",
-     "at": "2026-12-26T03:42:29.245894-05:00"
+     "id": "auth_4crqveksvryjzhhf",
+     "at": "2026-12-26T15:27:13.785448-05:00"
     },
     {
      "n": 4,
-     "operation": "chk_7q8rrf287yajab73:capture",
+     "operation": "chk_c4rfbv3esjjrz85n:capture",
      "state": "DONE",
      "attempts": 1,
      "status": "captured",
      "source": "reply",
      "effect": "settled",
-     "id": "eff_wvvyqkh42ftj2g3n",
-     "at": "2026-12-26T03:42:29.271414-05:00"
+     "id": "eff_qszpmqpy2pgpg3fx",
+     "at": "2026-12-26T15:27:13.806953-05:00"
     },
     {
      "n": 5,
-     "operation": "chk_y9fqa39tuh5afrqa:void",
+     "operation": "chk_wbkdjjm524qew46d:void",
      "state": "DONE",
      "attempts": 1,
      "status": "voided",
      "source": "reply",
      "effect": "settled",
-     "id": "eff_n3ctn4wbg88d52x8",
-     "at": "2026-12-26T03:42:30.804468-05:00"
+     "id": "eff_9ens2e7pd2v2ize6",
+     "at": "2026-12-26T15:27:15.358555-05:00"
     }
    ],
    "total": 5
@@ -372,7 +372,7 @@
      "seat": "C-07",
      "status": 201,
      "code": null,
-     "at": "2026-12-26T03:42:26.157825-05:00",
+     "at": "2026-12-26T15:27:10.52773-05:00",
      "repeated": 0
     },
     {
@@ -383,7 +383,7 @@
      "seat": "C-07",
      "status": 202,
      "code": null,
-     "at": "2026-12-26T03:42:26.197046-05:00",
+     "at": "2026-12-26T15:27:10.678611-05:00",
      "repeated": 0
     },
     {
@@ -394,7 +394,7 @@
      "seat": "C-07",
      "status": 201,
      "code": null,
-     "at": "2026-12-26T03:42:29.201536-05:00",
+     "at": "2026-12-26T15:27:13.682279-05:00",
      "repeated": 0
     },
     {
@@ -405,7 +405,7 @@
      "seat": "C-07",
      "status": 202,
      "code": null,
-     "at": "2026-12-26T03:42:29.209813-05:00",
+     "at": "2026-12-26T15:27:13.689599-05:00",
      "repeated": 0
     },
     {
@@ -416,13 +416,13 @@
      "seat": "C-07",
      "status": 409,
      "code": "CHECKOUT_ALREADY_STARTED",
-     "at": "2026-12-26T03:42:30.811542-05:00",
+     "at": "2026-12-26T15:27:15.367638-05:00",
      "repeated": 0
     }
    ],
    "total": 5
   },
-  "runId": "run_e8g6bpu6kia4d6ug",
+  "runId": "run_zkgm5jzirfdywqr8",
   "schema": 1,
   "source": "measured",
   "test": "TestF10LateApprovalIsVoidedAndLeavesTheNewOwnerAlone"

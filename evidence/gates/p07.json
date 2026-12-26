@@ -2,11 +2,11 @@
   "gate": "P07 recovery at the worst moment",
   "source": "measured",
   "verdict": "passed",
-  "startedAt": "2026-12-26T08:01:35.814Z",
-  "elapsedMs": 268273,
-  "revision": "worktree-4c5fbba4f0fd",
+  "startedAt": "2026-12-26T19:36:46.605Z",
+  "elapsedMs": 208288,
+  "revision": "worktree-76658eb15be7",
   "commit": {
-    "id": "112f565009186bc4996096fb0de601cbefe3a627",
+    "id": "23b4a5bed5fc63a3549a51f943065996c9a94fde",
     "changed": true
   },
   "machine": {
@@ -20,7 +20,7 @@
     {
       "label": "build, and start two empty stacks",
       "ok": true,
-      "ms": 9652,
+      "ms": 9287,
       "detail": {
         "shortLease": {
           "RUSH_WORKER_LEASE_MS": "3000",
@@ -32,37 +32,37 @@
     {
       "label": "the normal worker has no pause points, and the test worker only runs on disposable stacks",
       "ok": true,
-      "ms": 1045,
+      "ms": 945,
       "detail": "only a disposable instance may run the crash test worker"
     },
     {
       "label": "F12: worker killed before it asks the payment service, four payments each",
       "ok": true,
-      "ms": 5249,
+      "ms": 5212,
       "detail": [
         {
           "boundary": "leased",
-          "operation": "chk_cawku4bz3uyb4unt:authorize",
+          "operation": "chk_w3zh5evv2jsy7g43:authorize",
           "work": "authorize",
-          "run": "run_7tdgnb5b83g8xwxj",
-          "killedProcess": 51520,
-          "replacementProcess": 27440,
+          "run": "run_tvvz95x7bvpbyzn5",
+          "killedProcess": 62488,
+          "replacementProcess": 12692,
           "attempts": [
             {
               "attempt": 1,
-              "worker": "wrk_netfq49n99g3xvsi",
-              "pid": 51520
+              "worker": "wrk_j5d9m4r223ka6mza",
+              "pid": 62488
             },
             {
               "attempt": 2,
-              "worker": "wrk_fumu8n253jfnwyre",
-              "pid": 27440
+              "worker": "wrk_tgj4i9u5xzhzf63t",
+              "pid": 12692
             }
           ],
-          "effectId": "auth_xxkdstujgrsda7w3",
-          "orderId": "ord_vws68rr79fjgs7qi",
-          "restartDelayMs": 252,
-          "finishedAfterKillMs": 2866,
+          "effectId": "auth_8dwsqs8hiqu6zeiu",
+          "orderId": "ord_wp2ja3m7xa4st6nw",
+          "restartDelayMs": 297,
+          "finishedAfterKillMs": 3010,
           "openTransactionAtKill": false,
           "comparedRows": 3,
           "verdict": "ONE_WINNER",
@@ -76,87 +76,87 @@
           },
           "after": {
             "seat": "CONFIRMED",
-            "orderId": "ord_vws68rr79fjgs7qi",
+            "orderId": "ord_wp2ja3m7xa4st6nw",
             "buyerId": "buyer-a",
             "orders": 1,
             "providerEffects": [
-              "approved auth_xxkdstujgrsda7w3",
-              "captured eff_2cf4jvtqenu2h673"
+              "approved auth_8dwsqs8hiqu6zeiu",
+              "captured eff_9w3mncimjzma22kc"
             ],
             "unfinishedJobs": 0
           }
         },
         {
           "boundary": "leased",
-          "operation": "chk_yrrdtza74zux7j7z:capture",
+          "operation": "chk_jegnmw89f6ttfkfn:capture",
           "work": "capture",
-          "run": "run_7h8tvwqijpkbrq5j",
-          "killedProcess": 51520,
-          "replacementProcess": 27440,
+          "run": "run_kjf8e8refc23ykfh",
+          "killedProcess": 62488,
+          "replacementProcess": 12692,
           "attempts": [
             {
               "attempt": 1,
-              "worker": "wrk_netfq49n99g3xvsi",
-              "pid": 51520
+              "worker": "wrk_j5d9m4r223ka6mza",
+              "pid": 62488
             },
             {
               "attempt": 2,
-              "worker": "wrk_fumu8n253jfnwyre",
-              "pid": 27440
+              "worker": "wrk_tgj4i9u5xzhzf63t",
+              "pid": 12692
             }
           ],
-          "effectId": "eff_p2snf2vjf9y4nki4",
-          "orderId": "ord_u9zhqtd5658mbim9",
-          "restartDelayMs": 252,
-          "finishedAfterKillMs": 2922,
+          "effectId": "eff_qgxr9s5m5wenw7wa",
+          "orderId": "ord_qb8n7vk4aud6jb5e",
+          "restartDelayMs": 297,
+          "finishedAfterKillMs": 2965,
           "openTransactionAtKill": false,
           "comparedRows": 10,
           "verdict": "ONE_WINNER",
           "before": {
             "seat": "CONFIRMED",
-            "orderId": "ord_u9zhqtd5658mbim9",
+            "orderId": "ord_qb8n7vk4aud6jb5e",
             "buyerId": "buyer-a",
             "orders": 1,
             "providerEffects": [
-              "approved auth_suvus5hh93r6qtct"
+              "approved auth_7ia86jvud4bqy3mm"
             ],
             "unfinishedJobs": 1
           },
           "after": {
             "seat": "CONFIRMED",
-            "orderId": "ord_u9zhqtd5658mbim9",
+            "orderId": "ord_qb8n7vk4aud6jb5e",
             "buyerId": "buyer-a",
             "orders": 1,
             "providerEffects": [
-              "approved auth_suvus5hh93r6qtct",
-              "captured eff_p2snf2vjf9y4nki4"
+              "approved auth_7ia86jvud4bqy3mm",
+              "captured eff_qgxr9s5m5wenw7wa"
             ],
             "unfinishedJobs": 0
           }
         },
         {
           "boundary": "leased",
-          "operation": "chk_2x5uucma2pntgmmb:authorize",
+          "operation": "chk_cjzbkcqxnfu5vigg:authorize",
           "work": "authorize, declined",
-          "run": "run_78wewdq8pav7zwuu",
-          "killedProcess": 51520,
-          "replacementProcess": 27440,
+          "run": "run_rc3j4wqugw8nbhr6",
+          "killedProcess": 62488,
+          "replacementProcess": 12692,
           "attempts": [
             {
               "attempt": 1,
-              "worker": "wrk_netfq49n99g3xvsi",
-              "pid": 51520
+              "worker": "wrk_j5d9m4r223ka6mza",
+              "pid": 62488
             },
             {
               "attempt": 2,
-              "worker": "wrk_fumu8n253jfnwyre",
-              "pid": 27440
+              "worker": "wrk_tgj4i9u5xzhzf63t",
+              "pid": 12692
             }
           ],
           "effectId": null,
-          "orderId": "ord_wiu9y2kjg5i7ec47",
-          "restartDelayMs": 252,
-          "finishedAfterKillMs": 2816,
+          "orderId": "ord_p3esj8yi28r4f7wy",
+          "restartDelayMs": 297,
+          "finishedAfterKillMs": 2956,
           "openTransactionAtKill": false,
           "comparedRows": 3,
           "verdict": "ONE_WINNER",
@@ -170,65 +170,65 @@
           },
           "after": {
             "seat": "CONFIRMED",
-            "orderId": "ord_wiu9y2kjg5i7ec47",
+            "orderId": "ord_p3esj8yi28r4f7wy",
             "buyerId": "buyer-b",
             "orders": 1,
             "providerEffects": [
               "declined",
-              "approved auth_zkrd8mns2rf6gn4c",
-              "captured eff_jbwknzajaxhg3w7k"
+              "approved auth_w79mn6w2evc5qbqs",
+              "captured eff_i7nhevv9vkrpjd5w"
             ],
             "unfinishedJobs": 0
           }
         },
         {
           "boundary": "leased",
-          "operation": "chk_4axt5r27k2cfbr8d:void",
+          "operation": "chk_prce8zuu2rktz8ua:void",
           "work": "void",
-          "run": "run_rv3db9v5ymgec9ht",
-          "killedProcess": 51520,
-          "replacementProcess": 27440,
+          "run": "run_bziekc6vj9rqnaup",
+          "killedProcess": 62488,
+          "replacementProcess": 12692,
           "attempts": [
             {
               "attempt": 1,
-              "worker": "wrk_netfq49n99g3xvsi",
-              "pid": 51520
+              "worker": "wrk_j5d9m4r223ka6mza",
+              "pid": 62488
             },
             {
               "attempt": 2,
-              "worker": "wrk_fumu8n253jfnwyre",
-              "pid": 27440
+              "worker": "wrk_tgj4i9u5xzhzf63t",
+              "pid": 12692
             }
           ],
-          "effectId": "eff_dyjv2dgdsepn4qx6",
-          "orderId": "ord_zrsve9acbzmkssfk",
-          "restartDelayMs": 252,
-          "finishedAfterKillMs": 2929,
+          "effectId": "eff_gfy96zun3xxmbjin",
+          "orderId": "ord_y9wsqdykx53fkr42",
+          "restartDelayMs": 297,
+          "finishedAfterKillMs": 3124,
           "openTransactionAtKill": false,
           "comparedRows": 21,
           "verdict": "ONE_WINNER",
           "before": {
             "seat": "CONFIRMED",
-            "orderId": "ord_zrsve9acbzmkssfk",
+            "orderId": "ord_y9wsqdykx53fkr42",
             "buyerId": "buyer-b",
             "orders": 1,
             "providerEffects": [
-              "approved auth_65kv7uhb8yuhcjn7",
-              "approved auth_2avayt9siqqiyyu4",
-              "captured eff_6q7qwxfcsv5d523u"
+              "approved auth_a47y3f6ahis74zi7",
+              "approved auth_ja6n563eugt6jq9d",
+              "captured eff_ftzhi37g8t3ptwvh"
             ],
             "unfinishedJobs": 1
           },
           "after": {
             "seat": "CONFIRMED",
-            "orderId": "ord_zrsve9acbzmkssfk",
+            "orderId": "ord_y9wsqdykx53fkr42",
             "buyerId": "buyer-b",
             "orders": 1,
             "providerEffects": [
-              "approved auth_65kv7uhb8yuhcjn7",
-              "approved auth_2avayt9siqqiyyu4",
-              "captured eff_6q7qwxfcsv5d523u",
-              "voided eff_dyjv2dgdsepn4qx6"
+              "approved auth_a47y3f6ahis74zi7",
+              "approved auth_ja6n563eugt6jq9d",
+              "captured eff_ftzhi37g8t3ptwvh",
+              "voided eff_gfy96zun3xxmbjin"
             ],
             "unfinishedJobs": 0
           }
@@ -238,31 +238,31 @@
     {
       "label": "F13: worker killed after the payment service has acted, before booking knows, four payments each",
       "ok": true,
-      "ms": 5397,
+      "ms": 5030,
       "detail": [
         {
           "boundary": "answered",
-          "operation": "chk_3u4xa7w3fpawwhv5:authorize",
+          "operation": "chk_7agc5sn39xqdeqma:authorize",
           "work": "authorize",
-          "run": "run_burq7t9e2nyy9w7i",
-          "killedProcess": 53856,
-          "replacementProcess": 38180,
+          "run": "run_7x2jbymsxy76zvir",
+          "killedProcess": 60756,
+          "replacementProcess": 63624,
           "attempts": [
             {
               "attempt": 1,
-              "worker": "wrk_us8za8ujt7bcmhvb",
-              "pid": 53856
+              "worker": "wrk_883mtz7yce5xphu2",
+              "pid": 60756
             },
             {
               "attempt": 2,
-              "worker": "wrk_gxwx4vtgkba2qph2",
-              "pid": 38180
+              "worker": "wrk_yfygb7bn8i75ijmn",
+              "pid": 63624
             }
           ],
-          "effectId": "auth_i7peueignjswa5pp",
-          "orderId": "ord_w7z7qzigtx4xmzwh",
-          "restartDelayMs": 287,
-          "finishedAfterKillMs": 2904,
+          "effectId": "auth_idnn8r9pqebth64r",
+          "orderId": "ord_uigp7f89gghs8hnm",
+          "restartDelayMs": 314,
+          "finishedAfterKillMs": 2801,
           "openTransactionAtKill": false,
           "comparedRows": 5,
           "verdict": "ONE_WINNER",
@@ -272,94 +272,94 @@
             "buyerId": null,
             "orders": 0,
             "providerEffects": [
-              "approved auth_i7peueignjswa5pp"
+              "approved auth_idnn8r9pqebth64r"
             ],
             "unfinishedJobs": 1
           },
           "after": {
             "seat": "CONFIRMED",
-            "orderId": "ord_w7z7qzigtx4xmzwh",
+            "orderId": "ord_uigp7f89gghs8hnm",
             "buyerId": "buyer-a",
             "orders": 1,
             "providerEffects": [
-              "approved auth_i7peueignjswa5pp",
-              "captured eff_sswi3pfdcrf8mgpe"
+              "approved auth_idnn8r9pqebth64r",
+              "captured eff_s9tse6wzranvejma"
             ],
             "unfinishedJobs": 0
           }
         },
         {
           "boundary": "answered",
-          "operation": "chk_9mj9nj3wvsa92a7p:capture",
+          "operation": "chk_y2kges2vwcqezujn:capture",
           "work": "capture",
-          "run": "run_pss6c9ta294wkrwy",
-          "killedProcess": 53856,
-          "replacementProcess": 38180,
+          "run": "run_u8enskdxkxb56d54",
+          "killedProcess": 60756,
+          "replacementProcess": 63624,
           "attempts": [
             {
               "attempt": 1,
-              "worker": "wrk_us8za8ujt7bcmhvb",
-              "pid": 53856
+              "worker": "wrk_883mtz7yce5xphu2",
+              "pid": 60756
             },
             {
               "attempt": 2,
-              "worker": "wrk_gxwx4vtgkba2qph2",
-              "pid": 38180
+              "worker": "wrk_yfygb7bn8i75ijmn",
+              "pid": 63624
             }
           ],
-          "effectId": "eff_j42rhgeak2j3b2dg",
-          "orderId": "ord_5ybkbi2y7xseynrz",
-          "restartDelayMs": 287,
-          "finishedAfterKillMs": 2877,
+          "effectId": "eff_nwmyt9myxpeqtk99",
+          "orderId": "ord_tkxufmnwnsaqv46d",
+          "restartDelayMs": 314,
+          "finishedAfterKillMs": 2826,
           "openTransactionAtKill": false,
           "comparedRows": 12,
           "verdict": "ONE_WINNER",
           "before": {
             "seat": "CONFIRMED",
-            "orderId": "ord_5ybkbi2y7xseynrz",
+            "orderId": "ord_tkxufmnwnsaqv46d",
             "buyerId": "buyer-a",
             "orders": 1,
             "providerEffects": [
-              "approved auth_cz5q2a7gzkhyzgip",
-              "captured eff_j42rhgeak2j3b2dg"
+              "approved auth_mfx9rek5drv8gvtp",
+              "captured eff_nwmyt9myxpeqtk99"
             ],
             "unfinishedJobs": 1
           },
           "after": {
             "seat": "CONFIRMED",
-            "orderId": "ord_5ybkbi2y7xseynrz",
+            "orderId": "ord_tkxufmnwnsaqv46d",
             "buyerId": "buyer-a",
             "orders": 1,
             "providerEffects": [
-              "approved auth_cz5q2a7gzkhyzgip",
-              "captured eff_j42rhgeak2j3b2dg"
+              "approved auth_mfx9rek5drv8gvtp",
+              "captured eff_nwmyt9myxpeqtk99"
             ],
             "unfinishedJobs": 0
           }
         },
         {
           "boundary": "answered",
-          "operation": "chk_a36nyxkfmqnb4sfp:authorize",
+          "operation": "chk_e3g8wu9a6y83hy9a:authorize",
           "work": "authorize, declined",
-          "run": "run_i5ycjvdpijqmjygs",
-          "killedProcess": 53856,
-          "replacementProcess": 38180,
+          "run": "run_p4pueuvq53rtsw7r",
+          "killedProcess": 60756,
+          "replacementProcess": 63624,
           "attempts": [
             {
               "attempt": 1,
-              "worker": "wrk_us8za8ujt7bcmhvb",
-              "pid": 53856
+              "worker": "wrk_883mtz7yce5xphu2",
+              "pid": 60756
             },
             {
               "attempt": 2,
-              "worker": "wrk_gxwx4vtgkba2qph2",
-              "pid": 38180
+              "worker": "wrk_yfygb7bn8i75ijmn",
+              "pid": 63624
             }
           ],
           "effectId": null,
-          "orderId": "ord_iv8hmd5wgm6j42tr",
-          "restartDelayMs": 287,
-          "finishedAfterKillMs": 3033,
+          "orderId": "ord_m6hpithhwjrxdcjg",
+          "restartDelayMs": 314,
+          "finishedAfterKillMs": 2805,
           "openTransactionAtKill": false,
           "comparedRows": 5,
           "verdict": "ONE_WINNER",
@@ -375,66 +375,66 @@
           },
           "after": {
             "seat": "CONFIRMED",
-            "orderId": "ord_iv8hmd5wgm6j42tr",
+            "orderId": "ord_m6hpithhwjrxdcjg",
             "buyerId": "buyer-b",
             "orders": 1,
             "providerEffects": [
               "declined",
-              "approved auth_5mthzpmx3hq29fwx",
-              "captured eff_vr4sshb9kcmqnp5d"
+              "approved auth_zi2d5q44x6wsarzp",
+              "captured eff_tcp3ei7ei4pnthhm"
             ],
             "unfinishedJobs": 0
           }
         },
         {
           "boundary": "answered",
-          "operation": "chk_da5wxhm93ywafeve:void",
+          "operation": "chk_7hz7msfp9xubix2a:void",
           "work": "void",
-          "run": "run_bvzwqgirigwwfrd6",
-          "killedProcess": 53856,
-          "replacementProcess": 38180,
+          "run": "run_hfg6s43e5pqc6w53",
+          "killedProcess": 60756,
+          "replacementProcess": 63624,
           "attempts": [
             {
               "attempt": 1,
-              "worker": "wrk_us8za8ujt7bcmhvb",
-              "pid": 53856
+              "worker": "wrk_883mtz7yce5xphu2",
+              "pid": 60756
             },
             {
               "attempt": 2,
-              "worker": "wrk_gxwx4vtgkba2qph2",
-              "pid": 38180
+              "worker": "wrk_yfygb7bn8i75ijmn",
+              "pid": 63624
             }
           ],
-          "effectId": "eff_rgnj5x2t7q7jeys3",
-          "orderId": "ord_zs5d2ggwr5w9gp3q",
-          "restartDelayMs": 287,
-          "finishedAfterKillMs": 3012,
+          "effectId": "eff_3urtxhcgi3j9e8vc",
+          "orderId": "ord_mvz5byzjf3wymepk",
+          "restartDelayMs": 314,
+          "finishedAfterKillMs": 2766,
           "openTransactionAtKill": false,
           "comparedRows": 23,
           "verdict": "ONE_WINNER",
           "before": {
             "seat": "CONFIRMED",
-            "orderId": "ord_zs5d2ggwr5w9gp3q",
+            "orderId": "ord_mvz5byzjf3wymepk",
             "buyerId": "buyer-b",
             "orders": 1,
             "providerEffects": [
-              "approved auth_yakn34encm69nx9n",
-              "approved auth_fs7gqybhsc6hv5zm",
-              "voided eff_rgnj5x2t7q7jeys3",
-              "captured eff_uphwrq6u5tgmumvh"
+              "approved auth_bbh6h9wsrh5fj7a6",
+              "approved auth_vjpavpthx6wis44c",
+              "voided eff_3urtxhcgi3j9e8vc",
+              "captured eff_c3gxvq3ekrixjejm"
             ],
             "unfinishedJobs": 1
           },
           "after": {
             "seat": "CONFIRMED",
-            "orderId": "ord_zs5d2ggwr5w9gp3q",
+            "orderId": "ord_mvz5byzjf3wymepk",
             "buyerId": "buyer-b",
             "orders": 1,
             "providerEffects": [
-              "approved auth_yakn34encm69nx9n",
-              "approved auth_fs7gqybhsc6hv5zm",
-              "voided eff_rgnj5x2t7q7jeys3",
-              "captured eff_uphwrq6u5tgmumvh"
+              "approved auth_bbh6h9wsrh5fj7a6",
+              "approved auth_vjpavpthx6wis44c",
+              "voided eff_3urtxhcgi3j9e8vc",
+              "captured eff_c3gxvq3ekrixjejm"
             ],
             "unfinishedJobs": 0
           }
@@ -444,31 +444,31 @@
     {
       "label": "Half-written sale: worker killed with everything written but not saved, four payments each",
       "ok": true,
-      "ms": 5118,
+      "ms": 5072,
       "detail": [
         {
           "boundary": "uncommitted",
-          "operation": "chk_w6peqs4dnunkbey2:authorize",
+          "operation": "chk_vyj4qup8rcu9s5y5:authorize",
           "work": "authorize",
-          "run": "run_f5du4v5b2fk9ez2c",
-          "killedProcess": 26664,
-          "replacementProcess": 15584,
+          "run": "run_zykjhck5k7yxuz8x",
+          "killedProcess": 49096,
+          "replacementProcess": 63372,
           "attempts": [
             {
               "attempt": 1,
-              "worker": "wrk_i62kknrxunnnxh8u",
-              "pid": 26664
+              "worker": "wrk_kw7ga8rv2t2scerg",
+              "pid": 49096
             },
             {
               "attempt": 2,
-              "worker": "wrk_iawffine8hfg3phe",
-              "pid": 15584
+              "worker": "wrk_752amevupcyfs5im",
+              "pid": 63372
             }
           ],
-          "effectId": "auth_ab4pwyggq6kqcw4i",
-          "orderId": "ord_8kekdaxzyzzeqtsg",
-          "restartDelayMs": 480,
-          "finishedAfterKillMs": 2768,
+          "effectId": "auth_qh8f53r83vcpfskh",
+          "orderId": "ord_2igtikqw9pysytp9",
+          "restartDelayMs": 214,
+          "finishedAfterKillMs": 2784,
           "openTransactionAtKill": true,
           "comparedRows": 5,
           "verdict": "ONE_WINNER",
@@ -478,94 +478,94 @@
             "buyerId": null,
             "orders": 0,
             "providerEffects": [
-              "approved auth_ab4pwyggq6kqcw4i"
+              "approved auth_qh8f53r83vcpfskh"
             ],
             "unfinishedJobs": 1
           },
           "after": {
             "seat": "CONFIRMED",
-            "orderId": "ord_8kekdaxzyzzeqtsg",
+            "orderId": "ord_2igtikqw9pysytp9",
             "buyerId": "buyer-a",
             "orders": 1,
             "providerEffects": [
-              "approved auth_ab4pwyggq6kqcw4i",
-              "captured eff_r8stq2m5pghf834u"
+              "approved auth_qh8f53r83vcpfskh",
+              "captured eff_7uhcwbzejfkfbmn9"
             ],
             "unfinishedJobs": 0
           }
         },
         {
           "boundary": "uncommitted",
-          "operation": "chk_e6jyyq7pihbdgxfy:capture",
+          "operation": "chk_fbg9rejyxivniu5c:capture",
           "work": "capture",
-          "run": "run_q4t36ncemqhkat9h",
-          "killedProcess": 26664,
-          "replacementProcess": 15584,
+          "run": "run_9hsnt5i6jyyph6bh",
+          "killedProcess": 49096,
+          "replacementProcess": 63372,
           "attempts": [
             {
               "attempt": 1,
-              "worker": "wrk_i62kknrxunnnxh8u",
-              "pid": 26664
+              "worker": "wrk_kw7ga8rv2t2scerg",
+              "pid": 49096
             },
             {
               "attempt": 2,
-              "worker": "wrk_iawffine8hfg3phe",
-              "pid": 15584
+              "worker": "wrk_752amevupcyfs5im",
+              "pid": 63372
             }
           ],
-          "effectId": "eff_3jewnn4kkjgpq3wz",
-          "orderId": "ord_uh4s9cjtuitnj928",
-          "restartDelayMs": 480,
-          "finishedAfterKillMs": 2878,
+          "effectId": "eff_4msyjuua283njn4v",
+          "orderId": "ord_fdjintcmp35j7jmn",
+          "restartDelayMs": 214,
+          "finishedAfterKillMs": 2910,
           "openTransactionAtKill": true,
           "comparedRows": 12,
           "verdict": "ONE_WINNER",
           "before": {
             "seat": "CONFIRMED",
-            "orderId": "ord_uh4s9cjtuitnj928",
+            "orderId": "ord_fdjintcmp35j7jmn",
             "buyerId": "buyer-a",
             "orders": 1,
             "providerEffects": [
-              "approved auth_yv93p4w73uh9miid",
-              "captured eff_3jewnn4kkjgpq3wz"
+              "approved auth_52cwawrde6wmb6kj",
+              "captured eff_4msyjuua283njn4v"
             ],
             "unfinishedJobs": 1
           },
           "after": {
             "seat": "CONFIRMED",
-            "orderId": "ord_uh4s9cjtuitnj928",
+            "orderId": "ord_fdjintcmp35j7jmn",
             "buyerId": "buyer-a",
             "orders": 1,
             "providerEffects": [
-              "approved auth_yv93p4w73uh9miid",
-              "captured eff_3jewnn4kkjgpq3wz"
+              "approved auth_52cwawrde6wmb6kj",
+              "captured eff_4msyjuua283njn4v"
             ],
             "unfinishedJobs": 0
           }
         },
         {
           "boundary": "uncommitted",
-          "operation": "chk_ju82mpykb2g8di99:authorize",
+          "operation": "chk_rr9q8k72i5yjezfb:authorize",
           "work": "authorize, declined",
-          "run": "run_tthurnfvhexdmd7x",
-          "killedProcess": 26664,
-          "replacementProcess": 15584,
+          "run": "run_3z7f5bjdh5nw4cjt",
+          "killedProcess": 49096,
+          "replacementProcess": 63372,
           "attempts": [
             {
               "attempt": 1,
-              "worker": "wrk_i62kknrxunnnxh8u",
-              "pid": 26664
+              "worker": "wrk_kw7ga8rv2t2scerg",
+              "pid": 49096
             },
             {
               "attempt": 2,
-              "worker": "wrk_iawffine8hfg3phe",
-              "pid": 15584
+              "worker": "wrk_752amevupcyfs5im",
+              "pid": 63372
             }
           ],
           "effectId": null,
-          "orderId": "ord_rqvziph4se6k4bdh",
-          "restartDelayMs": 480,
-          "finishedAfterKillMs": 2749,
+          "orderId": "ord_6gc4xfaak7zstziy",
+          "restartDelayMs": 214,
+          "finishedAfterKillMs": 2775,
           "openTransactionAtKill": true,
           "comparedRows": 5,
           "verdict": "ONE_WINNER",
@@ -581,66 +581,66 @@
           },
           "after": {
             "seat": "CONFIRMED",
-            "orderId": "ord_rqvziph4se6k4bdh",
+            "orderId": "ord_6gc4xfaak7zstziy",
             "buyerId": "buyer-b",
             "orders": 1,
             "providerEffects": [
               "declined",
-              "approved auth_e9wenw8dfx27tf8y",
-              "captured eff_wpvnzf8q7vvd3cjd"
+              "approved auth_zb3ysksj5tbnehw5",
+              "captured eff_z4qj2paiuvxcrq45"
             ],
             "unfinishedJobs": 0
           }
         },
         {
           "boundary": "uncommitted",
-          "operation": "chk_3knp5hp68r2k6kdc:void",
+          "operation": "chk_q294zskztc6qhxv9:void",
           "work": "void",
-          "run": "run_imwgjvtwzt3sbzw3",
-          "killedProcess": 26664,
-          "replacementProcess": 15584,
+          "run": "run_jqnurjd95hexv9zz",
+          "killedProcess": 49096,
+          "replacementProcess": 63372,
           "attempts": [
             {
               "attempt": 1,
-              "worker": "wrk_i62kknrxunnnxh8u",
-              "pid": 26664
+              "worker": "wrk_kw7ga8rv2t2scerg",
+              "pid": 49096
             },
             {
               "attempt": 2,
-              "worker": "wrk_iawffine8hfg3phe",
-              "pid": 15584
+              "worker": "wrk_752amevupcyfs5im",
+              "pid": 63372
             }
           ],
-          "effectId": "eff_t9z8tepzfumzvqub",
-          "orderId": "ord_f4e7rfqbquab5wk3",
-          "restartDelayMs": 480,
-          "finishedAfterKillMs": 2878,
+          "effectId": "eff_ub4m5vf8qp86z82w",
+          "orderId": "ord_3ph288uviehhyydh",
+          "restartDelayMs": 214,
+          "finishedAfterKillMs": 2906,
           "openTransactionAtKill": true,
           "comparedRows": 23,
           "verdict": "ONE_WINNER",
           "before": {
             "seat": "CONFIRMED",
-            "orderId": "ord_f4e7rfqbquab5wk3",
+            "orderId": "ord_3ph288uviehhyydh",
             "buyerId": "buyer-b",
             "orders": 1,
             "providerEffects": [
-              "approved auth_qka45268f96etbfa",
-              "approved auth_jqfhjif3fmpfrk6g",
-              "voided eff_t9z8tepzfumzvqub",
-              "captured eff_tqypb3p34g25q2vw"
+              "approved auth_833iscmze3t7fesj",
+              "approved auth_h8g78q6qse2mgbix",
+              "captured eff_fkvn8zpa4imvvu5y",
+              "voided eff_ub4m5vf8qp86z82w"
             ],
             "unfinishedJobs": 1
           },
           "after": {
             "seat": "CONFIRMED",
-            "orderId": "ord_f4e7rfqbquab5wk3",
+            "orderId": "ord_3ph288uviehhyydh",
             "buyerId": "buyer-b",
             "orders": 1,
             "providerEffects": [
-              "approved auth_qka45268f96etbfa",
-              "approved auth_jqfhjif3fmpfrk6g",
-              "voided eff_t9z8tepzfumzvqub",
-              "captured eff_tqypb3p34g25q2vw"
+              "approved auth_833iscmze3t7fesj",
+              "approved auth_h8g78q6qse2mgbix",
+              "captured eff_fkvn8zpa4imvvu5y",
+              "voided eff_ub4m5vf8qp86z82w"
             ],
             "unfinishedJobs": 0
           }
@@ -650,112 +650,112 @@
     {
       "label": "Just saved: worker killed right after saving, four payments each",
       "ok": true,
-      "ms": 4968,
+      "ms": 4870,
       "detail": [
         {
           "boundary": "committed",
-          "operation": "chk_3bvcymmenm3ts6ra:authorize",
+          "operation": "chk_vxb3i6wsuyzdbe2v:authorize",
           "work": "authorize",
-          "run": "run_x4zbnq9guay3xtwu",
-          "killedProcess": 35344,
-          "replacementProcess": 61112,
+          "run": "run_k3ips89wxszap3av",
+          "killedProcess": 25060,
+          "replacementProcess": 54896,
           "attempts": [
             {
               "attempt": 1,
-              "worker": "wrk_idx2yxehpf54k5kj",
-              "pid": 35344
+              "worker": "wrk_3hus7qi7z62tufyi",
+              "pid": 25060
             }
           ],
-          "effectId": "auth_hvuxsfb996hy52xc",
-          "orderId": "ord_m79bzit3nmqz92iq",
-          "restartDelayMs": 326,
-          "finishedAfterKillMs": 2924,
+          "effectId": "auth_jqaid965x8964kjc",
+          "orderId": "ord_r69py686ihidmanh",
+          "restartDelayMs": 287,
+          "finishedAfterKillMs": 2893,
           "openTransactionAtKill": false,
           "comparedRows": 10,
           "verdict": "ONE_WINNER",
           "before": {
             "seat": "CONFIRMED",
-            "orderId": "ord_m79bzit3nmqz92iq",
+            "orderId": "ord_r69py686ihidmanh",
             "buyerId": "buyer-a",
             "orders": 1,
             "providerEffects": [
-              "approved auth_hvuxsfb996hy52xc"
+              "approved auth_jqaid965x8964kjc"
             ],
             "unfinishedJobs": 1
           },
           "after": {
             "seat": "CONFIRMED",
-            "orderId": "ord_m79bzit3nmqz92iq",
+            "orderId": "ord_r69py686ihidmanh",
             "buyerId": "buyer-a",
             "orders": 1,
             "providerEffects": [
-              "approved auth_hvuxsfb996hy52xc",
-              "captured eff_zbgrgv4zp5j2wq4i"
+              "approved auth_jqaid965x8964kjc",
+              "captured eff_6vcc5thwetsznk3z"
             ],
             "unfinishedJobs": 0
           }
         },
         {
           "boundary": "committed",
-          "operation": "chk_5f3m9npxuqycc6f9:capture",
+          "operation": "chk_vf5esbadu67awb6z:capture",
           "work": "capture",
-          "run": "run_8afnf98u4u44rvwz",
-          "killedProcess": 35344,
-          "replacementProcess": 61112,
+          "run": "run_rugk8gz3dvecax6i",
+          "killedProcess": 25060,
+          "replacementProcess": 54896,
           "attempts": [
             {
               "attempt": 1,
-              "worker": "wrk_idx2yxehpf54k5kj",
-              "pid": 35344
+              "worker": "wrk_3hus7qi7z62tufyi",
+              "pid": 25060
             }
           ],
-          "effectId": "eff_5gd882jf7bzkncpi",
-          "orderId": "ord_ut4589ptw6rf7c79",
-          "restartDelayMs": 326,
+          "effectId": "eff_gsvjh6k589r3rpux",
+          "orderId": "ord_4as8vfeqyu6y45tz",
+          "restartDelayMs": 287,
           "finishedAfterKillMs": 0,
           "openTransactionAtKill": false,
           "comparedRows": 13,
           "verdict": "ONE_WINNER",
           "before": {
             "seat": "CONFIRMED",
-            "orderId": "ord_ut4589ptw6rf7c79",
+            "orderId": "ord_4as8vfeqyu6y45tz",
             "buyerId": "buyer-a",
             "orders": 1,
             "providerEffects": [
-              "approved auth_a5q3ywh59t6bd33i",
-              "captured eff_5gd882jf7bzkncpi"
+              "approved auth_guif2qtsumugucqd",
+              "captured eff_gsvjh6k589r3rpux"
             ],
             "unfinishedJobs": 0
           },
           "after": {
             "seat": "CONFIRMED",
-            "orderId": "ord_ut4589ptw6rf7c79",
+            "orderId": "ord_4as8vfeqyu6y45tz",
             "buyerId": "buyer-a",
             "orders": 1,
             "providerEffects": [
-              "approved auth_a5q3ywh59t6bd33i",
-              "captured eff_5gd882jf7bzkncpi"
+              "approved auth_guif2qtsumugucqd",
+              "captured eff_gsvjh6k589r3rpux"
             ],
             "unfinishedJobs": 0
           }
         },
         {
           "boundary": "committed",
-          "operation": "chk_m888f5hxyga6up6n:authorize",
+          "operation": "chk_f4wki58qmssuh4wi:authorize",
           "work": "authorize, declined",
-          "run": "run_iz4e6buex5syvguf",
-          "killedProcess": 35344,
-          "replacementProcess": 61112,
+          "run": "run_u4p7jepfexmdk3xs",
+          "killedProcess": 25060,
+          "replacementProcess": 54896,
           "attempts": [
             {
               "attempt": 1,
-              "worker": "wrk_idx2yxehpf54k5kj",
-              "pid": 35344
+              "worker": "wrk_3hus7qi7z62tufyi",
+              "pid": 25060
             }
           ],
           "effectId": null,
-          "orderId": "ord_dvicyn3wrfj69dfp",
-          "restartDelayMs": 326,
+          "orderId": "ord_fzdym42tc5hc5rp9",
+          "restartDelayMs": 287,
           "finishedAfterKillMs": 0,
           "openTransactionAtKill": false,
           "comparedRows": 7,
@@ -772,61 +772,61 @@
           },
           "after": {
             "seat": "CONFIRMED",
-            "orderId": "ord_dvicyn3wrfj69dfp",
+            "orderId": "ord_fzdym42tc5hc5rp9",
             "buyerId": "buyer-b",
             "orders": 1,
             "providerEffects": [
               "declined",
-              "approved auth_gni2g866jv5wf9k5",
-              "captured eff_5j6zck8shg9h5fiu"
+              "approved auth_xys2czm3q5ymb3fu",
+              "captured eff_4bwkyt6iwzw3dd79"
             ],
             "unfinishedJobs": 0
           }
         },
         {
           "boundary": "committed",
-          "operation": "chk_kzgscjzxi8mwt948:void",
+          "operation": "chk_vfcimu6sa3bsmmiz:void",
           "work": "void",
-          "run": "run_qx4vrbbsx33i6ry8",
-          "killedProcess": 35344,
-          "replacementProcess": 61112,
+          "run": "run_4j66tye7j5kjugrc",
+          "killedProcess": 25060,
+          "replacementProcess": 54896,
           "attempts": [
             {
               "attempt": 1,
-              "worker": "wrk_idx2yxehpf54k5kj",
-              "pid": 35344
+              "worker": "wrk_3hus7qi7z62tufyi",
+              "pid": 25060
             }
           ],
-          "effectId": "eff_sc8w9r4zijzucyvm",
-          "orderId": "ord_8p3pe6wx5z79eq4a",
-          "restartDelayMs": 326,
+          "effectId": "eff_xd48n43wvjjs3vkc",
+          "orderId": "ord_uzuzce7useqkz8iy",
+          "restartDelayMs": 287,
           "finishedAfterKillMs": 0,
           "openTransactionAtKill": false,
           "comparedRows": 24,
           "verdict": "ONE_WINNER",
           "before": {
             "seat": "CONFIRMED",
-            "orderId": "ord_8p3pe6wx5z79eq4a",
+            "orderId": "ord_uzuzce7useqkz8iy",
             "buyerId": "buyer-b",
             "orders": 1,
             "providerEffects": [
-              "approved auth_g2gjc6fxvy4duvuc",
-              "approved auth_zrg9x7vkcts67z69",
-              "captured eff_axafahewcq8ffq32",
-              "voided eff_sc8w9r4zijzucyvm"
+              "approved auth_c4dnrjwqrgpev9xp",
+              "approved auth_8qvv8y6a9nenmjgc",
+              "captured eff_j3pxc8v8bp8ewcui",
+              "voided eff_xd48n43wvjjs3vkc"
             ],
             "unfinishedJobs": 0
           },
           "after": {
             "seat": "CONFIRMED",
-            "orderId": "ord_8p3pe6wx5z79eq4a",
+            "orderId": "ord_uzuzce7useqkz8iy",
             "buyerId": "buyer-b",
             "orders": 1,
             "providerEffects": [
-              "approved auth_g2gjc6fxvy4duvuc",
-              "approved auth_zrg9x7vkcts67z69",
-              "captured eff_axafahewcq8ffq32",
-              "voided eff_sc8w9r4zijzucyvm"
+              "approved auth_c4dnrjwqrgpev9xp",
+              "approved auth_8qvv8y6a9nenmjgc",
+              "captured eff_j3pxc8v8bp8ewcui",
+              "voided eff_xd48n43wvjjs3vkc"
             ],
             "unfinishedJobs": 0
           }
@@ -836,25 +836,25 @@
     {
       "label": "F23: a frozen worker wakes up after its job was finished",
       "ok": true,
-      "ms": 3697,
+      "ms": 3578,
       "detail": {
-        "run": "run_cb42h5ubkk7vcfvh",
-        "operation": "chk_xmpc8cpiyk6k3hef:authorize",
+        "run": "run_xbt46zuqifhtt46c",
+        "operation": "chk_ubaj9677tvd56arj:authorize",
         "attempts": [
           {
             "attempt": 1,
-            "worker": "wrk_6yhqnnicx5wiffiq",
-            "pid": 26184
+            "worker": "wrk_yrpcqx7mxnkvrbrg",
+            "pid": 54856
           },
           {
             "attempt": 2,
-            "worker": "wrk_srfn7kc5whqnmwmb",
-            "pid": 49572
+            "worker": "wrk_efcbitbtv222pra9",
+            "pid": 37696
           }
         ],
         "ignored": "another worker has taken this job over",
-        "orderId": "ord_imxet276nq3wjph7",
-        "effectId": "auth_expp67e7rijytkc7",
+        "orderId": "ord_n75t88t65g2t48yb",
+        "effectId": "auth_us3z75b5e8ey59x2",
         "comparedRows": 14,
         "verdict": "ONE_WINNER",
         "before": {
@@ -863,18 +863,18 @@
           "buyerId": null,
           "orders": 0,
           "providerEffects": [
-            "approved auth_expp67e7rijytkc7"
+            "approved auth_us3z75b5e8ey59x2"
           ],
           "unfinishedJobs": 1
         },
         "after": {
           "seat": "CONFIRMED",
-          "orderId": "ord_imxet276nq3wjph7",
+          "orderId": "ord_n75t88t65g2t48yb",
           "buyerId": "buyer-a",
           "orders": 1,
           "providerEffects": [
-            "approved auth_expp67e7rijytkc7",
-            "captured eff_v5psks2qf4dtncsr"
+            "approved auth_us3z75b5e8ey59x2",
+            "captured eff_j3xbbrm78ipyp75m"
           ],
           "unfinishedJobs": 0
         },
@@ -884,71 +884,71 @@
             "text": "Mara holds the seat"
           },
           {
-            "atMs": 4,
+            "atMs": 3,
             "text": "Mara checks out, and the payment becomes a stored job"
           },
           {
-            "atMs": 69,
+            "atMs": 65,
             "text": "Worker takes the job: ask for approval",
-            "operation": "chk_xmpc8cpiyk6k3hef:authorize",
+            "operation": "chk_ubaj9677tvd56arj:authorize",
             "attempt": 1,
-            "worker": "wrk_6yhqnnicx5wiffiq",
-            "pid": 26184
+            "worker": "wrk_yrpcqx7mxnkvrbrg",
+            "pid": 54856
           },
           {
-            "atMs": 72,
+            "atMs": 68,
             "text": "The payment service approves",
-            "operation": "chk_xmpc8cpiyk6k3hef:authorize",
-            "ref": "auth_expp67e7rijytkc7"
+            "operation": "chk_ubaj9677tvd56arj:authorize",
+            "ref": "auth_us3z75b5e8ey59x2"
           },
           {
             "atMs": 195,
             "text": "The first worker freezes with the answer in its hands",
-            "pid": 26184,
+            "pid": 54856,
             "mark": "process_frozen"
           },
           {
-            "atMs": 3100,
+            "atMs": 3097,
             "text": "Worker takes the job: ask for approval",
-            "operation": "chk_xmpc8cpiyk6k3hef:authorize",
+            "operation": "chk_ubaj9677tvd56arj:authorize",
             "attempt": 2,
-            "worker": "wrk_srfn7kc5whqnmwmb",
-            "pid": 49572
+            "worker": "wrk_efcbitbtv222pra9",
+            "pid": 37696
           },
           {
-            "atMs": 3108,
+            "atMs": 3104,
             "text": "Order, receipt and sold seat are saved (Mara)",
-            "ref": "ord_imxet276nq3wjph7"
+            "ref": "ord_n75t88t65g2t48yb"
           },
           {
-            "atMs": 3121,
+            "atMs": 3116,
             "text": "Worker takes the job: collect the money",
-            "operation": "chk_xmpc8cpiyk6k3hef:capture",
+            "operation": "chk_ubaj9677tvd56arj:capture",
             "attempt": 1,
-            "worker": "wrk_srfn7kc5whqnmwmb",
-            "pid": 49572
+            "worker": "wrk_efcbitbtv222pra9",
+            "pid": 37696
           },
           {
-            "atMs": 3123,
+            "atMs": 3118,
             "text": "The payment service collects the money",
-            "operation": "chk_xmpc8cpiyk6k3hef:capture",
-            "ref": "eff_v5psks2qf4dtncsr"
+            "operation": "chk_ubaj9677tvd56arj:capture",
+            "ref": "eff_j3xbbrm78ipyp75m"
           },
           {
-            "atMs": 3126,
+            "atMs": 3120,
             "text": "Booking notes the result from the reply",
-            "operation": "chk_xmpc8cpiyk6k3hef:capture"
+            "operation": "chk_ubaj9677tvd56arj:capture"
           },
           {
-            "atMs": 3229,
+            "atMs": 3217,
             "text": "The first worker wakes up and reports its answer",
-            "pid": 26184,
+            "pid": 54856,
             "mark": "start"
           },
           {
-            "atMs": 3231,
+            "atMs": 3230,
             "text": "Its answer is ignored, because the job has a new owner",
-            "pid": 26184,
+            "pid": 54856,
             "mark": "refused"
           }
         ]
@@ -957,105 +957,105 @@
     {
       "label": "F24: twelve failed captures, an unresolved payment, one reconciliation",
       "ok": true,
-      "ms": 3951,
+      "ms": 3622,
       "detail": {
-        "run": "run_umqxtnm9wdbgxj2e",
-        "operation": "chk_sxwq8jet54raf7v9:capture",
+        "run": "run_p44tcw8ekw6y3y5q",
+        "operation": "chk_pn9xe6cpmc3gwpx3:capture",
         "tries": 12,
         "hiddenTimelineRows": 21,
         "checkWhileUnresolved": {
           "verdict": "INCOMPLETE",
-          "detail": "chk_sxwq8jet54raf7v9 is unresolved and needs attention"
+          "detail": "chk_pn9xe6cpmc3gwpx3 is unresolved and needs attention"
         },
         "attempts": [
           {
             "attempt": 1,
-            "worker": "wrk_xudb9pyk95x6pzhw",
-            "pid": 22760
+            "worker": "wrk_p3yqb7tgetinsm4z",
+            "pid": 36924
           },
           {
             "attempt": 2,
-            "worker": "wrk_xudb9pyk95x6pzhw",
-            "pid": 22760
+            "worker": "wrk_p3yqb7tgetinsm4z",
+            "pid": 36924
           },
           {
             "attempt": 3,
-            "worker": "wrk_xudb9pyk95x6pzhw",
-            "pid": 22760
+            "worker": "wrk_p3yqb7tgetinsm4z",
+            "pid": 36924
           },
           {
             "attempt": 4,
-            "worker": "wrk_xudb9pyk95x6pzhw",
-            "pid": 22760
+            "worker": "wrk_p3yqb7tgetinsm4z",
+            "pid": 36924
           },
           {
             "attempt": 5,
-            "worker": "wrk_xudb9pyk95x6pzhw",
-            "pid": 22760
+            "worker": "wrk_p3yqb7tgetinsm4z",
+            "pid": 36924
           },
           {
             "attempt": 6,
-            "worker": "wrk_xudb9pyk95x6pzhw",
-            "pid": 22760
+            "worker": "wrk_p3yqb7tgetinsm4z",
+            "pid": 36924
           },
           {
             "attempt": 7,
-            "worker": "wrk_xudb9pyk95x6pzhw",
-            "pid": 22760
+            "worker": "wrk_p3yqb7tgetinsm4z",
+            "pid": 36924
           },
           {
             "attempt": 8,
-            "worker": "wrk_xudb9pyk95x6pzhw",
-            "pid": 22760
+            "worker": "wrk_p3yqb7tgetinsm4z",
+            "pid": 36924
           },
           {
             "attempt": 9,
-            "worker": "wrk_xudb9pyk95x6pzhw",
-            "pid": 22760
+            "worker": "wrk_p3yqb7tgetinsm4z",
+            "pid": 36924
           },
           {
             "attempt": 10,
-            "worker": "wrk_xudb9pyk95x6pzhw",
-            "pid": 22760
+            "worker": "wrk_p3yqb7tgetinsm4z",
+            "pid": 36924
           },
           {
             "attempt": 11,
-            "worker": "wrk_xudb9pyk95x6pzhw",
-            "pid": 22760
+            "worker": "wrk_p3yqb7tgetinsm4z",
+            "pid": 36924
           },
           {
             "attempt": 12,
-            "worker": "wrk_xudb9pyk95x6pzhw",
-            "pid": 22760
+            "worker": "wrk_p3yqb7tgetinsm4z",
+            "pid": 36924
           },
           {
             "attempt": 13,
-            "worker": "wrk_xudb9pyk95x6pzhw",
-            "pid": 22760
+            "worker": "wrk_p3yqb7tgetinsm4z",
+            "pid": 36924
           }
         ],
-        "orderId": "ord_v3wxbm8u6kgmiudb",
-        "effectId": "eff_gud6cur2bfr7mx62",
+        "orderId": "ord_2sh4n87g2iwe6w63",
+        "effectId": "eff_nrmj7bkgzexuh6dd",
         "comparedRows": 33,
         "verdict": "ONE_WINNER",
         "before": {
           "seat": "CONFIRMED",
-          "orderId": "ord_v3wxbm8u6kgmiudb",
+          "orderId": "ord_2sh4n87g2iwe6w63",
           "buyerId": "buyer-a",
           "orders": 1,
           "providerEffects": [
-            "approved auth_a7dnqbesvv7qyq6i"
+            "approved auth_kx6mf5r7429vdz8z"
           ],
           "unfinishedJobs": 0
         },
         "after": {
           "seat": "CONFIRMED",
-          "orderId": "ord_v3wxbm8u6kgmiudb",
+          "orderId": "ord_2sh4n87g2iwe6w63",
           "buyerId": "buyer-a",
           "orders": 1,
           "providerEffects": [
-            "approved auth_a7dnqbesvv7qyq6i",
-            "captured eff_gud6cur2bfr7mx62"
+            "approved auth_kx6mf5r7429vdz8z",
+            "captured eff_nrmj7bkgzexuh6dd"
           ],
           "unfinishedJobs": 0
         },
@@ -1065,76 +1065,76 @@
             "text": "Mara holds the seat"
           },
           {
-            "atMs": 4,
+            "atMs": 3,
             "text": "Mara checks out, and the payment becomes a stored job"
           },
           {
-            "atMs": 51,
+            "atMs": 49,
             "text": "Worker takes the job: ask for approval",
-            "operation": "chk_sxwq8jet54raf7v9:authorize",
+            "operation": "chk_pn9xe6cpmc3gwpx3:authorize",
             "attempt": 1,
-            "worker": "wrk_xudb9pyk95x6pzhw",
-            "pid": 22760
+            "worker": "wrk_p3yqb7tgetinsm4z",
+            "pid": 36924
           },
           {
-            "atMs": 55,
+            "atMs": 52,
             "text": "The payment service approves",
-            "operation": "chk_sxwq8jet54raf7v9:authorize",
-            "ref": "auth_a7dnqbesvv7qyq6i"
+            "operation": "chk_pn9xe6cpmc3gwpx3:authorize",
+            "ref": "auth_kx6mf5r7429vdz8z"
           },
           {
-            "atMs": 61,
+            "atMs": 58,
             "text": "Order, receipt and sold seat are saved (Mara)",
-            "ref": "ord_v3wxbm8u6kgmiudb"
+            "ref": "ord_2sh4n87g2iwe6w63"
           },
           {
-            "atMs": 74,
+            "atMs": 68,
             "text": "Worker takes the job: collect the money",
-            "operation": "chk_sxwq8jet54raf7v9:capture",
+            "operation": "chk_pn9xe6cpmc3gwpx3:capture",
             "attempt": 1,
-            "worker": "wrk_xudb9pyk95x6pzhw",
-            "pid": 22760
+            "worker": "wrk_p3yqb7tgetinsm4z",
+            "pid": 36924
           },
           {
-            "atMs": 76,
+            "atMs": 70,
             "text": "The payment service answers with an error, try 1 of 12",
-            "operation": "chk_sxwq8jet54raf7v9:capture",
+            "operation": "chk_pn9xe6cpmc3gwpx3:capture",
             "mark": "error_returned"
           },
           {
-            "atMs": 2972,
+            "atMs": 2756,
             "text": "The payment service answers with an error, try 12 of 12",
-            "operation": "chk_sxwq8jet54raf7v9:capture",
+            "operation": "chk_pn9xe6cpmc3gwpx3:capture",
             "mark": "error_returned"
           },
           {
-            "atMs": 2973,
+            "atMs": 2756,
             "text": "The tries are used up. The payment is shown as unresolved and the check fails",
             "mark": "refused"
           },
           {
-            "atMs": 3226,
+            "atMs": 3001,
             "text": "Somebody asks for a new round with the same payment key",
             "mark": "start"
           },
           {
-            "atMs": 3381,
+            "atMs": 3073,
             "text": "Worker takes the job: collect the money",
-            "operation": "chk_sxwq8jet54raf7v9:capture",
+            "operation": "chk_pn9xe6cpmc3gwpx3:capture",
             "attempt": 13,
-            "worker": "wrk_xudb9pyk95x6pzhw",
-            "pid": 22760
+            "worker": "wrk_p3yqb7tgetinsm4z",
+            "pid": 36924
           },
           {
-            "atMs": 3384,
+            "atMs": 3076,
             "text": "The payment service collects the money",
-            "operation": "chk_sxwq8jet54raf7v9:capture",
-            "ref": "eff_gud6cur2bfr7mx62"
+            "operation": "chk_pn9xe6cpmc3gwpx3:capture",
+            "ref": "eff_nrmj7bkgzexuh6dd"
           },
           {
-            "atMs": 3386,
+            "atMs": 3081,
             "text": "Booking notes the result from the reply",
-            "operation": "chk_sxwq8jet54raf7v9:capture"
+            "operation": "chk_pn9xe6cpmc3gwpx3:capture"
           }
         ]
       }
@@ -1142,12 +1142,12 @@
     {
       "label": "a lost reply on its own: nothing crashes, the retry finds the same checkout",
       "ok": true,
-      "ms": 822,
+      "ms": 672,
       "detail": {
-        "run": "run_rbf22nxuaz9i38kz",
-        "checkoutId": "chk_2nm7z5sduviddxeb",
-        "orderId": "ord_tp3scgz4ti69vyn2",
-        "effectId": "eff_c6e2n4zjxpd8gk8g",
+        "run": "run_fm9yc5k7y92yi2ye",
+        "checkoutId": "chk_2h5hzvd5c6xctvk5",
+        "orderId": "ord_i3wmeevzk22jgsf7",
+        "effectId": "eff_x9x52afkir2haa6s",
         "comparedRows": 2,
         "verdict": "ONE_WINNER",
         "before": {
@@ -1160,126 +1160,12 @@
         },
         "after": {
           "seat": "CONFIRMED",
-          "orderId": "ord_tp3scgz4ti69vyn2",
+          "orderId": "ord_i3wmeevzk22jgsf7",
           "buyerId": "buyer-a",
           "orders": 1,
           "providerEffects": [
-            "approved auth_xicigyst4sjwg7n7",
-            "captured eff_c6e2n4zjxpd8gk8g"
-          ],
-          "unfinishedJobs": 0
-        },
-        "timeline": [
-          {
-            "atMs": 0,
-            "text": "Mara holds the seat"
-          },
-          {
-            "atMs": 5,
-            "text": "Mara checks out, and the payment becomes a stored job"
-          },
-          {
-            "atMs": 28,
-            "text": "Mara's connection drops before the answer arrives",
-            "mark": "connection_cut"
-          },
-          {
-            "atMs": 129,
-            "text": "Mara asks again with the same key and gets the same checkout",
-            "ref": "chk_2nm7z5sduviddxeb",
-            "mark": "start"
-          },
-          {
-            "atMs": 189,
-            "text": "Worker takes the job: ask for approval",
-            "operation": "chk_2nm7z5sduviddxeb:authorize",
-            "attempt": 1,
-            "worker": "wrk_pa2psg5j9fn9uxfq",
-            "pid": 28696
-          },
-          {
-            "atMs": 192,
-            "text": "The payment service approves",
-            "operation": "chk_2nm7z5sduviddxeb:authorize",
-            "ref": "auth_xicigyst4sjwg7n7"
-          },
-          {
-            "atMs": 209,
-            "text": "Order, receipt and sold seat are saved (Mara)",
-            "ref": "ord_tp3scgz4ti69vyn2"
-          },
-          {
-            "atMs": 222,
-            "text": "Worker takes the job: collect the money",
-            "operation": "chk_2nm7z5sduviddxeb:capture",
-            "attempt": 1,
-            "worker": "wrk_pa2psg5j9fn9uxfq",
-            "pid": 28696
-          },
-          {
-            "atMs": 224,
-            "text": "The payment service collects the money",
-            "operation": "chk_2nm7z5sduviddxeb:capture",
-            "ref": "eff_c6e2n4zjxpd8gk8g"
-          },
-          {
-            "atMs": 229,
-            "text": "Booking notes the result from the reply",
-            "operation": "chk_2nm7z5sduviddxeb:capture"
-          }
-        ]
-      }
-    },
-    {
-      "label": "F14: API restarted cleanly, then killed together with its database, every row the same",
-      "ok": true,
-      "ms": 4250,
-      "detail": {
-        "run": "run_43fiketgur87zpbb",
-        "killedProcess": 56804,
-        "replacementProcess": 57360,
-        "restartDelayMs": 2564,
-        "orderId": "ord_f5vrpjhaiyxg5rdd",
-        "effectId": "eff_qcsexk2qzvzqwg95",
-        "comparedTables": 15,
-        "digests": {
-          "runs": "20 rows, b5031fee6414a14a864c694d71eff82d",
-          "seats": "20 rows, f1d53e7957f6be2f7ca6331ddb489c67",
-          "reservations": "28 rows, e02a4a67eef47b8fc64ed6ccd86f4940",
-          "checkouts": "28 rows, 9d25871a3159ddb8c6cf895a6d6623a3",
-          "orders": "20 rows, 231ce87344a862ccb2ef39a271866b6e",
-          "receipt_ledger": "20 rows, b99074018ab7d7b3c7d60a5316918b0e",
-          "jobs": "52 rows, 8a739389b0234203b680edd65666ea9f",
-          "payment_answers": "52 rows, afc8eaedee58f7db70fa6cf883617f2d",
-          "job_attempts": "78 rows, 91f6afb3d8be515e705195330b482fe6",
-          "domain_events": "84 rows, 9075b64901f9920342aa33df5f1f87e2",
-          "commands": "68 rows, bce41a3236e3b664ceaea8dbd258f749",
-          "operations": "52 rows, e2b386ef30cb477b9bcb5ddefb657617",
-          "authorizations": "24 rows, ef76ac6101b8fdc4928b9b7a3edc7442",
-          "settlements": "24 rows, daaef8417249cd47f360bfc73aa51d83",
-          "attempts": "64 rows, 165e401fdc236e3990836fa9dd9414ca"
-        },
-        "comparedRows": 13,
-        "verdict": "ONE_WINNER",
-        "before": {
-          "seat": "CONFIRMED",
-          "orderId": "ord_f5vrpjhaiyxg5rdd",
-          "buyerId": "buyer-a",
-          "orders": 1,
-          "providerEffects": [
-            "approved auth_e699bq3mjmjit7cc",
-            "captured eff_qcsexk2qzvzqwg95"
-          ],
-          "unfinishedJobs": 0
-        },
-        "after": {
-          "seat": "CONFIRMED",
-          "orderId": "ord_f5vrpjhaiyxg5rdd",
-          "buyerId": "buyer-a",
-          "orders": 1,
-          "providerEffects": [
-            "approved auth_e699bq3mjmjit7cc",
-            "captured eff_qcsexk2qzvzqwg95"
+            "approved auth_seg8gfyjv5uu7fgw",
+            "captured eff_x9x52afkir2haa6s"
           ],
           "unfinishedJobs": 0
         },
@@ -1293,69 +1179,183 @@
             "text": "Mara checks out, and the payment becomes a stored job"
           },
           {
-            "atMs": 66,
+            "atMs": 29,
+            "text": "Mara's connection drops before the answer arrives",
+            "mark": "connection_cut"
+          },
+          {
+            "atMs": 233,
+            "text": "Mara asks again with the same key and gets the same checkout",
+            "ref": "chk_2h5hzvd5c6xctvk5",
+            "mark": "start"
+          },
+          {
+            "atMs": 293,
             "text": "Worker takes the job: ask for approval",
-            "operation": "chk_dfcbckm2knbt2tyj:authorize",
+            "operation": "chk_2h5hzvd5c6xctvk5:authorize",
             "attempt": 1,
-            "worker": "wrk_ntru2qy3gaiqn62j",
-            "pid": 58004
+            "worker": "wrk_8hvtde575hcdryhf",
+            "pid": 38108
           },
           {
-            "atMs": 69,
+            "atMs": 296,
             "text": "The payment service approves",
-            "operation": "chk_dfcbckm2knbt2tyj:authorize",
-            "ref": "auth_e699bq3mjmjit7cc"
+            "operation": "chk_2h5hzvd5c6xctvk5:authorize",
+            "ref": "auth_seg8gfyjv5uu7fgw"
           },
           {
-            "atMs": 76,
+            "atMs": 310,
             "text": "Order, receipt and sold seat are saved (Mara)",
-            "ref": "ord_f5vrpjhaiyxg5rdd"
+            "ref": "ord_i3wmeevzk22jgsf7"
           },
           {
-            "atMs": 87,
+            "atMs": 322,
             "text": "Worker takes the job: collect the money",
-            "operation": "chk_dfcbckm2knbt2tyj:capture",
+            "operation": "chk_2h5hzvd5c6xctvk5:capture",
             "attempt": 1,
-            "worker": "wrk_ntru2qy3gaiqn62j",
-            "pid": 58004
+            "worker": "wrk_8hvtde575hcdryhf",
+            "pid": 38108
           },
           {
-            "atMs": 89,
+            "atMs": 323,
             "text": "The payment service collects the money",
-            "operation": "chk_dfcbckm2knbt2tyj:capture",
-            "ref": "eff_qcsexk2qzvzqwg95"
+            "operation": "chk_2h5hzvd5c6xctvk5:capture",
+            "ref": "eff_x9x52afkir2haa6s"
           },
           {
-            "atMs": 91,
+            "atMs": 326,
             "text": "Booking notes the result from the reply",
-            "operation": "chk_dfcbckm2knbt2tyj:capture"
+            "operation": "chk_2h5hzvd5c6xctvk5:capture"
+          }
+        ]
+      }
+    },
+    {
+      "label": "F14: API restarted cleanly, then killed together with its database, every row the same",
+      "ok": true,
+      "ms": 3824,
+      "detail": {
+        "run": "run_hsx987ihcz6iahaf",
+        "killedProcess": 56804,
+        "replacementProcess": 58032,
+        "restartDelayMs": 2218,
+        "orderId": "ord_kdf82jcrxsgcm5q2",
+        "effectId": "eff_uwt2dt9zyryvrqbq",
+        "comparedTables": 15,
+        "digests": {
+          "runs": "20 rows, e540f437ddfeea49fe63b71f35d5529f",
+          "seats": "20 rows, b82e69ba7308277f5a834211f53532ec",
+          "reservations": "28 rows, c446e5a8f6b8d7bce8c1422956395ad3",
+          "checkouts": "28 rows, 79fefb0915b92cae89ff1bbc039143ac",
+          "orders": "20 rows, e1d5ca80136635774005412a912abfc0",
+          "receipt_ledger": "20 rows, 55761f569cca75c3a34c6206f538e8e9",
+          "jobs": "52 rows, f27b9ce2e82bf854a2a51871bec80049",
+          "payment_answers": "52 rows, 43e51c86161e98c1b60c886b5dc3d64f",
+          "job_attempts": "78 rows, f38138e6f792e2737da95b2e7b9bb3a9",
+          "domain_events": "84 rows, 6d255d1cfef45bc1b64e0256718a2f5d",
+          "commands": "68 rows, b7ac2937170f35ea8c1d8ac84248f4e8",
+          "operations": "52 rows, 0ed125aaed0ab3334f1a4c8de88161e1",
+          "authorizations": "24 rows, 6acacff7de49956ed88ab274960f7794",
+          "settlements": "24 rows, 2a7219ef09d0150d1ae475d2d2f8f9fc",
+          "attempts": "64 rows, 507663470b11e0907a8e8e7f0169b44f"
+        },
+        "comparedRows": 13,
+        "verdict": "ONE_WINNER",
+        "before": {
+          "seat": "CONFIRMED",
+          "orderId": "ord_kdf82jcrxsgcm5q2",
+          "buyerId": "buyer-a",
+          "orders": 1,
+          "providerEffects": [
+            "approved auth_zxvqehn93niw5h7f",
+            "captured eff_uwt2dt9zyryvrqbq"
+          ],
+          "unfinishedJobs": 0
+        },
+        "after": {
+          "seat": "CONFIRMED",
+          "orderId": "ord_kdf82jcrxsgcm5q2",
+          "buyerId": "buyer-a",
+          "orders": 1,
+          "providerEffects": [
+            "approved auth_zxvqehn93niw5h7f",
+            "captured eff_uwt2dt9zyryvrqbq"
+          ],
+          "unfinishedJobs": 0
+        },
+        "timeline": [
+          {
+            "atMs": 0,
+            "text": "Mara holds the seat"
           },
           {
-            "atMs": 1125,
+            "atMs": 3,
+            "text": "Mara checks out, and the payment becomes a stored job"
+          },
+          {
+            "atMs": 61,
+            "text": "Worker takes the job: ask for approval",
+            "operation": "chk_dicdjpcqnkpbvptd:authorize",
+            "attempt": 1,
+            "worker": "wrk_isdj2cgqv5jtuirh",
+            "pid": 29252
+          },
+          {
+            "atMs": 64,
+            "text": "The payment service approves",
+            "operation": "chk_dicdjpcqnkpbvptd:authorize",
+            "ref": "auth_zxvqehn93niw5h7f"
+          },
+          {
+            "atMs": 70,
+            "text": "Order, receipt and sold seat are saved (Mara)",
+            "ref": "ord_kdf82jcrxsgcm5q2"
+          },
+          {
+            "atMs": 81,
+            "text": "Worker takes the job: collect the money",
+            "operation": "chk_dicdjpcqnkpbvptd:capture",
+            "attempt": 1,
+            "worker": "wrk_isdj2cgqv5jtuirh",
+            "pid": 29252
+          },
+          {
+            "atMs": 82,
+            "text": "The payment service collects the money",
+            "operation": "chk_dicdjpcqnkpbvptd:capture",
+            "ref": "eff_uwt2dt9zyryvrqbq"
+          },
+          {
+            "atMs": 84,
+            "text": "Booking notes the result from the reply",
+            "operation": "chk_dicdjpcqnkpbvptd:capture"
+          },
+          {
+            "atMs": 974,
             "text": "The booking service is killed",
             "pid": 56804,
             "mark": "process_killed"
           },
           {
-            "atMs": 1310,
+            "atMs": 1142,
             "text": "Its database is stopped without a clean shutdown",
             "mark": "process_killed"
           },
           {
-            "atMs": 3595,
+            "atMs": 3097,
             "text": "The database is back and has repaired itself from its log",
             "mark": "start"
           },
           {
-            "atMs": 3689,
+            "atMs": 3192,
             "text": "A new booking service starts",
-            "pid": 57360,
+            "pid": 58032,
             "mark": "start"
           },
           {
-            "atMs": 3893,
+            "atMs": 3389,
             "text": "Mara asks for her order and gets the same one",
-            "ref": "ord_f5vrpjhaiyxg5rdd"
+            "ref": "ord_kdf82jcrxsgcm5q2"
           }
         ]
       }
@@ -1365,22 +1365,22 @@
       "ok": true,
       "ms": 0,
       "detail": {
-        "killedProcess": 49900,
+        "killedProcess": 49544,
         "cases": [
           {
             "killedAt": "before asking",
-            "run": "run_354mrnzbx5wxz9tc",
+            "run": "run_3p9xsjkk7uedfk6d",
             "finishedBy": "reply",
-            "orderAfterKillMs": 15029,
+            "orderAfterKillMs": 14964,
             "attempts": 2,
             "comparedRows": 3,
             "verdict": "ONE_WINNER"
           },
           {
             "killedAt": "after the approval",
-            "run": "run_fdn7rp7jxwxct359",
+            "run": "run_cz2jcv3vj2k4pmmi",
             "finishedBy": "callback",
-            "orderAfterKillMs": 517,
+            "orderAfterKillMs": 520,
             "attempts": 1,
             "comparedRows": 5,
             "verdict": "ONE_WINNER"
@@ -1391,7 +1391,7 @@
     {
       "label": "save the stories for the page",
       "ok": true,
-      "ms": 64,
+      "ms": 56,
       "detail": [
         "F13: process_killed",
         "F12: process_killed",
@@ -1405,7 +1405,7 @@
     {
       "label": "Go tests on real PostgreSQL with the race detector",
       "ok": true,
-      "ms": 130953,
+      "ms": 118348,
       "detail": {
         "raceDetector": true,
         "tests": {
@@ -1436,13 +1436,13 @@
       "ok": true,
       "ms": 0,
       "detail": [
-        "6 passed (8.0s)"
+        "6 passed (7.1s)"
       ]
     },
     {
       "label": "seven sabotaged versions are each caught",
       "ok": true,
-      "ms": 42559,
+      "ms": 38845,
       "detail": [
         {
           "sabotage": "a dead worker keeps its jobs forever",
@@ -1454,7 +1454,7 @@
             "TestAbandonedAttemptsAreFinishedByTheNextWorker",
             "TestAbandonedAttemptsAreFinishedByTheNextWorker"
           ],
-          "reason": "still open: {CheckoutID:chk_fa4kzt3immdsiiwn RunID:run_2xe4v5ue8badbg6r HoldID:hold_n3vtdbxzqww3fdea SeatID:C-07 BuyerID:buyer-a Status:confirmed Settlement:ope"
+          "reason": "still open: {CheckoutID:chk_5g82bwzmcy3na4xc RunID:run_7h5fwyf94rq4wwif HoldID:hold_tdj3rmfupq6vzfik SeatID:C-07 BuyerID:buyer-a Status:confirmed Settlement:ope"
         },
         {
           "sabotage": "an old worker can hand back a job it lost",
@@ -1468,34 +1468,34 @@
         {
           "sabotage": "running out of tries counts as done",
           "caught": true,
-          "seconds": 10.3,
+          "seconds": 10.9,
           "failed": [
             "TestF24OutageLeavesAnUnresolvedCaptureUntilReconciled"
           ],
-          "reason": "{CheckoutID:chk_ghd8gut87dy2cdf5 RunID:run_fsy5zpzjdgxupbk3 HoldID:hold_gga2f78gt8hhu7wd SeatID:C-07 BuyerID:buyer-a Status:confirmed Settlement:nothing_owed Or"
+          "reason": "{CheckoutID:chk_zvke93bhhcmxfvcu RunID:run_qrhixf77apfsz5xx HoldID:hold_3viupivfqz6udnde SeatID:C-07 BuyerID:buyer-a Status:confirmed Settlement:nothing_owed Or"
         },
         {
           "sabotage": "nobody notices a worker that died on its last try",
           "caught": true,
-          "seconds": 9.6,
+          "seconds": 9.5,
           "failed": [
             "TestDyingOnTheLastTryIsNoticed"
           ],
-          "reason": "{CheckoutID:chk_eiy342ayja9njhyz RunID:run_vqky35t9gg24vppy HoldID:hold_cum4e8k7ejbinthh SeatID:C-07 BuyerID:buyer-a Status:pending Settlement:open OrderID: Amo"
+          "reason": "{CheckoutID:chk_e3kw7fdurrqs5j79 RunID:run_fmmww8iq3k7gy4qy HoldID:hold_xtkegh9q277jcpfg SeatID:C-07 BuyerID:buyer-a Status:pending Settlement:open OrderID: Amo"
         },
         {
           "sabotage": "reconciling gives no new tries",
           "caught": true,
-          "seconds": 29.5,
+          "seconds": 28,
           "failed": [
             "TestF24OutageLeavesAnUnresolvedCaptureUntilReconciled"
           ],
-          "reason": "still open: {CheckoutID:chk_jw7nbk3xb353uzbj RunID:run_nxjuhjvd3wd6emjd HoldID:hold_8gvgq2zc9tjp53xd SeatID:C-07 BuyerID:buyer-a Status:confirmed Settlement:ope"
+          "reason": "still open: {CheckoutID:chk_xp8yxbps49purka9 RunID:run_hwzvgxcufdrnp6mt HoldID:hold_ueyu7i3gvfnb6aqt SeatID:C-07 BuyerID:buyer-a Status:confirmed Settlement:ope"
         },
         {
           "sabotage": "attempts are not written down",
           "caught": true,
-          "seconds": 8.9,
+          "seconds": 7.5,
           "failed": [
             "TestF23ReturningWorkerChangesNothing"
           ],
@@ -1504,7 +1504,7 @@
         {
           "sabotage": "the verifier accepts a replaced worker's answer",
           "caught": true,
-          "seconds": 11.9,
+          "seconds": 10.7,
           "failed": [
             "TestVerifierNoticesDamagedSalesAndPayments"
           ],
