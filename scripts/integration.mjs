@@ -24,8 +24,8 @@ export function whatFailed(output) {
 }
 
 /** Real PostgreSQL on a separate, reusable test cluster. Tests create and drop their own databases. */
-export async function integration({ race = true, verbose = false, capture = false, packages = ["./..."], only, env = {} } = {}) {
-  const cluster = Instance.test();
+export async function integration({ race = true, verbose = false, capture = false, packages = ["./..."], only, env = {}, postgresSettings = {} } = {}) {
+  const cluster = Object.assign(Instance.test(), { postgresSettings });
   const [pg, cache] = await Promise.all([cluster.startPostgres(), cluster.startCache()]);
   const compiler = existsSync(join(gccDir, exe("gcc"))) || process.platform !== "win32";
   const detector = race && compiler;
