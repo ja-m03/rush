@@ -738,6 +738,21 @@ func (s stack) cached(t *testing.T, name string) (*admission.Line, *redis.Client
 	return line, client
 }
 
+// copyLine brings the copies up to date the way the service does: a round that
+// Redis was too slow for is given up, and the next one makes up for it.
+func (s stack) copyLine(t *testing.T) {
+	t.Helper()
+	for deadline := time.Now().Add(10 * time.Second); ; time.Sleep(50 * time.Millisecond) {
+		err := s.lines.ProjectAll(context.Background())
+		if err == nil {
+			return
+		}
+		if time.Now().After(deadline) {
+			t.Fatal(err)
+		}
+	}
+}
+
 // forget deletes one instance's keys and nothing else.
 func forget(t *testing.T, client *redis.Client, name string) (deleted int64) {
 	t.Helper()
@@ -867,9 +882,7 @@ func TestF19CachesOfDifferentInstancesStayApart(t *testing.T) {
 	for i, s := range []stack{a, b} {
 		run, buyers := s.newRun(t, crowd(t, 4+i, roomy, "C-07"))
 		s.inLine(t, run, buyers)
-		if err := s.lines.ProjectAll(ctx); err != nil {
-			t.Fatal(err)
-		}
+		s.copyLine(t)
 	}
 	forget(t, client, "test-"+a.Name)
 	if keys, err := client.Keys(ctx, "rush:test-"+b.Name+":*").Result(); err != nil || len(keys) != 2 {
