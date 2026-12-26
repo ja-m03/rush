@@ -351,3 +351,5 @@ Nobody would have lost a seat. The page would have connected again and gone on w
 **What was not done.** Longer time limits in RUSH would hide the pause and make real buyers wait. Taking the tests off GitHub would hide everything else.
 
 **What was done.** On GitHub, a test that says it ran out of time has to pass three times on its own, and the check says so in a warning. That is weaker than the gates, where nothing is repeated. A real race that shows only as a timeout, and only once in a while, could get past it there.
+
+**The same mistake here.** While the gates ran for this, P13 failed once: a menu link was 717 pixels off. The first explanation, a section that loads late, was wrong: twenty combinations of late files all ended in the right place. A recording of every frame showed the page gliding for a second and a half, resting 717 pixels off for a fifth of a second and then correcting itself. The test looked after a fixed time and hit that moment. It now waits until the page has arrived and checks that it stays. Without the correction it fails 40 times out of 40, with it it passes 80 out of 80.

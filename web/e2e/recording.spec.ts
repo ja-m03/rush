@@ -81,9 +81,14 @@ for (const [width, height] of [[1440, 900], [390, 844]] as const)
       await expect(race(page).getByRole("button", { name: "Watch the race" })).toBeEnabled();
       await page.evaluate(() => { location.hash = "how"; });
       await expect(page.locator("#watch .ops")).toBeVisible();
+      const there = () => page.evaluate((height) => {
+        const top = document.getElementById("how")!.getBoundingClientRect().top, end = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+        return (end ? top >= 0 && top < height : Math.abs(top) <= 40) ? "there" : `at ${top}, the end of the page: ${end}`;
+      }, height);
+      // It glides for a second and a half, rests where the section used to be, and then corrects itself.
+      await expect.poll(there, { timeout: 6000 }).toBe("there");
       await page.waitForTimeout(1200);
-      const [top, end] = await page.evaluate(() => [document.getElementById("how")!.getBoundingClientRect().top, scrollY + innerHeight >= document.documentElement.scrollHeight - 2]);
-      expect(end ? top >= 0 && top < height : Math.abs(top) <= 40, `it is at ${top}, the end of the page: ${end}`).toBe(true);
+      expect(await there(), "and it stays there").toBe("there");
     });
 
 test("the address follows what is shown, and the link can be copied", async ({ page, context }) => {
