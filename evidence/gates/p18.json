@@ -2,11 +2,11 @@
   "gate": "P18 a page for everybody, and the checks before it",
   "source": "measured",
   "verdict": "passed",
-  "startedAt": "2026-12-26T20:42:17.738Z",
-  "elapsedMs": 309428,
-  "revision": "worktree-76658eb15be7",
+  "startedAt": "2026-12-28T23:01:16.588Z",
+  "elapsedMs": 352809,
+  "revision": "worktree-83d33afb0874",
   "commit": {
-    "id": "ffd163eb197b8f0a9b914db99d9cc3384f5f2178",
+    "id": "e103bb16445cfaac068307c4c7baae1c890d30aa",
     "changed": true
   },
   "machine": {
@@ -20,7 +20,7 @@
     {
       "label": "Go: form, mistakes and unit tests",
       "ok": true,
-      "ms": 5901,
+      "ms": 5398,
       "detail": {
         "packages": 19
       }
@@ -28,28 +28,28 @@
     {
       "label": "page: types and unit tests, playing recordings back included",
       "ok": true,
-      "ms": 2862,
+      "ms": 2641,
       "detail": "Tests 298 passed | 1 skipped (299)"
     },
     {
       "label": "documents, workflows and the reports of every other gate",
       "ok": true,
-      "ms": 182,
+      "ms": 186,
       "detail": {
-        "every link in the documents leads somewhere": "404 links in 37 documents",
+        "every link in the documents leads somewhere": "394 links in 37 documents, 15 pictures",
         "every quoted number is the one in its file": "34 sentences",
         "the workflows only read, except where the owner publishes, and use fixed revisions": "check.yml, publish.yml, 12 uses of actions",
-        "every gate passed, for this source": "19 reports, worktree-76658eb15be7"
+        "every gate passed, for this source": "19 reports, worktree-83d33afb0874"
       }
     },
     {
       "label": "the finished page below a path, and the guard lets it through",
       "ok": true,
-      "ms": 5866,
+      "ms": 5734,
       "detail": [
-        "only files that belong to the page: 123 files, 7048001 bytes",
+        "only files that belong to the page: 123 files, 7042255 bytes",
         "every link and every asset is there, below the right path: 59 references",
-        "every recording is measured, whole, and from this source: 14 recordings, worktree-76658eb15be7",
+        "every recording is measured, whole, and from this source: 14 recordings, worktree-83d33afb0874",
         "nothing points to a service on this computer: addresses in pages, programs, styles and recordings",
         "no secret, no control session, no raw log, nothing about who built it: 7 kinds, 12 values of this computer"
       ]
@@ -57,19 +57,19 @@
     {
       "label": "browser: that page, delivered by the server that travels with it. Every link, a wrong address, nothing asked beside the path",
       "ok": true,
-      "ms": 4969,
+      "ms": 5132,
       "detail": [
-        "2 passed (4.1s)"
+        "2 passed (4.3s)"
       ]
     },
     {
       "label": "19 spoiled pages are each refused, by the right rule",
       "ok": true,
-      "ms": 20618,
+      "ms": 20424,
       "detail": {
         "evidence that calls itself illustrative": "recordings/duel-baseline says it is illustrative, not measured",
         "another order number, with a digest that fits": "recordings/duel-protected: export.exe says DAMAGED, ORDERS",
-        "a recording by other source": "recordings/waiting-room was recorded by worktree-000000000000, the source is worktree-76658eb15be7",
+        "a recording by other source": "recordings/waiting-room was recorded by worktree-000000000000, the source is worktree-83d33afb0874",
         "a part of a recording is missing": "recordings/audience-smoke/stream/000.json is missing",
         "a sample next to the recordings": "recordings/duel-baseline/example.json belongs to no recording",
         "a program is missing": "404.html: /rush/_next/static/chunks/0cz1d0mv5g_q7.js is missing",
@@ -91,7 +91,7 @@
     {
       "label": "two pages that quietly call the local service are caught in the browser",
       "ok": true,
-      "ms": 16300,
+      "ms": 18727,
       "detail": {
         "asks the local service, below the path": "noticed",
         "asks the local service, beside the path": "noticed"
@@ -100,9 +100,9 @@
     {
       "label": "all database tests on real PostgreSQL with the race detector",
       "ok": true,
-      "ms": 168407,
+      "ms": 182623,
       "detail": {
-        "passed": 218,
+        "passed": 220,
         "skipped": 0,
         "raceDetector": true
       }
@@ -110,24 +110,24 @@
     {
       "label": "a small sale through every program, checked from outside, and the live page in a browser",
       "ok": true,
-      "ms": 22857,
+      "ms": 26671,
       "detail": {
-        "run": "run_e476k4dk6e82z4zc",
+        "run": "run_8pjg5eme2jen33ci",
         "verdict": "ONE_WINNER",
         "browser": [
-          "4 passed (6.9s)"
+          "4 passed (8.1s)"
         ]
       }
     },
     {
       "label": "a fresh checkout, by the README alone",
       "ok": true,
-      "ms": 61463,
+      "ms": 85270,
       "detail": {
         "files": 727,
         "said": {
           "bootstrap": "4 tools ready",
-          "demo": "http://127.0.0.1:33378",
+          "demo": "http://127.0.0.1:7169",
           "duel": [
             "Without protection: 2 orders for one seat. The seat count said: 1 of 1 seats occupied, looks fine.",
             "With protection:    1 order for one seat, paid once. The other buyer was told it is taken."
@@ -139,11 +139,11 @@
         "seconds": {
           "bootstrap": 0.1,
           "doctor": 0.3,
-          "demo": 28.9,
-          "duel": 2.6,
-          "verify run_sresq529msmfnz2f": 0.2,
-          "test": 18.5,
-          "down": 2.7
+          "demo": 39.8,
+          "duel": 4,
+          "verify run_cvssx6jxdh46qe3x": 0.2,
+          "test": 25.5,
+          "down": 3.6
         },
         "made": [
           ".data",

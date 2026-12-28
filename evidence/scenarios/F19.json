@@ -4,8 +4,8 @@
  "name": "two runs with the same labels",
  "command": "rush scenario F19",
  "source": "measured",
- "revision": "worktree-76658eb15be7",
- "startedAt": "2026-12-26T20:26:34.718Z",
+ "revision": "worktree-83d33afb0874",
+ "startedAt": "2026-12-28T22:39:22.199Z",
  "trigger": "Two runs use the same seats, buyers and keys at once",
  "passCondition": "Neither sees anything of the other",
  "cleanup": "every test has databases of its own, dropped when the test cluster stops",
@@ -15,49 +15,27 @@
   {
    "name": "TestF19RunsDoNotInterfere",
    "result": "PASS",
-   "seconds": 2.74
+   "seconds": 0.7
   },
   {
    "name": "TestF19PaymentsOfDifferentRunsStayApart",
    "result": "PASS",
-   "seconds": 1.26
+   "seconds": 1.35
   },
   {
    "name": "TestF19LinesOfDifferentRunsStayApart",
    "result": "PASS",
-   "seconds": 1.69
+   "seconds": 1.45
   },
   {
    "name": "TestF19CachesOfDifferentInstancesStayApart",
    "result": "PASS",
-   "seconds": 9.75
+   "seconds": 6.55
   }
  ],
  "runs": [
   {
-   "runId": "run_8zzfn7jhey8x9p5u",
-   "verdict": "INCOMPLETE",
-   "notHolding": [
-    "I8, Every buyer is accounted for: 2 planned, 1 settled"
-   ],
-   "unresolved": [],
-   "requests": 1,
-   "changes": 1,
-   "payments": 0
-  },
-  {
-   "runId": "run_a9gswjw2pwd69qgv",
-   "verdict": "INCOMPLETE",
-   "notHolding": [
-    "I8, Every buyer is accounted for: 2 planned, 1 settled"
-   ],
-   "unresolved": [],
-   "requests": 2,
-   "changes": 3,
-   "payments": 2
-  },
-  {
-   "runId": "run_dkdfg5qquq6ix58c",
+   "runId": "run_49h46dmz7njs3dq5",
    "verdict": "INCOMPLETE",
    "notHolding": [
     "I8, Every buyer is accounted for: 8 planned, 0 settled"
@@ -68,7 +46,51 @@
    "payments": 0
   },
   {
-   "runId": "run_ha6z8fw69y4tzmz2",
+   "runId": "run_6izpsp9rn7g5d3ts",
+   "verdict": "INCOMPLETE",
+   "notHolding": [
+    "I8, Every buyer is accounted for: 2 planned, 1 settled"
+   ],
+   "unresolved": [],
+   "requests": 2,
+   "changes": 3,
+   "payments": 2
+  },
+  {
+   "runId": "run_hruxsvfhq59pvdu5",
+   "verdict": "INCOMPLETE",
+   "notHolding": [
+    "I8, Every buyer is accounted for: 2 planned, 1 settled"
+   ],
+   "unresolved": [],
+   "requests": 1,
+   "changes": 1,
+   "payments": 0
+  },
+  {
+   "runId": "run_jixr59h542deydpt",
+   "verdict": "INCOMPLETE",
+   "notHolding": [
+    "I8, Every buyer is accounted for: 2 planned, 1 settled"
+   ],
+   "unresolved": [],
+   "requests": 1,
+   "changes": 1,
+   "payments": 0
+  },
+  {
+   "runId": "run_kdcferyun7rbgthk",
+   "verdict": "INCOMPLETE",
+   "notHolding": [
+    "I8, Every buyer is accounted for: 4 planned, 0 settled"
+   ],
+   "unresolved": [],
+   "requests": 0,
+   "changes": 0,
+   "payments": 0
+  },
+  {
+   "runId": "run_nkiti4tvs5rv592k",
    "verdict": "INCOMPLETE",
    "notHolding": [
     "I8, Every buyer is accounted for: 5 planned, 0 settled"
@@ -79,18 +101,7 @@
    "payments": 0
   },
   {
-   "runId": "run_u4g5w5v4rbrzayeu",
-   "verdict": "INCOMPLETE",
-   "notHolding": [
-    "I8, Every buyer is accounted for: 2 planned, 1 settled"
-   ],
-   "unresolved": [],
-   "requests": 1,
-   "changes": 1,
-   "payments": 0
-  },
-  {
-   "runId": "run_uuvgvvhs64c24cdd",
+   "runId": "run_rvf8krez93man2qd",
    "verdict": "INCOMPLETE",
    "notHolding": [
     "I8, Every buyer is accounted for: 2 planned, 1 settled"
@@ -101,21 +112,10 @@
    "payments": 2
   },
   {
-   "runId": "run_vfrexzq8a6dpdjap",
+   "runId": "run_z8zr35czds3iczdi",
    "verdict": "INCOMPLETE",
    "notHolding": [
     "I8, Every buyer is accounted for: 8 planned, 0 settled"
-   ],
-   "unresolved": [],
-   "requests": 0,
-   "changes": 0,
-   "payments": 0
-  },
-  {
-   "runId": "run_xrgx5wbe9qqkin5i",
-   "verdict": "INCOMPLETE",
-   "notHolding": [
-    "I8, Every buyer is accounted for: 4 planned, 0 settled"
    ],
    "unresolved": [],
    "requests": 0,
@@ -133,17 +133,17 @@
      "version": 1,
      "kind": "seat.held",
      "buyer": "buyer-a",
-     "hold": "hold_iakdmz6bh3r7ua8t",
-     "at": "2026-12-26T15:26:52.908885-05:00"
+     "hold": "hold_iq7dw4jqt2q3buyx",
+     "at": "2026-12-28T17:39:40.38629-05:00"
     }
    ],
    "total": 1
   },
   "check": {
    "schema": 1,
-   "runId": "run_8zzfn7jhey8x9p5u",
+   "runId": "run_hruxsvfhq59pvdu5",
    "verdict": "INCOMPLETE",
-   "verifiedAt": "2026-12-26T20:26:53.0186085Z",
+   "verifiedAt": "2026-12-28T22:39:40.8157065Z",
    "invariants": [
     {
      "id": "I1",
@@ -257,7 +257,7 @@
        "id": "SEATS",
        "label": "The view is what was booked",
        "ok": true,
-       "detail": "booked d8a3627f5642, view d8a3627f5642, rebuilt from the log d8a3627f5642"
+       "detail": "booked 03d58e562e2e, view 03d58e562e2e, rebuilt from the log 03d58e562e2e"
       },
       {
        "id": "COUNTS",
@@ -269,7 +269,7 @@
        "id": "REPLAY",
        "label": "Played from the beginning it ends at the booked seats",
        "ok": true,
-       "detail": "1 changes, booked d8a3627f5642, replayed d8a3627f5642"
+       "detail": "1 changes, booked 03d58e562e2e, replayed 03d58e562e2e"
       },
       {
        "id": "SEEKS",
@@ -296,7 +296,7 @@
    ],
    "unresolved": [],
    "conflictingRefs": [],
-   "seatsDigest": "d8a3627f5642df074f28b8144e2b4fa8e3892872b17660ed9286a6cd51bbb056",
+   "seatsDigest": "03d58e562e2e826671c5e5a9328c3edfed002a58cc771581321b9a83e89c1dbb",
    "holds": 1,
    "orders": 0,
    "payments": {
@@ -322,13 +322,13 @@
      "seat": "C-07",
      "status": 201,
      "code": null,
-     "at": "2026-12-26T15:26:52.908885-05:00",
+     "at": "2026-12-28T17:39:40.38629-05:00",
      "repeated": 0
     }
    ],
    "total": 1
   },
-  "runId": "run_8zzfn7jhey8x9p5u",
+  "runId": "run_hruxsvfhq59pvdu5",
   "schema": 1,
   "source": "measured",
   "test": "TestF19RunsDoNotInterfere"

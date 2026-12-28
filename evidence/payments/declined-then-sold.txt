@@ -1,13 +1,13 @@
 F09. A's payment is declined, and B buys the same seat.
-Measured by `rush gate p06` in run run_vd4e9ddagipdm62r, from the stored events and payment answers.
+Measured by `rush gate p06` in run run_xdgisqsckjk2x52n, from the stored events and payment answers.
 One local machine and synthetic payments. The times say nothing about performance.
 
      0 ms  booking    A seat.held, seat version 1
-    11 ms  booking    A checkout.started, seat version 2
-    89 ms  booking    A payment.declined, seat version 3
-    89 ms  answer     A authorize declined by reply: seat released
-   108 ms  booking    B seat.held, seat version 4
-   112 ms  booking    B checkout.started, seat version 5
-   142 ms  booking    B seat.confirmed, seat version 6
-   142 ms  answer     B authorize approved by reply: order confirmed
-   149 ms  answer     B capture captured by reply: settled
+    12 ms  booking    A checkout.started, seat version 2
+    80 ms  booking    A payment.declined, seat version 3
+    80 ms  answer     A authorize declined by reply: seat released
+   116 ms  booking    B seat.held, seat version 4
+   119 ms  booking    B checkout.started, seat version 5
+   134 ms  booking    B seat.confirmed, seat version 6
+   134 ms  answer     B authorize approved by reply: order confirmed
+   141 ms  answer     B capture captured by reply: settled

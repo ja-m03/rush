@@ -2,11 +2,11 @@
   "gate": "P06 complete durable checkout",
   "source": "measured",
   "verdict": "passed",
-  "startedAt": "2026-12-26T19:33:04.158Z",
-  "elapsedMs": 219883,
-  "revision": "worktree-76658eb15be7",
+  "startedAt": "2026-12-28T21:47:21.360Z",
+  "elapsedMs": 184447,
+  "revision": "worktree-83d33afb0874",
   "commit": {
-    "id": "23b4a5bed5fc63a3549a51f943065996c9a94fde",
+    "id": "d75c9fb561f291b195d90e6f88d692c87d9ce2bd",
     "changed": true
   },
   "machine": {
@@ -20,7 +20,7 @@
     {
       "label": "build, and start API, worker and provider on an empty stack",
       "ok": true,
-      "ms": 7103,
+      "ms": 6799,
       "detail": [
         "0001_runs.sql",
         "0002_claims.sql",
@@ -43,11 +43,11 @@
     {
       "label": "F02: two buyers race to a paid order, three separate checks agree",
       "ok": true,
-      "ms": 387,
+      "ms": 515,
       "detail": {
-        "runId": "run_8yv4wmfaznm9ufyw",
+        "runId": "run_mt9aydrsig7ka7mx",
         "orders": [
-          "ord_xrbjtj3jvu9j6sqs"
+          "ord_ur39vcmtguk6tapg"
         ],
         "captures": 1
       }
@@ -55,10 +55,10 @@
     {
       "label": "F03: a hundred buyers, immediate checkout, five times",
       "ok": true,
-      "ms": 2154,
+      "ms": 2421,
       "detail": [
         {
-          "run": "run_gves62cwmmdu5cyy",
+          "run": "run_hij7cp5h68cpqh93",
           "verdict": "ONE_WINNER",
           "orders": 1,
           "payments": {
@@ -70,7 +70,7 @@
           }
         },
         {
-          "run": "run_ur2qh3bijx364hvk",
+          "run": "run_99da26xa6mjnkbaf",
           "verdict": "ONE_WINNER",
           "orders": 1,
           "payments": {
@@ -82,7 +82,7 @@
           }
         },
         {
-          "run": "run_zu4aahbh28ivcfn3",
+          "run": "run_yhvt97xgz5z3bne8",
           "verdict": "ONE_WINNER",
           "orders": 1,
           "payments": {
@@ -94,7 +94,7 @@
           }
         },
         {
-          "run": "run_22xdyppjyrwytca7",
+          "run": "run_4h8eaabqhni2nvbn",
           "verdict": "ONE_WINNER",
           "orders": 1,
           "payments": {
@@ -106,7 +106,7 @@
           }
         },
         {
-          "run": "run_mbktnr4e6irp58hh",
+          "run": "run_wnbux6xvjf4isgmb",
           "verdict": "ONE_WINNER",
           "orders": 1,
           "payments": {
@@ -122,12 +122,12 @@
     {
       "label": "F06: the checkout is stored, its answer is never read, and the retry finds it",
       "ok": true,
-      "ms": 253,
+      "ms": 252,
       "detail": {
         "retries": 20,
-        "checkout": "chk_xqk36i8c6ckxk5ut",
-        "order": "ord_xeujgfgfktr3jmh2",
-        "run": "run_apgx8endny9rijdj",
+        "checkout": "chk_bgxujahvep82qwcu",
+        "order": "ord_929zmje2aenfxrb8",
+        "run": "run_v6rx6us76ufq464p",
         "verdict": "ONE_WINNER",
         "orders": 1,
         "payments": {
@@ -142,20 +142,20 @@
     {
       "label": "F09: a declined seat is bought by somebody else",
       "ok": true,
-      "ms": 372,
+      "ms": 389,
       "detail": {
         "story": [
           "     0 ms  booking    A seat.held, seat version 1",
-          "    11 ms  booking    A checkout.started, seat version 2",
-          "    89 ms  booking    A payment.declined, seat version 3",
-          "    89 ms  answer     A authorize declined by reply: seat released",
-          "   108 ms  booking    B seat.held, seat version 4",
-          "   112 ms  booking    B checkout.started, seat version 5",
-          "   142 ms  booking    B seat.confirmed, seat version 6",
-          "   142 ms  answer     B authorize approved by reply: order confirmed",
-          "   149 ms  answer     B capture captured by reply: settled"
+          "    12 ms  booking    A checkout.started, seat version 2",
+          "    80 ms  booking    A payment.declined, seat version 3",
+          "    80 ms  answer     A authorize declined by reply: seat released",
+          "   116 ms  booking    B seat.held, seat version 4",
+          "   119 ms  booking    B checkout.started, seat version 5",
+          "   134 ms  booking    B seat.confirmed, seat version 6",
+          "   134 ms  answer     B authorize approved by reply: order confirmed",
+          "   141 ms  answer     B capture captured by reply: settled"
         ],
-        "run": "run_vd4e9ddagipdm62r",
+        "run": "run_xdgisqsckjk2x52n",
         "verdict": "ONE_WINNER",
         "orders": 1,
         "payments": {
@@ -170,23 +170,23 @@
     {
       "label": "F10: A's approval arrives after B has bought the seat",
       "ok": true,
-      "ms": 1886,
+      "ms": 1975,
       "detail": {
-        "approvalAfterOrderMs": 455,
+        "approvalAfterOrderMs": 554,
         "story": [
           "     0 ms  booking    A seat.held, seat version 1",
-          "     3 ms  booking    A checkout.started, seat version 2",
-          "    27 ms  answer     A authorize pending by reply: none",
-          "  1025 ms  booking    A payment.expired, seat version 3",
-          "  1025 ms  booking    B seat.held, seat version 4",
-          "  1030 ms  booking    B checkout.started, seat version 5",
-          "  1098 ms  booking    B seat.confirmed, seat version 6",
-          "  1098 ms  answer     B authorize approved by reply: order confirmed",
-          "  1106 ms  answer     B capture captured by reply: settled",
-          "  1554 ms  answer     A authorize approved by callback: void queued",
-          "  1565 ms  answer     A void voided by reply: settled"
+          "     5 ms  booking    A checkout.started, seat version 2",
+          "   107 ms  answer     A authorize pending by reply: none",
+          "  1035 ms  booking    A payment.expired, seat version 3",
+          "  1035 ms  booking    B seat.held, seat version 4",
+          "  1040 ms  booking    B checkout.started, seat version 5",
+          "  1086 ms  booking    B seat.confirmed, seat version 6",
+          "  1086 ms  answer     B authorize approved by reply: order confirmed",
+          "  1094 ms  answer     B capture captured by reply: settled",
+          "  1640 ms  answer     A authorize approved by callback: void queued",
+          "  1647 ms  answer     A void voided by reply: settled"
         ],
-        "run": "run_esubujw6yzg4ddi8",
+        "run": "run_fc5md82aes9em6vn",
         "verdict": "ONE_WINNER",
         "orders": 1,
         "payments": {
@@ -201,7 +201,7 @@
     {
       "label": "F11: the provider announces every answer three times, with outdated news in between",
       "ok": true,
-      "ms": 978,
+      "ms": 940,
       "detail": {
         "announcements": 8,
         "seatChanges": [
@@ -209,7 +209,7 @@
           "checkout.started",
           "seat.confirmed"
         ],
-        "run": "run_vqx23p9zevziqfxc",
+        "run": "run_5kb8ru6v5rwp4bqz",
         "verdict": "ONE_WINNER",
         "orders": 1,
         "payments": {
@@ -224,12 +224,12 @@
     {
       "label": "checkout is accepted while the provider, or the worker, is stopped",
       "ok": true,
-      "ms": 3344,
+      "ms": 3452,
       "detail": [
         {
           "stopped": "provider",
           "workerAttempts": 5,
-          "run": "run_tcjbcp6jcyc5bn9d",
+          "run": "run_2v46wakvcsc9bnqw",
           "verdict": "ONE_WINNER",
           "orders": 1,
           "payments": {
@@ -243,7 +243,7 @@
         {
           "stopped": "worker",
           "workerAttempts": 2,
-          "run": "run_8zhjqf3se49b9dv2",
+          "run": "run_7t89rfw734qdxt88",
           "verdict": "ONE_WINNER",
           "orders": 1,
           "payments": {
@@ -259,7 +259,7 @@
     {
       "label": "over all runs: every order has one capture, every capture an order",
       "ok": true,
-      "ms": 120,
+      "ms": 186,
       "detail": {
         "orders": 12,
         "receipts": 12,
@@ -271,7 +271,7 @@
     {
       "label": "Go tests on real PostgreSQL with the race detector",
       "ok": true,
-      "ms": 114201,
+      "ms": 111490,
       "detail": {
         "raceDetector": true,
         "scenarios": {
@@ -316,10 +316,10 @@
           ]
         },
         "notes": [
-          "checkout came first 9 times, cancellation 6 times",
+          "checkout came first 10 times, cancellation 5 times",
           "worker attempts: 2, requests at the provider: 2, captures: 1",
           "worker attempts: 2, requests at the provider: 2, captures: 1",
-          "worker attempts: 4, requests at the provider: 2, captures: 1",
+          "worker attempts: 5, requests at the provider: 2, captures: 1",
           "worker attempts: 4, requests at the provider: 4, captures: 1"
         ]
       }
@@ -327,12 +327,12 @@
     {
       "label": "nine sabotaged versions are each caught",
       "ok": true,
-      "ms": 41047,
+      "ms": 46025,
       "detail": [
         {
           "sabotage": "a late approval takes the seat anyway",
           "caught": true,
-          "seconds": 15.7,
+          "seconds": 21.3,
           "failed": [
             "TestF10LateApprovalAtEveryStageOfTheNextSale"
           ],
@@ -341,16 +341,16 @@
         {
           "sabotage": "copies of a callback do not take turns",
           "caught": true,
-          "seconds": 8.6,
+          "seconds": 14.5,
           "failed": [
             "TestF11RepeatedAndOutOfOrderCallbacks"
           ],
-          "reason": "approval: map[200 none:1 200 order_confirmed:1 200 repeated:12 500 INTERNAL:2]"
+          "reason": "approval: map[200 none:1 200 order_confirmed:1 200 repeated:11 500 INTERNAL:3]"
         },
         {
           "sabotage": "anybody may report a payment",
           "caught": true,
-          "seconds": 9.3,
+          "seconds": 14.7,
           "failed": [
             "TestF11RepeatedAndOutOfOrderCallbacks"
           ],
@@ -359,7 +359,7 @@
         {
           "sabotage": "a worker that lost its lease is still believed",
           "caught": true,
-          "seconds": 9.3,
+          "seconds": 14.7,
           "failed": [
             "TestJobLeases"
           ],
@@ -368,7 +368,7 @@
         {
           "sabotage": "two workers may take the same job",
           "caught": true,
-          "seconds": 11.6,
+          "seconds": 12.2,
           "failed": [
             "TestJobLeases"
           ],
@@ -377,7 +377,7 @@
         {
           "sabotage": "every retry gets a new payment key",
           "caught": true,
-          "seconds": 28.1,
+          "seconds": 29.8,
           "failed": [
             "TestProviderFaultsEndInOneCapture",
             "TestProviderFaultsEndInOneCapture",
@@ -385,12 +385,12 @@
             "TestProviderFaultsEndInOneCapture",
             "TestProviderFaultsEndInOneCapture"
           ],
-          "reason": "{CheckoutID:chk_mzenqyfgehegpejb RunID:run_un4rc9dn8e3jiye7 HoldID:hold_6vffa366pasuunfi SeatID:C-07 BuyerID:buyer-a Status:unresolved Settlement:unresolved Ord"
+          "reason": "{CheckoutID:chk_vp6vxyi9uhkjg2hv RunID:run_u3jznczbkhau9sgh HoldID:hold_2kza7aq33k2pvb9k SeatID:C-07 BuyerID:buyer-a Status:unresolved Settlement:unresolved Ord"
         },
         {
           "sabotage": "the sale forgets to collect the money",
           "caught": true,
-          "seconds": 8.7,
+          "seconds": 10.5,
           "failed": [
             "TestF06LostReplyLeadsToTheSameOrder"
           ],
@@ -408,7 +408,7 @@
         {
           "sabotage": "the verifier overlooks an unpaid order",
           "caught": true,
-          "seconds": 8.8,
+          "seconds": 10.6,
           "failed": [
             "TestVerifierNoticesDamagedSalesAndPayments"
           ],

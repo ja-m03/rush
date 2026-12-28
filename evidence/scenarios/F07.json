@@ -4,8 +4,8 @@
  "name": "waiting across the deadline",
  "command": "rush scenario F07",
  "source": "measured",
- "revision": "worktree-76658eb15be7",
- "startedAt": "2026-12-26T20:26:34.718Z",
+ "revision": "worktree-83d33afb0874",
+ "startedAt": "2026-12-28T22:39:22.199Z",
  "trigger": "The seat's row is locked from outside until the hold has run out",
  "passCondition": "A request that began in time is still judged by the clock when it gets the row",
  "cleanup": "every test has databases of its own, dropped when the test cluster stops",
@@ -15,17 +15,17 @@
   {
    "name": "TestF07BlockedRequestsJudgeTheDeadlineWhenTheyGetTheRow",
    "result": "PASS",
-   "seconds": 6.25
+   "seconds": 4.2
   },
   {
    "name": "TestF07CheckoutIsJudgedWhenItGetsTheRow",
    "result": "PASS",
-   "seconds": 4.33
+   "seconds": 4.08
   }
  ],
  "runs": [
   {
-   "runId": "run_emittzdr5s3es9js",
+   "runId": "run_7v33pmd58ngw9zzv",
    "verdict": "ONE_WINNER",
    "notHolding": [],
    "unresolved": [],
@@ -34,7 +34,7 @@
    "payments": 2
   },
   {
-   "runId": "run_ytabr5frmw2bqkjy",
+   "runId": "run_m5xrdmgm24sevr9v",
    "verdict": "ONE_WINNER",
    "notHolding": [],
    "unresolved": [],
@@ -53,8 +53,8 @@
      "version": 1,
      "kind": "seat.held",
      "buyer": "buyer-a",
-     "hold": "hold_srdty6ecsuzyaac6",
-     "at": "2026-12-26T15:26:52.937746-05:00"
+     "hold": "hold_hj49qfheiks6v3x2",
+     "at": "2026-12-28T17:39:40.01797-05:00"
     },
     {
      "n": 2,
@@ -62,8 +62,8 @@
      "version": 2,
      "kind": "hold.expired",
      "buyer": "buyer-a",
-     "hold": "hold_srdty6ecsuzyaac6",
-     "at": "2026-12-26T15:26:56.048471-05:00"
+     "hold": "hold_hj49qfheiks6v3x2",
+     "at": "2026-12-28T17:39:43.12443-05:00"
     },
     {
      "n": 3,
@@ -71,17 +71,17 @@
      "version": 3,
      "kind": "seat.held",
      "buyer": "buyer-b",
-     "hold": "hold_ngeacv2ygw4p6d2r",
-     "at": "2026-12-26T15:26:56.048471-05:00"
+     "hold": "hold_k4dkv9pvmmqv2p3r",
+     "at": "2026-12-28T17:39:43.12443-05:00"
     }
    ],
    "total": 3
   },
   "check": {
    "schema": 1,
-   "runId": "run_ytabr5frmw2bqkjy",
+   "runId": "run_m5xrdmgm24sevr9v",
    "verdict": "ONE_WINNER",
-   "verifiedAt": "2026-12-26T20:26:56.7612081Z",
+   "verifiedAt": "2026-12-28T22:39:43.911077Z",
    "invariants": [
     {
      "id": "I1",
@@ -195,7 +195,7 @@
        "id": "SEATS",
        "label": "The view is what was booked",
        "ok": true,
-       "detail": "booked c5d9a5ce096b, view c5d9a5ce096b, rebuilt from the log c5d9a5ce096b"
+       "detail": "booked 6b916a8c6942, view 6b916a8c6942, rebuilt from the log 6b916a8c6942"
       },
       {
        "id": "COUNTS",
@@ -207,7 +207,7 @@
        "id": "REPLAY",
        "label": "Played from the beginning it ends at the booked seats",
        "ok": true,
-       "detail": "3 changes, booked c5d9a5ce096b, replayed c5d9a5ce096b"
+       "detail": "3 changes, booked 6b916a8c6942, replayed 6b916a8c6942"
       },
       {
        "id": "SEEKS",
@@ -234,7 +234,7 @@
    ],
    "unresolved": [],
    "conflictingRefs": [],
-   "seatsDigest": "c5d9a5ce096b507e34ae0944fdca94b2502311bd1c330537d15d2e2ec45fb43f",
+   "seatsDigest": "6b916a8c6942999feb72faadffd923e4e24651f86a99041d3d7f761b19e55054",
    "holds": 2,
    "orders": 0,
    "payments": {
@@ -260,7 +260,7 @@
      "seat": "C-07",
      "status": 201,
      "code": null,
-     "at": "2026-12-26T15:26:52.937746-05:00",
+     "at": "2026-12-28T17:39:40.01797-05:00",
      "repeated": 0
     },
     {
@@ -271,7 +271,7 @@
      "seat": "C-07",
      "status": 201,
      "code": null,
-     "at": "2026-12-26T15:26:56.048471-05:00",
+     "at": "2026-12-28T17:39:43.12443-05:00",
      "repeated": 0
     },
     {
@@ -282,13 +282,13 @@
      "seat": "C-07",
      "status": 410,
      "code": "HOLD_EXPIRED",
-     "at": "2026-12-26T15:26:56.103792-05:00",
+     "at": "2026-12-28T17:39:43.176598-05:00",
      "repeated": 0
     }
    ],
    "total": 3
   },
-  "runId": "run_ytabr5frmw2bqkjy",
+  "runId": "run_m5xrdmgm24sevr9v",
   "schema": 1,
   "source": "measured",
   "test": "TestF07BlockedRequestsJudgeTheDeadlineWhenTheyGetTheRow"

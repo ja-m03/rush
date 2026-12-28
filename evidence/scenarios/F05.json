@@ -4,8 +4,8 @@
  "name": "a key used for another seat",
  "command": "rush scenario F05",
  "source": "measured",
- "revision": "worktree-76658eb15be7",
- "startedAt": "2026-12-26T20:26:34.718Z",
+ "revision": "worktree-83d33afb0874",
+ "startedAt": "2026-12-28T22:39:22.199Z",
  "trigger": "A used key is sent with another seat",
  "passCondition": "Refused, the first hold unchanged, no hold on the second seat",
  "cleanup": "every test has databases of its own, dropped when the test cluster stops",
@@ -15,12 +15,12 @@
   {
    "name": "TestF05KeyReuseWithAnotherSeatIsRefused",
    "result": "PASS",
-   "seconds": 0.41
+   "seconds": 0.43
   }
  ],
  "runs": [
   {
-   "runId": "run_wdb4rrjajime4u2j",
+   "runId": "run_rc6hr2p77qtnwqwi",
    "verdict": "INCOMPLETE",
    "notHolding": [
     "I8, Every buyer is accounted for: 2 planned, 1 settled"
@@ -41,17 +41,17 @@
      "version": 1,
      "kind": "seat.held",
      "buyer": "buyer-a",
-     "hold": "hold_pzpm2vts4u98ru7f",
-     "at": "2026-12-26T15:26:53.511898-05:00"
+     "hold": "hold_j9y6dpp82ssmvfmc",
+     "at": "2026-12-28T17:39:40.696229-05:00"
     }
    ],
    "total": 1
   },
   "check": {
    "schema": 1,
-   "runId": "run_wdb4rrjajime4u2j",
+   "runId": "run_rc6hr2p77qtnwqwi",
    "verdict": "INCOMPLETE",
-   "verifiedAt": "2026-12-26T20:26:53.637594Z",
+   "verifiedAt": "2026-12-28T22:39:40.856805Z",
    "invariants": [
     {
      "id": "I1",
@@ -165,7 +165,7 @@
        "id": "SEATS",
        "label": "The view is what was booked",
        "ok": true,
-       "detail": "booked 2354103c76bc, view 2354103c76bc, rebuilt from the log 2354103c76bc"
+       "detail": "booked e3565c734347, view e3565c734347, rebuilt from the log e3565c734347"
       },
       {
        "id": "COUNTS",
@@ -177,7 +177,7 @@
        "id": "REPLAY",
        "label": "Played from the beginning it ends at the booked seats",
        "ok": true,
-       "detail": "1 changes, booked 2354103c76bc, replayed 2354103c76bc"
+       "detail": "1 changes, booked e3565c734347, replayed e3565c734347"
       },
       {
        "id": "SEEKS",
@@ -204,7 +204,7 @@
    ],
    "unresolved": [],
    "conflictingRefs": [],
-   "seatsDigest": "2354103c76bcc4099050e64fbcf6940fcc1f4d901d4d697049713b2f90711407",
+   "seatsDigest": "e3565c73434718b39d27751fd66520105429aaeb0055755f78f350bbaa98ee98",
    "holds": 1,
    "orders": 0,
    "payments": {
@@ -230,13 +230,13 @@
      "seat": "C-07",
      "status": 201,
      "code": null,
-     "at": "2026-12-26T15:26:53.511898-05:00",
+     "at": "2026-12-28T17:39:40.696229-05:00",
      "repeated": 1
     }
    ],
    "total": 1
   },
-  "runId": "run_wdb4rrjajime4u2j",
+  "runId": "run_rc6hr2p77qtnwqwi",
   "schema": 1,
   "source": "measured",
   "test": "TestF05KeyReuseWithAnotherSeatIsRefused"

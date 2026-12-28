@@ -4,8 +4,8 @@
  "name": "events saved out of order",
  "command": "rush scenario F22",
  "source": "measured",
- "revision": "worktree-76658eb15be7",
- "startedAt": "2026-12-26T20:26:34.718Z",
+ "revision": "worktree-83d33afb0874",
+ "startedAt": "2026-12-28T22:39:22.199Z",
  "trigger": "An event with a higher number is saved first",
  "passCondition": "Both are shown once, each seat's changes in order",
  "cleanup": "every test has databases of its own, dropped when the test cluster stops",
@@ -15,12 +15,12 @@
   {
    "name": "TestF22LowerEventCommitsAfterAHigherOne",
    "result": "PASS",
-   "seconds": 5.57
+   "seconds": 3.98
   }
  ],
  "runs": [
   {
-   "runId": "run_4hgvur3jnzckcp5x",
+   "runId": "run_eswbvfhxqqhky6bx",
    "verdict": "INCOMPLETE",
    "notHolding": [
     "I8, Every buyer is accounted for: 100 planned, 2 settled"
@@ -41,8 +41,8 @@
      "version": 1,
      "kind": "seat.held",
      "buyer": "buyer-001",
-     "hold": "hold_8agp3wyahdwumtgr",
-     "at": "2026-12-26T15:27:09.97601-05:00"
+     "hold": "hold_uhkgkz5i725yrpph",
+     "at": "2026-12-28T17:39:38.976346-05:00"
     },
     {
      "n": 2,
@@ -50,17 +50,17 @@
      "version": 1,
      "kind": "seat.held",
      "buyer": "buyer-002",
-     "hold": "hold_ds4i6pxgnwwdidve",
-     "at": "2026-12-26T15:27:10.18089-05:00"
+     "hold": "hold_xr5yu7ecqs9cgrsc",
+     "at": "2026-12-28T17:39:39.426892-05:00"
     }
    ],
    "total": 2
   },
   "check": {
    "schema": 1,
-   "runId": "run_4hgvur3jnzckcp5x",
+   "runId": "run_eswbvfhxqqhky6bx",
    "verdict": "INCOMPLETE",
-   "verifiedAt": "2026-12-26T20:27:10.7108246Z",
+   "verifiedAt": "2026-12-28T22:39:40.1987074Z",
    "invariants": [
     {
      "id": "I1",
@@ -174,7 +174,7 @@
        "id": "SEATS",
        "label": "The view is what was booked",
        "ok": true,
-       "detail": "booked df00837718ee, view df00837718ee, rebuilt from the log df00837718ee"
+       "detail": "booked 7823362e7a7d, view 7823362e7a7d, rebuilt from the log 7823362e7a7d"
       },
       {
        "id": "COUNTS",
@@ -186,7 +186,7 @@
        "id": "REPLAY",
        "label": "Played from the beginning it ends at the booked seats",
        "ok": true,
-       "detail": "2 changes, booked df00837718ee, replayed df00837718ee"
+       "detail": "2 changes, booked 7823362e7a7d, replayed 7823362e7a7d"
       },
       {
        "id": "SEEKS",
@@ -213,7 +213,7 @@
    ],
    "unresolved": [],
    "conflictingRefs": [],
-   "seatsDigest": "df00837718ee8311f245a8ff2368a5b77eebb5734ad0a11be0c89b09527bd3a0",
+   "seatsDigest": "7823362e7a7dc5ab7658d11095cf76e441354f84c211ee31126a2648ba726dec",
    "holds": 2,
    "orders": 0,
    "payments": {
@@ -239,7 +239,7 @@
      "seat": "C-01",
      "status": 201,
      "code": null,
-     "at": "2026-12-26T15:27:09.97601-05:00",
+     "at": "2026-12-28T17:39:38.976346-05:00",
      "repeated": 0
     },
     {
@@ -250,13 +250,13 @@
      "seat": "C-02",
      "status": 201,
      "code": null,
-     "at": "2026-12-26T15:27:10.18089-05:00",
+     "at": "2026-12-28T17:39:39.426892-05:00",
      "repeated": 0
     }
    ],
    "total": 2
   },
-  "runId": "run_4hgvur3jnzckcp5x",
+  "runId": "run_eswbvfhxqqhky6bx",
   "schema": 1,
   "source": "measured",
   "test": "TestF22LowerEventCommitsAfterAHigherOne"

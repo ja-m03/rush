@@ -2,11 +2,11 @@
   "gate": "P05 synthetic payment provider",
   "source": "measured",
   "verdict": "passed",
-  "startedAt": "2026-12-26T19:32:34.111Z",
-  "elapsedMs": 29232,
-  "revision": "worktree-76658eb15be7",
+  "startedAt": "2026-12-28T21:46:49.970Z",
+  "elapsedMs": 30325,
+  "revision": "worktree-83d33afb0874",
   "commit": {
-    "id": "23b4a5bed5fc63a3549a51f943065996c9a94fde",
+    "id": "d75c9fb561f291b195d90e6f88d692c87d9ce2bd",
     "changed": true
   },
   "machine": {
@@ -20,7 +20,7 @@
     {
       "label": "build, and create an empty disposable stack",
       "ok": true,
-      "ms": 6933,
+      "ms": 6963,
       "detail": [
         "0001_runs.sql",
         "0002_claims.sql",
@@ -43,7 +43,7 @@
     {
       "label": "each operation sent 20 times at once",
       "ok": true,
-      "ms": 404,
+      "ms": 462,
       "detail": [
         "authorize-kept: approved",
         "authorize-given: approved",
@@ -56,7 +56,7 @@
     {
       "label": "a lost reply is resolved by looking up the same operation",
       "ok": true,
-      "ms": 13,
+      "ms": 15,
       "detail": [
         "authorize-unlucky: no reply, lookup says approved",
         "capture-unlucky: no reply, lookup says captured"
@@ -65,25 +65,25 @@
     {
       "label": "a request that timed out unprocessed is unknown, and its retry works",
       "ok": true,
-      "ms": 1044,
+      "ms": 1049,
       "detail": "no reply, lookup says not recorded, retry approved"
     },
     {
       "label": "kill the provider with 64 requests always open, then crash PostgreSQL",
       "ok": true,
-      "ms": 493,
+      "ms": 510,
       "detail": {
-        "killedProcess": 9592,
-        "answered": 105,
-        "noReply": 58,
-        "ofThoseStored": 39,
-        "ofThoseNotStored": 19
+        "killedProcess": 64288,
+        "answered": 107,
+        "noReply": 56,
+        "ofThoseStored": 36,
+        "ofThoseNotStored": 20
       }
     },
     {
       "label": "after the restart, no earlier answer changed",
       "ok": true,
-      "ms": 3204,
+      "ms": 3259,
       "detail": {
         "repeatedOperations": 9,
         "copiesEach": 20,
@@ -93,9 +93,9 @@
     {
       "label": "one effect per operation, counted by the read-only role",
       "ok": true,
-      "ms": 791,
+      "ms": 719,
       "detail": {
-        "attempts": 867,
+        "attempts": 866,
         "operations": 409,
         "authorizations": 404,
         "captures": 2,
@@ -108,7 +108,7 @@
     {
       "label": "Go tests on real PostgreSQL with the race detector",
       "ok": true,
-      "ms": 9937,
+      "ms": 10067,
       "detail": {
         "raceDetector": true,
         "tests": [
@@ -125,7 +125,7 @@
         ],
         "notes": [
           "16 copies of one operation waiting in the database at once, one authorization",
-          "12 authorizations, each ended once: map[captured:8 voided:4]",
+          "12 authorizations, each ended once: map[captured:7 voided:5]",
           "320 attempts at 8 operations left 2 authorizations and 2 settlements"
         ]
       }
@@ -133,30 +133,30 @@
     {
       "label": "six sabotaged versions are each caught",
       "ok": true,
-      "ms": 5594,
+      "ms": 6452,
       "detail": [
         {
           "sabotage": "copies of an operation do not take turns",
           "caught": true,
-          "seconds": 2.5,
+          "seconds": 3.1,
           "failed": [
             "TestDuplicatesShareOneEffect"
           ],
-          "reason": "authorize-kept: answers differ: {RunID:run_8knfgvwgmzxf89an OperationKey:authorize-kept Kind:authorize Status:unknown Reason:status 500 PaymentID: Authorization"
+          "reason": "authorize-kept: answers differ: {RunID:run_r4krn7uci7rft7b4 OperationKey:authorize-kept Kind:authorize Status:unknown Reason:status 500 PaymentID: Authorization"
         },
         {
           "sabotage": "captures and voids do not take turns",
           "caught": true,
-          "seconds": 2.6,
+          "seconds": 3.4,
           "failed": [
             "TestCaptureAndVoidExcludeEachOther"
           ],
-          "reason": "round 1: {RunID:run_g4tfc4g4zi6d9xs8 OperationKey:ending-1-0 Kind:capture Status:unknown Reason:status 500 PaymentID: AuthorizationID: EffectID: AmountMinor:0 C"
+          "reason": "round 1: {RunID:run_m5h94wuk2tewj2p4 OperationKey:ending-1-1 Kind:void Status:unknown Reason:status 500 PaymentID: AuthorizationID: EffectID: AmountMinor:0 Curr"
         },
         {
           "sabotage": "a changed request may reuse a key",
           "caught": true,
-          "seconds": 2.5,
+          "seconds": 2.8,
           "failed": [
             "TestKeyBelongsToOneRequest",
             "TestKeyBelongsToOneRequest",
@@ -170,29 +170,29 @@
         {
           "sabotage": "no reply is taken for a decline",
           "caught": true,
-          "seconds": 3,
+          "seconds": 3.2,
           "failed": [
             "TestUnclearAnswersAreUnknownNotDeclined"
           ],
-          "reason": "PUT connection dropped: got declined <nil> (), want unknown"
+          "reason": "PUT no reply in time: got declined <nil> (), want unknown"
         },
         {
           "sabotage": "a pending answer gives itself away",
           "caught": true,
-          "seconds": 1.9,
+          "seconds": 2.3,
           "failed": [
             "TestLateAnswerGoesFromPendingToFinalOnce"
           ],
-          "reason": "{RunID:run_vgxe6zjzpuw63egt OperationKey:authorize-1 Kind:authorize Status:approved Reason: PaymentID:hold-slow AuthorizationID:auth_iu2xbahqg8s7kg3c EffectID: "
+          "reason": "{RunID:run_vn3dufn4b24w63p2 OperationKey:authorize-1 Kind:authorize Status:approved Reason: PaymentID:hold-slow AuthorizationID:auth_fx42aut7ewkmasbf EffectID: "
         },
         {
           "sabotage": "a lost reply loses the effect too",
           "caught": true,
-          "seconds": 2,
+          "seconds": 2.2,
           "failed": [
             "TestLostReplyIsResolvedByLookup"
           ],
-          "reason": "authorize-1: lookup says {RunID:run_rey6n7bh7g7zttkh OperationKey:authorize-1 Kind:authorize Status:not_recorded Reason: PaymentID: AuthorizationID: EffectID: A"
+          "reason": "authorize-1: lookup says {RunID:run_r3pimtz5szxr8yh9 OperationKey:authorize-1 Kind:authorize Status:not_recorded Reason: PaymentID: AuthorizationID: EffectID: A"
         }
       ]
     }

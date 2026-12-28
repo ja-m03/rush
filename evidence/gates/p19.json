@@ -2,11 +2,11 @@
   "gate": "P19 release candidate, ready to be shown and not published",
   "source": "measured",
   "verdict": "passed",
-  "startedAt": "2026-12-26T20:47:27.438Z",
-  "elapsedMs": 171680,
-  "revision": "worktree-76658eb15be7",
+  "startedAt": "2026-12-28T23:07:09.865Z",
+  "elapsedMs": 219416,
+  "revision": "worktree-83d33afb0874",
   "commit": {
-    "id": "ffd163eb197b8f0a9b914db99d9cc3384f5f2178",
+    "id": "e103bb16445cfaac068307c4c7baae1c890d30aa",
     "changed": true
   },
   "machine": {
@@ -20,25 +20,25 @@
     {
       "label": "documents: every link, every line of code they point to, every quoted number",
       "ok": true,
-      "ms": 108,
+      "ms": 174,
       "detail": [
-        "404 links in 37 documents",
+        "394 links in 37 documents, 15 pictures",
         "34 sentences"
       ]
     },
     {
       "label": "the first screen of the README, and nothing in it that is only a promise",
       "ok": true,
-      "ms": 10,
+      "ms": 15,
       "detail": {
-        "words": 1359,
-        "top": 118
+        "words": 1122,
+        "top": 159
       }
     },
     {
       "label": "each change that the study sheet and the incident report offer does what they say",
       "ok": true,
-      "ms": 34233,
+      "ms": 54343,
       "detail": [
         {
           "change": "no lock on the seat row",
@@ -48,17 +48,17 @@
         {
           "change": "stored answers are ignored",
           "fails": "TestF04IdenticalCommandsShareOneAnswer",
-          "says": "answers differ: {status:500 replayed:false after: body:map[code:INTERNAL message:The outcome is unknown. Retry with the same key. requestId:req_z6dpww56qwnuj9ty"
+          "says": "answers differ: {status:500 replayed:false after: body:map[code:INTERNAL message:The outcome is unknown. Retry with the same key. requestId:req_fdyspmtwyqt8s9ru"
         },
         {
           "change": "every retry gets a new payment key",
           "fails": "TestProviderFaultsEndInOneCapture",
-          "says": "{CheckoutID:chk_mbzjurkj4vyj33py RunID:run_5ur738jgecis8ibp HoldID:hold_b276h33ictstsj8w SeatID:C-07 BuyerID:buyer-a Status:unresolved Settlement:unresolved Ord"
+          "says": "{CheckoutID:chk_3arfgmsqihwcquqv RunID:run_cdyn6q5qfxjizwbr HoldID:hold_ea2net99b4d3epay SeatID:C-07 BuyerID:buyer-a Status:unresolved Settlement:unresolved Ord"
         },
         {
           "change": "expiry judged by when the transaction began",
           "fails": "TestF07BlockedRequestsJudgeTheDeadlineWhenTheyGetTheRow",
-          "says": "late cancellation: {status:200 replayed:false after: body:map[commandId:cmd_mzzzpc4yfgmqjvwu decidedAt:2026-12-26T20:47:35.417948Z holdId:hold_j9zt2jtz6qcqmfci "
+          "says": "late cancellation: {status:200 replayed:false after: body:map[commandId:cmd_suhj7u55jjzs5c6z decidedAt:2026-12-28T23:07:23.089619Z holdId:hold_9zk5tbpcygxg2hzt "
         },
         {
           "change": "an order without a receipt goes unnoticed",
@@ -73,7 +73,7 @@
         {
           "change": "the copy forgets who has left",
           "fails": "TestF15PositionsSurviveLosingTheCache",
-          "says": "round 0: ticket 7 has 6 ahead from the cache, want 0 from the cache"
+          "says": "round 0: ticket 5 has 4 ahead from the cache, want 0 from the cache"
         },
         {
           "change": "the projector remembers how far it got instead of taking what is there",
@@ -88,19 +88,19 @@
         {
           "change": "a newcomer is counted as standing in front of themselves",
           "fails": "TestNewcomerKnowsHowManyAreAhead",
-          "says": "{status:201 replayed:false after: body:map[ahead:23 aheadFrom:database enqueuedAt:2026-12-26T20:47:53.628196Z requestId:req_vbedjiee9fs3s4jw runId:run_tj8dg45f4"
+          "says": "{status:201 replayed:false after: body:map[ahead:30 aheadFrom:database enqueuedAt:2026-12-28T23:07:44.867414Z requestId:req_etedcwqsc73tbs7q runId:run_snwfmt28y"
         },
         {
           "change": "plans made for empty tables are kept for the whole sale",
           "fails": "TestLongSaleCostsNoMoreThanAShortOne",
-          "says": "showing 100 events of 2740, and sending them once, read 164386"
+          "says": "queries for events ran at least 12 times, 26 times with a plan that was kept"
         }
       ]
     },
     {
       "label": "60 seconds and five minutes, gone through with the real page and the real command",
       "ok": true,
-      "ms": 29390,
+      "ms": 39479,
       "detail": {
         "minute": "47.2 s of 60, 118 words",
         "five": "275.2 s of 300, 508 words"
@@ -109,25 +109,25 @@
     {
       "label": "the candidate is made, and a changed file in it is noticed",
       "ok": true,
-      "ms": 17054,
+      "ms": 23089,
       "detail": {
         "folder": "dist\\rush-rc1",
         "files": 854,
-        "source": "worktree-76658eb15be7",
+        "source": "worktree-83d33afb0874",
         "rules": 10
       }
     },
     {
       "label": "somebody who has only the candidate: its page alone, then everything by its README",
       "ok": true,
-      "ms": 90882,
+      "ms": 102315,
       "detail": {
         "page": [
-          "2 passed (4.9s)"
+          "2 passed (4.4s)"
         ],
         "said": {
           "bootstrap": "4 tools ready",
-          "demo": "http://127.0.0.1:7337",
+          "demo": "http://127.0.0.1:15866",
           "duel": [
             "Without protection: 2 orders for one seat. The seat count said: 1 of 1 seats occupied, looks fine.",
             "With protection:    1 order for one seat, paid once. The other buyer was told it is taken."
@@ -138,12 +138,12 @@
         },
         "seconds": {
           "bootstrap": 0.1,
-          "doctor": 0.5,
-          "demo": 31.6,
-          "duel": 2.3,
-          "verify run_fapxwnitf76afeyv": 0.2,
-          "test": 20.6,
-          "down": 2.9
+          "doctor": 0.4,
+          "demo": 39.7,
+          "duel": 3.5,
+          "verify run_bzqhmx3ucb4yh6zk": 0.4,
+          "test": 26.1,
+          "down": 3.4
         },
         "made": [
           ".data",

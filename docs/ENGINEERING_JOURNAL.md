@@ -359,3 +359,17 @@ Nobody would have lost a seat. The page would have connected again and gone on w
 **What was wrong.** The film of the venue in the README did not load in Chrome. The page grew while it was being filmed, so the file began with 446 rows of a picture that is 560 high, and Chromium refuses that. The link check had only asked whether the file is there.
 
 **What was done.** The film waits until the page lies still and stops when the size changes. The document check now reads every linked PNG and refuses this fault and damaged files. It refused the old film. The new one and the other 35 pictures load in Chromium, Firefox and WebKit.
+
+### Two tests that depended on luck, and one that was right
+
+**A stopwatch in a test.** On GitHub, a request that takes 20 ms was allowed 45 and took 48.9. The test wanted to show that waiting in the generator's own line is not counted as the service's time. It now holds the only connection for 100 ms itself and compares the measured times with each other. The old test failed once in 60 runs on a computer kept busy on purpose, the new one never did.
+
+**A sabotage that slipped through.** Gate P10 lets PostgreSQL keep the plans it made for empty tables and expects a test to notice. Once it did not.
+
+- First explanation, wrong: PostgreSQL's automatic cleanup refreshed the statistics in time. With the cleanup switched off for all tables, 2 of 20 runs still missed it.
+- Second explanation, not enough: buyers who write at once make the table grow in leaps, and a large table gets a good plan. With buyers one after another, 42 of 42 runs noticed. Among the other sabotages, one of three missed it again.
+- Third explanation, right: a session that sits idle while others create many tables misses too much of their news and drops all it knows, its plans too. With such a storm of new tables in another database, the test noticed 0 of 12.
+
+The test still measures what a long sale costs. It now also asks PostgreSQL how often a kept plan was used, and that count survives. It noticed 32 of 32 times, 12 of them in the storm, and passed 32 of 32 times with the right code.
+
+**A test that was right.** In the next round a spectator got four events twice. The comment in the code called that harmless, because the page skips what it has, and the seats shown were correct. But the page also promises that every missed change arrives once. It happened when somebody read the log to its end and then joined a room that was still a little behind. The service now leaves out what a spectator already has, and `TestWhoIsAheadOfTheRoomGetsNothingTwice` makes this moment happen each time. It fails 12 times out of 12 with the old service and passed 30 out of 30 with the new one.

@@ -1,22 +1,22 @@
-smoke: 200 buyers for 80 seats, run_9n8pewiw9n8s5dwf
-  129 arrived, planned over 5.0 s, everything had ended after 2.4 s
-      73  interrupted
-      71  never started
-      41  booked
+smoke: 200 buyers for 80 seats, run_dhr9ccpewcemk3tg
+  131 arrived, planned over 5.0 s, everything had ended after 2.5 s
+      78  interrupted
+      69  never started
+      38  booked
        9  browsed
        4  seats gone
        2  declined
-  924 requests, at most 7 open at once, 0 sent again, 3 replies lost on purpose
-  cut short after 2.4 s (stopped): 71 never started, 73 interrupted. Still open then: 26 waiting, 20 shopping, 7 seats held, 0 payments
+  953 requests, at most 5 open at once, 0 sent again, 3 replies lost on purpose
+  cut short after 2.5 s (stopped): 69 never started, 78 interrupted. Still open then: 29 waiting, 20 shopping, 10 seats held, 1 payments
 
 Checked separately: INCOMPLETE
-  ok     Nobody jumped the line: tickets: 93, called: 72, numbers out of order: 0, called before somebody in front: 0, times over the limit of shoppers: 0, or of calls per second: 0, seats claimed without a valid turn: 0, counts that differ from the tickets: 0
-  FAILED Every buyer is accounted for: 200 planned, 56 finished, 73 interrupted, 71 never started, 0 dropped by the generator, 0 failed, totals add up
+  ok     Nobody jumped the line: tickets: 94, called: 65, numbers out of order: 0, called before somebody in front: 0, times over the limit of shoppers: 0, or of calls per second: 0, seats claimed without a valid turn: 0, counts that differ from the tickets: 0
+  FAILED Every buyer is accounted for: 200 planned, 53 finished, 78 interrupted, 69 never started, 0 dropped by the generator, 0 failed, totals add up
   ok     What each buyer saw is what was stored: buyers compared: 200, contradictions: 0, same input file: true
   ok     Nothing is left open: waiting: 0, shopping: 0, seats held: 0, payments under way: 0, jobs open: 0
   ok     State matches history: seats: 80, disagreements with the event history: 0
   ok     Replies match the ledger: successful replies without a matching change: 0, orders, receipts and sold seats that do not match: 0
   ok     Every decision fits the clock: reservations ended on the wrong side of their deadline: 0, refusals that were not true when decided: 0
-  ok     Every payment is accounted for: requests at the provider: 84, approved: 41, declined: 2, captured: 41, voided: 0
-  ok     Every payment attempt is on record: attempts: 84, of those repeats: 0, jobs with a gap in the log: 0, answers stored by a worker that no longer had the job: 0
-  ok     One owner per seat: orders: 41, holds granted: 53, seats: 80, buyers with two at once: 0, reservations not on their seat: 0, sold twice: 0
+  ok     Every payment is accounted for: requests at the provider: 82, approved: 40, declined: 2, captured: 40, voided: 0
+  ok     Every payment attempt is on record: attempts: 82, of those repeats: 0, jobs with a gap in the log: 0, answers stored by a worker that no longer had the job: 0
+  ok     One owner per seat: orders: 40, holds granted: 55, seats: 80, buyers with two at once: 0, reservations not on their seat: 0, sold twice: 0

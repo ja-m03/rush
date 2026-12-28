@@ -2,11 +2,11 @@
   "gate": "P04 expiry, retry and ownership",
   "source": "measured",
   "verdict": "passed",
-  "startedAt": "2026-12-26T19:29:32.077Z",
-  "elapsedMs": 181672,
-  "revision": "worktree-76658eb15be7",
+  "startedAt": "2026-12-28T21:43:44.671Z",
+  "elapsedMs": 185020,
+  "revision": "worktree-83d33afb0874",
   "commit": {
-    "id": "23b4a5bed5fc63a3549a51f943065996c9a94fde",
+    "id": "d75c9fb561f291b195d90e6f88d692c87d9ce2bd",
     "changed": true
   },
   "machine": {
@@ -20,13 +20,13 @@
     {
       "label": "build and start both databases",
       "ok": true,
-      "ms": 713,
-      "detail": "worktree-76658eb15be7"
+      "ms": 718,
+      "detail": "worktree-83d33afb0874"
     },
     {
       "label": "migrate and start the API with its sweeper",
       "ok": true,
-      "ms": 502,
+      "ms": 402,
       "detail": {
         "checkMs": 0,
         "expectedSchemaVersion": 13,
@@ -37,18 +37,18 @@
     {
       "label": "the running sweeper leaves no overdue hold behind",
       "ok": true,
-      "ms": 147,
+      "ms": 159,
       "detail": {
         "overdue": 0,
-        "expiredSoFar": 1255
+        "expiredSoFar": 1366
       }
     },
     {
       "label": "on the running service: only the owner cancels, and old keys take nothing",
       "ok": true,
-      "ms": 189,
+      "ms": 188,
       "detail": {
-        "run": "run_cupcndyxjnusaqnr",
+        "run": "run_wvtn9er8ict5hwzh",
         "story": [
           "A claims: 201",
           "B cancels A's hold: 403 NOT_HOLD_OWNER",
@@ -62,7 +62,7 @@
     {
       "label": "scenarios on real PostgreSQL with the race detector",
       "ok": true,
-      "ms": 114176,
+      "ms": 111743,
       "detail": {
         "raceDetector": true,
         "scenarios": {
@@ -103,47 +103,47 @@
           ]
         },
         "notes": [
-          "claims that found the seat free: 15, still held: 0",
-          "6 expired holds, each closed once: 1 by a sweeper, 5 by a buyer's request that got there first"
+          "6 expired holds, each closed once: 1 by a sweeper, 5 by a buyer's request that got there first",
+          "claims that found the seat free: 13, still held: 2"
         ]
       }
     },
     {
       "label": "record the measured expiry race",
       "ok": true,
-      "ms": 1,
+      "ms": 4,
       "detail": {
-        "run": "run_e273i35srm4emzqk",
+        "run": "run_x85dpn577gkf4y8v",
         "moments": 11
       }
     },
     {
       "label": "six sabotaged versions are each caught",
       "ok": true,
-      "ms": 17710,
+      "ms": 26504,
       "detail": [
         {
           "sabotage": "expiry judged by when the transaction began",
           "caught": true,
-          "seconds": 10.6,
+          "seconds": 13.8,
           "failed": [
             "TestF07BlockedRequestsJudgeTheDeadlineWhenTheyGetTheRow"
           ],
-          "reason": "late cancellation: {status:200 replayed:false after: body:map[commandId:cmd_xevtsbxcbrxepa29 decidedAt:2026-12-26T19:31:35.483328Z holdId:hold_am2bnpygt7y9w493 "
+          "reason": "late cancellation: {status:200 replayed:false after: body:map[commandId:cmd_kdunfqwu2zh4jzue decidedAt:2026-12-28T21:45:47.899653Z holdId:hold_i67rkbvfw6x75vhv "
         },
         {
           "sabotage": "a hold still counts at its exact deadline",
           "caught": true,
-          "seconds": 4.3,
+          "seconds": 5.9,
           "failed": [
             "TestDeadlineIsExactOnEveryPath"
           ],
-          "reason": "sweeper passes, 0s from the deadline: got {status:0 code: version:1} <nil>, want {status:0 code: version:2}"
+          "reason": "rival claims, 0s from the deadline: got {status:409 code:SEAT_UNAVAILABLE version:1} <nil>, want {status:201 code: version:3}"
         },
         {
           "sabotage": "the sweeper trusts its earlier look",
           "caught": true,
-          "seconds": 9.8,
+          "seconds": 14.8,
           "failed": [
             "TestF08SweepersAndNewBuyerRaceForAnExpiredHold"
           ],
@@ -152,29 +152,29 @@
         {
           "sabotage": "anybody may cancel a hold",
           "caught": true,
-          "seconds": 7.2,
+          "seconds": 12.3,
           "failed": [
             "TestOnlyTheOwnerCancels"
           ],
-          "reason": "another buyer: {status:200 replayed:false after: body:map[commandId:cmd_4fvk5th9475zntei decidedAt:2026-12-26T19:31:35.930424Z holdId:hold_23y8yhrmk44na7ch requ"
+          "reason": "another buyer: {status:200 replayed:false after: body:map[commandId:cmd_w74ij63m2di4b5e5 decidedAt:2026-12-28T21:45:51.181897Z holdId:hold_fr3r2crews328phb requ"
         },
         {
           "sabotage": "two seats locked in the order asked for",
           "caught": true,
-          "seconds": 9.6,
+          "seconds": 14,
           "failed": [
             "TestSwappingExpiredSeatsDoesNotDeadlock"
           ],
-          "reason": "request 0: {status:500 replayed:false after: body:map[code:INTERNAL message:The outcome is unknown. Retry with the same key. requestId:req_e7m25d92gwdfbyc4 retr"
+          "reason": "request 0: {status:500 replayed:false after: body:map[code:INTERNAL message:The outcome is unknown. Retry with the same key. requestId:req_mnvxssbd8yhwu9ab retr"
         },
         {
           "sabotage": "an overdue hold elsewhere still blocks its buyer",
           "caught": true,
-          "seconds": 7.2,
+          "seconds": 9,
           "failed": [
             "TestSwappingExpiredSeatsDoesNotDeadlock"
           ],
-          "reason": "request 0: {status:409 replayed:false after: body:map[code:BUYER_HAS_ACTIVE_HOLD commandId:cmd_tenwshiknji9ubsg decidedAt:2026-12-26T19:31:42.847538Z message:Th"
+          "reason": "request 0: {status:409 replayed:false after: body:map[code:BUYER_HAS_ACTIVE_HOLD commandId:cmd_vzd59a3djm94dcd9 decidedAt:2026-12-28T21:46:00.563484Z message:Th"
         }
       ]
     }

@@ -4,8 +4,8 @@
  "name": "forced race on the unprotected copy",
  "command": "rush scenario F01",
  "source": "measured",
- "revision": "worktree-76658eb15be7",
- "startedAt": "2026-12-26T20:26:34.718Z",
+ "revision": "worktree-83d33afb0874",
+ "startedAt": "2026-12-28T22:39:22.199Z",
  "trigger": "Both buyers read C-07 before either writes, held together by a barrier",
  "passCondition": "Two receipts, and every checker reports the oversell although one seat is occupied",
  "cleanup": "every test has databases of its own, dropped when the test cluster stops; a disposable stack with its own ports and storage, deleted at the end",
@@ -15,19 +15,19 @@
   {
    "name": "TestF01ForcedRaceIssuesTwoReceipts",
    "result": "PASS",
-   "seconds": 2.79
+   "seconds": 2.73
   }
  ],
  "processes": {
   "ok": true,
   "runs": [
-   "run_gv5r6vus8y5zdq9g"
+   "run_vhag3wxjukaf3xx2"
   ],
   "verdict": "OVERSOLD",
   "expected": "OVERSOLD",
   "receipts": [
-   "ord_kj84rzkqv2zd6422",
-   "ord_rypschypm55zib8z"
+   "ord_4vk7yx5cuj3qjzak",
+   "ord_nxg7szz6gspgftbw"
   ],
   "seatCountAlone": "1 of 1 seats occupied, looks fine",
   "failing": [
@@ -41,21 +41,21 @@
   "trace": [
    {
     "seq": 1,
-    "atUs": 69,
+    "atUs": 70,
     "clock": "client",
     "kind": "read.sent",
     "buyerId": "buyer-a"
    },
    {
     "seq": 2,
-    "atUs": 235,
+    "atUs": 119,
     "clock": "client",
     "kind": "read.sent",
     "buyerId": "buyer-b"
    },
    {
     "seq": 3,
-    "atUs": 2822,
+    "atUs": 2551,
     "clock": "client",
     "kind": "read.returned",
     "buyerId": "buyer-b",
@@ -63,7 +63,7 @@
    },
    {
     "seq": 4,
-    "atUs": 3167,
+    "atUs": 3014,
     "clock": "client",
     "kind": "read.returned",
     "buyerId": "buyer-a",
@@ -71,60 +71,60 @@
    },
    {
     "seq": 5,
-    "atUs": 3175,
+    "atUs": 3019,
     "clock": "client",
     "kind": "barrier.released",
     "buyerId": "buyer-a"
    },
    {
     "seq": 6,
-    "atUs": 3182,
+    "atUs": 3037,
     "clock": "client",
     "kind": "write.sent",
     "buyerId": "buyer-a",
-    "ref": "ord_kj84rzkqv2zd6422"
+    "ref": "ord_4vk7yx5cuj3qjzak"
    },
    {
     "seq": 7,
-    "atUs": 3193,
+    "atUs": 3044,
     "clock": "client",
     "kind": "barrier.released",
     "buyerId": "buyer-b"
    },
    {
     "seq": 8,
-    "atUs": 3197,
+    "atUs": 3050,
     "clock": "client",
     "kind": "write.sent",
     "buyerId": "buyer-b",
-    "ref": "ord_rypschypm55zib8z"
+    "ref": "ord_nxg7szz6gspgftbw"
    },
    {
     "seq": 9,
-    "atUs": 7466,
+    "atUs": 6312,
     "clock": "client",
     "kind": "reply.received",
     "buyerId": "buyer-b",
     "outcome": "confirmed",
-    "ref": "ord_rypschypm55zib8z"
+    "ref": "ord_nxg7szz6gspgftbw"
    },
    {
     "seq": 10,
-    "atUs": 8467,
+    "atUs": 7232,
     "clock": "client",
     "kind": "reply.received",
     "buyerId": "buyer-a",
     "outcome": "confirmed",
-    "ref": "ord_kj84rzkqv2zd6422"
+    "ref": "ord_4vk7yx5cuj3qjzak"
    },
    {
     "seq": 11,
-    "atUs": 14692,
+    "atUs": 12163,
     "clock": "client",
     "kind": "seat.final",
     "seatState": "CONFIRMED",
     "seatVersion": 2,
-    "ref": "ord_kj84rzkqv2zd6422"
+    "ref": "ord_4vk7yx5cuj3qjzak"
    }
   ]
  },

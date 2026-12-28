@@ -4,11 +4,11 @@
   "name": "audience-show",
   "scene": "crowd",
   "source": "measured",
-  "runId": "run_aeu9eeyrq2nhu8r6",
+  "runId": "run_6uegeqpjgk5zx7y8",
   "event": "Night Service · Brooklyn",
   "venue": "Pier 09",
-  "revision": "worktree-76658eb15be7",
-  "recordedAt": "2026-12-26T19:53:55.8261421Z",
+  "revision": "worktree-83d33afb0874",
+  "recordedAt": "2026-12-28T22:15:18.4945224Z",
   "manifest": {
     "id": "show",
     "sha256": "626b0371b09c09c803ad98dddb6b1d98628683efa7b7635dc251ec38a962ee09",
@@ -16,235 +16,235 @@
   },
   "expected": "ONE_WINNER",
   "verdict": "ONE_WINNER",
-  "verifiedAt": "2026-12-26T19:54:22.51556Z",
+  "verifiedAt": "2026-12-28T22:15:45.2191704Z",
   "stream": {
-    "startedAt": "2026-12-26T19:53:55.649362Z",
-    "elapsedMs": 21835,
-    "cursor": "2937",
+    "startedAt": "2026-12-28T22:15:18.298623Z",
+    "elapsedMs": 21271,
+    "cursor": "2906",
     "seats": 1000,
     "counts": {
-      "available": 114,
+      "available": 124,
       "held": 0,
       "paying": 0,
-      "sold": 886,
-      "claims": 1009
+      "sold": 876,
+      "claims": 999
     },
-    "digest": "05e396622713bce21643fa4c0ba040201231fc8e2a07e4fe571754b2d05b00fa",
+    "digest": "4c368f3bad8f255beb184c34d4f6ddfc5d7d44f9f799b61d11000298fb9f8cfd",
     "chunks": [
       {
         "path": "stream/000.json",
         "after": "0",
         "through": "500",
-        "fromMs": 517,
-        "digest": "7abced7560a2ba5e5cee082fa74bfafc3e947d982d72cc7a9682e4d39ce80afe"
+        "fromMs": 537,
+        "digest": "ed5daa84c2e615fdb75a2d04d9eefebc893d0be42eef8630fb3b600a7a94bd7c"
       },
       {
         "path": "stream/001.json",
         "after": "500",
         "through": "1000",
-        "fromMs": 2908,
-        "digest": "99abffe4ce650e33a28f786131224b2a34a0299ccecf02f612cb6a9ce0289863"
+        "fromMs": 2895,
+        "digest": "6c90d07854958c6df4f54b7c4ddeb9497b407286fdf96a8b451b488ad95dcd18"
       },
       {
         "path": "stream/002.json",
         "after": "1000",
         "through": "1500",
-        "fromMs": 5390,
-        "digest": "a7afaea3b8f4d6097f8f860e6da495f897acd015623c8062a13e42c8ba1eaf3c"
+        "fromMs": 5375,
+        "digest": "ba8163beb476bb54477a4a4ff993cb50e7d10c3a90bb45be92d2338ce1c8f29d"
       },
       {
         "path": "stream/003.json",
         "after": "1500",
         "through": "2000",
-        "fromMs": 8279,
-        "digest": "132133b913605b201b8165af84fa50a7a7afd8d3b08e20ceda87c848990d01f8"
+        "fromMs": 8232,
+        "digest": "4504a1dab7575755f1a0887639aa387b64bd75a871bc9aa13eab1249749df944"
       },
       {
         "path": "stream/004.json",
         "after": "2000",
         "through": "2500",
-        "fromMs": 11140,
-        "digest": "0cb923948871198c8a61f827049cf9880b264374e70cf43cb5885d4dbf917fec"
+        "fromMs": 11234,
+        "digest": "cd82f4a4e4b1ea71074ec8a35a228344a12c272e90e70e9659c50a349099b1c1"
       },
       {
         "path": "stream/005.json",
         "after": "2500",
-        "through": "2937",
-        "fromMs": 14699,
-        "digest": "05e396622713bce21643fa4c0ba040201231fc8e2a07e4fe571754b2d05b00fa"
+        "through": "2906",
+        "fromMs": 14836,
+        "digest": "4c368f3bad8f255beb184c34d4f6ddfc5d7d44f9f799b61d11000298fb9f8cfd"
       }
     ]
   },
   "files": [
     {
       "path": "explanation.txt",
-      "bytes": 1833,
-      "sha256": "abaaa895097db540a3662ae8ffcecb33df90e4b2a8f6b0ffb2a24d0d56563be8"
+      "bytes": 1832,
+      "sha256": "822e85f0270e805c7d87432418454a23ae6d963e575dcfb4b95b3f18a7cd2d32"
     },
     {
       "path": "report.json",
       "bytes": 2833,
-      "sha256": "6e2b17eb8c1636cf47c0a1ebb5023bc0869554b765636e513b53837ac14365a4"
+      "sha256": "b65d7c922e5e41e7f7e20d57d15e82f7a796782a710fa7ad9b8ab4736ee71e8c"
     },
     {
       "path": "seats/A.json",
-      "bytes": 191624,
-      "sha256": "99453cd124b69663d70421ce3f0eb617de3f60fb1c7751eb56d4cccdeb068d27"
+      "bytes": 192324,
+      "sha256": "77026df9624046d3e1ac2db4290a08b38abf50bcc524fce4249fda41889b7101"
     },
     {
       "path": "seats/B.json",
-      "bytes": 213892,
-      "sha256": "25278b2aa9b5cd199c744a1f7a1e290885f76a5638fb8b6a77b42edf96f97e98"
+      "bytes": 212022,
+      "sha256": "010c7a344ba11175575db0ae7c9d21752bb4b88d84ca7605f27718253af25fe9"
     },
     {
       "path": "seats/C.json",
-      "bytes": 202744,
-      "sha256": "f6cc73eda9d2e78e69f7eb2a0d932e9b618915273767f07678b02be61294bfac"
+      "bytes": 205168,
+      "sha256": "6f997b6ea4d1ebbc1ff1501deb9a176ef612e8f51b5ea7aef6541ef6a68096f8"
     },
     {
       "path": "seats/D.json",
-      "bytes": 200932,
-      "sha256": "ad3ed76fd8f8db8ebbdd2314d960fb597d96067325fe0a85d71947ee15b92d21"
+      "bytes": 194752,
+      "sha256": "17cd4e122a3ea2ec7ecca86c46cf1dbc2811f3064242cb7117f76a0b30b98060"
     },
     {
       "path": "seats/E.json",
-      "bytes": 174433,
-      "sha256": "e9376db198c7281bbabab86be1af8f1521a4cfa725b9db8b2cae7a725f2c7eba"
+      "bytes": 174357,
+      "sha256": "57743b66396b94a1f9586c11b88cbe8d9538141978b8f0159858e6424ce21f8a"
     },
     {
       "path": "seats/F.json",
-      "bytes": 122551,
-      "sha256": "dda8869a761713ae70b6e77ac025d86a9c0c725cf43bf8b98bd2df9091e9ffd1"
+      "bytes": 118194,
+      "sha256": "9c6239f0156a681039e3fb27503ee80d9b1b9a791153a51eb400b5d478b8f4b0"
     },
     {
       "path": "seats/G.json",
-      "bytes": 88887,
-      "sha256": "3b97ca45975b8d525a77bd20099655002a45de5d14f08b2f0e660ec4af8a6780"
+      "bytes": 95260,
+      "sha256": "52dd882cd7b0e32bca8375dc4e7e712e9fd7d3b4c9c8bdd76700f69a131a227e"
     },
     {
       "path": "seats/H.json",
-      "bytes": 105253,
-      "sha256": "bb2c5b426fe529ddbde1769a2117372739ddd5a7f69ee1ecd14c870ca977225c"
+      "bytes": 99898,
+      "sha256": "5d881905201d50c7d974140be00ca2916348005f52f0c5e5f445ba5b3fd80e9b"
     },
     {
       "path": "seats/I.json",
-      "bytes": 102958,
-      "sha256": "33eb8aa7e8f39b0e6c469c0e288bd65559ab131f0693429bb8a798e66de121b8"
+      "bytes": 105103,
+      "sha256": "cd741b84c644002b21c356f2a939d7beced8618062aaf0acf266e364e140e749"
     },
     {
       "path": "seats/J.json",
-      "bytes": 110233,
-      "sha256": "c57df90215d4ffb77d1076440b9af7c3656a6785e0f99395005ec0a4a32a1c12"
+      "bytes": 112478,
+      "sha256": "77aef5a043d8cad22701d72dda50ce22857126402ce0145206b0e9e3f210f962"
     },
     {
       "path": "seats/K.json",
-      "bytes": 119455,
-      "sha256": "d7292d1138b93fc920d4f92d5ee2eb12e6094696be55ae57574b9a7058ebf5f7"
+      "bytes": 115685,
+      "sha256": "0f6687fb89759f5c5d0566020b0c40ac86c7e4cdc0b3b7f52c5f5e4595726cea"
     },
     {
       "path": "seats/L.json",
-      "bytes": 106290,
-      "sha256": "a389ece5669dec12c00a70559d63d66ad28275a4ba4608de1665307e57474435"
+      "bytes": 102329,
+      "sha256": "750c21b012a162aec696dd9110079e3510e2c1944a995edf2a8f2c343a8730d0"
     },
     {
       "path": "seats/M.json",
-      "bytes": 101077,
-      "sha256": "8d69bf880904aed18615cc541a79c5d1fea5f6585db796511b3f1902cb35e5ca"
+      "bytes": 101122,
+      "sha256": "51cbb6afe76850e4abefdb1368304f2e06b4e4d69d3ee87f3c31b3af560ee6ab"
     },
     {
       "path": "seats/N.json",
-      "bytes": 90821,
-      "sha256": "fd8bc1fb25ab524031478522059d9c2628e54c80ac098caa343ae759378d7f4f"
+      "bytes": 96487,
+      "sha256": "4cddaa640e39d6069bd19bdb866824d96927957d928c511bc4169fb0ba367a95"
     },
     {
       "path": "seats/O.json",
-      "bytes": 109573,
-      "sha256": "7aee4b7815936d36ac5358b6f106ae0a59d75a39bf7db3cc82c6177bcb489cc4"
+      "bytes": 107084,
+      "sha256": "e4730c3cdbc8f748a1d49bf2300a852b1495af0d7dc10717dac42e9ccac33ea1"
     },
     {
       "path": "seats/P.json",
-      "bytes": 113049,
-      "sha256": "03ea4342e56a79f5804be0a91eff57729088fe06ed70743c6f0c0e60cc70a644"
+      "bytes": 112054,
+      "sha256": "f918809530ded9fd646781064d604c7859a54152e573196b96598d1f7e07e96f"
     },
     {
       "path": "seats/Q.json",
-      "bytes": 108128,
-      "sha256": "81c13e3f914bd000361bf1c4ba885c52cede41478e5683ffcd26347c60b6249d"
+      "bytes": 104072,
+      "sha256": "4eab345d08407f98e4f3c72af58fd4be77574f987cc079bfd9e040c8c6d6626d"
     },
     {
       "path": "seats/R.json",
-      "bytes": 113480,
-      "sha256": "ff96c0426ef88b3070f77e17a29fbfde43845d664fabe31a8318ac9a8d04079f"
+      "bytes": 112522,
+      "sha256": "bfa2ee74c07524e9cc805e6ef303eb0201644869848640351b20533a9fd0d22a"
     },
     {
       "path": "seats/S.json",
-      "bytes": 109300,
-      "sha256": "49c49846c0ca5c06fb0ed4ef1667cef13ca8f7f4beafcec62c0e4e3d7656269b"
+      "bytes": 106178,
+      "sha256": "5319befe24648f4950435b3197624823191021a1685272db628561a927dc6669"
     },
     {
       "path": "seats/T.json",
-      "bytes": 110302,
-      "sha256": "da9115eb055ca5d26969f24ce93e0136757c3161dc8d0b95d61a6e01b3e337c8"
+      "bytes": 109348,
+      "sha256": "1f3c3f8bb91ce6182dc9357a23193eca9716ceac85e588509de38b2f6070a465"
     },
     {
       "path": "seats/U.json",
-      "bytes": 100464,
-      "sha256": "841c97d561e148b708f9af10d58e1fd4bc37e7226cc3461f8f611421e4de1b17"
+      "bytes": 96314,
+      "sha256": "5d432dad16145330ce8c819d0e5f91c0d14eb9f283d8b11b72dc621c1027850e"
     },
     {
       "path": "seats/V.json",
-      "bytes": 110564,
-      "sha256": "e8a10f2f282ada1c5d5bab1ad698dcabf277fc662c92e4fb6449a6864db9b449"
+      "bytes": 106723,
+      "sha256": "3d24078c9b145a5a09c76b519181c5f41f19ecaa17dfac6fe0faf2294f6a56d7"
     },
     {
       "path": "seats/W.json",
-      "bytes": 102294,
-      "sha256": "966fd8ec7ff0ac7c0a449579679f923783eea4bed29f970bb7a05a3c97c8931b"
+      "bytes": 102640,
+      "sha256": "74a37f431bcf8bb9333b0b5749f72452de00330a4b7ec729da27c123aff2adda"
     },
     {
       "path": "seats/X.json",
-      "bytes": 113700,
-      "sha256": "2c47c3d50deba5ec957bf3457cdf4a48ea2d59c65572d3fd67d3b0bd9dcbff53"
+      "bytes": 113575,
+      "sha256": "a1b6a5d5e008ddf63d9340fe13aa26a15a9af6130a87ef566245907000950e5c"
     },
     {
       "path": "seats/Y.json",
-      "bytes": 93119,
-      "sha256": "5329c90778dd38eba213bee5264aa123b8a11b6ab380650b1990bfdd1d198725"
+      "bytes": 104739,
+      "sha256": "750ecba67806babae4b07169b3da94817f66317503b44f81b12090a37e15a87e"
     },
     {
       "path": "stream/000.json",
-      "bytes": 210931,
-      "sha256": "a2cd78178c60f38340a84baa604a49354541460432d431b99e93897d29398461"
+      "bytes": 210906,
+      "sha256": "acf307e0d1566d2580973dbcf6de6bf8bbc7a9dd0c679b11e4975acfa00512b3"
     },
     {
       "path": "stream/001.json",
-      "bytes": 219600,
-      "sha256": "6233c34938fc9d360f9a8b5dea861ed2afd5be1abd837efee6693fafd3b209be"
+      "bytes": 219654,
+      "sha256": "2c9e2f8474ff6cedf766591180280c5318d1d50a2996cc7907fb62a8b47cf32d"
     },
     {
       "path": "stream/002.json",
-      "bytes": 227360,
-      "sha256": "8f1f050bd864c4bfbb3ed7b42ff890cb9d3dc3fd38dd17cb76535cedacf32860"
+      "bytes": 227486,
+      "sha256": "cbe3439a7a4ec47a167c255f696d7839375783dc3c01684562f7a7fd20d1d673"
     },
     {
       "path": "stream/003.json",
-      "bytes": 235005,
-      "sha256": "180553cfaddb7399e0c1698783f621206d8190793ba1f53fe1498784f8591c81"
+      "bytes": 234736,
+      "sha256": "bb03d03ad87a4e02907a3bcf8e21d034385a8dfa2fc10bfeae9758de075d1a9c"
     },
     {
       "path": "stream/004.json",
-      "bytes": 242170,
-      "sha256": "726d86b73ff1036c9b824447aeba4b4d43c2c72209b85bcdb98da33d0c4e0037"
+      "bytes": 242062,
+      "sha256": "d10dc21facf98f4b2493a684eec0120dcfb840ed59d01aed2bd63c28000d0b30"
     },
     {
       "path": "stream/005.json",
-      "bytes": 228762,
-      "sha256": "bf3eb199052e4f253578dc64004fedd9666fc808b76eee79402ea7b3fcf33712"
+      "bytes": 219211,
+      "sha256": "09307996292a2b8622b29a9b467e299e01f13bea2d840c6ccb010342c9543b49"
     },
     {
       "path": "trace.json",
-      "bytes": 278198,
-      "sha256": "1af51c18ff59f30e670362f746058e5d15411c0fc897dc460f3c376e04764f1c"
+      "bytes": 278141,
+      "sha256": "dd104414a74e976821d55b1d89e0a5060b233e7c1795c8294e541148c1fd12fb"
     }
   ]
 }

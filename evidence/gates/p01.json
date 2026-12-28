@@ -2,11 +2,11 @@
   "gate": "P01 undeniable bug",
   "source": "measured",
   "verdict": "passed",
-  "startedAt": "2026-12-26T19:22:56.799Z",
-  "elapsedMs": 5476,
-  "revision": "worktree-76658eb15be7",
+  "startedAt": "2026-12-28T21:37:47.903Z",
+  "elapsedMs": 2481,
+  "revision": "worktree-83d33afb0874",
   "commit": {
-    "id": "23b4a5bed5fc63a3549a51f943065996c9a94fde",
+    "id": "d75c9fb561f291b195d90e6f88d692c87d9ce2bd",
     "changed": true
   },
   "machine": {
@@ -20,23 +20,23 @@
     {
       "label": "build and start PostgreSQL",
       "ok": true,
-      "ms": 3123,
-      "detail": "worktree-76658eb15be7"
+      "ms": 652,
+      "detail": "worktree-83d33afb0874"
     },
     {
       "label": "create the separate experiment database",
       "ok": true,
-      "ms": 620
+      "ms": 459
     },
     {
       "label": "three separate checkers exit 1 and name both receipts",
       "ok": true,
-      "ms": 816,
+      "ms": 526,
       "detail": {
-        "runId": "run_s88fw2vpqxnuuvi6",
+        "runId": "run_rcbug545tus3fy4a",
         "orders": [
-          "ord_saungi8qe8t69yzq",
-          "ord_wam5dgd2mjzqz43g"
+          "ord_jax4arkz8b5s6mwm",
+          "ord_pzsi3yunpg64dqw8"
         ],
         "seatCountAlone": "1 of 1 seats occupied, looks fine"
       }
@@ -44,7 +44,7 @@
     {
       "label": "a recording with one reply removed exits 2, not 1",
       "ok": true,
-      "ms": 37,
+      "ms": 31,
       "detail": [
         "no reply recorded for buyer-b"
       ]
@@ -52,7 +52,7 @@
     {
       "label": "300 races without a barrier, counted as they fell",
       "ok": true,
-      "ms": 876,
+      "ms": 809,
       "detail": {
         "INCOMPLETE": 0,
         "ONE_WINNER": 0,

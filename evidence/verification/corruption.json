@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "source": "damaged copies, made on purpose. Nothing in here is a result of RUSH",
- "revision": "worktree-76658eb15be7",
+ "revision": "worktree-83d33afb0874",
  "control": [
   {
    "what": "the crowd's sale, after a database crash, with its journal and its earlier state",
@@ -45,7 +45,7 @@
    "noticed": true,
    "exitCode": 2,
    "wanted": 2,
-   "reason": "{\"schema\":1,\"clean\":1,\"notClean\":[{\"runId\":\"run_u8ubcsk4nj8qnuks\",\"profile\":\"smoke\",\"verdict\":\"INCOMPLETE\",\"broken\":[\"I8 Every buyer is accounted for: 200 planned, 178 settled\"],\"unresolved\":[]}],\"notLookedAt\":0}",
+   "reason": "{\"schema\":1,\"clean\":1,\"notClean\":[{\"runId\":\"run_3pkpkcey8z3jw5jr\",\"profile\":\"smoke\",\"verdict\":\"INCOMPLETE\",\"broken\":[\"I8 Every buyer is accounted for: 200 planned, 181 settled\"],\"unresolved\":[]}],\"notLookedAt\":0}",
    "alsoFailing": 0
   },
   {
@@ -54,7 +54,7 @@
    "noticed": true,
    "exitCode": 2,
    "wanted": 2,
-   "reason": "I6 Every payment attempt is on record: attempts: 153, of those repeats: 2, jobs with a gap in the log: 1, answers stored by a worker that no longer had the job: 1",
+   "reason": "I6 Every payment attempt is on record: attempts: 159, of those repeats: 6, jobs with a gap in the log: 1, answers stored by a worker that no longer had the job: 1",
    "alsoFailing": 0
   },
   {
@@ -63,7 +63,7 @@
    "noticed": true,
    "exitCode": 2,
    "wanted": 2,
-   "reason": "I6 What was there before is still there: gone or changed: ord_24j5ezpsgejn4q55 C-33 buyer-065 hold_6bejz8f5xaud6g3w auth_h6jz659ejh63n4i9",
+   "reason": "I6 What was there before is still there: gone or changed: ord_23wrje8xmbrvazer C-37 buyer-016 hold_kdussie6ss57sxsn auth_akgrxzzfhxcf2duu",
    "alsoFailing": 1
   },
   {
@@ -81,7 +81,7 @@
    "noticed": true,
    "exitCode": 2,
    "wanted": 2,
-   "reason": "I3 What each buyer saw is what was stored: buyers compared: 200, contradictions: 1 (buyer-001 said booked: holds the receipt ord_zzzzzzzzzzzzzzzz for C-35, stored are [ord_uvtyvr6q2xaa49gy C-35] and a hold that is CONFIRMED), same input file: true",
+   "reason": "I3 What each buyer saw is what was stored: buyers compared: 200, contradictions: 1 (buyer-001 said booked: holds the receipt ord_zzzzzzzzzzzzzzzz for C-35, stored are [ord_t4bmaqfjasu98w4k C-35] and a hold that is CONFIRMED), same input file: true",
    "alsoFailing": 0
   },
   {
@@ -126,7 +126,7 @@
    "noticed": true,
    "exitCode": 2,
    "wanted": 2,
-   "reason": "I5 Nobody jumped the line: tickets: 178, called: 176, numbers out of order: 2, called before somebody in front: 0, times over the limit of shoppers: 0, or of calls per second: 0, seats claimed without a valid turn: 0, counts that differ from the tickets: 0",
+   "reason": "I5 Nobody jumped the line: tickets: 181, called: 177, numbers out of order: 2, called before somebody in front: 0, times over the limit of shoppers: 0, or of calls per second: 0, seats claimed without a valid turn: 0, counts that differ from the tickets: 0",
    "alsoFailing": 1
   },
   {
@@ -135,7 +135,7 @@
    "noticed": true,
    "exitCode": 2,
    "wanted": 2,
-   "reason": "I3 What each buyer saw is what was stored: buyers compared: 200, contradictions: 2 (buyer-002 said browsed: never heard of the stored order [ord_24j5ezpsgejn4q55 C-33]; buyer-065 said booked: holds the receipt ord_24j5ezpsgejn4q55 for C-33, stored are [] and a hold that is CONFIRMED), same input fil",
+   "reason": "I3 What each buyer saw is what was stored: buyers compared: 200, contradictions: 2 (buyer-002 said browsed: never heard of the stored order [ord_23wrje8xmbrvazer C-37]; buyer-016 said booked: holds the receipt ord_23wrje8xmbrvazer for C-37, stored are [] and a hold that is CONFIRMED), same input fil",
    "alsoFailing": 2
   },
   {
@@ -144,7 +144,7 @@
    "noticed": true,
    "exitCode": 2,
    "wanted": 2,
-   "reason": "I4 Every payment is accounted for: booking and provider remember chk_s7c9eizx7j64qjt5 differently; ord_ekrs56av6h6ek8sb has 0 captures, wanted 1",
+   "reason": "I4 Every payment is accounted for: booking and provider remember chk_fje3jwxb24wkstwf differently; ord_54zvrzqw9fu4ejzc has 0 captures, wanted 1",
    "alsoFailing": 1
   },
   {
@@ -153,15 +153,15 @@
    "noticed": true,
    "exitCode": 2,
    "wanted": 2,
-   "reason": "I4 Every payment is accounted for: chk_2fktnr2gwp45iqz7 is unresolved and needs attention",
+   "reason": "I4 Every payment is accounted for: chk_2n96y9tx233mm7ej is unresolved and needs attention",
    "alsoFailing": 0,
    "named": [
     {
-     "operation": "chk_2fktnr2gwp45iqz7:capture",
-     "checkoutId": "chk_2fktnr2gwp45iqz7",
-     "seatId": "D-13",
-     "buyerId": "buyer-095",
-     "orderId": "ord_qm9ax8b5bq4x8bgt",
+     "operation": "chk_2n96y9tx233mm7ej:capture",
+     "checkoutId": "chk_2n96y9tx233mm7ej",
+     "seatId": "C-06",
+     "buyerId": "buyer-085",
+     "orderId": "ord_4ksu6wv44u6a9rqa",
      "state": "given_up",
      "attempts": 1,
      "lastError": "no answer"
@@ -183,7 +183,7 @@
    "noticed": true,
    "exitCode": 1,
    "wanted": 1,
-   "reason": "I2 One owner per seat: orders: 75, holds granted: 93, seats: 80, buyers with two at once: 0, reservations not on their seat: 0, sold twice: 1",
+   "reason": "I2 One owner per seat: orders: 76, holds granted: 94, seats: 80, buyers with two at once: 0, reservations not on their seat: 0, sold twice: 1",
    "alsoFailing": 1
   },
   {
@@ -192,7 +192,7 @@
    "noticed": true,
    "exitCode": 2,
    "wanted": 2,
-   "reason": "FILES Every file is as it was: stream/000.json has 70127 bytes instead of 87659",
+   "reason": "FILES Every file is as it was: stream/000.json has 72877 bytes instead of 91097",
    "alsoFailing": 0
   },
   {
@@ -228,7 +228,7 @@
    "noticed": true,
    "exitCode": 1,
    "wanted": 1,
-   "reason": "{\"distinctOrders\":2,\"repeatedReplies\":0,\"runId\":\"run_q3t8qfrn5hsegcp2\",\"seatId\":\"C-07\",\"source\":\"fixture\",\"verdict\":\"OVERSOLD\"}",
+   "reason": "{\"distinctOrders\":2,\"repeatedReplies\":0,\"runId\":\"run_agdtj2rddri867ra\",\"seatId\":\"C-07\",\"source\":\"fixture\",\"verdict\":\"OVERSOLD\"}",
    "alsoFailing": 0
   },
   {
@@ -237,7 +237,7 @@
    "noticed": true,
    "exitCode": 1,
    "wanted": 1,
-   "reason": "{\"distinctOrders\":2,\"repeatedReplies\":0,\"runId\":\"run_s88fw2vpqxnuuvi6\",\"seatId\":\"C-07\",\"source\":\"measured\",\"verdict\":\"OVERSOLD\"}",
+   "reason": "{\"distinctOrders\":2,\"repeatedReplies\":0,\"runId\":\"run_rcbug545tus3fy4a\",\"seatId\":\"C-07\",\"source\":\"measured\",\"verdict\":\"OVERSOLD\"}",
    "alsoFailing": 0
   },
   {
@@ -246,7 +246,7 @@
    "noticed": true,
    "exitCode": 2,
    "wanted": 2,
-   "reason": "I7 The log has no gaps: 263 entries, numbered 1 to 264, the view stands at 264",
+   "reason": "I7 The log has no gaps: 266 entries, numbered 1 to 267, the view stands at 267",
    "alsoFailing": 4
   }
  ]

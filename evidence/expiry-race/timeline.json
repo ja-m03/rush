@@ -1,6 +1,6 @@
 {
   "clock": "PostgreSQL clock_timestamp()",
-  "deadline": "2026-12-26T19:31:06.760824Z",
+  "deadline": "2026-12-28T21:45:17.828175Z",
   "moments": [
     {
       "atMs": -3000,
@@ -11,15 +11,15 @@
       "what": "Seat version 1: seat.held, AVAILABLE to HELD, Mara"
     },
     {
-      "atMs": -2944.495,
+      "atMs": -2919.944,
       "what": "The test locks the seat row from outside"
     },
     {
-      "atMs": -2942.255,
+      "atMs": -2917.506,
       "what": "Mara asks to cancel the hold and waits for the row"
     },
     {
-      "atMs": -2874.272,
+      "atMs": -2732.355,
       "what": "Jonah asks to claim C-07 and waits for the row"
     },
     {
@@ -27,28 +27,28 @@
       "what": "The deadline passes. Both requests are still waiting"
     },
     {
-      "atMs": 101.335,
+      "atMs": 101.559,
       "what": "The test lets the row go"
     },
     {
-      "atMs": 115.687,
+      "atMs": 107.951,
       "what": "Mara's request to cancel the hold is decided: 410 HOLD_EXPIRED"
     },
     {
-      "atMs": 115.687,
+      "atMs": 107.951,
       "what": "Seat version 2: hold.expired, HELD to AVAILABLE, Mara"
     },
     {
-      "atMs": 159.02,
+      "atMs": 154.541,
       "what": "Jonah's request to claim C-07 is decided: 201 "
     },
     {
-      "atMs": 159.02,
+      "atMs": 154.541,
       "what": "Seat version 3: seat.held, AVAILABLE to HELD, Jonah"
     }
   ],
-  "runId": "run_e273i35srm4emzqk",
+  "runId": "run_x85dpn577gkf4y8v",
   "scenario": "F07",
   "source": "measured",
-  "revision": "worktree-76658eb15be7"
+  "revision": "worktree-83d33afb0874"
 }

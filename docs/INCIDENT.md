@@ -19,13 +19,13 @@ Two things went wrong with seats in this project. The first was built to go wron
 | --- | --- | --- |
 | 0.1 | asks for C-07 |  |
 | 0.1 |  | asks for C-07 |
-| 6.4 |  | is told: free |
-| 6.4 | is told: free |  |
-| 6.4 | books it, without looking again |  |
-| 6.4 |  | books it, without looking again |
-| 21.8 |  | is told: confirmed, `ord_saungi8qe8t69yzq` |
-| 22.4 | is told: confirmed, `ord_wam5dgd2mjzqz43g` |  |
-| 51.0 | The seat has one row, one owner, and is counted once | |
+| 2.1 |  | is told: free |
+| 2.2 | is told: free |  |
+| 2.2 | books it, without looking again |  |
+| 2.2 |  | books it, without looking again |
+| 11.2 | is told: confirmed, `ord_jax4arkz8b5s6mwm` |  |
+| 11.8 |  | is told: confirmed, `ord_pzsi3yunpg64dqw8` |
+| 28.0 | The seat has one row, one owner, and is counted once | |
 
 A barrier holds both until both have looked, so that it happens each time somebody watches. It does not create the fault: without the barrier it happened in 300 of 300 races on this computer ([counts](../evidence/baseline-unforced.json)).
 
@@ -63,7 +63,7 @@ The first repair was the second line, and the test that had failed was content w
 
 **Change.** One setting for every connection: [`force_custom_plan`](../internal/store/store.go#L32).
 
-**Test.** [`TestLongSaleCostsNoMoreThanAShortOne`](../internal/httpapi/stream_test.go#L554) does not measure time. One connection works through a whole sale from the empty table on. Then the test counts how many rows PostgreSQL reads to show 100 more changes. It is about 200 with the setting and more than 130,000 without it:
+**Test.** [`TestLongSaleCostsNoMoreThanAShortOne`](../internal/httpapi/stream_test.go#L611) does not measure time. One connection works through a whole sale from the empty table on. Then the test counts how many rows PostgreSQL reads to show 100 more changes. It is about 200 with the setting and more than 130,000 without it:
 
 ```powershell
 node scripts/rush.mjs mutate "plans made for empty tables"

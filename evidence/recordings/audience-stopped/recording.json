@@ -4,11 +4,11 @@
   "name": "audience-stopped",
   "scene": "crowd",
   "source": "measured",
-  "runId": "run_9n8pewiw9n8s5dwf",
+  "runId": "run_dhr9ccpewcemk3tg",
   "event": "Night Service · Brooklyn",
   "venue": "Pier 09",
-  "revision": "worktree-76658eb15be7",
-  "recordedAt": "2026-12-26T19:44:15.8227145Z",
+  "revision": "worktree-83d33afb0874",
+  "recordedAt": "2026-12-28T21:58:09.2903258Z",
   "manifest": {
     "id": "smoke",
     "sha256": "4d44993717f5297f1b2f78fbe47be216e82db075b395d4805893139156292e9b",
@@ -16,60 +16,60 @@
   },
   "expected": "INCOMPLETE",
   "verdict": "INCOMPLETE",
-  "verifiedAt": "2026-12-26T19:44:18.9411814Z",
+  "verifiedAt": "2026-12-28T21:58:12.450457Z",
   "stream": {
-    "startedAt": "2026-12-26T19:44:15.755853Z",
-    "elapsedMs": 2541,
-    "cursor": "149",
+    "startedAt": "2026-12-28T21:58:09.254951Z",
+    "elapsedMs": 2562,
+    "cursor": "152",
     "seats": 80,
     "counts": {
-      "available": 39,
+      "available": 40,
       "held": 0,
       "paying": 0,
-      "sold": 41,
-      "claims": 53
+      "sold": 40,
+      "claims": 55
     },
-    "digest": "626afc9d25ea0200e1641da0a865f5658a7c5c25e88623b0dfda996f5d02c747",
+    "digest": "d5a506ae8aa72f8a7117e5794a58336958faf2e67e230cff5c288497c59ac6d9",
     "chunks": [
       {
         "path": "stream/000.json",
         "after": "0",
-        "through": "149",
-        "fromMs": 425,
-        "digest": "626afc9d25ea0200e1641da0a865f5658a7c5c25e88623b0dfda996f5d02c747"
+        "through": "152",
+        "fromMs": 399,
+        "digest": "d5a506ae8aa72f8a7117e5794a58336958faf2e67e230cff5c288497c59ac6d9"
       }
     ]
   },
   "files": [
     {
       "path": "explanation.txt",
-      "bytes": 1922,
-      "sha256": "564e1c484fcf16b2c2a7b83fb592e9dcdbf4096fc146ae313282c7d981de8401"
+      "bytes": 1923,
+      "sha256": "d85811b749ba4a286703b94353ec3dd081602e0e5a7b859e34c9b5eae86f624f"
     },
     {
       "path": "report.json",
-      "bytes": 2804,
-      "sha256": "69a04883f8de4661e2e651784986c44099b9b702718a619fa49365ba9e50c253"
+      "bytes": 2803,
+      "sha256": "6b5d56c9656bd711099855f295217bc75461af7b2c4537f3376d0f419492ae39"
     },
     {
       "path": "seats/C.json",
-      "bytes": 98153,
-      "sha256": "69b92f3d476e32a54f54dd64b931f07893127c6c479123e4ff2dbb8edc9a98da"
+      "bytes": 98601,
+      "sha256": "7712409046a4084c6dfb61090923589ac13f6308c43cd969e59f4399a06f6f75"
     },
     {
       "path": "seats/D.json",
-      "bytes": 35607,
-      "sha256": "1f66d42f035bd0826a3f00fd39c7fb3be0fb8d434f77a393115a034a27c1e951"
+      "bytes": 39828,
+      "sha256": "18d0264214ef131bec382d3e773b846bbf501987b7dc1cb5f99d1d10c6a1f7e1"
     },
     {
       "path": "stream/000.json",
-      "bytes": 51937,
-      "sha256": "9a60d7d59b796dc6ec42afdceec46687e3958d4bc1b648c2efd7496de9207cf2"
+      "bytes": 52848,
+      "sha256": "9dd301ed35f0e839f3cd1244460b013c9307bf3260729b5bedb1c30beb007077"
     },
     {
       "path": "trace.json",
-      "bytes": 32014,
-      "sha256": "0f03e12bd7de331e55493d70290ff058611a1b2852a5fe41104916c805da1a94"
+      "bytes": 32156,
+      "sha256": "d20f1240a3615b938ae44534e936ec181e02ea27f903664bf876c77d3df0e97b"
     }
   ]
 }

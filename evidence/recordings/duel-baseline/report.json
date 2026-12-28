@@ -1,16 +1,16 @@
 {
   "schema": 1,
-  "runId": "run_s88fw2vpqxnuuvi6",
+  "runId": "run_rcbug545tus3fy4a",
   "strategy": "baseline",
   "stage": "receipt",
   "source": "measured",
   "verdict": "OVERSOLD",
   "method": "SQL over the append-only receipt ledger",
-  "verifiedAt": "2026-12-26T19:23:00.8608099Z",
+  "verifiedAt": "2026-12-28T21:37:49.2799847Z",
   "distinctRefs": 2,
   "conflictingRefs": [
-    "ord_saungi8qe8t69yzq",
-    "ord_wam5dgd2mjzqz43g"
+    "ord_jax4arkz8b5s6mwm",
+    "ord_pzsi3yunpg64dqw8"
   ],
   "seatCountAlone": "1 of 1 seats occupied, looks fine",
   "checks": [

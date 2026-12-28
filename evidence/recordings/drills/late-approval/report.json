@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "runId": "run_tb4hipgevi3tcqwm",
+  "runId": "run_46k52tme7hvk274s",
   "strategy": "protected",
   "stage": "receipt",
   "source": "measured",
   "verdict": "ONE_WINNER",
   "method": "SQL over the booking tables in one read-only snapshot, compared with the payment provider's own database",
-  "verifiedAt": "2026-12-26T20:00:04.1018694Z",
+  "verifiedAt": "2026-12-28T22:22:00.0729788Z",
   "distinctRefs": 1,
   "holds": 2,
   "payments": {
@@ -53,7 +53,7 @@
       "id": "I6",
       "label": "Every payment attempt is on record",
       "ok": true,
-      "detail": "attempts: 6, of those repeats: 2, jobs with a gap in the log: 0, answers stored by a worker that no longer had the job: 0"
+      "detail": "attempts: 7, of those repeats: 3, jobs with a gap in the log: 0, answers stored by a worker that no longer had the job: 0"
     },
     {
       "id": "I2",

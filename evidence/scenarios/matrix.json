@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "source": "measured",
- "revision": "worktree-76658eb15be7",
+ "revision": "worktree-83d33afb0874",
  "failed": [],
  "missing": [],
  "scenarios": [
@@ -16,7 +16,7 @@
    ],
    "runs": 0,
    "processes": [
-    "run_gv5r6vus8y5zdq9g"
+    "run_vhag3wxjukaf3xx2"
    ]
   },
   {
@@ -142,10 +142,10 @@
    ],
    "runs": 8,
    "processes": [
-    "run_cdgxjj4rw4hsen7g",
-    "run_6dxzhhcikxzgz62d",
-    "run_exju3vm5633cytv8",
-    "run_74e9zmjyktfhjcc8"
+    "run_jw4tqfvx67zfj4mv",
+    "run_a3455ubxmf87yzqp",
+    "run_b6wjtpbrypgykzaw",
+    "run_xnefv4bevssdq732"
    ]
   },
   {
@@ -159,10 +159,10 @@
    ],
    "runs": 8,
    "processes": [
-    "run_3vr4xmdfg28aiu45",
-    "run_vhdica5fnwqfcd6v",
-    "run_y5br248uqih68hnt",
-    "run_v3ktmqrhapppbg8f"
+    "run_a6id447izyg49c5z",
+    "run_b9fy6y4229yzktig",
+    "run_i6bff6iy6id4nzka",
+    "run_umrnhmijtp3r9khs"
    ]
   },
   {
@@ -174,7 +174,7 @@
    "tests": [],
    "runs": 0,
    "processes": [
-    "run_uacux4wf9wa52dxe"
+    "run_4d55x8p7wv8jtsdd"
    ]
   },
   {
@@ -248,7 +248,7 @@
    ],
    "runs": 2,
    "browser": [
-    "1 passed (4.3s)"
+    "1 passed (3.8s)"
    ]
   },
   {
@@ -285,7 +285,7 @@
    ],
    "runs": 1,
    "processes": [
-    "run_qbtw7cjci8kz5rnz"
+    "run_6w6dtfyrmg8s5wa8"
    ]
   },
   {
@@ -299,14 +299,14 @@
    ],
    "runs": 1,
    "processes": [
-    "run_dsebdydniuy7v79z"
+    "run_3tmm62sts5sgyvk9"
    ]
   }
  ],
  "runsLeftUnfinishedByTheirTest": [
   {
    "scenario": "F04",
-   "runId": "run_upyxihg2teuw63se",
+   "runId": "run_sazf93pzxrsidtbm",
    "verdict": "INCOMPLETE",
    "notHolding": [
     "I8, Every buyer is accounted for: 2 planned, 1 settled"
@@ -315,7 +315,7 @@
   },
   {
    "scenario": "F05",
-   "runId": "run_wdb4rrjajime4u2j",
+   "runId": "run_rc6hr2p77qtnwqwi",
    "verdict": "INCOMPLETE",
    "notHolding": [
     "I8, Every buyer is accounted for: 2 planned, 1 settled"
@@ -324,7 +324,7 @@
   },
   {
    "scenario": "F10",
-   "runId": "run_zc8j6qfqwfkhv3v6",
+   "runId": "run_enue5uhaj7s8n9tc",
    "verdict": "INCOMPLETE",
    "notHolding": [
     "I8, Every buyer is accounted for: 2 planned, 1 settled"
@@ -333,7 +333,7 @@
   },
   {
    "scenario": "F15",
-   "runId": "run_7qgdcj2faizhn3j7",
+   "runId": "run_56w5wpeqbmt6unj3",
    "verdict": "INCOMPLETE",
    "notHolding": [
     "I8, Every buyer is accounted for: 5 planned, 0 settled"
@@ -342,7 +342,16 @@
   },
   {
    "scenario": "F15",
-   "runId": "run_k7sehzamy8ip9yhm",
+   "runId": "run_7c2uwujiekf3j2bi",
+   "verdict": "INCOMPLETE",
+   "notHolding": [
+    "I8, Every buyer is accounted for: 50 planned, 12 settled"
+   ],
+   "unresolved": []
+  },
+  {
+   "scenario": "F15",
+   "runId": "run_kcbdjm9s48gbgy7i",
    "verdict": "INCOMPLETE",
    "notHolding": [
     "I8, Every buyer is accounted for: 2 planned, 0 settled"
@@ -350,17 +359,8 @@
    "unresolved": []
   },
   {
-   "scenario": "F15",
-   "runId": "run_mif4iwvm6ixknrdk",
-   "verdict": "INCOMPLETE",
-   "notHolding": [
-    "I8, Every buyer is accounted for: 50 planned, 16 settled"
-   ],
-   "unresolved": []
-  },
-  {
    "scenario": "F16",
-   "runId": "run_2geujndtrmjigmmn",
+   "runId": "run_bx43pfvx84mq3dg6",
    "verdict": "INCOMPLETE",
    "notHolding": [
     "I8, Every buyer is accounted for: 100 planned, 40 settled"
@@ -369,7 +369,7 @@
   },
   {
    "scenario": "F16",
-   "runId": "run_4s9x2i6rnitw2qhz",
+   "runId": "run_vyz69yc4g8kd4ggh",
    "verdict": "INCOMPLETE",
    "notHolding": [
     "I8, Every buyer is accounted for: 100 planned, 40 settled"
@@ -378,7 +378,7 @@
   },
   {
    "scenario": "F17",
-   "runId": "run_re4tkdmhxihzmj5q",
+   "runId": "run_gfwz5wev88fi9pac",
    "verdict": "INCOMPLETE",
    "notHolding": [
     "I8, Every buyer is accounted for: 100 planned, 11 settled"
@@ -387,16 +387,7 @@
   },
   {
    "scenario": "F18",
-   "runId": "run_542t59u9ntjn2j3s",
-   "verdict": "INCOMPLETE",
-   "notHolding": [
-    "I8, Every buyer is accounted for: 40 planned, 0 settled"
-   ],
-   "unresolved": []
-  },
-  {
-   "scenario": "F18",
-   "runId": "run_9cf346fmyqtx3bh9",
+   "runId": "run_regqbd6ws994jupq",
    "verdict": "INCOMPLETE",
    "notHolding": [
     "I8, Every buyer is accounted for: 86 planned, 0 settled"
@@ -404,26 +395,17 @@
    "unresolved": []
   },
   {
-   "scenario": "F19",
-   "runId": "run_8zzfn7jhey8x9p5u",
+   "scenario": "F18",
+   "runId": "run_uvjdciyey248dvr2",
    "verdict": "INCOMPLETE",
    "notHolding": [
-    "I8, Every buyer is accounted for: 2 planned, 1 settled"
+    "I8, Every buyer is accounted for: 40 planned, 0 settled"
    ],
    "unresolved": []
   },
   {
    "scenario": "F19",
-   "runId": "run_a9gswjw2pwd69qgv",
-   "verdict": "INCOMPLETE",
-   "notHolding": [
-    "I8, Every buyer is accounted for: 2 planned, 1 settled"
-   ],
-   "unresolved": []
-  },
-  {
-   "scenario": "F19",
-   "runId": "run_dkdfg5qquq6ix58c",
+   "runId": "run_49h46dmz7njs3dq5",
    "verdict": "INCOMPLETE",
    "notHolding": [
     "I8, Every buyer is accounted for: 8 planned, 0 settled"
@@ -432,7 +414,43 @@
   },
   {
    "scenario": "F19",
-   "runId": "run_ha6z8fw69y4tzmz2",
+   "runId": "run_6izpsp9rn7g5d3ts",
+   "verdict": "INCOMPLETE",
+   "notHolding": [
+    "I8, Every buyer is accounted for: 2 planned, 1 settled"
+   ],
+   "unresolved": []
+  },
+  {
+   "scenario": "F19",
+   "runId": "run_hruxsvfhq59pvdu5",
+   "verdict": "INCOMPLETE",
+   "notHolding": [
+    "I8, Every buyer is accounted for: 2 planned, 1 settled"
+   ],
+   "unresolved": []
+  },
+  {
+   "scenario": "F19",
+   "runId": "run_jixr59h542deydpt",
+   "verdict": "INCOMPLETE",
+   "notHolding": [
+    "I8, Every buyer is accounted for: 2 planned, 1 settled"
+   ],
+   "unresolved": []
+  },
+  {
+   "scenario": "F19",
+   "runId": "run_kdcferyun7rbgthk",
+   "verdict": "INCOMPLETE",
+   "notHolding": [
+    "I8, Every buyer is accounted for: 4 planned, 0 settled"
+   ],
+   "unresolved": []
+  },
+  {
+   "scenario": "F19",
+   "runId": "run_nkiti4tvs5rv592k",
    "verdict": "INCOMPLETE",
    "notHolding": [
     "I8, Every buyer is accounted for: 5 planned, 0 settled"
@@ -441,7 +459,7 @@
   },
   {
    "scenario": "F19",
-   "runId": "run_u4g5w5v4rbrzayeu",
+   "runId": "run_rvf8krez93man2qd",
    "verdict": "INCOMPLETE",
    "notHolding": [
     "I8, Every buyer is accounted for: 2 planned, 1 settled"
@@ -450,16 +468,7 @@
   },
   {
    "scenario": "F19",
-   "runId": "run_uuvgvvhs64c24cdd",
-   "verdict": "INCOMPLETE",
-   "notHolding": [
-    "I8, Every buyer is accounted for: 2 planned, 1 settled"
-   ],
-   "unresolved": []
-  },
-  {
-   "scenario": "F19",
-   "runId": "run_vfrexzq8a6dpdjap",
+   "runId": "run_z8zr35czds3iczdi",
    "verdict": "INCOMPLETE",
    "notHolding": [
     "I8, Every buyer is accounted for: 8 planned, 0 settled"
@@ -467,17 +476,8 @@
    "unresolved": []
   },
   {
-   "scenario": "F19",
-   "runId": "run_xrgx5wbe9qqkin5i",
-   "verdict": "INCOMPLETE",
-   "notHolding": [
-    "I8, Every buyer is accounted for: 4 planned, 0 settled"
-   ],
-   "unresolved": []
-  },
-  {
    "scenario": "F20",
-   "runId": "run_tkhuyiwhk33vmfdv",
+   "runId": "run_ztikkxaiqwk82hgg",
    "verdict": "INCOMPLETE",
    "notHolding": [
     "I8, Every buyer is accounted for: 100 planned, 1 settled"
@@ -486,7 +486,7 @@
   },
   {
    "scenario": "F21",
-   "runId": "run_zwh687jm2aamd4cx",
+   "runId": "run_rkj5wwngicwsze6n",
    "verdict": "INCOMPLETE",
    "notHolding": [
     "I8, Every buyer is accounted for: 2 planned, 1 settled"
@@ -495,7 +495,7 @@
   },
   {
    "scenario": "F22",
-   "runId": "run_4hgvur3jnzckcp5x",
+   "runId": "run_eswbvfhxqqhky6bx",
    "verdict": "INCOMPLETE",
    "notHolding": [
     "I8, Every buyer is accounted for: 100 planned, 2 settled"

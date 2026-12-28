@@ -4,8 +4,8 @@
  "name": "Redis lost",
  "command": "rush scenario F15",
  "source": "measured",
- "revision": "worktree-76658eb15be7",
- "startedAt": "2026-12-26T20:26:34.718Z",
+ "revision": "worktree-83d33afb0874",
+ "startedAt": "2026-12-28T22:39:22.199Z",
  "trigger": "Redis disappears and comes back empty",
  "passCondition": "The line goes on in the same order, nobody is called twice, and the service says what is missing",
  "cleanup": "every test has databases of its own, dropped when the test cluster stops",
@@ -15,17 +15,17 @@
   {
    "name": "TestF15PositionsSurviveLosingTheCache",
    "result": "PASS",
-   "seconds": 8.41
+   "seconds": 6.65
   },
   {
    "name": "TestF15UnreachableCacheIsReportedAndIgnored",
    "result": "PASS",
-   "seconds": 2.88
+   "seconds": 3.35
   }
  ],
  "runs": [
   {
-   "runId": "run_7qgdcj2faizhn3j7",
+   "runId": "run_56w5wpeqbmt6unj3",
    "verdict": "INCOMPLETE",
    "notHolding": [
     "I8, Every buyer is accounted for: 5 planned, 0 settled"
@@ -36,10 +36,10 @@
    "payments": 0
   },
   {
-   "runId": "run_k7sehzamy8ip9yhm",
+   "runId": "run_7c2uwujiekf3j2bi",
    "verdict": "INCOMPLETE",
    "notHolding": [
-    "I8, Every buyer is accounted for: 2 planned, 0 settled"
+    "I8, Every buyer is accounted for: 50 planned, 12 settled"
    ],
    "unresolved": [],
    "requests": 0,
@@ -47,10 +47,10 @@
    "payments": 0
   },
   {
-   "runId": "run_mif4iwvm6ixknrdk",
+   "runId": "run_kcbdjm9s48gbgy7i",
    "verdict": "INCOMPLETE",
    "notHolding": [
-    "I8, Every buyer is accounted for: 50 planned, 16 settled"
+    "I8, Every buyer is accounted for: 2 planned, 0 settled"
    ],
    "unresolved": [],
    "requests": 0,
@@ -66,9 +66,9 @@
   },
   "check": {
    "schema": 1,
-   "runId": "run_7qgdcj2faizhn3j7",
+   "runId": "run_56w5wpeqbmt6unj3",
    "verdict": "INCOMPLETE",
-   "verifiedAt": "2026-12-26T20:27:04.4302459Z",
+   "verifiedAt": "2026-12-28T22:39:54.0410516Z",
    "invariants": [
     {
      "id": "I1",
@@ -247,7 +247,7 @@
    "first": [],
    "total": 0
   },
-  "runId": "run_7qgdcj2faizhn3j7",
+  "runId": "run_56w5wpeqbmt6unj3",
   "schema": 1,
   "source": "measured",
   "test": "TestF15PositionsSurviveLosingTheCache"

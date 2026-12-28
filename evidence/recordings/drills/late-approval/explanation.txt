@@ -1,33 +1,34 @@
-     2.0 ms  buyers     Mara asks for C-07
-     4.6 ms  database   C-07 is held for Mara
-    13.0 ms  buyers     Mara pays
-    15.0 ms  database   Mara's payment is saved as a job for a worker
-    79.2 ms  worker     A worker takes Mara's payment, to ask for approval [process 59448]
-    80.7 ms  provider   The payment service is still thinking about Mara's payment
-   389.0 ms  worker     The worker asks again about Mara's payment [process 59448]
-   797.1 ms  worker     The worker asks again about Mara's payment [process 59448]
-  1017.5 ms  buyers     Jonah asks for C-07
-  1020.1 ms  database   Mara's time to pay is over, the seat is free again
-  1020.1 ms  database   C-07 is held for Jonah
-  1030.6 ms  buyers     Jonah pays
-  1032.8 ms  database   Jonah's payment is saved as a job for a worker
-  1107.7 ms  worker     A worker takes Jonah's payment, to ask for approval [process 59448]
-  1109.0 ms  provider   The payment service approves Jonah's payment  auth_4mp8n78faczc9pvx
-  1112.0 ms  database   Order, receipt and sold seat are saved together for Jonah  ord_turbrv622ffsa6vf
-  1114.9 ms  worker     A worker takes Jonah's payment, to collect the money [process 59448]
-  1116.5 ms  provider   The payment service collects the money from Jonah  eff_f68kk43hiwwx6yu8
-  1118.7 ms  database   Booking notes that the money is there
-  1580.8 ms  provider   The payment service approves Mara's payment, too late  auth_3n56ntuzggsegud6
-  1612.9 ms  database   Booking notes that the approval is too late and leaves the seat alone
-  1615.0 ms  worker     A worker takes Mara's payment, to cancel the approval [process 59448]
-  1616.6 ms  provider   The payment service cancels the approval for Mara  eff_dsswgm48gfz36exn
-  1619.1 ms  database   Booking notes that the approval is cancelled
+     1.9 ms  buyers     Mara asks for C-07
+     4.7 ms  database   C-07 is held for Mara
+    13.5 ms  buyers     Mara pays
+    15.6 ms  database   Mara's payment is saved as a job for a worker
+    38.8 ms  worker     A worker takes Mara's payment, to ask for approval [process 60020]
+    40.2 ms  provider   The payment service is still thinking about Mara's payment
+   349.3 ms  worker     The worker asks again about Mara's payment [process 60020]
+   656.6 ms  worker     The worker asks again about Mara's payment [process 60020]
+  1022.0 ms  buyers     Jonah asks for C-07
+  1025.2 ms  database   Mara's time to pay is over, the seat is free again
+  1025.2 ms  database   C-07 is held for Jonah
+  1028.5 ms  buyers     Jonah pays
+  1030.9 ms  database   Jonah's payment is saved as a job for a worker
+  1067.8 ms  worker     A worker takes Jonah's payment, to ask for approval [process 60020]
+  1069.5 ms  provider   The payment service approves Jonah's payment  auth_8wuhqquadhki3w34
+  1072.4 ms  database   Order, receipt and sold seat are saved together for Jonah  ord_izszpuyp4suzivft
+  1076.5 ms  worker     A worker takes Jonah's payment, to collect the money [process 60020]
+  1078.6 ms  provider   The payment service collects the money from Jonah  eff_hdswgi97eqn75akr
+  1081.4 ms  database   Booking notes that the money is there
+  1320.7 ms  worker     The worker asks again about Mara's payment [process 60020]
+  1540.3 ms  provider   The payment service approves Mara's payment, too late  auth_7nmdykzpkeda7th6
+  1577.3 ms  database   Booking notes that the approval is too late and leaves the seat alone
+  1579.6 ms  worker     A worker takes Mara's payment, to cancel the approval [process 60020]
+  1581.4 ms  provider   The payment service cancels the approval for Mara  eff_68uxswpvmqcqhgn7
+  1584.3 ms  database   Booking notes that the approval is cancelled
 
-kept    The approval really came after Jonah had the seat: 560 ms after
+kept    The approval really came after Jonah had the seat: 515 ms after
 kept    Jonah keeps the seat: the order belongs to Jonah
-kept    Mara's approval is cancelled and Mara pays nothing: 1 cancellation eff_dsswgm48gfz36exn, 0 collections from Mara
-kept    One order for C-07: 1 order ord_turbrv622ffsa6vf
-kept    The money is collected once: 1 collection eff_f68kk43hiwwx6yu8
+kept    Mara's approval is cancelled and Mara pays nothing: 1 cancellation eff_68uxswpvmqcqhgn7, 0 collections from Mara
+kept    One order for C-07: 1 order ord_izszpuyp4suzivft
+kept    The money is collected once: 1 collection eff_hdswgi97eqn75akr
 
 Checked separately: ONE_WINNER
   ok    Every buyer is accounted for: 2 planned, 2 settled
@@ -35,5 +36,5 @@ Checked separately: ONE_WINNER
   ok    Replies match the ledger: successful replies without a matching change: 0, orders, receipts and sold seats that do not match: 0
   ok    Every decision fits the clock: reservations ended on the wrong side of their deadline: 0, refusals that were not true when decided: 0
   ok    Every payment is accounted for: requests at the provider: 4, approved: 2, declined: 0, captured: 1, voided: 1
-  ok    Every payment attempt is on record: attempts: 6, of those repeats: 2, jobs with a gap in the log: 0, answers stored by a worker that no longer had the job: 0
+  ok    Every payment attempt is on record: attempts: 7, of those repeats: 3, jobs with a gap in the log: 0, answers stored by a worker that no longer had the job: 0
   ok    One owner per seat: orders: 1, holds granted: 2, seats: 1, buyers with two at once: 0, reservations not on their seat: 0, sold twice: 0
