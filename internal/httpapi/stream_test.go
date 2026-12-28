@@ -547,6 +547,63 @@ func TestQueuesAreShortAndLateArrivalsMissNothing(t *testing.T) {
 	}
 }
 
+// Somebody reads the log up to its end and joins a room that is not there yet.
+// What the room is told next they partly have, and get only the rest of it.
+func TestWhoIsAheadOfTheRoomGetsNothingTwice(t *testing.T) {
+	t.Parallel()
+	s := privateStack(t)
+	run, buyers, m := s.openSale(t)
+	hub := events.NewHub(s.options.Events.Pool, slog.New(slog.DiscardHandler)) // it does not run yet
+	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Second)
+	defer cancel()
+	watch := func(end events.Cursor) (*spectator, <-chan events.Message) {
+		p, got := &spectator{run: run, seats: map[string]events.Seat{}}, make(chan events.Message, 100)
+		for _, seat := range m.Seats {
+			p.seats[seat] = events.Seat{SeatID: seat, State: "AVAILABLE"}
+		}
+		go hub.Follow(ctx, run, 0, end, func(raw []byte) error {
+			var v events.Message
+			err := json.Unmarshal(raw, &v)
+			got <- v
+			return err
+		})
+		return p, got
+	}
+	until := func(who string, p *spectator, got <-chan events.Message, cursor events.Cursor) {
+		t.Helper()
+		for greeted := false; !greeted || p.cursor < cursor; greeted = true {
+			select {
+			case v := <-got:
+				if err := p.apply(v); err != nil {
+					t.Fatalf("%s: %v", who, err)
+				}
+			case <-ctx.Done():
+				t.Fatalf("%s stands at %d", who, p.cursor)
+			}
+		}
+	}
+	sell := func(from, to int) {
+		for i := from; i < to; i++ {
+			s.take(t, run, buyers[i], m.Seats[i], false)
+		}
+		s.project(t, run)
+	}
+	first, news := watch(0)
+	until("first", first, news, 0)
+	time.Sleep(100 * time.Millisecond) // the room is there now and stands at 0
+	sell(0, 10)
+	ahead, rest := watch(10)
+	until("ahead", ahead, rest, 10)
+	time.Sleep(100 * time.Millisecond)
+	sell(10, 15)
+	go hub.Run(ctx)
+	until("first", first, news, 15)
+	until("ahead", ahead, rest, 15)
+	if first.twice > 0 || ahead.twice > 0 || first.digest() != ahead.digest() {
+		t.Errorf("twice: %d and %d, seats: %s and %s", first.twice, ahead.twice, first.digest(), ahead.digest())
+	}
+}
+
 // A connection that has worked since the doors opened knows the tables only as
 // they were then, empty. If PostgreSQL kept the plans it made for them, showing
 // a few new events would read more and more old ones, and spectators would fall

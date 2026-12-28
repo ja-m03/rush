@@ -70,6 +70,7 @@ type viewer struct {
 // delivery is encoded once and shared by all spectators of the run.
 type delivery struct {
 	raw       []byte
+	events    []Event
 	cursor    Cursor
 	visibleAt time.Time
 }
@@ -171,7 +172,7 @@ func (h *Hub) look(ctx context.Context) error {
 
 func (h *Hub) publish(r *room, runID string, news []Event) {
 	last := news[len(news)-1]
-	d := delivery{encode(runID, "events", last.Cursor, "", news), last.Cursor, last.VisibleAt}
+	d := delivery{encode(runID, "events", last.Cursor, "", news), news, last.Cursor, last.VisibleAt}
 	h.mu.Lock()
 	defer h.mu.Unlock()
 	r.cursor = last.Cursor
@@ -238,7 +239,15 @@ func (h *Hub) Follow(ctx context.Context, runID string, after, end Cursor, write
 		return reason, send(encode(runID, "resync", after, reason, nil))
 	}
 	deliver := func(d delivery) error {
-		if err := send(d.raw); err != nil {
+		if d.cursor <= after {
+			return nil
+		}
+		raw := d.raw
+		if d.events[0].Cursor <= after { // they had read on by themselves before they joined
+			known := slices.IndexFunc(d.events, func(e Event) bool { return e.Cursor > after })
+			raw = encode(runID, "events", d.cursor, "", d.events[known:])
+		}
+		if err := send(raw); err != nil {
 			return err
 		}
 		after = max(after, d.cursor)
@@ -276,8 +285,8 @@ func (h *Hub) Follow(ctx context.Context, runID string, after, end Cursor, write
 		return "", err
 	}
 	// Join first and then close the gap to where the room is. The other way
-	// round, an event in between would be missed. One that comes twice is
-	// harmless: spectators skip what they have.
+	// round, an event in between would be missed. The room can also be behind
+	// them, and then deliver leaves out what they have.
 	v := &viewer{queue: make(chan delivery, h.Queue), slow: make(chan struct{})}
 	h.mu.Lock()
 	r := h.rooms[runID]

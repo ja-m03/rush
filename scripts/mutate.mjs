@@ -149,6 +149,8 @@ const mutations = [
     from: "make(chan delivery, h.Queue)", to: "make(chan delivery, 1<<16)", test: "TestQueuesAreShortAndLateArrivalsMissNothing" },
   { phase: "p10", name: "what happens while somebody joins is lost", file: stream("hub"),
     from: "if err := catchUp(joinedAt); err != nil {", to: "if err := catchUp(min(joinedAt, after)); err != nil {", test: "TestQueuesAreShortAndLateArrivalsMissNothing" },
+  { phase: "p10", name: "a spectator is told again what they already have", file: stream("hub"),
+    from: "if d.events[0].Cursor <= after {", to: "if false {", test: "TestWhoIsAheadOfTheRoomGetsNothingTwice" },
   { phase: "p10", name: "any page may listen in", file: "internal/httpkit/httpkit.go",
     from: ' && r.Header.Get("Upgrade") == "" {', to: " {", test: "TestStreamRefusals" },
   { phase: "p10", name: "the service leaves without a word", file: "internal/httpapi/stream.go",

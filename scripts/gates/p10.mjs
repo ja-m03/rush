@@ -13,7 +13,7 @@ const tests = {
   "F16 disconnect, gaps, old events": ["TestF16SpectatorsResumeWithoutAGap", "TestSpectatorsAreToldWhenTheServiceStops"],
   "F17 slow spectators": ["TestF17SpectatorWhoStopsReading", "TestQueuesAreShortAndLateArrivalsMissNothing"],
   "F22 commits out of order": ["TestF22LowerEventCommitsAfterAHigherOne", "TestLaterChangeOfASeatWaitsForTheEarlierOne"],
-  "counted once": ["TestRepeatedEventsAreCountedOnce", "TestVerifierNoticesDamagedLogs"],
+  "counted once": ["TestRepeatedEventsAreCountedOnce", "TestWhoIsAheadOfTheRoomGetsNothingTwice", "TestVerifierNoticesDamagedLogs"],
   "the sale does not wait": ["TestStuckProjectorDoesNotHoldUpTheSale", "TestLongSaleCostsNoMoreThanAShortOne"],
   "who may listen": ["TestStreamRefusals", "TestContractMatchesRoutes"],
 };
@@ -164,9 +164,9 @@ export default async function p10() {
         for (const name of Object.values(tests).flat()) expect(output.includes(`--- PASS: ${name} `), `${name} did not run`);
         return { raceDetector, tests };
       });
-      await step("twelve sabotaged versions are each caught", async () => {
+      await step("thirteen sabotaged versions are each caught", async () => {
         const results = await mutate("p10");
-        expect(results.length === 12 && results.every((r) => r.caught), JSON.stringify(results, null, 2));
+        expect(results.length === 13 && results.every((r) => r.caught), JSON.stringify(results, null, 2));
         return results;
       });
     });
