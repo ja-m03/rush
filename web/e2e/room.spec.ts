@@ -195,6 +195,7 @@ test("missing or foreign evidence is reported beside the seat, and the map stays
 
 for (const [width, density] of [[1440, 1], [1440, 2], [390, 3], [320, 2]] as const)
   test(`fits at ${width} with ${density} pixels each, and passes accessibility checks`, async ({ browser, baseURL }) => {
+    test.setTimeout(90_000); // axe goes through a thousand seats twice
     const context = await browser.newContext({ baseURL, viewport: { width, height: 900 }, deviceScaleFactor: density, reducedMotion: "reduce" }), page = await context.newPage();
     const { section, map, inspector } = await house(page);
     await setTime(page, 9000);
