@@ -13,7 +13,7 @@ import { livePage, recordedPage } from "../web.mjs";
 const tests = {
   "frozen inputs": ["TestSameInputsSameBytes", "TestDiceAreTheKnownGenerator", "TestCrowdsAreWhatTheySay"],
   "local only": ["TestGeneratorCannotLeaveThisMachine"],
-  limits: ["TestRequestsShareABoundedNumberOfConnections", "TestPreflightRefusesSurprises", "TestCrowdHasADeadlineAndALimit"],
+  limits: ["TestRequestsShareABoundedNumberOfConnections", "TestWaitingForAConnectionIsNotTheServicesTime", "TestPreflightRefusesSurprises", "TestCrowdHasADeadlineAndALimit"],
   "kill switch and drain": ["TestStoppedCrowdSaysWhatIsMissing"],
   accounting: ["TestCrowdIsReconciledBuyerByBuyer", "TestTotalsCoverEverybody", "TestPercentiles"],
   button: ["TestAudienceButton"],

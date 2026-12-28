@@ -8,11 +8,14 @@ import (
 	"net/url"
 	"slices"
 	"strings"
+	"sync"
+	"sync/atomic"
 	"testing"
 	"time"
 
 	"rush/contracts"
 	"rush/internal/manifest"
+	"rush/internal/mono"
 	"rush/internal/trace"
 )
 
@@ -115,8 +118,15 @@ func TestGeneratorCannotLeaveThisMachine(t *testing.T) {
 }
 
 func TestRequestsShareABoundedNumberOfConnections(t *testing.T) {
+	// The first three wait for each other, so all three connections are in use at once.
+	var together sync.WaitGroup
+	together.Add(3)
+	var came atomic.Int64
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
-		time.Sleep(20 * time.Millisecond)
+		if came.Add(1) <= 3 {
+			together.Done()
+			together.Wait()
+		}
 		w.Write([]byte("{}"))
 	}))
 	defer server.Close()
@@ -139,9 +149,46 @@ func TestRequestsShareABoundedNumberOfConnections(t *testing.T) {
 	if w.peak.Load() != 3 || w.opened.Load() > 3 || w.requests.Load() != 12 || len(l) != 1 || l[0].Count != 12 {
 		t.Fatalf("peak %d, opened %d, requests %d, %+v", w.peak.Load(), w.opened.Load(), w.requests.Load(), l)
 	}
-	// Time in the generator's own line is not blamed on the service.
-	if l[0].QueuedP95 < 40 || l[0].P50Ms < 20 || l[0].P50Ms > 45 {
-		t.Errorf("queued %v ms, served %v ms", l[0].QueuedP95, l[0].P50Ms)
+}
+
+// inLine tells when a request looks at its context, which it does while it waits for a connection.
+type inLine struct {
+	context.Context
+	once  *sync.Once
+	there chan struct{}
+}
+
+func (c inLine) Done() <-chan struct{} {
+	c.once.Do(func() { close(c.there) })
+	return c.Context.Done()
+}
+
+// Time in the generator's own line is not blamed on the service. The times are
+// compared with each other and not with a limit, so a slow computer changes nothing.
+func TestWaitingForAConnectionIsNotTheServicesTime(t *testing.T) {
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) { w.Write([]byte("{}")) }))
+	defer server.Close()
+	u, _ := url.Parse(server.URL)
+	w := newWire(u, 1)
+	defer w.close()
+
+	w.slots <- struct{}{} // the only connection is taken
+	there, done := make(chan struct{}), make(chan error)
+	go func() {
+		_, err := w.send(inLine{context.Background(), new(sync.Once), there}, request{name: "x", method: "GET", path: "/"}, nil)
+		done <- err
+	}()
+	<-there
+	began := mono.Now()
+	time.Sleep(100 * time.Millisecond)
+	freed := mono.Now()
+	<-w.slots
+	if err := <-done; err != nil {
+		t.Fatal(err)
+	}
+	waited, rest := ms(freed-began), ms(mono.Now()-freed)
+	if l := w.latency(); len(l) != 1 || l[0].Count != 1 || l[0].QueuedP95 < waited || l[0].MaxMs > rest {
+		t.Errorf("it waited at least %v ms and was served in at most %v ms, noted is %+v", waited, rest, l)
 	}
 }
 
