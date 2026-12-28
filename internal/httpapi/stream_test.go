@@ -607,6 +607,16 @@ func TestLongSaleCostsNoMoreThanAShortOne(t *testing.T) {
 		show()
 		listen(events.Cursor(20*i), events.Cursor(20*i+20))
 	}
+	// Has it kept any? The numbers below show what that would cost, but not each
+	// time: a session that has missed too much news of others drops its plans.
+	var asked, kept int64
+	if err := pool.QueryRow(ctx, `SELECT coalesce(min(custom_plans + generic_plans), 0), coalesce(sum(generic_plans), 0)::bigint
+		FROM pg_prepared_statements WHERE statement LIKE '%JOIN LATERAL (SELECT * FROM domain_events%' AND statement NOT LIKE '%pg_prepared_statements%'`).Scan(&asked, &kept); err != nil {
+		t.Fatal(err)
+	}
+	if asked < 10 || kept > 0 {
+		t.Errorf("queries for events ran at least %d times, %d times with a plan that was kept", asked, kept)
+	}
 	rounds(120)
 	show()
 	rounds(5)
