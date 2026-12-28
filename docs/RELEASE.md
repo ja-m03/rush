@@ -1,6 +1,6 @@
 # Release candidate 1
 
-**Not public.** It is a folder on the computer where it was made. The source is also in a private repository on GitHub, at the owner's request. Showing it to everybody is the owner's decision.
+The candidate is a folder on the computer where it was made. The source is public on [GitHub](https://github.com/ja-m03/rush) since 28 December 2026, by the owner's decision. The recorded page is not published, and there is no license yet.
 
 | | |
 | --- | --- |
@@ -23,7 +23,8 @@ Each line is checked by [gate P19](../evidence/gates/p19.json) or by the gate it
 - [ ] The owner has read it, tried the demonstration aloud, and answered question 11 of the [study sheet](STUDY.md)
 - [ ] Somebody else has followed the README on another computer
 - [x] The checks have run on [GitHub](https://github.com/ja-m03/rush/actions/workflows/check.yml), on computers that had never seen the project
-- [ ] The owner has decided whether, where and under which name to publish. Then: the repository made public, `RUSH_PUBLISH` set to `yes`, and `publish.yml` started by hand ([decision 19](decisions/0019-packing-the-page.md))
+- [x] The owner has decided to make the repository public
+- [ ] The owner has decided whether to publish the recorded page too. Then: `RUSH_PUBLISH` set to `yes`, and `publish.yml` started by hand ([decision 19](decisions/0019-packing-the-page.md))
 
 ## What is verified, failed, untested and optional
 

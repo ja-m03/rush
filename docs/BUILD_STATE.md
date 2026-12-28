@@ -1,6 +1,6 @@
 # Build state
 
-Updated 28 December 2026. **P00 to P19 verified.** All phases of the plan are done. Nothing is public.
+Updated 28 December 2026. **P00 to P19 verified.** All phases of the plan are done. The source is public on GitHub since 28 December 2026. The recorded page is not published.
 
 Source: `worktree-76658eb15be7`, a digest of the Go sources, migrations and contracts. All gates and all recordings except the unprotected counts name it. Everything up to here is one commit, because the folder became a git repository only at the end. The history of the work is in the [journal](ENGINEERING_JOURNAL.md) and not in made-up commits.
 
@@ -131,7 +131,7 @@ What a change has to respect:
 - `rowWaitUs` runs from asking for the seat row to holding it, including one or two round trips. It is not pure lock time.
 - Times in the protected run include polling: the worker looks every 100 ms. Do not compare them with the unprotected run.
 - Layout and keyboard were checked in Chromium, Firefox and WebKit. Everything else in the browser ran in Chromium only.
-- [check.yml](../.github/workflows/check.yml) runs on GitHub since 26 December 2026, in a private repository: Go, page, evidence and the finished site on Linux, all database tests and a small sale on Windows. `publish.yml` has never been started. A gate itself never runs there, only `rush ci`.
+- [check.yml](../.github/workflows/check.yml) runs on GitHub since 26 December 2026: Go, page, evidence and the finished site on Linux, all database tests and a small sale on Windows. `publish.yml` has never been started. A gate itself never runs there, only `rush ci`.
 - GitHub's computers are slower. The tests of one package take four minutes there and less than two here. A test must not depend on being quick.
 - They also stand still now and then, for 7 to 8 seconds in one recorded case. `rush ci database` therefore writes down how long the disk and the timers paused. Only on GitHub, a test that failed because time ran out may pass on its own instead, three times in a row, and the check then carries a warning. Data races, crashes, wrong verdicts and failures without a reason stay red. The rule is `onlyOutOfTime` in [integration.mjs](../scripts/integration.mjs). The gates do not have it.
 - Links to other websites in the documents are not looked up by the guard.
